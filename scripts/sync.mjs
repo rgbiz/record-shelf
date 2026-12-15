@@ -18,6 +18,8 @@ async function get(url,tries=4){
   }
 }
 export const cleanArtist=a=>a.map(x=>(x.anv||x.name).replace(/\s\(\d+\)$/,'').replace(/^(.*), The$/,'The $1')+(x.join?(x.join===','?', ':` ${x.join} `):'')).join('').trim();
+// Discogs' own photo of the sleeve, the backup when Spotify and Apple have no cover.
+const art=b=>/^https:\/\/i\.discogs\.com\//.test(b.cover_image||'')?{art:b.cover_image}:{};
 async function library(){
   const user=(await load('config.json')).discogsUsername.trim();
   if(!user){console.log('No Discogs username yet, so the library stays as it is.');return}
@@ -30,7 +32,7 @@ async function library(){
       const b=r.basic_information;
       if(!b.formats?.some(f=>f.name==='Vinyl')){skipped++;continue}
       const key=b.master_id||'r'+b.id;
-      if(!seen.has(key)) seen.set(key,{artist:cleanArtist(b.artists),title:b.title,year:b.year||null,format:b.formats.map(f=>f.text).filter(Boolean).join(', '),styles:[...(b.styles||[]),...(b.genres||[])],label:(b.labels?.[0]?.name||'').replace(/\s\(\d+\)$/,''),cat:(b.labels?.[0]?.catno||'').replace(/^none$/i,'')});
+      if(!seen.has(key)) seen.set(key,{artist:cleanArtist(b.artists),title:b.title,year:b.year||null,format:b.formats.map(f=>f.text).filter(Boolean).join(', '),styles:[...(b.styles||[]),...(b.genres||[])],label:(b.labels?.[0]?.name||'').replace(/\s\(\d+\)$/,''),cat:(b.labels?.[0]?.catno||'').replace(/^none$/i,''),...art(b)});
     }
     if(++page<=pages) await wait(process.env.FAST?0:2600);
   }while(page<=pages);
@@ -46,7 +48,7 @@ async function wants(){
   do{
     const d=await get(`${API}/users/${encodeURIComponent(user)}/wants?per_page=100&page=${page}`);
     pages=d.pagination.pages;
-    for(const r of d.wants){const b=r.basic_information; out.push({artist:cleanArtist(b.artists),title:b.title,year:b.year||null,styles:[...(b.styles||[]),...(b.genres||[])]})}
+    for(const r of d.wants){const b=r.basic_information; out.push({artist:cleanArtist(b.artists),title:b.title,year:b.year||null,styles:[...(b.styles||[]),...(b.genres||[])],...art(b)})}
     if(++page<=pages) await wait(process.env.FAST?0:1200);
   }while(page<=pages);
   await save('data/wants.json',out); console.log(`${out.length} on the wish list.`);
