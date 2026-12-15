@@ -25,7 +25,7 @@ main{min-height:100dvh;display:grid;grid-template-rows:auto 1fr auto;max-width:1
 .ctl{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
 #dock{width:100%;margin-top:20px}#dock iframe{border-radius:12px;display:block}.ny{display:inline-block;margin:14px 0 0;padding:8px 12px;font-weight:700;border:2px dashed currentColor;border-radius:4px}
 dialog{border:0;padding:0;margin:0;max-width:none;max-height:none;color:#fff;overscroll-behavior:contain}dialog::backdrop{background:#0009}
-#drawer{inset:0 0 0 auto;width:min(860px,100vw);height:100dvh;background:#141416;overflow:auto;animation:pull .42s cubic-bezier(.2,.85,.2,1)}@keyframes pull{from{translate:100% 0}}
+#drawer{--bg:#141416;--ink:#fff;inset:0 0 0 auto;width:min(860px,100vw);height:100dvh;background:#141416;overflow:auto;animation:pull .42s cubic-bezier(.2,.85,.2,1)}@keyframes pull{from{translate:100% 0}}
 .dh{position:sticky;top:0;z-index:2;background:inherit;padding:20px 24px 14px;display:grid;gap:14px}.dh>div{display:flex;gap:8px;align-items:center;justify-content:space-between}
 #q{width:100%;min-height:50px;font:inherit;font-size:18px;color:#111;background:#fff;border:0;border-radius:4px;padding:0 16px}
 .crates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 18px;padding:8px 24px 50px;align-items:end}
