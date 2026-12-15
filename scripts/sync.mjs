@@ -1,7 +1,7 @@
 // Reads the public Discogs collection named in config.json and writes data/library.json.
 // Also looks up any missing Spotify cover. No keys or logins needed. Private notes are never saved.
 import {readFile,writeFile} from 'node:fs/promises';
-const API=process.env.DISCOGS_API||'https://api.discogs.com', OEMBED=process.env.OEMBED_API||'https://open.spotify.com/oembed';
+const API=process.env.DISCOGS_API||'https://api.discogs.com', APPLE=process.env.APPLE_API||'https://itunes.apple.com', OEMBED=process.env.OEMBED_API||'https://open.spotify.com/oembed';
 // Discogs wants a token even for public collections. It is read from the DISCOGS_TOKEN repo secret.
 const TOKEN=(process.env.DISCOGS_TOKEN||'').trim();
 const UA={'User-Agent':'DeadWaxRecordShelf/1.0 +https://github.com/rgbiz/record-shelf'};
@@ -59,8 +59,20 @@ async function covers(){
   if(n) await save('data/covers.json',have);
   console.log(`${n} covers added.`);
 }
+// Covers for records Spotify doesn't have, such as new wants, come from Apple's free catalog.
+const plain=s=>s.normalize('NFKD').toLowerCase().replace(/ - (single|ep)$/,'').replace(/[([].*?[)\]]/g,' ').replace(/&/g,' and ').replace(/[^\p{L}\p{N}]+/gu,' ').trim().replace(/^the /,'');
+async function apple(){
+  const extras=await load('data/extras.json'),known=new Set([...Object.keys(extras).filter(k=>extras[k].spotify),...(await load('data/must-haves.json')).flatMap(g=>g.albums.map(a=>a.artist+'|'+a.title))].map(k=>k.split('|').map(plain).join('|')));
+  const have=await load('data/apple.json').catch(()=>({})),rows=[...(await load('data/library.json')).records,...await load('data/wants.json')];let n=0;
+  for(const r of rows){const k=r.artist+'|'+r.title;if(have[k]||known.has(plain(r.artist)+'|'+plain(r.title)))continue;
+    try{const d=await get(`${APPLE}/search?country=US&entity=album&limit=15&term=${encodeURIComponent(r.artist+' '+r.title)}`,2),m=d.results.find(x=>plain(x.artistName)===plain(r.artist)&&plain(x.collectionName)===plain(r.title));
+      if(m){have[k]={id:m.collectionId,cover:m.artworkUrl100.replace('100x100','600x600')};n++}}catch(e){console.warn('No Apple match for',r.title,e.message)}
+    await wait(process.env.FAST?0:3200)}
+  if(n)await save('data/apple.json',have);console.log(`${n} records matched on Apple Music.`);
+}
 await covers();
 try{await library();await wants()}catch(e){
   console.error(e.status===404?'No Discogs user with that name.':'Discogs sync failed: '+e.message);
   process.exitCode=1; // data/library.json keeps its last good copy
 }
+try{await apple()}catch(e){console.warn('Apple lookup skipped:',e.message)}

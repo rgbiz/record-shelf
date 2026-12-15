@@ -1,10 +1,10 @@
-# Dead Wax
+# Going Gold
 
-A record shelf. The library comes from a public Discogs collection; `data/must-haves.json` holds five must-have albums per genre. Own one and its slot gets stamped.
+A record shelf with three rooms: my crates, a record store, and the legends. The library and want list come from a public Discogs profile; `data/must-haves.json` holds five legends per genre. Own one and it gets its gold sticker.
 
 - `config.json`: the Discogs username
 - `data/must-haves.json`: genres, albums and pressings
 - `data/extras.json`: Spotify ID and pressing for records outside the must-haves, keyed by `Artist|Title`
 - `scripts/sync.mjs`: runs daily in GitHub Actions and updates `data/library.json`. Needs a Discogs token in the `DISCOGS_TOKEN` repo secret
 
-Covers and playback come from Spotify. Pressings are drawn, not photographed.
+Full playback and most covers come from Spotify. The record store, single-song previews and the remaining covers come from Apple's free iTunes Search API. Pressings are drawn, not photographed.
