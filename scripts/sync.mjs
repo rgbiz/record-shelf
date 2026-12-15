@@ -4,7 +4,7 @@ import {readFile,writeFile} from 'node:fs/promises';
 const API=process.env.DISCOGS_API||'https://api.discogs.com', APPLE=process.env.APPLE_API||'https://itunes.apple.com', OEMBED=process.env.OEMBED_API||'https://open.spotify.com/oembed';
 // Discogs wants a token even for public collections. It is read from the DISCOGS_TOKEN repo secret.
 const TOKEN=(process.env.DISCOGS_TOKEN||'').trim();
-const UA={'User-Agent':'DeadWaxRecordShelf/1.0 +https://github.com/rgbiz/record-shelf'};
+const UA={'User-Agent':'GoingGold/1.0 +https://github.com/rgbiz/record-shelf'};
 const load=async f=>JSON.parse(await readFile(new URL('../'+f,import.meta.url),'utf8'));
 const save=(f,d)=>writeFile(new URL('../'+f,import.meta.url),JSON.stringify(d,null,1)+'\n');
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
