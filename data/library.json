@@ -1,1 +1,359 @@
-{"updated":null,"records":[]}
+{
+ "updated": "2026-12-15T18:50:00Z",
+ "records": [
+  {
+   "artist": "Allman Joys",
+   "title": "Early Allman (Featuring Duane And Gregg Allman)",
+   "year": 1973,
+   "format": "Pitman Pressing"
+  },
+  {
+   "artist": "The Allman Brothers Band",
+   "title": "Ramblin Man",
+   "year": 1973,
+   "format": ""
+  },
+  {
+   "artist": "Paul McCartney & Wings",
+   "title": "Red Rose Speedway",
+   "year": 1973,
+   "format": "Winchester Pressing, Gatefold"
+  },
+  {
+   "artist": "John Williams, The London Symphony Orchestra",
+   "title": "Star Wars / The Empire Strikes Back",
+   "year": 1980,
+   "format": "72 - Richmond Press"
+  },
+  {
+   "artist": "Steve Miller Band",
+   "title": "Fly Like An Eagle",
+   "year": 1976,
+   "format": "Los Angeles Pressing"
+  },
+  {
+   "artist": "Various",
+   "title": "Sgt. Pepper's Lonely Hearts Club Band",
+   "year": 1978,
+   "format": "Terre Haute Pressing"
+  },
+  {
+   "artist": "The Rolling Stones",
+   "title": "Tattoo You",
+   "year": 1981,
+   "format": "Impact Pressing"
+  },
+  {
+   "artist": "The Rolling Stones",
+   "title": "Emotional Rescue",
+   "year": 1980,
+   "format": "Presswell Pressing"
+  },
+  {
+   "artist": "The Rolling Stones",
+   "title": "Some Girls",
+   "year": 1978,
+   "format": "2nd Version (Faces Removed), Quality Pressing"
+  },
+  {
+   "artist": "The Rolling Stones",
+   "title": "Undercover",
+   "year": 1983,
+   "format": "NO Peel-out Stickers"
+  },
+  {
+   "artist": "The Rolling Stones",
+   "title": "Still Life (American Concert 1981)",
+   "year": 1982,
+   "format": ""
+  },
+  {
+   "artist": "The Rolling Stones",
+   "title": "More Hot Rocks (Big Hits & Fazed Cookies)",
+   "year": null,
+   "format": ""
+  },
+  {
+   "artist": "The Rolling Stones",
+   "title": "Hot Rocks 1964-1971",
+   "year": null,
+   "format": "Gatefold"
+  },
+  {
+   "artist": "Neil Diamond",
+   "title": "Hot August Night",
+   "year": 1972,
+   "format": "Gatefold"
+  },
+  {
+   "artist": "Michael Jackson",
+   "title": "Thriller",
+   "year": 1982,
+   "format": "Pitman Pressing, Gatefold"
+  },
+  {
+   "artist": "Mavis Staples",
+   "title": "Mavis Staples",
+   "year": 2018,
+   "format": "Orange/Black/White Marble, 180 Gram"
+  },
+  {
+   "artist": "The Doors",
+   "title": "Greatest Hits",
+   "year": 1980,
+   "format": "SP-Specialty Records Pressing"
+  },
+  {
+   "artist": "The Doors",
+   "title": "Waiting For The Sun",
+   "year": 1968,
+   "format": "Terre Haute Pressing, Unipak"
+  },
+  {
+   "artist": "The Doors",
+   "title": "Strange Days",
+   "year": 1974,
+   "format": ""
+  },
+  {
+   "artist": "Blues Brothers",
+   "title": "Briefcase Full Of Blues",
+   "year": 1978,
+   "format": "RI - PRC Richmond Pressing"
+  },
+  {
+   "artist": "Beach House",
+   "title": "Devotion",
+   "year": 2018,
+   "format": "Clear w/ Gold Splatter [Gold Cloud Burst], 180g"
+  },
+  {
+   "artist": "The Animals",
+   "title": "The Best Of The Animals",
+   "year": 1966,
+   "format": "Gatefold"
+  },
+  {
+   "artist": "The Beach Boys",
+   "title": "Summer Days (And Summer Nights!!)",
+   "year": 1965,
+   "format": "Scranton Pressing"
+  },
+  {
+   "artist": "The Band",
+   "title": "The Band",
+   "year": 1970,
+   "format": "Gatefold, Winchester Pressing"
+  },
+  {
+   "artist": "The Beatles",
+   "title": "1967-1970",
+   "year": 1973,
+   "format": "Winchester Pressing"
+  },
+  {
+   "artist": "The Beatles",
+   "title": "1962-1966",
+   "year": 1973,
+   "format": "Gatefold"
+  },
+  {
+   "artist": "Blink-182",
+   "title": "The Mark, Tom And Travis Show (The Enema Strikes Back!)",
+   "year": 2016,
+   "format": "180g"
+  },
+  {
+   "artist": "Bob Dylan",
+   "title": "Another Side Of Bob Dylan",
+   "year": 1964,
+   "format": "Guaranteed High Fidelity Label"
+  },
+  {
+   "artist": "Bob Dylan",
+   "title": "Hard Rain",
+   "year": 1976,
+   "format": "Pitman"
+  },
+  {
+   "artist": "Bob Dylan",
+   "title": "Highway 61 Revisited",
+   "year": 1965,
+   "format": "Pitman Pressing"
+  },
+  {
+   "artist": "Brand New",
+   "title": "Deja Entendu",
+   "year": null,
+   "format": ""
+  },
+  {
+   "artist": "Bruce Springsteen",
+   "title": "The Wild, The Innocent & The E Street Shuffle",
+   "year": 1973,
+   "format": "Pitman pressing"
+  },
+  {
+   "artist": "Bruce Springsteen & The E Street Band",
+   "title": "Live/1975-85",
+   "year": 1986,
+   "format": "Electrosound Midwest Pressing"
+  },
+  {
+   "artist": "The Byrds",
+   "title": "Mr. Tambourine Man",
+   "year": 1965,
+   "format": ""
+  },
+  {
+   "artist": "The Byrds",
+   "title": "Turn! Turn! Turn!",
+   "year": 1965,
+   "format": ""
+  },
+  {
+   "artist": "Cream",
+   "title": "Disraeli Gears",
+   "year": 2015,
+   "format": "180 Gram"
+  },
+  {
+   "artist": "Elton John",
+   "title": "Greatest Hits",
+   "year": 1974,
+   "format": ""
+  },
+  {
+   "artist": "Elton John",
+   "title": "Captain Fantastic And The Brown Dirt Cowboy",
+   "year": 1975,
+   "format": "Gloversville Pressing, Gatefold"
+  },
+  {
+   "artist": "Elton John",
+   "title": "Friends",
+   "year": 1971,
+   "format": "Monarch Press"
+  },
+  {
+   "artist": "George Harrison",
+   "title": "Wonderwall Music",
+   "year": 1968,
+   "format": "Jacksonville Pressing"
+  },
+  {
+   "artist": "Eric Clapton",
+   "title": "Slowhand",
+   "year": 1977,
+   "format": "Santa Maria Pressing"
+  },
+  {
+   "artist": "Eric Clapton",
+   "title": "461 Ocean Boulevard",
+   "year": 1974,
+   "format": "Gatefold"
+  },
+  {
+   "artist": "Foo Fighters",
+   "title": "Foo Fighters",
+   "year": 2011,
+   "format": ""
+  },
+  {
+   "artist": "Jimi Hendrix Experience",
+   "title": "Smash Hits",
+   "year": 1969,
+   "format": ""
+  },
+  {
+   "artist": "The Jimi Hendrix Experience",
+   "title": "Electric Ladyland",
+   "year": 1968,
+   "format": "2-Tone Labels"
+  },
+  {
+   "artist": "Kendrick Lamar",
+   "title": "Good Kid, M.A.A.D City",
+   "year": 2012,
+   "format": ""
+  },
+  {
+   "artist": "Led Zeppelin",
+   "title": "Untitled",
+   "year": 2014,
+   "format": "180g, Gatefold"
+  },
+  {
+   "artist": "The Misfits",
+   "title": "Collection II",
+   "year": 1996,
+   "format": ""
+  },
+  {
+   "artist": "Metallica",
+   "title": "Kill 'Em All",
+   "year": 2016,
+   "format": ""
+  },
+  {
+   "artist": "Neil Young & Crazy Horse",
+   "title": "Rust Never Sleeps",
+   "year": 2017,
+   "format": ""
+  },
+  {
+   "artist": "Nirvana",
+   "title": "In Utero",
+   "year": 2015,
+   "format": "180 Gram"
+  },
+  {
+   "artist": "Pink Floyd",
+   "title": "The Wall",
+   "year": 1979,
+   "format": "Santa Maria, Second Sleeve"
+  },
+  {
+   "artist": "Pink Floyd",
+   "title": "The Dark Side Of The Moon",
+   "year": 2022,
+   "format": "180 Gram, Gatefold"
+  },
+  {
+   "artist": "Red Hot Chili Peppers",
+   "title": "Californication",
+   "year": 2021,
+   "format": ""
+  },
+  {
+   "artist": "Simon And Garfunkel",
+   "title": "Parsley, Sage, Rosemary And Thyme",
+   "year": null,
+   "format": ""
+  },
+  {
+   "artist": "Simon & Garfunkel",
+   "title": "Bookends",
+   "year": null,
+   "format": "Sunburst Labels"
+  },
+  {
+   "artist": "Santana",
+   "title": "Abraxas",
+   "year": 1970,
+   "format": "Gatefold"
+  },
+  {
+   "artist": "A Tribe Called Quest",
+   "title": "The Low End Theory",
+   "year": 1996,
+   "format": "B&W Label"
+  },
+  {
+   "artist": "Wu-Tang Clan",
+   "title": "Enter The Wu-Tang (36 Chambers)",
+   "year": 2016,
+   "format": "180g"
+  }
+ ]
+}

@@ -1,65 +1,65 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Dead Wax</title>
-<meta name="description" content="A record shelf: every record I own, plus five must-haves for each genre I love.">
+<meta name="description" content="My records on a working turntable. Pick one, drop the needle, hear it play.">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#e8391f">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31' fill='%23111'/%3E%3Ccircle cx='32' cy='32' r='12' fill='%23e8391f'/%3E%3Ccircle cx='32' cy='32' r='2.5' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Familjen+Grotesk:wght@400;500;700&display=swap">
 <style>
-*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;background:#111}
-body{margin:0;background:#111;color:#fff;font:17px/1.5 "Familjen Grotesk",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Dela Gothic One","Arial Black",sans-serif;font-weight:400;line-height:1;margin:0;text-wrap:balance}
+:root{--bg:#e8391f;--ink:#fff}*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}html{background:var(--bg)}
+body{margin:0;color:var(--ink);background:var(--bg);font:17px/1.45 "Familjen Grotesk",system-ui,sans-serif;transition:background .8s,color .8s;overflow-x:clip}
+h1,h2,h3{font-family:"Dela Gothic One","Arial Black",sans-serif;font-weight:400;line-height:1;margin:0;text-wrap:balance;overflow-wrap:anywhere}
 a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:start}
-:focus-visible{outline:3px solid currentColor;outline-offset:4px;border-radius:4px}
-.in{max-width:1240px;margin:0 auto;padding:0 20px}
-header{background:#e8391f;overflow:hidden;position:relative}
-header .in{display:grid;grid-template-columns:1fr 1fr;align-items:center;min-height:min(620px,78vh)}
-h1{font-size:clamp(58px,11vw,150px)}header p{font-size:clamp(19px,2.1vw,25px);line-height:1.35;max-width:22em;margin:22px 0 0;font-weight:500}
-#big{position:relative;width:min(62vw,820px);margin:-60px 0 -60px 4vw}
-.spin{animation:sp 8s linear infinite;transform-origin:50% 50%}@keyframes sp{to{rotate:360deg}}
-.disc{display:block;width:100%;height:auto;overflow:visible;border-radius:50%}
-#lib{background:#111;padding:64px 0 72px}section h2{font-size:clamp(34px,5vw,64px)}
-.head{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:baseline;justify-content:space-between;margin-bottom:30px}
-.n{font-weight:700;font-size:19px;white-space:nowrap}
-.empty{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px;margin-bottom:26px}.empty i{aspect-ratio:1;border:2px dashed #ffffff40;border-radius:3px}.empty i:nth-child(n+7){display:none}
-nav{background:#fff;color:#111;padding:26px 0}nav .in{display:flex;flex-wrap:wrap;gap:8px}nav a{text-decoration:none;font-weight:700;padding:10px 15px;min-height:44px;border-radius:3px}
-.genre{padding:58px 0 64px;content-visibility:auto;contain-intrinsic-size:auto 520px}
-.row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:26px 22px}
-#shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:30px 22px}
-.row,#shelf{align-items:start}.rec{display:block;width:100%;align-self:start}.art{position:relative;display:block;aspect-ratio:1.24;margin-bottom:13px}
-.art>.disc,.art>.d{position:absolute;right:0;top:2%;width:77.4%;transition:translate .35s cubic-bezier(.2,.8,.2,1),rotate .6s}
-.rec:hover .d{translate:5% 0;rotate:40deg}
-.sleeve{position:absolute;left:0;top:0;width:80.6%;aspect-ratio:1;background:#f6f4ef;color:#111;border-radius:2px;overflow:hidden;box-shadow:0 8px 22px #0005;display:flex;flex-direction:column;padding:8%;transition:translate .35s}
-.sleeve img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#111}
-.sleeve b{font:400 clamp(13px,1.25vw,17px)/1.08 "Dela Gothic One","Arial Black",sans-serif;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
-.sleeve small{font-size:13px;font-weight:700;margin-top:auto;line-height:1.2}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px;border-radius:4px}
+.btn{font-weight:700;min-height:50px;padding:0 20px;border-radius:4px;background:var(--ink);color:var(--bg);transition:background .8s,color .8s}.btn.o{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}.btn:disabled{opacity:.45;cursor:default}
+main{min-height:100dvh;display:grid;grid-template-rows:auto 1fr auto;max-width:1500px;margin:0 auto;padding:22px 28px 24px;gap:14px}
+.top{display:flex;justify-content:space-between;align-items:center}.logo{font:400 24px/1 "Dela Gothic One","Arial Black",sans-serif}
+.room{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(260px,1fr);gap:clamp(20px,4vw,64px);align-items:center}
+#deck{position:relative;width:100%;max-width:calc((100dvh - 230px)*1.389);margin-inline:auto;aspect-ratio:1000/720;filter:drop-shadow(0 26px 30px #0005)}
+#deck>svg{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}
+#plate{position:absolute;left:10%;top:8.6%;width:60%;aspect-ratio:1;border-radius:50%}
+#plate .rot,#plate .disc{position:absolute;inset:0;width:100%;height:100%}.rot{animation:sp 1.8s linear infinite;animation-play-state:paused}.on .rot{animation-play-state:running}@keyframes sp{to{rotate:360deg}}
+#rec{position:absolute;inset:3%;opacity:0;translate:-70% -30%;scale:1.12;transition:translate .75s cubic-bezier(.2,.8,.2,1),scale .75s .1s,opacity .25s}#rec.in{opacity:1;translate:0 0;scale:1}
+#arm{transform:rotate(var(--a,103deg));transition:transform 1.15s cubic-bezier(.5,0,.2,1)}#arm .lift{transition:translate .35s}.down #arm .lift{translate:0 0}#arm .lift{translate:0 -9px}#arm .sh{transition:translate .35s,opacity .35s;translate:5px 20px;opacity:.18}.down #arm .sh{translate:2px 7px;opacity:.3}
+#now .k{font-weight:700;margin:0 0 12px}#now h1{font-size:clamp(32px,4.3vw,66px)}#now .who{font-size:clamp(19px,1.7vw,24px);font-weight:700;margin:14px 0 0}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}.snd{margin-top:16px;display:inline-flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}.snd input{width:20px;height:20px;accent-color:#111}
+#dock{min-height:80px;max-width:760px;width:100%;margin-inline:auto}#dock iframe{border-radius:12px;display:block}
+dialog{border:0;padding:0;margin:0;max-width:none;max-height:none;color:#fff;overscroll-behavior:contain}dialog::backdrop{background:#0009}
+#drawer{inset:0 0 0 auto;width:min(760px,100vw);height:100dvh;background:#141416;overflow:auto;animation:pull .42s cubic-bezier(.2,.85,.2,1)}@keyframes pull{from{translate:100% 0}}
+.dh{position:sticky;top:0;z-index:2;background:#141416;padding:20px 24px 14px;display:grid;gap:14px}.dh>div{display:flex;gap:10px;align-items:center;justify-content:space-between}.dh h2{font-size:34px}
+.tabs{display:grid!important;grid-template-columns:1fr 1fr;gap:0!important;box-shadow:inset 0 0 0 2px #fff;border-radius:4px}.tabs button{min-height:48px;text-align:center;font-weight:700;border-radius:4px}.tabs [aria-pressed=true]{background:#fff;color:#141416}
+.chips{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;margin:0 -24px;padding:3px 24px}.chips button{flex:none;min-height:44px;padding:0 14px;font-weight:700;border-radius:3px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 20px;padding:14px 24px 50px;align-items:start}
+.g{padding:30px 24px 34px;content-visibility:auto;contain-intrinsic-size:auto 560px}.g .h{display:flex;justify-content:space-between;align-items:baseline;gap:14px;margin-bottom:20px}.g h3{font-size:30px}.g .h span{font-weight:700;white-space:nowrap}.g .grid{padding:0}
+.rec{display:block;width:100%;align-self:start}.art{position:relative;display:block;aspect-ratio:1.24;margin-bottom:11px}
+.art>.d{position:absolute;right:0;top:2%;width:77.4%;transition:translate .35s cubic-bezier(.2,.8,.2,1),rotate .6s}.rec:hover .d{translate:5% 0;rotate:40deg}.disc{display:block;width:100%;height:auto;overflow:visible;border-radius:50%}
+.sleeve{position:absolute;left:0;top:0;width:80.6%;aspect-ratio:1;background:#f6f4ef;color:#111;border-radius:2px;overflow:hidden;box-shadow:0 8px 22px #0006;display:flex;flex-direction:column;padding:8%}
+.sleeve img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#111}.sleeve b{font:400 15px/1.1 "Dela Gothic One","Arial Black",sans-serif;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}.sleeve small{font-size:13px;font-weight:700;margin-top:auto;line-height:1.2}
 .wrap::after{content:"";position:absolute;inset:0;background:linear-gradient(112deg,#fff0 22%,#ffffffb8 30%,#fff0 36%,#fff0 58%,#ffffff70 63%,#fff0 70%),linear-gradient(#0000000d,#0000001f);box-shadow:inset 0 0 0 2px #ffffffa0}
-.cat{display:block;font-weight:700;font-size:15px}.ttl{display:block;font-weight:700;font-size:18px;line-height:1.2;margin-top:2px;overflow-wrap:anywhere}.by{display:block;font-size:16px;line-height:1.3}
-.got{display:inline-block;background:#fff;color:#111;font-weight:700;font-size:14px;line-height:1;padding:5px 8px;border-radius:2px;rotate:-3deg;margin-bottom:5px}
-footer{background:#111;padding:44px 0 60px;color:#cfcfcf;font-size:15px}
-dialog{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;overflow:auto;overscroll-behavior:contain}dialog::backdrop{background:#000}
-.bar{display:flex;gap:8px;justify-content:flex-end;padding:16px 20px}.bar button{min-width:48px;min-height:48px;padding:0 16px;border:2px solid currentColor;border-radius:3px;font-weight:700}
-.open{max-width:1240px;margin:0 auto;padding:10px 20px 50px;display:grid;grid-template-columns:1.25fr 1fr;gap:50px;align-items:center}
-.stage{position:relative;aspect-ratio:1.5}.stage .d{position:absolute;right:0;top:1.5%;width:64.6%;animation:out .8s .25s cubic-bezier(.2,.85,.2,1) backwards}@keyframes out{from{translate:-52% 0;rotate:-120deg}}
-.stage .sleeve{width:66.6%;padding:5%}.stage .sleeve b{font-size:clamp(20px,3vw,38px)}.stage .sleeve small{font-size:16px}
+.cat{display:block;font-weight:700;font-size:14px}.ttl{display:block;font-weight:700;line-height:1.2;overflow-wrap:anywhere}.by{display:block;font-size:15px;line-height:1.3}.got{display:inline-block;background:#fff;color:#111;font-weight:700;font-size:14px;line-height:1;padding:5px 8px;border-radius:2px;rotate:-3deg;margin-bottom:5px}
+#sleeve{width:100vw;height:100dvh;overflow:auto}.bar{display:flex;gap:8px;justify-content:flex-end;padding:16px 20px 0}.bar button{min-width:50px;text-align:center}
+.open{max-width:1240px;margin:0 auto;padding:14px 24px 40px;display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:center}
+.stage{position:relative;aspect-ratio:1.5}.stage .d{position:absolute;right:0;top:1.5%;width:64.6%;animation:out .8s .25s cubic-bezier(.2,.85,.2,1) backwards}@keyframes out{from{translate:-52% 0;rotate:-120deg}}.stage .sleeve{width:66.6%;padding:5%}.stage .sleeve b{font-size:clamp(20px,3vw,38px)}.stage .sleeve small{font-size:16px}
 .peel{position:absolute;inset:0;background:#f6f4ef;animation:peel .9s .15s cubic-bezier(.7,0,.3,1) forwards}@keyframes peel{from{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}to{clip-path:polygon(0 0,0 0,0 0,0 0);visibility:hidden}}
-.d .turn{display:block;animation:sp 2.2s linear infinite;animation-play-state:paused}.playing .turn{animation-play-state:running}
-.info h2{font-size:clamp(30px,3.9vw,54px);margin:8px 0 12px;overflow-wrap:anywhere}.info .who{font-size:21px;font-weight:700;margin:0}.info .why{font-size:20px;line-height:1.4;margin:16px 0}.info .press{margin:0 0 20px}
-#player{min-height:352px;border-radius:12px}#player iframe{border-radius:12px;display:block}
-@media(max-width:900px){.row{display:flex;overflow-x:auto;scroll-snap-type:x proximity;margin:0 -20px;padding:4px 20px 14px;gap:18px;scrollbar-width:none}.row>*{flex:0 0 min(62vw,240px);scroll-snap-align:center}.open{grid-template-columns:1fr;gap:26px}}
-@media(max-width:700px){header .in{grid-template-columns:1fr;min-height:0;padding-top:52px}#big{width:118vw;margin:24px 0 -58vw 6vw}#shelf{grid-template-columns:repeat(2,minmax(0,1fr))}.sleeve b{font-size:15px}.genre{padding:44px 0 40px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.peel{display:none}}
+.info h2{font-size:clamp(28px,3.4vw,48px);margin:8px 0 10px}.info .who{font-size:20px;font-weight:700;margin:0}.info .why{font-size:19px;margin:12px 0 6px}.info .press{margin:0 0 16px}#go{width:100%;text-align:center;font-size:20px;min-height:60px;margin-bottom:14px}
+#songs iframe{border-radius:12px;display:block}footer{font-size:14px;max-width:1500px;margin:0 auto;padding:0 28px 24px}
+@media(max-width:860px){main{padding:16px 16px 18px;grid-template-rows:auto auto auto;align-content:space-between}.room{grid-template-columns:minmax(0,1fr);gap:26px}#deck{max-width:none}.open{grid-template-columns:minmax(0,1fr);gap:22px;padding:14px 16px 30px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px;padding-inline:16px}.dh{padding-inline:16px}.chips{margin:0 -16px;padding-inline:16px}.g{padding-inline:16px}footer{padding-inline:16px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.peel{display:none}}
 </style></head><body>
-<header><div class="in"><div><h1>Dead Wax</h1><p>Every record I own, and the ones worth hunting for. Tap any of them to hear it.</p></div><div id="big"></div></div></header>
-<main><section id="lib"><div class="in"><div class="head"><h2>My library</h2><span class="n" id="count"></span></div><div id="shelf"></div></div></section>
-<nav aria-label="Genres"><div class="in" id="nav"></div></nav><div id="genres"></div></main>
-<footer><div class="in">Covers and music come from Spotify. Pressings are drawn from real releases, so colors are close, not exact. Collection data comes from Discogs.</div></footer>
-<dialog id="dlg" aria-labelledby="dt"></dialog>
+<main><div class="top"><span class="logo">Dead Wax</span><button class="btn" id="lib">Pick a record</button></div>
+<div class="room"><div id="deck"><svg viewBox="0 0 1000 720" aria-hidden="true"><rect x="10" y="6" width="980" height="708" rx="26" fill="#f1ede4"/><rect x="10" y="672" width="980" height="42" rx="21" fill="#d8d1c2"/><rect x="10" y="650" width="980" height="42" fill="#f1ede4"/><circle cx="400" cy="362" r="312" fill="#d9d3c6"/><circle cx="400" cy="362" r="303" fill="#1b1b1e"/><circle cx="400" cy="362" r="299" fill="none" stroke="#e9e6df" stroke-width="5" stroke-dasharray="4 8.05"/><g fill="#1b1b1e"><circle cx="66" cy="62" r="11"/><circle cx="66" cy="640" r="23"/></g><circle cx="66" cy="640" r="17" fill="#f1ede4"/><circle id="lamp" cx="66" cy="640" r="6" fill="#b9b09d"/><rect x="900" y="430" width="34" height="190" rx="17" fill="#d9d3c6"/><rect x="905" y="506" width="24" height="38" rx="5" fill="#1b1b1e"/></svg>
+<div id="plate"><div class="rot"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="96" fill="#2a2a2e"/><circle cx="100" cy="100" r="66" fill="none" stroke="#f1ede4" stroke-width="5"/><path d="M100 22v22M100 156v22M22 100h22M156 100h22" stroke="#f1ede4" stroke-width="5"/><circle cx="100" cy="100" r="3" fill="#e9e6df"/></svg><div id="rec"></div></div></div>
+<svg viewBox="0 0 1000 720" aria-hidden="true"><circle cx="835" cy="140" r="66" fill="#d9d3c6"/><circle cx="835" cy="140" r="52" fill="#1b1b1e"/><g transform="translate(835 140)"><g id="arm"><g class="sh" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round"><path d="M0 0H500"/></g><g class="lift"><path d="M-92 0H452" stroke="#c9ccd1" stroke-width="13" stroke-linecap="round"/><path d="M-90 -2.5H450" stroke="#fff" stroke-width="3" stroke-linecap="round"/><rect x="-118" y="-25" width="52" height="50" rx="8" fill="#1b1b1e"/><path d="M440 -15h52q13 0 13 13v6q0 11-13 11h-52z" fill="#1b1b1e"/><path d="M462 -15l14 -22" stroke="#1b1b1e" stroke-width="5" stroke-linecap="round"/><rect x="490" y="-5" width="8" height="10" fill="#f1ede4"/></g></g><circle r="27" fill="#c9ccd1"/><circle r="11" fill="#1b1b1e"/></g></svg></div>
+<div id="now"><p class="k" id="k">Nothing on yet</p><h1 id="t">Pick a record. Drop the needle.</h1><p class="who" id="w"></p><div class="ctl" id="ctl" hidden><button class="btn" id="pp">Lift the needle</button><button class="btn o" id="off">Put it away</button></div><label class="snd"><input type="checkbox" id="snd" checked>Needle drop sound</label></div></div>
+<div id="dock" aria-live="polite"></div></main>
+<footer>Music and covers come from Spotify. Full songs need a Spotify sign-in, otherwise you get previews. Collection data comes from Discogs, and records are drawn from real pressings.</footer>
+<dialog id="drawer" aria-label="Record library"><div class="dh"><div><h2>The crate</h2><button class="btn o" data-x>Close</button></div><div class="tabs"><button data-tab="mine" aria-pressed="true">My records</button><button data-tab="hunt" aria-pressed="false">Must-haves</button></div><div class="chips" id="chips" hidden></div></div><div id="mine" class="grid"></div><div id="hunt" hidden></div></dialog>
+<dialog id="sleeve" aria-labelledby="dt"></dialog>
 <script>{
-const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`),wait=ms=>new Promise(r=>setTimeout(r,ms));
 const CAT={crown:'👑 The Crown',blueprint:'🧱 Blueprint',gateway:'🚪 Gateway',cult:'🕳️ Cult classic',modern:'🔥 Modern essential'};
 const SAY={crown:'If you own only one',blueprint:'What everyone built on',gateway:'What to hand a newcomer',cult:'What the diehards swear by',modern:"Proof it's still alive"};
-const BLACK={name:'Standard black',type:'solid',colors:['#141414']};
+const BLACK={name:'Standard black',type:'solid',colors:['#141414']},PAL=[['#e8391f','#ffffff'],['#ffd400','#111111'],['#19b5e6','#0b0b0b'],['#6a2bd9','#ffffff'],['#ff6fae','#111111'],['#0d3b3e','#ffffff'],['#ff8a00','#111111'],['#1f4fd1','#ffffff'],['#a7e01a','#0b0b0b'],['#5b1a2b','#ffffff']];
 let uid=0;
 const rng=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return()=>{h=Math.imul(h^h>>>15,2246822507);h=Math.imul(h^h>>>13,3266489909);return((h^=h>>>16)>>>0)/4294967296}};
 const pol=(r,a)=>[100+r*Math.cos(a),100+r*Math.sin(a)].map(n=>n.toFixed(1)).join(' ');
@@ -79,40 +79,66 @@ function disc(p,label,seed,cls='d'){
   return cls?`<span class="${cls}"><span class="turn">${svg}</span></span>`:svg}
 const norm=s=>s.normalize('NFKD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/\s*[([][^)\]]*(deluxe|edition|anniversary|remaster|reissue|expanded)[^)\]]*[)\]]/g,'').replace(/&/g,' and ').replace(/[^\p{L}\p{N}]+/gu,' ').trim().replace(/^the /,'');
 const keys=a=>[a.artist,...a.alias?.artists||[]].flatMap(x=>[a.title,...a.alias?.titles||[]].map(t=>norm(x)+'|'+norm(t)));
-const sleeve=(a,open)=>`<span class="sleeve ${a.owned||open?'':'wrap'}"><b>${esc(a.title)}</b><small>${esc(a.artist)}</small>${(a.owned||open)&&a.cover?`<img src="${esc(a.cover)}" alt="" loading="lazy" onerror="this.remove()">`:''}</span>`;
-const card=a=>`<button class="rec" data-id="${esc(a.id)}"><span class="art">${disc(a.pressing,a.bg,a.id)}${sleeve(a)}</span>${a.owned&&a.category&&!a.inLib?'<span class="got">Got it</span><br>':''}${a.category&&!a.inLib?`<span class="cat">${CAT[a.category]}</span>`:''}<span class="ttl">${esc(a.title)}</span><span class="by">${esc(a.artist)}</span></button>`;
-const all=new Map();let order=[],ctl=null,api=null,cur=null;
-const dlg=$('#dlg');
-function show(id){
-  const a=all.get(id);if(!a)return;cur=id;ctl?.destroy?.();ctl=null;
-  dlg.style.background=a.bg;dlg.style.color=a.ink;dlg.classList.remove('playing');
-  dlg.innerHTML=`<div class="bar"><button data-go="-1" aria-label="Previous record">←</button><button data-go="1" aria-label="Next record">→</button><button data-x>Close</button></div><div class="open"><div class="stage">${disc(a.pressing,a.bg==='#111111'?'#e8391f':a.bg,a.id)}${sleeve(a,1).replace('</span>',(a.owned?'':'<i class="peel wrap"></i>')+'</span>')}</div><div class="info">${a.category?`<div class="cat">${CAT[a.category]}, ${esc(a.genre)}. ${SAY[a.category]}.</div>`:''}<h2 id="dt">${esc(a.title)}</h2><p class="who">${esc(a.artist)}${a.year?', '+esc(a.year):''}</p>${a.why?`<p class="why">${esc(a.why)}</p>`:''}<p class="press">${a.owned?'<b>On my shelf.</b> ':''}${a.pressing.name==='Standard black'?'Plain black vinyl.':`Shown on ${/^https:\/\//.test(a.pressing.source)?`<a href="${esc(a.pressing.source)}" target="_blank" rel="noopener">${esc(a.pressing.name)}</a>`:esc(a.pressing.name)}.`}</p><div id="player"></div><p><a href="https://open.spotify.com/${a.spotify?'album/'+esc(a.spotify):'search/'+encodeURIComponent(a.artist+' '+a.title)}" target="_blank" rel="noopener">Open in Spotify</a></p></div></div>`;
-  if(!dlg.open)dlg.showModal();dlg.scrollTop=0;document.body.style.overflow='hidden';
-  if(location.hash!=='#'+id)history.replaceState(null,'','#'+id);
-  const box=$('#player');if(!a.spotify){box.remove();return}
-  const plain=()=>{if(cur===id&&!ctl&&!box.querySelector('iframe'))box.innerHTML=`<iframe title="Spotify player" width="100%" height="352" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" src="https://open.spotify.com/embed/album/${esc(a.spotify)}"></iframe>`};
-  if(api){const el=document.createElement('div');box.append(el);api.createController(el,{uri:'spotify:album:'+a.spotify,width:'100%',height:352},c=>{if(cur!==id){c.destroy();return}ctl=c;c.addListener('playback_update',e=>dlg.classList.toggle('playing',!e.data.isPaused))})}else plain()}
-function shut(){cur=null;ctl?.destroy?.();ctl=null;dlg.innerHTML='';document.body.style.overflow='';history.replaceState(null,'',location.pathname+location.search)}
-dlg.addEventListener('close',shut);
-const step=n=>{const i=order.indexOf(cur);show(order[(i+n+order.length)%order.length])};
-dlg.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;b.dataset.go?step(+b.dataset.go):'x'in b.dataset&&dlg.close()});
-dlg.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
-document.querySelector('main').addEventListener('click',e=>{const r=e.target.closest('.rec');if(r)show(r.dataset.id)});
+// Turns a Discogs pressing note such as "Clear w/ Gold Splatter" into colors. Anything unclear stays black.
+const HUE={black:'#141414',white:'#f3f1ec',cream:'#efe4c8',bone:'#e9e1cf',clear:'#e3e8e8',silver:'#c3c7cc',grey:'#8d9196',gray:'#8d9196',gold:'#cf9f2c',yellow:'#f6d51f',orange:'#f0801c',red:'#d02427',maroon:'#7a1524',pink:'#ff8fc0',magenta:'#d61f7f',purple:'#6b35b5',violet:'#7a4bc9',blue:'#2463c9',aqua:'#35c1bf',teal:'#16807f',turquoise:'#35c1bf',green:'#22994f',olive:'#71752b',brown:'#6b4023'};
+function pressing(note){for(const part of String(note||'').split(/,(?![^[]*\])/)){if(/label|sticker|sleeve|stamp|cover|print|logo/i.test(part))continue;
+  const t=part.replace(/\[.*?\]/g,' ').toLowerCase(),c=[...new Set([...t.matchAll(/[a-z]+/g)].map(m=>m[0]).filter(w=>HUE[w]))].map(w=>HUE[w]);if(!c.length||(c.length===1&&c[0]===HUE.black))continue;
+  const many=c.length>1,type=many&&/splatter|speckle/.test(t)?'splatter':many&&/swirl/.test(t)?'swirl':many&&/smoke|haze|cloud/.test(t)?'smoke':many&&/half|split|side/.test(t)?'halves':many?'marble':/clear|trans|crystal/.test(t)?'clear':'solid';return{name:part.trim().replace(/\s+/g,' '),type,colors:c}}return BLACK}
+const slug=s=>norm(s).replace(/ /g,'-');
+const sleeve=(a,open)=>`<span class="sleeve ${a.owned||open?'':'wrap'}"><b>${esc(a.title)}</b><small>${esc(a.artist)}</small>${(a.owned||open)&&a.cover?`<img src="${esc(a.cover)}" alt="" loading="lazy" onerror="this.remove()">`:''}${open&&!a.owned?'<i class="peel wrap"></i>':''}</span>`;
+const lab=a=>a.bg==='#1b1b1f'||a.bg==='#1e1e24'?'#e8391f':a.bg;
+const card=(a,hunt)=>`<button class="rec" data-id="${esc(a.id)}"><span class="art">${disc(a.pressing,lab(a),a.id)}${sleeve(a)}</span>${hunt&&a.owned?'<span class="got">Got it</span>':''}${hunt?`<span class="cat">${CAT[a.category]}</span>`:''}<span class="ttl">${esc(a.title)}</span><span class="by">${esc(a.artist)}</span></button>`;
+const uri=a=>'spotify:'+(a.spotify.includes(':')?a.spotify:'album:'+a.spotify),path=a=>a.spotify.includes(':')?a.spotify.replace(':','/'):'album/'+a.spotify;
+const all=new Map();let mine=[],hunt=[],set=[],cur=null,on=null,api=null,song=null,music=null,run=0,spun=0,last=0,playing=false;
+const drawer=$('#drawer'),box=$('#sleeve'),deck=$('#deck'),arm=d=>$('#arm').style.setProperty('--a',d+'deg'),REST=103,OUT=120.9,IN=139.5;
 window.onSpotifyIframeApiReady=x=>{if(location.protocol!=='file:')api=x};
-$('#big').innerHTML=`<div class="spin">${disc({type:'splatter',colors:['#16120f','#ffd400','#ff6fae','#19b5e6','#f6f4ef']},'#ffd400','dead wax','')}</div>`;
+// One Spotify player at a time: a tall one with the songs in the sleeve, a slim one under the turntable.
+function embed(host,a,h,ready,upd){host.innerHTML='';if(api){const el=document.createElement('div');host.append(el);let c=null,dead=false;api.createController(el,{uri:uri(a),width:'100%',height:h},x=>{if(dead)return x.destroy();c=x;x.addListener('playback_update',e=>upd?.(e.data));x.addListener('ready',()=>ready?.(x))});return{kill(){dead=true;c?.destroy();host.innerHTML=''}}}
+  host.innerHTML=`<iframe title="Spotify player" width="100%" height="${h}" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" src="https://open.spotify.com/embed/${esc(path(a))}"></iframe>`;return{kill(){host.innerHTML=''}}}
+// Needle sounds, made here: a thump, then surface crackle that fades before the music starts.
+let ac=null;function needle(sec){if(!$('#snd').checked)return;try{ac??=new AudioContext();ac.resume();const t=ac.currentTime,sr=ac.sampleRate,b=ac.createBuffer(1,sr*sec,sr),d=b.getChannelData(0);let lp=0;for(let i=0;i<d.length;i++){const w=Math.random()*2-1;lp+=.02*(w-lp);d[i]=w*.012+lp*.22}
+  for(let n=sec*26;n>0;n--){const at=Math.random()*d.length|0,v=(.1+Math.random()**3*.75)*(Math.random()<.5?-1:1),len=12+Math.random()*70|0;for(let j=0;j<len&&at+j<d.length;j++)d[at+j]+=v*Math.exp(-j/(len/5))*(1-2*(j%2)*.5)}
+  const s=ac.createBufferSource(),g=ac.createGain(),hp=ac.createBiquadFilter();hp.type='lowpass';hp.frequency.value=6800;s.buffer=b;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.55,t+.03);g.gain.setValueAtTime(.55,t+sec-.7);g.gain.linearRampToValueAtTime(0,t+sec-.02);s.connect(hp).connect(g).connect(ac.destination);s.start(t);
+  const o=ac.createOscillator(),og=ac.createGain();o.frequency.setValueAtTime(115,t);o.frequency.exponentialRampToValueAtTime(38,t+.16);og.gain.setValueAtTime(.7,t);og.gain.exponentialRampToValueAtTime(.001,t+.24);o.connect(og).connect(ac.destination);o.start(t);o.stop(t+.26)}catch(e){console.warn('No needle sound',e)}}
+const paint=(bg,ink)=>{document.documentElement.style.setProperty('--bg',bg);document.documentElement.style.setProperty('--ink',ink);$('meta[name=theme-color]').content=bg};
+const label=()=>{$('#k').textContent=!on?'Nothing on yet':playing?'Now playing':'On the turntable';$('#pp').textContent=playing?'Lift the needle':'Drop the needle';$('#lamp').setAttribute('fill',playing?'#e8391f':'#b9b09d')};
+function heard(d){if(!on||d.duration===0)return;const now=Date.now();if(!d.isPaused&&last)spun+=Math.min(now-last,2000);if(!d.isPaused&&!spun)spun=1;last=d.isPaused?0:now;
+  if(playing===d.isPaused){playing=!d.isPaused;deck.classList.toggle('on',playing);deck.classList.toggle('down',playing);label()}
+  if(playing)arm(OUT+(IN-OUT)*Math.min(1,spun/24e5))}
+async function load(a){
+  const me=++run;song?.kill();song=null;music?.kill();music=null;box.open&&box.close();drawer.open&&drawer.close();scrollTo({top:0,behavior:'smooth'});
+  const had=on;playing=false;deck.classList.remove('on','down');arm(REST);const R=$('#rec');if(had){R.classList.remove('in');await wait(650);if(me!==run)return}
+  on=a;spun=0;last=0;paint(a.bg,a.ink);R.innerHTML=disc(a.pressing,lab(a),a.id,'');R.offsetWidth;R.classList.add('in');$('#t').textContent=a.title;$('#w').textContent=a.artist+(a.year?', '+a.year:'');$('#ctl').hidden=false;$('#pp').disabled=true;$('#k').textContent='Putting it on';
+  let player=null,dropped=false;const start=()=>{if(dropped&&player&&me===run)player.play()};
+  if(a.spotify)music=embed($('#dock'),a,80,x=>{player=music.x=x;start()},d=>me===run&&heard(d));else $('#dock').textContent="This one isn't on Spotify, so you'll need the real record.";
+  await wait(800);if(me!==run)return;deck.classList.add('on');await wait(350);arm(OUT);await wait(1200);if(me!==run)return;
+  deck.classList.add('down');needle(2.6);$('#k').textContent='Needle down';await wait(2500);if(me!==run)return;dropped=true;$('#pp').disabled=!api||!a.spotify;start();
+  await wait(5000);if(me===run&&!playing&&!spun&&!last&&!box.open){if(a.spotify){$('#k').textContent='Press play on the Spotify bar to start'}else{deck.classList.remove('on','down');arm(REST);$('#k').textContent='On the turntable'}}}
+function away(){run++;music?.kill();music=null;on=null;playing=false;deck.classList.remove('on','down');arm(REST);$('#rec').classList.remove('in');$('#dock').textContent='';$('#ctl').hidden=true;$('#t').textContent='Pick a record. Drop the needle.';$('#w').textContent='';paint('#e8391f','#ffffff');label()}
+$('#off').onclick=away;
+$('#pp').onclick=async()=>{const x=music?.x;if(!x)return;if(playing){x.pause();return}deck.classList.add('on','down');needle(1.5);const me=run;await wait(1400);if(me===run)spun?x.resume():x.play()};
+function show(id){const a=all.get(id);if(!a)return;cur=id;song?.kill();song=null;if(playing)music?.x?.pause();
+  box.style.background=a.bg;box.style.color=a.ink;box.style.setProperty('--bg',a.bg);box.style.setProperty('--ink',a.ink);const p=a.pressing,link=/^https:\/\//.test(p.source||'');
+  box.innerHTML=`<div class="bar"><button class="btn o" data-go="-1" aria-label="Previous record">←</button><button class="btn o" data-go="1" aria-label="Next record">→</button><button class="btn o" data-x>Back</button></div><div class="open"><div class="stage">${disc(p,lab(a),a.id)}${sleeve(a,1)}</div><div class="info">${a.category?`<div class="cat">${CAT[a.category]}, ${esc(a.genre)}. ${SAY[a.category]}.</div>`:''}<h2 id="dt">${esc(a.title)}</h2><p class="who">${esc(a.artist)}${a.year?', '+esc(a.year):''}</p>${a.why?`<p class="why">${esc(a.why)}</p>`:''}<p class="press">${a.owned?'<b>On my shelf.</b> ':''}${p===BLACK||p.name==='Standard black'?'Black vinyl.':`Pressing: ${link?`<a href="${esc(p.source)}" target="_blank" rel="noopener">${esc(p.name)}</a>`:esc(p.name)}.`}</p><button class="btn" id="go">Put it on the turntable</button><div id="songs">${a.spotify?'':"This one isn't on Spotify, so there's nothing to preview."}</div></div></div>`;
+  if(!box.open)box.showModal();box.scrollTop=0;if(a.spotify)song=embed($('#songs'),a,352);if(location.hash!=='#'+id)history.replaceState(null,'','#'+id)}
+box.addEventListener('close',()=>{song?.kill();song=null;cur=null;box.innerHTML='';history.replaceState(null,'',location.pathname+location.search)});
+const step=n=>{const i=set.indexOf(cur);show(set[(i+n+set.length)%set.length])};
+box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='go')load(all.get(cur));else if(b.dataset.go)step(+b.dataset.go);else if('x'in b.dataset)box.close()});
+box.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+$('#lib').onclick=()=>drawer.showModal();
+drawer.addEventListener('click',e=>{if(e.target===drawer)return drawer.close();const b=e.target.closest('button');if(!b)return;if(b.dataset.id){set=$('#hunt').hidden?mine:hunt;show(b.dataset.id)}else if(b.dataset.tab)tab(b.dataset.tab);else if(b.dataset.g)document.getElementById('g-'+b.dataset.g).scrollIntoView();else if('x'in b.dataset)drawer.close()});
+function tab(t){for(const b of drawer.querySelectorAll('[data-tab]'))b.setAttribute('aria-pressed',b.dataset.tab===t);$('#mine').hidden=t!=='mine';$('#hunt').hidden=$('#chips').hidden=t!=='hunt';drawer.scrollTop=0}
 const get=f=>fetch('data/'+f,{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(f);return r.json()});
 Promise.all([get('must-haves.json'),get('library.json'),get('covers.json').catch(()=>({})),get('extras.json').catch(()=>({}))]).then(([G,L,C,X])=>{
-  const idx=new Map();
-  for(const g of G)for(const a of g.albums){Object.assign(a,{genre:g.name,bg:g.bg,ink:g.ink,cover:a.cover||C[a.spotify]||'',owned:false});all.set(a.id,a);for(const k of keys(a))if(!idx.has(k))idx.set(k,a)}
-  const lib=L.records.map(r=>{const m=idx.get(norm(r.artist)+'|'+norm(r.title));if(m){m.owned=true;return m}
-    const x=X[r.id]||{},a={id:'lib-'+r.id,artist:r.artist,title:r.title,year:r.year,bg:'#111111',ink:'#ffffff',owned:true,spotify:x.spotify||'',cover:x.cover||C[x.spotify]||'',pressing:x.pressing||BLACK};all.set(a.id,a);return a});
-  const uniq=[...new Set(lib)];order=[...new Set([...uniq.map(a=>a.id),...all.keys()])];
-  $('#count').textContent=uniq.length?`${uniq.length} record${uniq.length>1?'s':''}`:'';
-  $('#shelf').innerHTML=uniq.map(a=>card({...a,inLib:1,bg:a.bg==='#111111'?'#e8391f':a.bg})).join('');
-  if(!uniq.length){$('#shelf').style.display='block';$('#shelf').innerHTML=`<div class="empty">${'<i></i>'.repeat(6)}</div>Still unpacking. Records show up here as they get added on Discogs.`}
-  $('#nav').innerHTML=G.map(g=>`<a href="#${g.id}" style="background:${g.bg};color:${g.ink}">${esc(g.name)}</a>`).join('');
-  $('#genres').innerHTML=G.map(g=>`<section class="genre" id="${g.id}" style="background:${g.bg};color:${g.ink}"><div class="in"><div class="head"><h2>${esc(g.name)}</h2><span class="n">${g.albums.filter(a=>a.owned).length} of ${g.albums.length} owned</span></div><div class="row">${g.albums.map(card).join('')}</div></div></section>`).join('');
-  const go=()=>{const h=decodeURIComponent(location.hash.slice(1));if(all.has(h))show(h);else if(h)document.getElementById(h)?.scrollIntoView()};addEventListener('hashchange',go);go();
-}).catch(e=>{console.error(e);$('#shelf').textContent="The shelf didn't load. Refresh to try again."});
+  const idx=new Map(),ex=new Map(Object.entries(X).map(([k,v])=>[k.split('|').map(norm).join('|'),v]));
+  for(const g of G)for(const a of g.albums){Object.assign(a,{genre:g.name,bg:g.bg,ink:g.ink,cover:a.cover||C[a.spotify]||'',owned:false});all.set(a.id,a);hunt.push(a.id);for(const k of keys(a))if(!idx.has(k))idx.set(k,a)}
+  const recs=L.records.map(r=>{const k=norm(r.artist)+'|'+norm(r.title),m=idx.get(k),own=pressing(r.format);if(m){m.owned=true;if(own!==BLACK)m.pressing=own;return m}
+    const x=ex.get(k)||{},id=slug(r.artist+' '+r.title),c=PAL[[...id].reduce((n,z)=>(n*31+z.charCodeAt(0))>>>0,7)%PAL.length],a={id,artist:r.artist,title:r.title,year:r.year,bg:c[0],ink:c[1],owned:true,spotify:x.spotify||'',cover:x.cover||C[x.spotify]||'',pressing:own!==BLACK?own:x.pressing||BLACK};all.set(id,a);return a});
+  mine=[...new Set(recs)].sort((a,b)=>norm(a.artist).localeCompare(norm(b.artist))||(a.year||0)-(b.year||0)).map(a=>a.id);set=mine.length?mine:hunt;
+  $('#mine').innerHTML=mine.map(i=>card(all.get(i))).join('')||'<p>Still unpacking. Records show up here as they get added on Discogs.</p>';$('[data-tab=mine]').textContent=`My records (${mine.length})`;
+  $('#chips').innerHTML=G.map(g=>`<button data-g="${g.id}" style="background:${g.bg};color:${g.ink}">${esc(g.name)}</button>`).join('');
+  $('#hunt').innerHTML=G.map(g=>`<section class="g" id="g-${g.id}" style="background:${g.bg};color:${g.ink};scroll-margin-top:230px"><div class="h"><h3>${esc(g.name)}</h3><span>${g.albums.filter(a=>a.owned).length} of ${g.albums.length} owned</span></div><div class="grid">${g.albums.map(a=>card(a,1)).join('')}</div></section>`).join('');
+  const h=decodeURIComponent(location.hash.slice(1));if(all.has(h))show(h);addEventListener('hashchange',()=>{const h=decodeURIComponent(location.hash.slice(1));if(all.has(h)&&h!==cur)show(h)});document.body.dataset.ready=1;
+}).catch(e=>{console.error(e);$('#t').textContent="The crate didn't load. Refresh to try again."});
 }</script><script src="https://open.spotify.com/embed/iframe-api/v1" async></script>
 </body></html>
