@@ -1,30 +1,53 @@
 name: Update shelf and publish
+# Supply-chain rules: actions are pinned to exact commits, safe-chain guards any package install,
+# and each job and step gets only the access it needs. Nothing here installs packages today.
 on:
   push: {branches: [main]}
   schedule: [{cron: '17 10 * * *'}]
   workflow_dispatch:
-permissions: {contents: write, pages: write, id-token: write}
+permissions: {}
 concurrency: {group: site, cancel-in-progress: false}
 jobs:
-  site:
+  update:
     runs-on: ubuntu-latest
-    environment: {name: github-pages, url: '${{ steps.d.outputs.page_url }}'}
+    timeout-minutes: 10
+    permissions: {contents: write}
+    outputs: {sync: '${{ steps.sync.outcome }}'}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: {node-version: 22}
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: {persist-credentials: false}
+      - name: Install safe-chain
+        run: |
+          curl -fsSL https://github.com/AikidoSec/safe-chain/releases/download/1.5.27/install-safe-chain.sh -o "$RUNNER_TEMP/safe-chain.sh"
+          echo "600ebddcb3aaf1fd53653a8d7985df44528722c0f5ee7eb9fff86f26a1a4e5a8  $RUNNER_TEMP/safe-chain.sh" | sha256sum -c -
+          sh "$RUNNER_TEMP/safe-chain.sh" --ci
+      - name: Check safe-chain is guarding npm
+        run: |
+          command -v npm
+          case "$(command -v npm)" in *safe-chain*) ;; *) echo "::error::safe-chain is not in front of npm"; exit 1;; esac
       - id: sync
+        name: Read Discogs
         run: node scripts/sync.mjs
         continue-on-error: true
         env: {DISCOGS_TOKEN: '${{ secrets.DISCOGS_TOKEN }}'}
-      - run: |
+      - name: Save changes
+        env: {PUSH_TOKEN: '${{ github.token }}'}
+        run: |
           git config user.name "record-shelf sync"; git config user.email "actions@users.noreply.github.com"
           git add data/library.json data/covers.json
-          git diff --cached --quiet || (git commit -m "Update shelf from Discogs" && git push)
-      - run: mkdir _site && cp -r index.html config.json data _site/
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+          git diff --cached --quiet && exit 0
+          git commit -m "Update shelf from Discogs"
+          git push "https://x-access-token:${PUSH_TOKEN}@github.com/${GITHUB_REPOSITORY}" HEAD:main
+      - run: mkdir _site && cp -r index.html data _site/
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+  publish:
+    needs: update
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions: {pages: write, id-token: write}
+    environment: {name: github-pages, url: '${{ steps.d.outputs.page_url }}'}
+    steps:
       - id: d
-        uses: actions/deploy-pages@v4
-      - if: steps.sync.outcome == 'failure'
-        run: echo "::error::The site was published, but the Discogs sync failed. See the sync step." && exit 1
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+      - if: needs.update.outputs.sync == 'failure'
+        run: echo "::error::The site was published, but the Discogs sync failed. See the Read Discogs step." && exit 1
