@@ -1,6 +1,69 @@
 {
- "updated": "2026-12-15T19:19:24.117Z",
+ "updated": "2026-12-15T21:23:10.423Z",
  "records": [
+  {
+   "artist": "Minor Threat",
+   "title": "Minor Threat",
+   "year": 2023,
+   "format": "Silver, Gray Cover",
+   "styles": [
+    "Hardcore",
+    "Punk",
+    "Rock"
+   ],
+   "label": "Dischord Records",
+   "cat": "DISCHORD No. 12"
+  },
+  {
+   "artist": "Post Malone",
+   "title": "Long Bed",
+   "year": 2025,
+   "format": "Orange [Neon Orange]",
+   "styles": [
+    "Country",
+    "Folk, World, & Country"
+   ],
+   "label": "Mercury",
+   "cat": "602478599026"
+  },
+  {
+   "artist": "Sabrina Carpenter",
+   "title": "Espresso",
+   "year": 2025,
+   "format": "Espresso Filled",
+   "styles": [
+    "Dance-pop",
+    "Bubblegum",
+    "Pop"
+   ],
+   "label": "Island Records",
+   "cat": "00602465599558"
+  },
+  {
+   "artist": "Daisy Jones & The Six",
+   "title": "Daisy Jones & The Six",
+   "year": null,
+   "format": "",
+   "styles": [
+    "Classic Rock",
+    "Rock",
+    "Stage & Screen"
+   ],
+   "label": "Ellemar Records",
+   "cat": ""
+  },
+  {
+   "artist": "Turnstile",
+   "title": "Time & Space",
+   "year": null,
+   "format": "",
+   "styles": [
+    "Hardcore",
+    "Rock"
+   ],
+   "label": "Roadrunner Records",
+   "cat": "1686-174421"
+  },
   {
    "artist": "Allman Joys",
    "title": "Early Allman (Featuring Duane And Gregg Allman)",
