@@ -5,355 +5,473 @@
    "artist": "Allman Joys",
    "title": "Early Allman (Featuring Duane And Gregg Allman)",
    "year": 1973,
-   "format": "Pitman Pressing"
+   "format": "Pitman Pressing",
+   "label": "Dial",
+   "cat": "DL 6005"
   },
   {
    "artist": "The Allman Brothers Band",
    "title": "Ramblin Man",
    "year": 1973,
-   "format": ""
+   "format": "",
+   "label": "Capricorn Records",
+   "cat": "CPR 0027"
   },
   {
    "artist": "Paul McCartney & Wings",
    "title": "Red Rose Speedway",
    "year": 1973,
-   "format": "Winchester Pressing, Gatefold"
+   "format": "Winchester Pressing, Gatefold",
+   "label": "Apple Records",
+   "cat": "SMAL-3409"
   },
   {
    "artist": "John Williams, The London Symphony Orchestra",
    "title": "Star Wars / The Empire Strikes Back",
    "year": 1980,
-   "format": "72 - Richmond Press"
+   "format": "72 - Richmond Press",
+   "label": "RSO",
+   "cat": "RS-2-4201"
   },
   {
    "artist": "Steve Miller Band",
    "title": "Fly Like An Eagle",
    "year": 1976,
-   "format": "Los Angeles Pressing"
+   "format": "Los Angeles Pressing",
+   "label": "Capitol Records",
+   "cat": "ST-11497"
   },
   {
    "artist": "Various",
    "title": "Sgt. Pepper's Lonely Hearts Club Band",
    "year": 1978,
-   "format": "Terre Haute Pressing"
+   "format": "Terre Haute Pressing",
+   "label": "RSO",
+   "cat": "RS-2-4100"
   },
   {
    "artist": "The Rolling Stones",
    "title": "Tattoo You",
    "year": 1981,
-   "format": "Impact Pressing"
+   "format": "Impact Pressing",
+   "label": "Rolling Stones Records",
+   "cat": "XCOC 16052"
   },
   {
    "artist": "The Rolling Stones",
    "title": "Emotional Rescue",
    "year": 1980,
-   "format": "Presswell Pressing"
+   "format": "Presswell Pressing",
+   "label": "Rolling Stones Records",
+   "cat": "COC 16015"
   },
   {
    "artist": "The Rolling Stones",
    "title": "Some Girls",
    "year": 1978,
-   "format": "2nd Version (Faces Removed), Quality Pressing"
+   "format": "2nd Version (Faces Removed), Quality Pressing",
+   "label": "Rolling Stones Records",
+   "cat": "COC 39108"
   },
   {
    "artist": "The Rolling Stones",
    "title": "Undercover",
    "year": 1983,
-   "format": "NO Peel-out Stickers"
+   "format": "NO Peel-out Stickers",
+   "label": "Rolling Stones Records",
+   "cat": "79 01201"
   },
   {
    "artist": "The Rolling Stones",
    "title": "Still Life (American Concert 1981)",
    "year": 1982,
-   "format": ""
+   "format": "",
+   "label": "Rolling Stones Records",
+   "cat": "XCOC 39113"
   },
   {
    "artist": "The Rolling Stones",
    "title": "More Hot Rocks (Big Hits & Fazed Cookies)",
    "year": null,
-   "format": ""
+   "format": "",
+   "label": "London Records",
+   "cat": "2PS 626/7"
   },
   {
    "artist": "The Rolling Stones",
    "title": "Hot Rocks 1964-1971",
    "year": null,
-   "format": "Gatefold"
+   "format": "Gatefold",
+   "label": "London Records",
+   "cat": "2PS 606/7"
   },
   {
    "artist": "Neil Diamond",
    "title": "Hot August Night",
    "year": 1972,
-   "format": "Gatefold"
+   "format": "Gatefold",
+   "label": "MCA Records",
+   "cat": "MCA 2-8000"
   },
   {
    "artist": "Michael Jackson",
    "title": "Thriller",
    "year": 1982,
-   "format": "Pitman Pressing, Gatefold"
+   "format": "Pitman Pressing, Gatefold",
+   "label": "Epic",
+   "cat": "QE 38112"
   },
   {
    "artist": "Mavis Staples",
    "title": "Mavis Staples",
    "year": 2018,
-   "format": "Orange/Black/White Marble, 180 Gram"
+   "format": "Orange/Black/White Marble, 180 Gram",
+   "label": "Volt",
+   "cat": "CR00146"
   },
   {
    "artist": "The Doors",
    "title": "Greatest Hits",
    "year": 1980,
-   "format": "SP-Specialty Records Pressing"
+   "format": "SP-Specialty Records Pressing",
+   "label": "Elektra",
+   "cat": "5E-515"
   },
   {
    "artist": "The Doors",
    "title": "Waiting For The Sun",
    "year": 1968,
-   "format": "Terre Haute Pressing, Unipak"
+   "format": "Terre Haute Pressing, Unipak",
+   "label": "Elektra",
+   "cat": "EKS-74024"
   },
   {
    "artist": "The Doors",
    "title": "Strange Days",
    "year": 1974,
-   "format": ""
+   "format": "",
+   "label": "Elektra",
+   "cat": "EKS-74014"
   },
   {
    "artist": "Blues Brothers",
    "title": "Briefcase Full Of Blues",
    "year": 1978,
-   "format": "RI - PRC Richmond Pressing"
+   "format": "RI - PRC Richmond Pressing",
+   "label": "Atlantic",
+   "cat": "SD 19217"
   },
   {
    "artist": "Beach House",
    "title": "Devotion",
    "year": 2018,
-   "format": "Clear w/ Gold Splatter [Gold Cloud Burst], 180g"
+   "format": "Clear w/ Gold Splatter [Gold Cloud Burst], 180g",
+   "label": "Vinyl Me, Please",
+   "cat": "VMP-027"
   },
   {
    "artist": "The Animals",
    "title": "The Best Of The Animals",
    "year": 1966,
-   "format": "Gatefold"
+   "format": "Gatefold",
+   "label": "MGM Records",
+   "cat": "SE-4324"
   },
   {
    "artist": "The Beach Boys",
    "title": "Summer Days (And Summer Nights!!)",
    "year": 1965,
-   "format": "Scranton Pressing"
+   "format": "Scranton Pressing",
+   "label": "Capitol Records",
+   "cat": "T 2354"
   },
   {
    "artist": "The Band",
    "title": "The Band",
    "year": 1970,
-   "format": "Gatefold, Winchester Pressing"
+   "format": "Gatefold, Winchester Pressing",
+   "label": "Capitol Records",
+   "cat": "STAO-132"
   },
   {
    "artist": "The Beatles",
    "title": "1967-1970",
    "year": 1973,
-   "format": "Winchester Pressing"
+   "format": "Winchester Pressing",
+   "label": "Apple Records",
+   "cat": "SKBO 3404"
   },
   {
    "artist": "The Beatles",
    "title": "1962-1966",
    "year": 1973,
-   "format": "Gatefold"
+   "format": "Gatefold",
+   "label": "Apple Records",
+   "cat": "SKBO 3403"
   },
   {
    "artist": "Blink-182",
    "title": "The Mark, Tom And Travis Show (The Enema Strikes Back!)",
    "year": 2016,
-   "format": "180g"
+   "format": "180g",
+   "label": "Geffen Records",
+   "cat": "B0025292-01"
   },
   {
    "artist": "Bob Dylan",
    "title": "Another Side Of Bob Dylan",
    "year": 1964,
-   "format": "Guaranteed High Fidelity Label"
+   "format": "Guaranteed High Fidelity Label",
+   "label": "Columbia",
+   "cat": "CL 2193"
   },
   {
    "artist": "Bob Dylan",
    "title": "Hard Rain",
    "year": 1976,
-   "format": "Pitman"
+   "format": "Pitman",
+   "label": "Columbia",
+   "cat": "PC 34349"
   },
   {
    "artist": "Bob Dylan",
    "title": "Highway 61 Revisited",
    "year": 1965,
-   "format": "Pitman Pressing"
+   "format": "Pitman Pressing",
+   "label": "Columbia",
+   "cat": "CL 2389"
   },
   {
    "artist": "Brand New",
    "title": "Deja Entendu",
    "year": null,
-   "format": ""
+   "format": "",
+   "label": "Triple Crown Records",
+   "cat": ""
   },
   {
    "artist": "Bruce Springsteen",
    "title": "The Wild, The Innocent & The E Street Shuffle",
    "year": 1973,
-   "format": "Pitman pressing"
+   "format": "Pitman pressing",
+   "label": "Columbia",
+   "cat": "KC 32432"
   },
   {
    "artist": "Bruce Springsteen & The E Street Band",
    "title": "Live/1975-85",
    "year": 1986,
-   "format": "Electrosound Midwest Pressing"
+   "format": "Electrosound Midwest Pressing",
+   "label": "Columbia",
+   "cat": "C5X 40558"
   },
   {
    "artist": "The Byrds",
    "title": "Mr. Tambourine Man",
    "year": 1965,
-   "format": ""
+   "format": "",
+   "label": "Columbia",
+   "cat": "CL 2372"
   },
   {
    "artist": "The Byrds",
    "title": "Turn! Turn! Turn!",
    "year": 1965,
-   "format": ""
+   "format": "",
+   "label": "Columbia",
+   "cat": "CL 2454"
   },
   {
    "artist": "Cream",
    "title": "Disraeli Gears",
    "year": 2015,
-   "format": "180 Gram"
+   "format": "180 Gram",
+   "label": "Polydor",
+   "cat": "535 484-3"
   },
   {
    "artist": "Elton John",
    "title": "Greatest Hits",
    "year": 1974,
-   "format": ""
+   "format": "",
+   "label": "MCA Records",
+   "cat": "MCA 2128"
   },
   {
    "artist": "Elton John",
    "title": "Captain Fantastic And The Brown Dirt Cowboy",
    "year": 1975,
-   "format": "Gloversville Pressing, Gatefold"
+   "format": "Gloversville Pressing, Gatefold",
+   "label": "MCA Records",
+   "cat": "MCA-2142"
   },
   {
    "artist": "Elton John",
    "title": "Friends",
    "year": 1971,
-   "format": "Monarch Press"
+   "format": "Monarch Press",
+   "label": "Paramount Records",
+   "cat": "PAS 6004"
   },
   {
    "artist": "George Harrison",
    "title": "Wonderwall Music",
    "year": 1968,
-   "format": "Jacksonville Pressing"
+   "format": "Jacksonville Pressing",
+   "label": "Apple Records",
+   "cat": "ST-3350"
   },
   {
    "artist": "Eric Clapton",
    "title": "Slowhand",
    "year": 1977,
-   "format": "Santa Maria Pressing"
+   "format": "Santa Maria Pressing",
+   "label": "RSO",
+   "cat": "RS-1-3030"
   },
   {
    "artist": "Eric Clapton",
    "title": "461 Ocean Boulevard",
    "year": 1974,
-   "format": "Gatefold"
+   "format": "Gatefold",
+   "label": "RSO",
+   "cat": "SO 4801"
   },
   {
    "artist": "Foo Fighters",
    "title": "Foo Fighters",
    "year": 2011,
-   "format": ""
+   "format": "",
+   "label": "RCA",
+   "cat": "88697983211"
   },
   {
    "artist": "Jimi Hendrix Experience",
    "title": "Smash Hits",
    "year": 1969,
-   "format": ""
+   "format": "",
+   "label": "Reprise Records",
+   "cat": "MS 2025"
   },
   {
    "artist": "The Jimi Hendrix Experience",
    "title": "Electric Ladyland",
    "year": 1968,
-   "format": "2-Tone Labels"
+   "format": "2-Tone Labels",
+   "label": "Reprise Records",
+   "cat": "2RS 6307"
   },
   {
    "artist": "Kendrick Lamar",
    "title": "Good Kid, M.A.A.D City",
    "year": 2012,
-   "format": ""
+   "format": "",
+   "label": "Interscope Records",
+   "cat": "B0017695-01"
   },
   {
    "artist": "Led Zeppelin",
    "title": "Untitled",
    "year": 2014,
-   "format": "180g, Gatefold"
+   "format": "180g, Gatefold",
+   "label": "Atlantic",
+   "cat": "R1-535340"
   },
   {
    "artist": "The Misfits",
    "title": "Collection II",
    "year": 1996,
-   "format": ""
+   "format": "",
+   "label": "Caroline Records",
+   "cat": "CAROL 7515-1"
   },
   {
    "artist": "Metallica",
    "title": "Kill 'Em All",
    "year": 2016,
-   "format": ""
+   "format": "",
+   "label": "Blackened",
+   "cat": "00602547885289"
   },
   {
    "artist": "Neil Young & Crazy Horse",
    "title": "Rust Never Sleeps",
    "year": 2017,
-   "format": ""
+   "format": "",
+   "label": "Reprise Records",
+   "cat": "093624917571"
   },
   {
    "artist": "Nirvana",
    "title": "In Utero",
    "year": 2015,
-   "format": "180 Gram"
+   "format": "180 Gram",
+   "label": "Geffen Records",
+   "cat": "0720642453612"
   },
   {
    "artist": "Pink Floyd",
    "title": "The Wall",
    "year": 1979,
-   "format": "Santa Maria, Second Sleeve"
+   "format": "Santa Maria, Second Sleeve",
+   "label": "Columbia",
+   "cat": "PC2 36183"
   },
   {
    "artist": "Pink Floyd",
    "title": "The Dark Side Of The Moon",
    "year": 2022,
-   "format": "180 Gram, Gatefold"
+   "format": "180 Gram, Gatefold",
+   "label": "Pink Floyd Records",
+   "cat": "PFRLP8"
   },
   {
    "artist": "Red Hot Chili Peppers",
    "title": "Californication",
    "year": 2021,
-   "format": ""
+   "format": "",
+   "label": "Warner Records",
+   "cat": "093624738619"
   },
   {
    "artist": "Simon And Garfunkel",
    "title": "Parsley, Sage, Rosemary And Thyme",
    "year": null,
-   "format": ""
+   "format": "",
+   "label": "CBS",
+   "cat": "S 62825"
   },
   {
    "artist": "Simon & Garfunkel",
    "title": "Bookends",
    "year": null,
-   "format": "Sunburst Labels"
+   "format": "Sunburst Labels",
+   "label": "CBS",
+   "cat": "S 63101"
   },
   {
    "artist": "Santana",
    "title": "Abraxas",
    "year": 1970,
-   "format": "Gatefold"
+   "format": "Gatefold",
+   "label": "Columbia",
+   "cat": "KC 30130"
   },
   {
    "artist": "A Tribe Called Quest",
    "title": "The Low End Theory",
    "year": 1996,
-   "format": "B&W Label"
+   "format": "B&W Label",
+   "label": "Jive",
+   "cat": "01241-41418-1"
   },
   {
    "artist": "Wu-Tang Clan",
    "title": "Enter The Wu-Tang (36 Chambers)",
    "year": 2016,
-   "format": "180g"
+   "format": "180g",
+   "label": "Loud Records",
+   "cat": "88875169851"
   }
  ]
 }

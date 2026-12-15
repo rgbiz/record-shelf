@@ -34,7 +34,7 @@ jobs:
         env: {PUSH_TOKEN: '${{ github.token }}'}
         run: |
           git config user.name "record-shelf sync"; git config user.email "actions@users.noreply.github.com"
-          git add data/library.json data/covers.json
+          git add data/library.json data/covers.json data/wants.json
           git diff --cached --quiet && exit 0
           git commit -m "Update shelf from Discogs"
           git push "https://x-access-token:${PUSH_TOKEN}@github.com/${GITHUB_REPOSITORY}" HEAD:main

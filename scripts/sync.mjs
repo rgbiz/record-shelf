@@ -30,7 +30,7 @@ async function library(){
       const b=r.basic_information;
       if(!b.formats?.some(f=>f.name==='Vinyl')){skipped++;continue}
       const key=b.master_id||'r'+b.id;
-      if(!seen.has(key)) seen.set(key,{artist:cleanArtist(b.artists),title:b.title,year:b.year||null,format:b.formats.map(f=>f.text).filter(Boolean).join(', '),styles:[...(b.styles||[]),...(b.genres||[])]});
+      if(!seen.has(key)) seen.set(key,{artist:cleanArtist(b.artists),title:b.title,year:b.year||null,format:b.formats.map(f=>f.text).filter(Boolean).join(', '),styles:[...(b.styles||[]),...(b.genres||[])],label:(b.labels?.[0]?.name||'').replace(/\s\(\d+\)$/,''),cat:(b.labels?.[0]?.catno||'').replace(/^none$/i,'')});
     }
     if(++page<=pages) await wait(process.env.FAST?0:2600);
   }while(page<=pages);
@@ -39,6 +39,17 @@ async function library(){
   const old=await load('data/library.json');
   if(JSON.stringify(old.records)!==JSON.stringify(records)) await save('data/library.json',{updated:new Date().toISOString(),records});
   console.log(`${records.length} records on the shelf, ${skipped} non-vinyl skipped.`);
+}
+async function wants(){
+  const user=(await load('config.json')).discogsUsername.trim(); if(!user||!TOKEN) return;
+  const out=[]; let page=1,pages=1;
+  do{
+    const d=await get(`${API}/users/${encodeURIComponent(user)}/wants?per_page=100&page=${page}`);
+    pages=d.pagination.pages;
+    for(const r of d.wants){const b=r.basic_information; out.push({artist:cleanArtist(b.artists),title:b.title,year:b.year||null,styles:[...(b.styles||[]),...(b.genres||[])]})}
+    if(++page<=pages) await wait(process.env.FAST?0:1200);
+  }while(page<=pages);
+  await save('data/wants.json',out); console.log(`${out.length} on the wish list.`);
 }
 async function covers(){
   const have=await load('data/covers.json'), extras=await load('data/extras.json');
@@ -49,7 +60,7 @@ async function covers(){
   console.log(`${n} covers added.`);
 }
 await covers();
-try{await library()}catch(e){
+try{await library();await wants()}catch(e){
   console.error(e.status===404?'No Discogs user with that name.':'Discogs sync failed: '+e.message);
   process.exitCode=1; // data/library.json keeps its last good copy
 }
