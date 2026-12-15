@@ -11,7 +11,8 @@ async function get(url,tries=4){
     const r=await fetch(url,{headers:UA});
     if(r.ok) return r.json();
     if((r.status===429||r.status>=500)&&i<tries){await wait(process.env.FAST?5:i*15000);continue}
-    throw Object.assign(new Error(`${r.status} from ${new URL(url).host}`),{status:r.status});
+    const why=(await r.text()).replace(/\s+/g,' ').slice(0,300);
+    throw Object.assign(new Error(`${r.status} from ${new URL(url).host}: ${why}`),{status:r.status});
   }
 }
 export const cleanArtist=a=>a.map(x=>(x.anv||x.name).replace(/\s\(\d+\)$/,'').replace(/^(.*), The$/,'The $1')+(x.join?(x.join===','?', ':` ${x.join} `):'')).join('').trim();
@@ -44,6 +45,6 @@ async function covers(){
 }
 await covers();
 try{await library()}catch(e){
-  console.error(e.status===403||e.status===401?'That Discogs collection is private. Set it to public in Discogs settings.':e.status===404?'No Discogs user with that name.':'Discogs sync failed: '+e.message);
+  console.error(e.status===404?'No Discogs user with that name.':'Discogs sync failed: '+e.message);
   process.exitCode=1; // data/library.json keeps its last good copy
 }
