@@ -30,7 +30,7 @@ async function library(){
       const b=r.basic_information;
       if(!b.formats?.some(f=>f.name==='Vinyl')){skipped++;continue}
       const key=b.master_id||'r'+b.id;
-      if(!seen.has(key)) seen.set(key,{artist:cleanArtist(b.artists),title:b.title,year:b.year||null,format:b.formats.map(f=>f.text).filter(Boolean).join(', ')});
+      if(!seen.has(key)) seen.set(key,{artist:cleanArtist(b.artists),title:b.title,year:b.year||null,format:b.formats.map(f=>f.text).filter(Boolean).join(', '),styles:[...(b.styles||[]),...(b.genres||[])]});
     }
     if(++page<=pages) await wait(process.env.FAST?0:2600);
   }while(page<=pages);
