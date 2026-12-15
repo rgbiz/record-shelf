@@ -1,9 +1,10 @@
 name: Update shelf and publish
+# Discogs data can't be shown once it's over six hours old, so this runs every four hours.
 # Supply-chain rules: actions are pinned to exact commits, safe-chain guards any package install,
 # and each job and step gets only the access it needs. Nothing here installs packages today.
 on:
   push: {branches: [main]}
-  schedule: [{cron: '17 10 * * *'}]
+  schedule: [{cron: '17 */4 * * *'}]
   workflow_dispatch:
 permissions: {}
 concurrency: {group: site, cancel-in-progress: false}
