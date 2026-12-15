@@ -1,0 +1,29 @@
+name: Update shelf and publish
+on:
+  push: {branches: [main]}
+  schedule: [{cron: '17 10 * * *'}]
+  workflow_dispatch:
+permissions: {contents: write, pages: write, id-token: write}
+concurrency: {group: site, cancel-in-progress: false}
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    environment: {name: github-pages, url: '${{ steps.d.outputs.page_url }}'}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - id: sync
+        run: node scripts/sync.mjs
+        continue-on-error: true
+      - run: |
+          git config user.name "record-shelf sync"; git config user.email "actions@users.noreply.github.com"
+          git add data/library.json data/covers.json
+          git diff --cached --quiet || (git commit -m "Update shelf from Discogs" && git push)
+      - run: mkdir _site && cp -r index.html config.json data _site/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+      - id: d
+        uses: actions/deploy-pages@v4
+      - if: steps.sync.outcome == 'failure'
+        run: echo "::error::The site was published, but the Discogs sync failed. See the sync step." && exit 1

@@ -1,0 +1,2522 @@
+[
+ {
+  "id": "post-hardcore",
+  "name": "Post-hardcore",
+  "bg": "#e8391f",
+  "ink": "#ffffff",
+  "albums": [
+   {
+    "id": "refused-the-shape-of-punk-to-come",
+    "artist": "Refused",
+    "title": "The Shape of Punk to Come",
+    "year": 1998,
+    "category": "crown",
+    "spotify": "2Us9qPHLvLoTl6HkYAPcz2",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2735cc694ed1ca80fd696a0817e",
+    "why": "Jazz, techno and a manifesto. They broke up, then everyone caught up.",
+    "pressing": {
+     "name": "Red vinyl",
+     "type": "clear",
+     "colors": [
+      "#e02020"
+     ],
+     "source": "https://spindizzyrecords.com/products/refused-the-shape-of-punk-to-come-lp-red-vinyl-mar-11"
+    }
+   },
+   {
+    "id": "fugazi-13-songs",
+    "artist": "Fugazi",
+    "title": "13 Songs",
+    "year": 1989,
+    "category": "blueprint",
+    "spotify": "1FcRwT7uoNdO8L9wbYsfAY",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273f18ce5dc5f6b0843d3acb3a1",
+    "why": "Hardcore learned to groove here. Everything on this shelf owes it rent.",
+    "pressing": {
+     "name": "Standard black",
+     "type": "solid",
+     "colors": [
+      "#141414"
+     ],
+     "source": ""
+    }
+   },
+   {
+    "id": "thursday-full-collapse",
+    "artist": "Thursday",
+    "title": "Full Collapse",
+    "year": 2001,
+    "category": "gateway",
+    "spotify": "5HMT2y9yUoPH7yYhnyIpQo",
+    "cover": "",
+    "why": "New Brunswick basements go national. Start here, then work backwards.",
+    "pressing": {
+     "name": "Standard black",
+     "type": "solid",
+     "colors": [
+      "#141414"
+     ],
+     "source": ""
+    }
+   },
+   {
+    "id": "drive-like-jehu-yank-crime",
+    "artist": "Drive Like Jehu",
+    "title": "Yank Crime",
+    "year": 1994,
+    "category": "cult",
+    "spotify": "7AHbaRIYnilUwe981nZpmi",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273e601454f9f3c90a969e7260e",
+    "why": "Guitars that sound like an argument. Your favorite band's favorite band.",
+    "pressing": {
+     "name": "Standard black",
+     "type": "solid",
+     "colors": [
+      "#141414"
+     ],
+     "source": ""
+    }
+   },
+   {
+    "id": "touche-amore-stage-four",
+    "artist": "Touché Amoré",
+    "title": "Stage Four",
+    "year": 2016,
+    "category": "modern",
+    "spotify": "6KiS2t3EapTmHSt9xGUqe7",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273b5c2e08199c1d30bce73bfbd",
+    "why": "A son grieving his mother, out loud. Nobody in the genre has hit harder since.",
+    "pressing": {
+     "name": "Standard black",
+     "type": "solid",
+     "colors": [
+      "#141414"
+     ],
+     "source": ""
+    }
+   }
+  ]
+ },
+ {
+  "id": "hardcore",
+  "name": "Hardcore",
+  "bg": "#ffd400",
+  "ink": "#111111",
+  "albums": [
+   {
+    "id": "bad-brains-bad-brains",
+    "artist": "Bad Brains",
+    "title": "Bad Brains",
+    "year": 1982,
+    "category": "crown",
+    "spotify": "4NpepcKo9rQ8nkdCB6iWMP",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273518d1a9d162cfce8a7db5c5e",
+    "why": "The fastest, tightest band alive, with reggae breaks to let you breathe.",
+    "pressing": {
+     "name": "Banana Peel, yellow and black",
+     "type": "marble",
+     "colors": [
+      "#ffd91a",
+      "#16130a"
+     ],
+     "source": "https://shop.rockhall.com/products/bad-brains-bad-brains-banana-peel-color-vinyl-lp"
+    }
+   },
+   {
+    "id": "black-flag-damaged",
+    "artist": "Black Flag",
+    "title": "Damaged",
+    "year": 1981,
+    "category": "blueprint",
+    "spotify": "34aFnrFRBlErcbU6moRZR3",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273ba9fff4147e9e1656a5c33e1",
+    "why": "The blueprint for being furious and funny at the same time.",
+    "pressing": {
+     "name": "Standard black",
+     "type": "solid",
+     "colors": [
+      "#141414"
+     ],
+     "source": ""
+    }
+   },
+   {
+    "id": "gorilla-biscuits-start-today",
+    "artist": "Gorilla Biscuits",
+    "title": "Start Today",
+    "year": 1989,
+    "category": "gateway",
+    "spotify": "1AAn8Qve9N7NET9v1dKceh",
+    "cover": "https://i.scdn.co/image/ab67616d0000b27313d1057efdab2a1e841592d4",
+    "why": "Youth crew with a trumpet and a smile. The friendliest way into a pit.",
+    "pressing": {
+     "name": "Green vinyl",
+     "type": "solid",
+     "colors": [
+      "#1f9d4d"
+     ],
+     "source": "https://us.rarevinyl.com/products/gorilla-biscuits-start-today-green-vinyl-us-vinyl-lp-album-record-rev012-884552"
+    }
+   },
+   {
+    "id": "american-nightmare-background-music",
+    "artist": "American Nightmare",
+    "title": "Background Music",
+    "year": 2001,
+    "category": "cult",
+    "spotify": "3Rn6bZbUpvkIVIlLgS64BE",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2734095bd84da73f021a81619ae",
+    "why": "Boston heartbreak at 200 miles an hour. Diehards have the lyrics tattooed.",
+    "pressing": {
+     "name": "Clear green with gold and black splatter",
+     "type": "splatter",
+     "colors": [
+      "#7fd6a0",
+      "#d4a520",
+      "#111111"
+     ],
+     "source": "https://skyvalleyrecords.com/products/american-nightmare-background-music-clear-green-gold-black-splatter-lp"
+    },
+    "alias": {
+     "artists": [
+      "Give Up The Ghost"
+     ]
+    }
+   },
+   {
+    "id": "turnstile-glow-on",
+    "artist": "Turnstile",
+    "title": "GLOW ON",
+    "year": 2021,
+    "category": "modern",
+    "spotify": "2NrYPcMmQBlbBxopc2XlzS",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273c11ba539d58741bbd1332c92",
+    "why": "Hardcore in full color. The one your non-hardcore friends already love.",
+    "pressing": {
+     "name": "Pink Storm, pink and black swirl",
+     "type": "swirl",
+     "colors": [
+      "#ff9ccb",
+      "#151515"
+     ],
+     "source": "https://fr.rarevinyl.com/nl/products/turnstile-glow-on-pink-and-black-swirl-pink-storm-vinyl-us-vinyl-lp-album-record-1-654153-869912"
+    }
+   }
+  ]
+ },
+ {
+  "id": "metalcore",
+  "name": "Metalcore",
+  "bg": "#1b1b1f",
+  "ink": "#ffffff",
+  "albums": [
+   {
+    "id": "converge-jane-doe",
+    "artist": "Converge",
+    "title": "Jane Doe",
+    "year": 2001,
+    "category": "crown",
+    "spotify": "2gtM4m6sglJDrX3toJWZO6",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2738de9ae6244861b7a0001fa3d",
+    "why": "A breakup as a natural disaster. The genre has chased it ever since.",
+    "pressing": {
+     "name": "Clear with white smoke",
+     "type": "smoke",
+     "colors": [
+      "#dfe7ea",
+      "#ffffff"
+     ],
+     "source": "https://us.rarevinyl.com/products/converge-jane-doe-clear-w-white-smoke-us-2-lp-vinyl-record-double-dwi72-862740"
+    }
+   },
+   {
+    "id": "earth-crisis-destroy-the-machines",
+    "artist": "Earth Crisis",
+    "title": "Destroy the Machines",
+    "year": 1995,
+    "category": "blueprint",
+    "spotify": "7gQJhLtNXbytCQol20D3qJ",
+    "cover": "",
+    "why": "Hardcore picks up metal riffs and a cause. Every breakdown starts here.",
+    "pressing": {
+     "name": "Red, black and gold starburst",
+     "type": "burst",
+     "colors": [
+      "#c91f1f",
+      "#131313",
+      "#d8a628"
+     ],
+     "source": "https://www.shugarecords.com/products/earthcrisisdestroythemachines1995-newlprecord2020victoryredblackgoldstarburstvinyl-hardcore"
+    }
+   },
+   {
+    "id": "killswitch-engage-alive-or-just-breathing",
+    "artist": "Killswitch Engage",
+    "title": "Alive or Just Breathing",
+    "year": 2002,
+    "category": "gateway",
+    "spotify": "7BFo7PKlK9oCPJVPEzNJy7",
+    "cover": "https://i.scdn.co/image/ab67616d0000b27380c249233002b810e3a53186",
+    "why": "Scream the verse, sing the chorus. This is where most people walked in.",
+    "pressing": {
+     "name": "Yellow Flame, limited to 500",
+     "type": "marble",
+     "colors": [
+      "#ffc21a",
+      "#e2571b"
+     ],
+     "source": "https://shop.veeps.com/products/killswitch-engage-alive-or-just-breathing-lp-limited-edition-only-500-made-yellow-flame-vinyl-band-cover-special-collectors-edition-deluxe-magazine"
+    }
+   },
+   {
+    "id": "botch-we-are-the-romans",
+    "artist": "Botch",
+    "title": "We Are the Romans",
+    "year": 1999,
+    "category": "cult",
+    "spotify": "7cE7j8qJDPBubZ5JpZNC0g",
+    "cover": "https://i.scdn.co/image/ab67616d0000b27365745985078e032c5bc7b550",
+    "why": "Math, menace and jokes. Barely noticed then, worshipped now.",
+    "pressing": {
+     "name": "Red and blue vinyl",
+     "type": "halves",
+     "colors": [
+      "#d3222c",
+      "#1c48b8"
+     ],
+     "source": "https://www.plaidroomrecords.com/products/botch-we-are-the-romans-red-blue-vinyl"
+    }
+   },
+   {
+    "id": "knocked-loose-you-won-t-go-before-you-re-supposed-to",
+    "artist": "Knocked Loose",
+    "title": "You Won't Go Before You're Supposed To",
+    "year": 2024,
+    "category": "modern",
+    "spotify": "2sLBMdUF5HYNB0voqWs4K3",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273e5f143a6fbd201f53f38e86d",
+    "why": "The heaviest band to ever crash late-night TV.",
+    "pressing": {
+     "name": "Blood red with rainbow splatter",
+     "type": "splatter",
+     "colors": [
+      "#8f0f18",
+      "#ffd23b",
+      "#33b5e5",
+      "#4cc36a",
+      "#f58ac0"
+     ],
+     "source": "https://www.jbhifi.com.au/products/vinyl-knocked-loose-you-wont-go-before-youre-supposed-to-blood-red-w-rainbow-splatter-vinyl-reissue-lp-colour-may-vary"
+    }
+   }
+  ]
+ },
+ {
+  "id": "punk",
+  "name": "Punk",
+  "bg": "#ff6fae",
+  "ink": "#111111",
+  "albums": [
+   {
+    "id": "the-clash-london-calling",
+    "artist": "The Clash",
+    "title": "London Calling",
+    "year": 1979,
+    "category": "crown",
+    "spotify": "6FCzvataOZh68j8OKzOt9a",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273628103d0e62602f00408345d",
+    "why": "Punk decides it can be anything it wants. Nineteen songs, no filler.",
+    "pressing": {
+     "name": "Standard black",
+     "type": "solid",
+     "colors": [
+      "#141414"
+     ],
+     "source": ""
+    }
+   },
+   {
+    "id": "ramones-ramones",
+    "artist": "Ramones",
+    "title": "Ramones",
+    "year": 1976,
+    "category": "blueprint",
+    "spotify": "5uYDAwW0SZgcfOFkxrST64",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273db687db0afb257abdee10816",
+    "why": "Fourteen songs in under half an hour. The whole idea, finished on day one.",
+    "pressing": {
+     "name": "Standard black",
+     "type": "solid",
+     "colors": [
+      "#141414"
+     ],
+     "source": ""
+    }
+   },
+   {
+    "id": "rancid-and-out-come-the-wolves",
+    "artist": "Rancid",
+    "title": "...And Out Come the Wolves",
+    "year": 1995,
+    "category": "gateway",
+    "spotify": "5M490pS7xcqY9V3lgKkrRE",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2736da70429470260bacdccb500",
+    "why": "Every song is a singalong. The best bass playing in punk is free with it.",
+    "pressing": {
+     "name": "Black with silver splatter",
+     "type": "splatter",
+     "colors": [
+      "#131313",
+      "#cfd3d6",
+      "#f2f4f5"
+     ],
+     "source": "https://ca.rarevinyl.com/products/rancid-and-out-come-the-wolves-black-with-silver-splatter-sealed-uk-vinyl-lp-album-record-87441-1-870169"
+    }
+   },
+   {
+    "id": "lifetime-hello-bastards",
+    "artist": "Lifetime",
+    "title": "Hello Bastards",
+    "year": 1995,
+    "category": "cult",
+    "spotify": "6j0KlXWL0eMVr1HimeWdM0",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2739aa465a6201f18fa0d826c2b",
+    "why": "New Jersey's best-kept secret. Half of pop punk was taking notes.",
+    "pressing": {
+     "name": "Translucent clear with black",
+     "type": "smoke",
+     "colors": [
+      "#dfe6e8",
+      "#141414"
+     ],
+     "source": "https://southmetromusic.com/products/lifetime-hello-bastards-limited-edition-translucent-clear-w-black-lp"
+    }
+   },
+   {
+    "id": "pup-the-dream-is-over",
+    "artist": "PUP",
+    "title": "The Dream Is Over",
+    "year": 2016,
+    "category": "modern",
+    "spotify": "3M75nxbaITHZkbTy9ocikn",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273849f7b2970ccf6a6d13a50d8",
+    "why": "Opens by threatening the whole band. Gets more lovable from there.",
+    "pressing": {
+     "name": "Clear green splatter, fourth pressing",
+     "type": "splatter",
+     "colors": [
+      "#d9eee0",
+      "#26a65b",
+      "#0f7a3c"
+     ],
+     "source": "https://us.rarevinyl.com/products/pup-the-dream-is-over-4th-clear-green-splatter-us-vinyl-lp-album-record-sd1615-1-779776"
+    }
+   }
+  ]
+ },
+ {
+  "id": "pop-punk",
+  "name": "Pop punk",
+  "bg": "#19b5e6",
+  "ink": "#0b0b0b",
+  "albums": [
+   {
+    "id": "green-day-dookie",
+    "artist": "Green Day",
+    "title": "Dookie",
+    "year": 1994,
+    "category": "crown",
+    "spotify": "4uG8q3GPuWHQlRbswMIRS6",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273db89b08034de626ebee6823d",
+    "why": "Boredom and anxiety turned into perfect hooks. Still undefeated.",
+    "pressing": {
+     "name": "30th anniversary baby blue",
+     "type": "solid",
+     "colors": [
+      "#8fd0f0"
+     ],
+     "source": "https://shop.rockhall.com/products/green-day-dookie-30th-anniversary-edition-blue-color-vinyl-lp"
+    }
+   },
+   {
+    "id": "descendents-milo-goes-to-college",
+    "artist": "Descendents",
+    "title": "Milo Goes to College",
+    "year": 1982,
+    "category": "blueprint",
+    "spotify": "7ap2sARnQnkhfbUxYIEcu8",
+    "cover": "https://i.scdn.co/image/ab67616d0000b27308dfcb499de205accd3ef10a",
+    "why": "Nerdy, lovesick, caffeinated. Every band on this shelf is its grandkid.",
+    "pressing": {
+     "name": "Standard black",
+     "type": "solid",
+     "colors": [
+      "#141414"
+     ],
+     "source": ""
+    }
+   },
+   {
+    "id": "blink-182-enema-of-the-state",
+    "artist": "blink-182",
+    "title": "Enema of the State",
+    "year": 1999,
+    "category": "gateway",
+    "spotify": "652N05EcNH1a4bIlUixQE2",
+    "cover": "",
+    "why": "You already know every word. So does everyone you'd play it for.",
+    "pressing": {
+     "name": "Green glass splatter, limited to 3,000",
+     "type": "splatter",
+     "colors": [
+      "#bfe8c8",
+      "#1d8a46",
+      "#0d5d2d"
+     ],
+     "source": "https://www.shugarecords.com/products/blink-182-enema-of-the-state-1999-mint-lp-record-2025-geffen-urban-outfitters-exclusive-green-glass-splatter-vinyl-insert-pop-rock-pop-punk"
+    }
+   },
+   {
+    "id": "saves-the-day-through-being-cool",
+    "artist": "Saves the Day",
+    "title": "Through Being Cool",
+    "year": 1999,
+    "category": "cult",
+    "spotify": "3yRpyOundyELlkOO6O4YSo",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2737cffd77287c5bc9f62906862",
+    "why": "Princeton kids at a house party, secretly inventing the next ten years.",
+    "pressing": {
+     "name": "Flame red",
+     "type": "solid",
+     "colors": [
+      "#e8361c"
+     ],
+     "source": "https://www.impericon.com/products/saves-the-day-through-being-cool-ltd-flame-red-colored-vinyl"
+    }
+   },
+   {
+    "id": "the-wonder-years-the-greatest-generation",
+    "artist": "The Wonder Years",
+    "title": "The Greatest Generation",
+    "year": 2013,
+    "category": "modern",
+    "spotify": "7q9crgUsEy4Clq2B77ijN9",
+    "cover": "https://i.scdn.co/image/ab67616d0000b27324a61576bc9cea523dac7896",
+    "why": "Pop punk grows up and stays loud. Proof the genre had more to say.",
+    "pressing": {
+     "name": "Green inside clear with black splatter",
+     "type": "inside",
+     "colors": [
+      "#dfe9e2",
+      "#1f9d4d",
+      "#121212"
+     ],
+     "source": "https://spindizzyrecords.com/products/the-wonder-years-the-greatest-generation-10th-anniversary-2lp-green-inside-clear-w-black-splatter-vinyl-sep-22"
+    }
+   }
+  ]
+ },
+ {
+  "id": "emo",
+  "name": "Emo",
+  "bg": "#6a2bd9",
+  "ink": "#ffffff",
+  "albums": [
+   {
+    "id": "sunny-day-real-estate-diary",
+    "artist": "Sunny Day Real Estate",
+    "title": "Diary",
+    "year": 1994,
+    "category": "crown",
+    "spotify": "3wdD2PQkm8N4ezZf732Oxv",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2734713de3f8def31792e7e8954",
+    "why": "Quiet, loud, wrecked. The second wave starts and peaks right here.",
+    "pressing": {
+     "name": "30th anniversary pearl",
+     "type": "marble",
+     "colors": [
+      "#f1ece6",
+      "#cfc7d6"
+     ],
+     "source": "https://nailcityrecord.com/products/sunny-day-real-estate-diary-30th-anniversary-edition-2lp-pearl-colored-vinyl"
+    }
+   },
+   {
+    "id": "rites-of-spring-rites-of-spring",
+    "artist": "Rites of Spring",
+    "title": "Rites of Spring",
+    "year": 1985,
+    "category": "blueprint",
+    "spotify": "0pU2blS70BzVWyC1tVyaLg",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273a984083292be8361ff69932e",
+    "why": "DC hardcore kids admit they have feelings. A genre starts by accident.",
+    "pressing": {
+     "name": "Standard black",
+     "type": "solid",
+     "colors": [
+      "#141414"
+     ],
+     "source": ""
+    }
+   },
+   {
+    "id": "taking-back-sunday-tell-all-your-friends",
+    "artist": "Taking Back Sunday",
+    "title": "Tell All Your Friends",
+    "year": 2002,
+    "category": "gateway",
+    "spotify": "3V0GctkS3kbM50UY6W80hN",
+    "cover": "",
+    "why": "Two guys yelling over each other in the best possible way.",
+    "pressing": {
+     "name": "Orange Crush",
+     "type": "marble",
+     "colors": [
+      "#ff7a1a",
+      "#ffb061"
+     ],
+     "source": "https://www.brooklynvegan.com/taking-back-sundays-tell-all-your-friends-gets-20th-anniversary-reissue-exclusive-orange-crush-vinyl-here/"
+    }
+   },
+   {
+    "id": "mineral-the-power-of-failing",
+    "artist": "Mineral",
+    "title": "The Power of Failing",
+    "year": 1997,
+    "category": "cult",
+    "spotify": "525jvLJK4pTN1MqlFRFnPQ",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273f7fbbce048a7720d73f19057",
+    "why": "Recorded rough, felt completely. The one people whisper about.",
+    "pressing": {
+     "name": "Standard black",
+     "type": "solid",
+     "colors": [
+      "#141414"
+     ],
+     "source": ""
+    }
+   },
+   {
+    "id": "the-hotelier-home-like-noplace-is-there",
+    "artist": "The Hotelier",
+    "title": "Home, Like Noplace Is There",
+    "year": 2014,
+    "category": "modern",
+    "spotify": "172GEyILIzsGA8PJqrsHmL",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273197643c54a9d245746b7d10f",
+    "why": "The emo revival's peak. Bring a friend to call afterwards.",
+    "pressing": {
+     "name": "Gold vinyl",
+     "type": "solid",
+     "colors": [
+      "#d2a53a"
+     ],
+     "source": "https://apocalypsevinyl.com/products/home-like-noplace-is-there-indie-exclusive-gold-vinyl-vinyl"
+    }
+   }
+  ]
+ },
+ {
+  "id": "goth-post-punk",
+  "name": "Goth / post-punk",
+  "bg": "#0d3b3e",
+  "ink": "#ffffff",
+  "albums": [
+   {
+    "id": "the-cure-disintegration",
+    "artist": "The Cure",
+    "title": "Disintegration",
+    "year": 1989,
+    "category": "crown",
+    "spotify": "0A13JySVHzBoRZFk2o89Wl",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273641c33269d4aad8c9e77eae5",
+    "why": "Seventy minutes of beautiful weather, all of it rain.",
+    "pressing": {
+     "name": "Standard black",
+     "type": "solid",
+     "colors": [
+      "#141414"
+     ],
+     "source": ""
+    }
+   },
+   {
+    "id": "joy-division-unknown-pleasures",
+    "artist": "Joy Division",
+    "title": "Unknown Pleasures",
+    "year": 1979,
+    "category": "blueprint",
+    "spotify": "5Dgqy4bBg09Rdw7CQM545s",
+    "cover": "https://i.scdn.co/image/ab67616d0000b27327cc8b0ed297111f53009772",
+    "why": "The T-shirt is everywhere because the record is this good.",
+    "pressing": {
+     "name": "40th anniversary ruby red",
+     "type": "clear",
+     "colors": [
+      "#b5102a"
+     ],
+     "source": "https://us.rarevinyl.com/products/joy-division-unknown-pleasures-180gm-red-vinyl-uk-vinyl-lp-album-record-fact1040-788943"
+    }
+   },
+   {
+    "id": "depeche-mode-violator",
+    "artist": "Depeche Mode",
+    "title": "Violator",
+    "year": 1990,
+    "category": "gateway",
+    "spotify": "45YmvYK4hB4CgQgTMuNRm8",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273e2b1de6eadee18a2022e1dd0",
+    "why": "Purists will argue it isn't goth. It's still how most people got here.",
+    "pressing": {
+     "name": "Standard black",
+     "type": "solid",
+     "colors": [
+      "#141414"
+     ],
+     "source": ""
+    }
+   },
+   {
+    "id": "the-chameleons-script-of-the-bridge",
+    "artist": "The Chameleons",
+    "title": "Script of the Bridge",
+    "year": 1983,
+    "category": "cult",
+    "spotify": "0b8KChWO3kRpVRZNdNxms3",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2735afd1a9e9be964296fc9e9d6",
+    "why": "Should have been enormous. The diehards never forgave the world.",
+    "pressing": {
+     "name": "Standard black",
+     "type": "solid",
+     "colors": [
+      "#141414"
+     ],
+     "source": ""
+    }
+   },
+   {
+    "id": "molchat-doma-etazhi",
+    "artist": "Molchat Doma",
+    "title": "Etazhi",
+    "year": 2018,
+    "category": "modern",
+    "spotify": "1FHREwXgTQvqiG8q5KlRzc",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273d4549c0e601fbe7e8622a2f5",
+    "why": "Minsk synths, concrete towers, instant gloom. You can dance to it.",
+    "pressing": {
+     "name": "Coke bottle green",
+     "type": "clear",
+     "colors": [
+      "#8fd3ba"
+     ],
+     "source": "https://towerrecords.com/products/molchat-doma-etazhi-coke-bottle-green-colored-vinyl"
+    },
+    "alias": {
+     "artists": [
+      "Молчат Дома"
+     ],
+     "titles": [
+      "Этажи",
+      "Этажи = Etazhi"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "alt-nu-metal",
+  "name": "Alt / nu metal",
+  "bg": "#a7e01a",
+  "ink": "#0b0b0b",
+  "albums": [
+   {
+    "id": "deftones-white-pony",
+    "artist": "Deftones",
+    "title": "White Pony",
+    "year": 2000,
+    "category": "crown",
+    "spotify": "5LEXck3kfixFaA3CqVE7bC",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2735c53799f473fa3e1a48c00ed",
+    "why": "The moment the genre got gorgeous. It outlived every trend around it.",
+    "pressing": {
+     "name": "Standard black",
+     "type": "solid",
+     "colors": [
+      "#141414"
+     ],
+     "source": ""
+    }
+   },
+   {
+    "id": "korn-korn",
+    "artist": "Korn",
+    "title": "Korn",
+    "year": 1994,
+    "category": "blueprint",
+    "spotify": "7D3XFJlfZIkmGWqZXm2X8z",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2737153b1cf6ee990c2a9fa46cc",
+    "why": "Low strings, a clicking bass and real pain. Nu metal's ground zero.",
+    "pressing": {
+     "name": "Red and black marble, numbered",
+     "type": "marble",
+     "colors": [
+      "#c01820",
+      "#121212"
+     ],
+     "source": "https://www.shugarecords.com/products/korn-korn-mint-2-lp-record-2014-music-on-vinyl-180-gram-red-black-marbled-vinyl-numbered-rock-nu-metal"
+    }
+   },
+   {
+    "id": "linkin-park-hybrid-theory",
+    "artist": "Linkin Park",
+    "title": "Hybrid Theory",
+    "year": 2000,
+    "category": "gateway",
+    "spotify": "6PFPjumGRpZnBzqnDci6qJ",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2732cd7568f8895a3c031c2e2fb",
+    "why": "No skips. The first heavy record for an entire generation.",
+    "pressing": {
+     "name": "Translucent yellow",
+     "type": "clear",
+     "colors": [
+      "#f6d51f"
+     ],
+     "source": "https://store.linkinpark.com/products/hybrid-theory-limited-edition-translucent-yellow-color-vinyl"
+    }
+   },
+   {
+    "id": "snot-get-some",
+    "artist": "Snot",
+    "title": "Get Some",
+    "year": 1997,
+    "category": "cult",
+    "spotify": "73HoiOlintxrZhZHV9zSda",
+    "cover": "",
+    "why": "Funk, hardcore and pure personality. The great what-if of the scene.",
+    "pressing": {
+     "name": "Standard black",
+     "type": "solid",
+     "colors": [
+      "#141414"
+     ],
+     "source": ""
+    }
+   },
+   {
+    "id": "loathe-i-let-it-in-and-it-took-everything",
+    "artist": "Loathe",
+    "title": "I Let It In and It Took Everything",
+    "year": 2020,
+    "category": "modern",
+    "spotify": "6nUUV3haj8ug8okTmOyIU2",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273101232ffd5af0e3c37e2c528",
+    "why": "Crushing one minute, floating the next. Where the sound goes from here.",
+    "pressing": {
+     "name": "Clear with gold and black splatter",
+     "type": "splatter",
+     "colors": [
+      "#e3e6e4",
+      "#cf9f2c",
+      "#121212"
+     ],
+     "source": "https://towerrecords.com/products/loathe-i-let-it-in-and-it-took-everything-clear-gold-black-splatter"
+    }
+   }
+  ]
+ },
+ {
+  "id": "americana",
+  "name": "Americana",
+  "bg": "#1f4fd1",
+  "ink": "#ffffff",
+  "albums": [
+   {
+    "id": "lucinda-williams-car-wheels-on-a-gravel-road",
+    "artist": "Lucinda Williams",
+    "title": "Car Wheels on a Gravel Road",
+    "year": 1998,
+    "category": "crown",
+    "spotify": "3iC6dJobZulVXp0F4Bojig",
+    "cover": "",
+    "why": "Took years to finish and sounds like it just happened.",
+    "pressing": {
+     "name": "Standard black",
+     "type": "solid",
+     "colors": [
+      "#141414"
+     ],
+     "source": ""
+    }
+   },
+   {
+    "id": "the-byrds-sweetheart-of-the-rodeo",
+    "artist": "The Byrds",
+    "title": "Sweetheart of the Rodeo",
+    "year": 1968,
+    "category": "blueprint",
+    "spotify": "02XyFDfvHfIwtqOC3o0PcK",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2730412a1a5731436dcad75a770",
+    "why": "A rock band goes to Nashville. Alt-country begins right there.",
+    "pressing": {
+     "name": "Standard black",
+     "type": "solid",
+     "colors": [
+      "#141414"
+     ],
+     "source": ""
+    }
+   },
+   {
+    "id": "jason-isbell-southeastern",
+    "artist": "Jason Isbell",
+    "title": "Southeastern",
+    "year": 2013,
+    "category": "gateway",
+    "spotify": "1bg476ZQn7hmcXaU05SHV4",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273cadba04ee5fa8612182151c6",
+    "why": "Newly sober, newly in love, writing like his life depends on it.",
+    "pressing": {
+     "name": "Clearwater Blue, 10th anniversary",
+     "type": "clear",
+     "colors": [
+      "#58b7e0"
+     ],
+     "source": "https://rockandsoul.com/products/jason-isbell-southeastern-indie-exclusive-clearwater-blue-colored-vinyl-anniversary-edition"
+    },
+    "alias": {
+     "artists": [
+      "Jason Isbell And The 400 Unit"
+     ]
+    }
+   },
+   {
+    "id": "townes-van-zandt-live-at-the-old-quarter-houston-texas",
+    "artist": "Townes Van Zandt",
+    "title": "Live at the Old Quarter, Houston, Texas",
+    "year": 1977,
+    "category": "cult",
+    "spotify": "1SXpC0UH36YNCRSQMVRsoC",
+    "cover": "https://i.scdn.co/image/ab67616d0000b27385c874aa90bf23c990a3c9c4",
+    "why": "One man, one guitar, a hot room. Songwriters study it like scripture.",
+    "pressing": {
+     "name": "Standard black",
+     "type": "solid",
+     "colors": [
+      "#141414"
+     ],
+     "source": ""
+    },
+    "alias": {
+     "titles": [
+      "Live At The Old Quarter"
+     ]
+    }
+   },
+   {
+    "id": "zach-bryan-zach-bryan",
+    "artist": "Zach Bryan",
+    "title": "Zach Bryan",
+    "year": 2023,
+    "category": "modern",
+    "spotify": "6PbnGueEO6LGodPfvNldYf",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2733bd1de7368f5f1efd1d787b3",
+    "why": "Self-produced, unpolished, stadium-sized. The genre is doing fine.",
+    "pressing": {
+     "name": "Standard black",
+     "type": "solid",
+     "colors": [
+      "#141414"
+     ],
+     "source": ""
+    }
+   }
+  ]
+ },
+ {
+  "id": "classic-hard-rock",
+  "name": "Classic hard rock",
+  "bg": "#ff8a00",
+  "ink": "#111111",
+  "albums": [
+   {
+    "id": "led-zeppelin-led-zeppelin-iv",
+    "artist": "Led Zeppelin",
+    "title": "Led Zeppelin IV",
+    "year": 1971,
+    "category": "crown",
+    "spotify": "5EyIDBAqhnlkAHqvPRwdbX",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2734509204d0860cc0cc67e83dc",
+    "why": "No name on the cover. It never needed one.",
+    "pressing": {
+     "name": "Crystal clear",
+     "type": "clear",
+     "colors": [
+      "#e6eef0"
+     ],
+     "source": "https://uk.rarevinyl.com/products/led-zeppelin-led-zeppelin-iv-180gm-crystal-clear-vinyl-uk-vinyl-lp-album-record-rcv17208-844214"
+    },
+    "alias": {
+     "titles": [
+      "Untitled",
+      "IV",
+      "Led Zeppelin IV (Untitled)",
+      "Four Symbols"
+     ]
+    }
+   },
+   {
+    "id": "black-sabbath-paranoid",
+    "artist": "Black Sabbath",
+    "title": "Paranoid",
+    "year": 1970,
+    "category": "blueprint",
+    "spotify": "6r7LZXAVueS5DqdrvXJJK7",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273d5fccf9ce08b6a1e7d12a222",
+    "why": "Every heavy riff since is a footnote to side one.",
+    "pressing": {
+     "name": "Red and black splatter, Record Store Day 2024",
+     "type": "splatter",
+     "colors": [
+      "#c41a1f",
+      "#111111",
+      "#111111"
+     ],
+     "source": "https://towerrecords.com/products/black-sabbath-paranoid-limited-red-black-splatter-colored-vinyl"
+    }
+   },
+   {
+    "id": "ac-dc-back-in-black",
+    "artist": "AC/DC",
+    "title": "Back in Black",
+    "year": 1980,
+    "category": "gateway",
+    "spotify": "6mUdeDZCsExyJLMdAfDuwh",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273ff191d7fbdb5a13eaf84132b",
+    "why": "The quickest way to make anyone a rock fan. Works on toddlers.",
+    "pressing": {
+     "name": "50th anniversary black and white swirl",
+     "type": "swirl",
+     "colors": [
+      "#f3f3f3",
+      "#121212"
+     ],
+     "source": "https://uk.rarevinyl.com/products/ac-dc-back-in-black-black-and-white-swirl-vinyl-50th-anniversary-edition-sealed-uk-vinyl-lp-album-record-196588462511-850445"
+    }
+   },
+   {
+    "id": "thin-lizzy-jailbreak",
+    "artist": "Thin Lizzy",
+    "title": "Jailbreak",
+    "year": 1976,
+    "category": "cult",
+    "spotify": "7LZsSMEraR5F9Me6njnIMB",
+    "cover": "",
+    "why": "Twin guitars and a poet up front. Far more than the one song you know.",
+    "pressing": {
+     "name": "Standard black",
+     "type": "solid",
+     "colors": [
+      "#141414"
+     ],
+     "source": ""
+    }
+   },
+   {
+    "id": "queens-of-the-stone-age-like-clockwork",
+    "artist": "Queens of the Stone Age",
+    "title": "...Like Clockwork",
+    "year": 2013,
+    "category": "modern",
+    "spotify": "5T5NM01392dvvd4EhGrCnj",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273a705b56a83b703453d8ddd04",
+    "why": "Dark, sleek and a little dangerous. Big rock still had a pulse.",
+    "pressing": {
+     "name": "Opaque aqua",
+     "type": "solid",
+     "colors": [
+      "#35c1bf"
+     ],
+     "source": "https://fr.rarevinyl.com/products/queens-of-the-stone-age-like-clockwork-aqua-opaque-vinyl-sealed-us-2-lp-vinyl-record-double-ole-1040-1-860801"
+    }
+   }
+  ]
+ },
+ {
+  "id": "hip-hop",
+  "name": "Hip-hop",
+  "bg": "#c8102e",
+  "ink": "#ffffff",
+  "albums": [
+   {
+    "id": "nas-illmatic",
+    "artist": "Nas",
+    "title": "Illmatic",
+    "year": 1994,
+    "category": "crown",
+    "spotify": "3kEtdS2pH6hKcMU9Wioob1",
+    "cover": "https://i.scdn.co/image/ab67616d0000b27371d840defb002ed3b180f7cd",
+    "why": "Ten tracks, one borough, zero wasted words.",
+    "pressing": {
+     "name": "Standard black",
+     "type": "solid",
+     "colors": [
+      "#141414"
+     ],
+     "source": ""
+    }
+   },
+   {
+    "id": "run-d-m-c-run-d-m-c",
+    "artist": "Run-D.M.C.",
+    "title": "Run-D.M.C.",
+    "year": 1984,
+    "category": "blueprint",
+    "spotify": "5nK0vU32lSmcGrglfcOfg8",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2730c653d22500b21d83c6e2b82",
+    "why": "Drum machine, two voices, done. Hip-hop as an album starts here.",
+    "pressing": {
+     "name": "Standard black",
+     "type": "solid",
+     "colors": [
+      "#141414"
+     ],
+     "source": ""
+    },
+    "alias": {
+     "titles": [
+      "Run-DMC"
+     ]
+    }
+   },
+   {
+    "id": "dr-dre-2001",
+    "artist": "Dr. Dre",
+    "title": "2001",
+    "year": 1999,
+    "category": "gateway",
+    "spotify": "7q2B4M5EiBkqrlsNW8lB7N",
+    "cover": "",
+    "why": "The one that makes any speaker sound expensive.",
+    "pressing": {
+     "name": "Standard black",
+     "type": "solid",
+     "colors": [
+      "#141414"
+     ],
+     "source": ""
+    }
+   },
+   {
+    "id": "company-flow-funcrusher-plus",
+    "artist": "Company Flow",
+    "title": "Funcrusher Plus",
+    "year": 1997,
+    "category": "cult",
+    "spotify": "3010pCoYlw3arCbTroajyB",
+    "cover": "https://i.scdn.co/image/ab67616d0000b27306840a91328d84fbe9cbfea4",
+    "why": "Grimy, dense, fiercely independent. El-P before the rest of us caught on.",
+    "pressing": {
+     "name": "Standard black",
+     "type": "solid",
+     "colors": [
+      "#141414"
+     ],
+     "source": ""
+    }
+   },
+   {
+    "id": "kendrick-lamar-to-pimp-a-butterfly",
+    "artist": "Kendrick Lamar",
+    "title": "To Pimp a Butterfly",
+    "year": 2015,
+    "category": "modern",
+    "spotify": "7ycBtnsMtyVbbwTfJwRjSP",
+    "cover": "",
+    "why": "Jazz, funk and a country's nerves. A future textbook.",
+    "pressing": {
+     "name": "Standard black",
+     "type": "solid",
+     "colors": [
+      "#141414"
+     ],
+     "source": ""
+    }
+   }
+  ]
+ },
+ {
+  "id": "edm",
+  "name": "EDM",
+  "bg": "#00c2a8",
+  "ink": "#0b0b0b",
+  "albums": [
+   {
+    "id": "daft-punk-discovery",
+    "artist": "Daft Punk",
+    "title": "Discovery",
+    "year": 2001,
+    "category": "crown",
+    "spotify": "2noRn2Aes5aoNVsU6iWThc",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2731e81bff9807a9e629fce5ade",
+    "why": "Two robots make the most human dance record ever.",
+    "pressing": {
+     "name": "Standard black",
+     "type": "solid",
+     "colors": [
+      "#141414"
+     ],
+     "source": ""
+    }
+   },
+   {
+    "id": "kraftwerk-the-man-machine",
+    "artist": "Kraftwerk",
+    "title": "The Man-Machine",
+    "year": 1978,
+    "category": "blueprint",
+    "spotify": "3eyz60xEK5dGEeZF1JJSi9",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273e4c3295cd6464ed5bc0f6c2c",
+    "why": "Every synth line you love has this in its family tree.",
+    "pressing": {
+     "name": "Standard black",
+     "type": "solid",
+     "colors": [
+      "#141414"
+     ],
+     "source": ""
+    }
+   },
+   {
+    "id": "avicii-true",
+    "artist": "Avicii",
+    "title": "True",
+    "year": 2013,
+    "category": "gateway",
+    "spotify": "2H6i2CrWgXE1HookLu8Au0",
+    "cover": "",
+    "why": "Banjos at a festival. Everyone laughed, then everyone sang.",
+    "pressing": {
+     "name": "Standard black",
+     "type": "solid",
+     "colors": [
+      "#141414"
+     ],
+     "source": ""
+    }
+   },
+   {
+    "id": "burial-untrue",
+    "artist": "Burial",
+    "title": "Untrue",
+    "year": 2007,
+    "category": "cult",
+    "spotify": "1iRPiEYHIX2zpF8lkW54SK",
+    "cover": "https://i.scdn.co/image/ab67616d0000b27355018696782c175bdbaa3b5d",
+    "why": "The bus ride home after the club, in the rain.",
+    "pressing": {
+     "name": "Standard black",
+     "type": "solid",
+     "colors": [
+      "#141414"
+     ],
+     "source": ""
+    }
+   },
+   {
+    "id": "fred-again-actual-life-3",
+    "artist": "Fred again..",
+    "title": "Actual Life 3",
+    "year": 2022,
+    "category": "modern",
+    "spotify": "5q2iMctlDvEMYVIawF6Vop",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2737f8859341a395010424f106b",
+    "why": "Voice notes turned into dance floors. The diary of a generation's camera roll.",
+    "pressing": {
+     "name": "Standard black",
+     "type": "solid",
+     "colors": [
+      "#141414"
+     ],
+     "source": ""
+    },
+    "alias": {
+     "titles": [
+      "Actual Life 3 (January 1 - September 9 2022)"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "reggae",
+  "name": "Reggae",
+  "bg": "#ffc400",
+  "ink": "#111111",
+  "albums": [
+   {
+    "id": "bob-marley-the-wailers-exodus",
+    "artist": "Bob Marley & The Wailers",
+    "title": "Exodus",
+    "year": 1977,
+    "category": "crown",
+    "spotify": "2mBbV0Ad6B4ydHMZlzAY7S",
+    "cover": "",
+    "why": "Side one is a prophecy. Side two is a party.",
+    "pressing": {
+     "name": "Standard black",
+     "type": "solid",
+     "colors": [
+      "#141414"
+     ],
+     "source": ""
+    }
+   },
+   {
+    "id": "toots-the-maytals-funky-kingston",
+    "artist": "Toots & The Maytals",
+    "title": "Funky Kingston",
+    "year": 1973,
+    "category": "blueprint",
+    "spotify": "029odeqOrzAcAxp4DQXmGe",
+    "cover": "",
+    "why": "Gospel lungs, island rhythm. Toots helped give the genre its name.",
+    "pressing": {
+     "name": "Standard black",
+     "type": "solid",
+     "colors": [
+      "#141414"
+     ],
+     "source": ""
+    },
+    "alias": {
+     "artists": [
+      "The Maytals"
+     ]
+    }
+   },
+   {
+    "id": "jimmy-cliff-the-harder-they-come",
+    "artist": "Jimmy Cliff",
+    "title": "The Harder They Come",
+    "year": 1972,
+    "category": "gateway",
+    "spotify": "4oxdKcC9epGo9viy1j8fN7",
+    "cover": "",
+    "why": "A soundtrack that doubles as the perfect first reggae record.",
+    "pressing": {
+     "name": "Standard black",
+     "type": "solid",
+     "colors": [
+      "#141414"
+     ],
+     "source": ""
+    },
+    "alias": {
+     "artists": [
+      "Various"
+     ],
+     "titles": [
+      "The Harder They Come (Original Soundtrack Recording)"
+     ]
+    }
+   },
+   {
+    "id": "the-congos-heart-of-the-congos",
+    "artist": "The Congos",
+    "title": "Heart of the Congos",
+    "year": 1977,
+    "category": "cult",
+    "spotify": "0FqUTYrs4FtPbav2Ry2I1M",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273bc7b3a6b6c9d0a24ec7b73df",
+    "why": "Lee Perry's studio at its strangest and most beautiful.",
+    "pressing": {
+     "name": "Standard black",
+     "type": "solid",
+     "colors": [
+      "#141414"
+     ],
+     "source": ""
+    }
+   },
+   {
+    "id": "chronixx-chronology",
+    "artist": "Chronixx",
+    "title": "Chronology",
+    "year": 2017,
+    "category": "modern",
+    "spotify": "1w71axmi9UJfsKCdEqGdNm",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273fb3d081418a02919fb1bb58f",
+    "why": "Roots reggae, freshly painted.",
+    "pressing": {
+     "name": "Standard black",
+     "type": "solid",
+     "colors": [
+      "#141414"
+     ],
+     "source": ""
+    }
+   }
+  ]
+ },
+ {
+  "id": "classical",
+  "name": "Classical",
+  "bg": "#5b1a2b",
+  "ink": "#ffffff",
+  "albums": [
+   {
+    "id": "glenn-gould-bach-the-goldberg-variations",
+    "artist": "Glenn Gould",
+    "title": "Bach: The Goldberg Variations",
+    "year": 1982,
+    "category": "crown",
+    "spotify": "1aCpHSQE5ghxibsQ5gkBe0",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2736f1ac2c7342eee3f1609a3f5",
+    "why": "The 1981 recording: slower, stranger, wiser. He hums along.",
+    "pressing": {
+     "name": "Standard black",
+     "type": "solid",
+     "colors": [
+      "#141414"
+     ],
+     "source": ""
+    },
+    "alias": {
+     "artists": [
+      "Johann Sebastian Bach",
+      "Bach"
+     ],
+     "titles": [
+      "The Goldberg Variations",
+      "Goldberg Variations"
+     ]
+    }
+   },
+   {
+    "id": "carlos-kleiber-beethoven-symphonies-nos-5-7",
+    "artist": "Carlos Kleiber",
+    "title": "Beethoven: Symphonies Nos. 5 & 7",
+    "year": 1975,
+    "category": "blueprint",
+    "spotify": "6eOuqhCfrTPp1H0YbQ9PmL",
+    "cover": "",
+    "why": "The most famous four notes ever, played like they're brand new.",
+    "pressing": {
+     "name": "Standard black",
+     "type": "solid",
+     "colors": [
+      "#141414"
+     ],
+     "source": ""
+    },
+    "alias": {
+     "artists": [
+      "Ludwig van Beethoven"
+     ],
+     "titles": [
+      "Symphonie No. 5",
+      "Symphony No. 5"
+     ]
+    }
+   },
+   {
+    "id": "yo-yo-ma-bach-the-cello-suites",
+    "artist": "Yo-Yo Ma",
+    "title": "Bach: The Cello Suites",
+    "year": 1983,
+    "category": "gateway",
+    "spotify": "2OpnKgmVYPEN2GldgBponI",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273261feb89ee859b598bd34a97",
+    "why": "One cello. You know the first minute already.",
+    "pressing": {
+     "name": "Standard black",
+     "type": "solid",
+     "colors": [
+      "#141414"
+     ],
+     "source": ""
+    },
+    "alias": {
+     "artists": [
+      "Johann Sebastian Bach"
+     ],
+     "titles": [
+      "The Cello Suites",
+      "The Unaccompanied Cello Suites",
+      "Six Suites For Unaccompanied Cello"
+     ]
+    }
+   },
+   {
+    "id": "steve-reich-music-for-18-musicians",
+    "artist": "Steve Reich",
+    "title": "Music for 18 Musicians",
+    "year": 1978,
+    "category": "cult",
+    "spotify": "1w9O7mS9WEp5xlZUpYbDt9",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273b006c8c2be37c63d9549aa00",
+    "why": "An hour of shimmer. Half of electronic music owes it money.",
+    "pressing": {
+     "name": "Standard black",
+     "type": "solid",
+     "colors": [
+      "#141414"
+     ],
+     "source": ""
+    }
+   },
+   {
+    "id": "max-richter-recomposed-vivaldi-the-four-seasons",
+    "artist": "Max Richter",
+    "title": "Recomposed: Vivaldi, The Four Seasons",
+    "year": 2012,
+    "category": "modern",
+    "spotify": "0JBT8Sw5eGWC86DCrobOfY",
+    "cover": "",
+    "why": "Throws out most of Vivaldi and keeps the goosebumps.",
+    "pressing": {
+     "name": "Standard black",
+     "type": "solid",
+     "colors": [
+      "#141414"
+     ],
+     "source": ""
+    },
+    "alias": {
+     "titles": [
+      "Recomposed By Max Richter: Vivaldi · The Four Seasons",
+      "Recomposed By Max Richter: Vivaldi, The Four Seasons"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "jazz",
+  "name": "Jazz",
+  "bg": "#0f52ba",
+  "ink": "#ffffff",
+  "albums": [
+   {
+    "id": "miles-davis-kind-of-blue",
+    "artist": "Miles Davis",
+    "title": "Kind of Blue",
+    "year": 1959,
+    "category": "crown",
+    "spotify": "1weenld61qoidwYuZ1GESA",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273387a29c90de3b2398c29c34f",
+    "why": "Works at any hour, in any room, for any person.",
+    "pressing": {
+     "name": "Standard black",
+     "type": "solid",
+     "colors": [
+      "#141414"
+     ],
+     "source": ""
+    }
+   },
+   {
+    "id": "thelonious-monk-genius-of-modern-music-vol-1",
+    "artist": "Thelonious Monk",
+    "title": "Genius of Modern Music, Vol. 1",
+    "year": 1951,
+    "category": "blueprint",
+    "spotify": "3dw9k0UHKn25TfksiJuNGE",
+    "cover": "",
+    "why": "Wrong notes in all the right places. Modern jazz takes notes.",
+    "pressing": {
+     "name": "Standard black",
+     "type": "solid",
+     "colors": [
+      "#141414"
+     ],
+     "source": ""
+    },
+    "alias": {
+     "titles": [
+      "Genius Of Modern Music Volume 1",
+      "Genius Of Modern Music"
+     ]
+    }
+   },
+   {
+    "id": "the-dave-brubeck-quartet-time-out",
+    "artist": "The Dave Brubeck Quartet",
+    "title": "Time Out",
+    "year": 1959,
+    "category": "gateway",
+    "spotify": "0nTTEAhCZsbbeplyDMIFuA",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273b6bd44cf06bf8f4d5ce1e080",
+    "why": "Odd time signatures you can snap along to.",
+    "pressing": {
+     "name": "Standard black",
+     "type": "solid",
+     "colors": [
+      "#141414"
+     ],
+     "source": ""
+    },
+    "alias": {
+     "artists": [
+      "Dave Brubeck"
+     ]
+    }
+   },
+   {
+    "id": "alice-coltrane-journey-in-satchidananda",
+    "artist": "Alice Coltrane",
+    "title": "Journey in Satchidananda",
+    "year": 1971,
+    "category": "cult",
+    "spotify": "6zV55F6W8kh1qe8LHhqRbz",
+    "cover": "",
+    "why": "Harp, bass and incense. People get very quiet when it's on.",
+    "pressing": {
+     "name": "Standard black",
+     "type": "solid",
+     "colors": [
+      "#141414"
+     ],
+     "source": ""
+    }
+   },
+   {
+    "id": "kamasi-washington-the-epic",
+    "artist": "Kamasi Washington",
+    "title": "The Epic",
+    "year": 2015,
+    "category": "modern",
+    "spotify": "2j2q2ySuVk43eHB8wI5XQj",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273b89caebf56746ac0bae93ba9",
+    "why": "Three hours, a choir, a whole new audience for jazz.",
+    "pressing": {
+     "name": "Standard black",
+     "type": "solid",
+     "colors": [
+      "#141414"
+     ],
+     "source": ""
+    }
+   }
+  ]
+ },
+ {
+  "id": "blues",
+  "name": "Blues",
+  "bg": "#1a2a6c",
+  "ink": "#ffffff",
+  "albums": [
+   {
+    "id": "b-b-king-live-at-the-regal",
+    "artist": "B.B. King",
+    "title": "Live at the Regal",
+    "year": 1965,
+    "category": "crown",
+    "spotify": "7njGz7ZeDXL6cH3VnflcQ2",
+    "cover": "",
+    "why": "The crowd is half the band. The best night out on record.",
+    "pressing": {
+     "name": "Standard black",
+     "type": "solid",
+     "colors": [
+      "#141414"
+     ],
+     "source": ""
+    }
+   },
+   {
+    "id": "robert-johnson-king-of-the-delta-blues-singers",
+    "artist": "Robert Johnson",
+    "title": "King of the Delta Blues Singers",
+    "year": 1961,
+    "category": "blueprint",
+    "spotify": "2IWaNq5o4tG1w6yxve5BMU",
+    "cover": "https://i.scdn.co/image/ab67616d0000b27312549da864353c084cf0faa6",
+    "why": "One man in a hotel room in the thirties. Rock starts listening in the sixties.",
+    "pressing": {
+     "name": "Standard black",
+     "type": "solid",
+     "colors": [
+      "#141414"
+     ],
+     "source": ""
+    }
+   },
+   {
+    "id": "stevie-ray-vaughan-texas-flood",
+    "artist": "Stevie Ray Vaughan",
+    "title": "Texas Flood",
+    "year": 1983,
+    "category": "gateway",
+    "spotify": "1xitKSOSvuCVA3Spxa6DG0",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273c72560c99cfd0e7470d994fc",
+    "why": "Cut in a few days. Guitar shops never recovered.",
+    "pressing": {
+     "name": "Standard black",
+     "type": "solid",
+     "colors": [
+      "#141414"
+     ],
+     "source": ""
+    },
+    "alias": {
+     "artists": [
+      "Stevie Ray Vaughan And Double Trouble",
+      "Stevie Ray Vaughan & Double Trouble"
+     ]
+    }
+   },
+   {
+    "id": "junior-kimbrough-all-night-long",
+    "artist": "Junior Kimbrough",
+    "title": "All Night Long",
+    "year": 1992,
+    "category": "cult",
+    "spotify": "60GRMhP6qPD3k7D1tab8wZ",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273e7ccb863e574604ed345693e",
+    "why": "Hill country hypnosis, straight from the juke joint.",
+    "pressing": {
+     "name": "Standard black",
+     "type": "solid",
+     "colors": [
+      "#141414"
+     ],
+     "source": ""
+    }
+   },
+   {
+    "id": "christone-kingfish-ingram-662",
+    "artist": "Christone \"Kingfish\" Ingram",
+    "title": "662",
+    "year": 2021,
+    "category": "modern",
+    "spotify": "5f98S8jwcatn2VJzTX5yz1",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273db139505f3cd950bd40fc90c",
+    "why": "Clarksdale's own, carrying the whole thing forward.",
+    "pressing": {
+     "name": "Standard black",
+     "type": "solid",
+     "colors": [
+      "#141414"
+     ],
+     "source": ""
+    }
+   }
+  ]
+ },
+ {
+  "id": "country",
+  "name": "Country",
+  "bg": "#b5541c",
+  "ink": "#ffffff",
+  "albums": [
+   {
+    "id": "willie-nelson-red-headed-stranger",
+    "artist": "Willie Nelson",
+    "title": "Red Headed Stranger",
+    "year": 1975,
+    "category": "crown",
+    "spotify": "5aEtg4dxdBk4pj6SJ3hNsM",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273bd6c73967aa419618f87fb5c",
+    "why": "The label thought it was a demo. It was a masterpiece.",
+    "pressing": {
+     "name": "Standard black",
+     "type": "solid",
+     "colors": [
+      "#141414"
+     ],
+     "source": ""
+    }
+   },
+   {
+    "id": "hank-williams-40-greatest-hits",
+    "artist": "Hank Williams",
+    "title": "40 Greatest Hits",
+    "year": 1978,
+    "category": "blueprint",
+    "spotify": "6zIYEv6soMoaZiypsHB5dd",
+    "cover": "",
+    "why": "The source code. Country is still borrowing from it.",
+    "pressing": {
+     "name": "Standard black",
+     "type": "solid",
+     "colors": [
+      "#141414"
+     ],
+     "source": ""
+    }
+   },
+   {
+    "id": "johnny-cash-at-folsom-prison",
+    "artist": "Johnny Cash",
+    "title": "At Folsom Prison",
+    "year": 1968,
+    "category": "gateway",
+    "spotify": "4TJIdlY9hGSSTO1kUs1neh",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273b7e5f0fd9df7a811984a96d6",
+    "why": "You don't have to like country to like this.",
+    "pressing": {
+     "name": "Standard black",
+     "type": "solid",
+     "colors": [
+      "#141414"
+     ],
+     "source": ""
+    },
+    "alias": {
+     "titles": [
+      "Johnny Cash At Folsom Prison"
+     ]
+    }
+   },
+   {
+    "id": "terry-allen-lubbock-on-everything",
+    "artist": "Terry Allen",
+    "title": "Lubbock (On Everything)",
+    "year": 1979,
+    "category": "cult",
+    "spotify": "31gOu9Ke5o3wgx1GyIDNYU",
+    "cover": "https://i.scdn.co/image/ab67616d0000b27367a97e60fa4e6179ddcef7db",
+    "why": "Funny, sharp West Texas stories. A secret handshake of a record.",
+    "pressing": {
+     "name": "Standard black",
+     "type": "solid",
+     "colors": [
+      "#141414"
+     ],
+     "source": ""
+    }
+   },
+   {
+    "id": "chris-stapleton-traveller",
+    "artist": "Chris Stapleton",
+    "title": "Traveller",
+    "year": 2015,
+    "category": "modern",
+    "spotify": "7lxHnls3yQNl8B9bILmHj7",
+    "cover": "",
+    "why": "That voice walked in and changed the radio.",
+    "pressing": {
+     "name": "Standard black",
+     "type": "solid",
+     "colors": [
+      "#141414"
+     ],
+     "source": ""
+    }
+   }
+  ]
+ },
+ {
+  "id": "folk",
+  "name": "Folk",
+  "bg": "#2f6b3a",
+  "ink": "#ffffff",
+  "albums": [
+   {
+    "id": "joni-mitchell-blue",
+    "artist": "Joni Mitchell",
+    "title": "Blue",
+    "year": 1971,
+    "category": "crown",
+    "spotify": "1vz94WpXDVYIEGja8cjFNa",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273e79dc1438d650f426b5e99a7",
+    "why": "Songwriting with no skin on.",
+    "pressing": {
+     "name": "Standard black",
+     "type": "solid",
+     "colors": [
+      "#141414"
+     ],
+     "source": ""
+    }
+   },
+   {
+    "id": "bob-dylan-the-freewheelin-bob-dylan",
+    "artist": "Bob Dylan",
+    "title": "The Freewheelin' Bob Dylan",
+    "year": 1963,
+    "category": "blueprint",
+    "spotify": "0o1uFxZ1VTviqvNaYkTJek",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273c7f7596cd80cbd6436086f80",
+    "why": "He was barely in his twenties. Unfair, really.",
+    "pressing": {
+     "name": "Standard black",
+     "type": "solid",
+     "colors": [
+      "#141414"
+     ],
+     "source": ""
+    }
+   },
+   {
+    "id": "simon-garfunkel-bridge-over-troubled-water",
+    "artist": "Simon & Garfunkel",
+    "title": "Bridge Over Troubled Water",
+    "year": 1970,
+    "category": "gateway",
+    "spotify": "0JwHz5SSvpYWuuCNbtYZoV",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2738453b853c2cc9c077828eefb",
+    "why": "Two voices your parents, you and everyone agree on.",
+    "pressing": {
+     "name": "Standard black",
+     "type": "solid",
+     "colors": [
+      "#141414"
+     ],
+     "source": ""
+    }
+   },
+   {
+    "id": "nick-drake-pink-moon",
+    "artist": "Nick Drake",
+    "title": "Pink Moon",
+    "year": 1972,
+    "category": "cult",
+    "spotify": "5mwOo1zikswhmfHvtqVSXg",
+    "cover": "",
+    "why": "Under half an hour, just him and a guitar. It took decades to be heard.",
+    "pressing": {
+     "name": "Standard black",
+     "type": "solid",
+     "colors": [
+      "#141414"
+     ],
+     "source": ""
+    }
+   },
+   {
+    "id": "fleet-foxes-fleet-foxes",
+    "artist": "Fleet Foxes",
+    "title": "Fleet Foxes",
+    "year": 2008,
+    "category": "modern",
+    "spotify": "5GRnydamKvIeG46dycID6v",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2733818b4c636e2a7fdea3bf965",
+    "why": "Harmonies like weather. Made folk feel huge again.",
+    "pressing": {
+     "name": "Standard black",
+     "type": "solid",
+     "colors": [
+      "#141414"
+     ],
+     "source": ""
+    }
+   }
+  ]
+ },
+ {
+  "id": "indie",
+  "name": "Indie",
+  "bg": "#f25f9c",
+  "ink": "#111111",
+  "albums": [
+   {
+    "id": "the-strokes-is-this-it",
+    "artist": "The Strokes",
+    "title": "Is This It",
+    "year": 2001,
+    "category": "crown",
+    "spotify": "2k8KgmDp9oHrmu0MIj4XDE",
+    "cover": "https://i.scdn.co/image/ab67616d0000b27313f2466b83507515291acce4",
+    "why": "Cool without trying, or very good at hiding the trying.",
+    "pressing": {
+     "name": "Standard black",
+     "type": "solid",
+     "colors": [
+      "#141414"
+     ],
+     "source": ""
+    }
+   },
+   {
+    "id": "the-smiths-the-queen-is-dead",
+    "artist": "The Smiths",
+    "title": "The Queen Is Dead",
+    "year": 1986,
+    "category": "blueprint",
+    "spotify": "5Y0p2XCgRRIjna91aQE8q7",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2736236778a208a15eb71079601",
+    "why": "Jangle plus misery. Every indie band has tried on this jacket.",
+    "pressing": {
+     "name": "Standard black",
+     "type": "solid",
+     "colors": [
+      "#141414"
+     ],
+     "source": ""
+    }
+   },
+   {
+    "id": "death-cab-for-cutie-transatlanticism",
+    "artist": "Death Cab for Cutie",
+    "title": "Transatlanticism",
+    "year": 2003,
+    "category": "gateway",
+    "spotify": "7jwLAtPHF7TW7dtELtayOd",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273ac5899ddc449d1e54a1b8880",
+    "why": "Long distance, in album form.",
+    "pressing": {
+     "name": "Standard black",
+     "type": "solid",
+     "colors": [
+      "#141414"
+     ],
+     "source": ""
+    }
+   },
+   {
+    "id": "neutral-milk-hotel-in-the-aeroplane-over-the-sea",
+    "artist": "Neutral Milk Hotel",
+    "title": "In the Aeroplane Over the Sea",
+    "year": 1998,
+    "category": "cult",
+    "spotify": "17q5eeNk3HAjX1gzQnkTX7",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273bc1e41eed3ddbdfff6f2d74b",
+    "why": "You either don't know it or it's your whole personality.",
+    "pressing": {
+     "name": "Standard black",
+     "type": "solid",
+     "colors": [
+      "#141414"
+     ],
+     "source": ""
+    }
+   },
+   {
+    "id": "phoebe-bridgers-punisher",
+    "artist": "Phoebe Bridgers",
+    "title": "Punisher",
+    "year": 2020,
+    "category": "modern",
+    "spotify": "6Pp6qGEywDdofgFC1oFbSH",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273a91b75c9ef65ed8d760ff600",
+    "why": "Whispered jokes about the end of the world, then a scream.",
+    "pressing": {
+     "name": "Standard black",
+     "type": "solid",
+     "colors": [
+      "#141414"
+     ],
+     "source": ""
+    }
+   }
+  ]
+ },
+ {
+  "id": "bluegrass",
+  "name": "Bluegrass",
+  "bg": "#8bc53f",
+  "ink": "#0b0b0b",
+  "albums": [
+   {
+    "id": "tony-rice-manzanita",
+    "artist": "Tony Rice",
+    "title": "Manzanita",
+    "year": 1979,
+    "category": "crown",
+    "spotify": "2FqSDnZY2QhG0ETP4qPf7I",
+    "cover": "",
+    "why": "No banjo, no problem. The flatpicking summit.",
+    "pressing": {
+     "name": "Standard black",
+     "type": "solid",
+     "colors": [
+      "#141414"
+     ],
+     "source": ""
+    },
+    "alias": {
+     "artists": [
+      "The Tony Rice Unit"
+     ]
+    }
+   },
+   {
+    "id": "flatt-scruggs-foggy-mountain-jamboree",
+    "artist": "Flatt & Scruggs",
+    "title": "Foggy Mountain Jamboree",
+    "year": 1957,
+    "category": "blueprint",
+    "spotify": "17ZwH4iaxFOvVun0hW5Zkc",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2734585b5c09aa25848a9db690d",
+    "why": "The three-finger roll that every banjo player has to learn.",
+    "pressing": {
+     "name": "Standard black",
+     "type": "solid",
+     "colors": [
+      "#141414"
+     ],
+     "source": ""
+    },
+    "alias": {
+     "artists": [
+      "Lester Flatt & Earl Scruggs",
+      "Lester Flatt And Earl Scruggs"
+     ]
+    }
+   },
+   {
+    "id": "old-in-the-way-old-in-the-way",
+    "artist": "Old & In the Way",
+    "title": "Old & In the Way",
+    "year": 1975,
+    "category": "gateway",
+    "spotify": "4fjRvvkSAyUCUvNsRYr8jY",
+    "cover": "https://i.scdn.co/image/ab67616d0000b27355de058223dcabbd5ff39d5c",
+    "why": "Jerry Garcia on banjo. How a lot of Deadheads found bluegrass.",
+    "pressing": {
+     "name": "Standard black",
+     "type": "solid",
+     "colors": [
+      "#141414"
+     ],
+     "source": ""
+    },
+    "alias": {
+     "titles": [
+      "Old And In The Way"
+     ]
+    }
+   },
+   {
+    "id": "j-d-crowe-the-new-south-j-d-crowe-the-new-south",
+    "artist": "J.D. Crowe & The New South",
+    "title": "J.D. Crowe & The New South",
+    "year": 1975,
+    "category": "cult",
+    "spotify": "2Gwk8QtsKsto8fPCoIDeVo",
+    "cover": "",
+    "why": "Pickers just call it by its catalog number, 0044.",
+    "pressing": {
+     "name": "Standard black",
+     "type": "solid",
+     "colors": [
+      "#141414"
+     ],
+     "source": ""
+    },
+    "alias": {
+     "titles": [
+      "The New South"
+     ]
+    }
+   },
+   {
+    "id": "billy-strings-home",
+    "artist": "Billy Strings",
+    "title": "Home",
+    "year": 2019,
+    "category": "modern",
+    "spotify": "6Wpawdx7fSuBAKY0t793fx",
+    "cover": "",
+    "why": "Bluegrass speed, metalhead energy, jam band legs.",
+    "pressing": {
+     "name": "Standard black",
+     "type": "solid",
+     "colors": [
+      "#141414"
+     ],
+     "source": ""
+    }
+   }
+  ]
+ },
+ {
+  "id": "alternative",
+  "name": "Alternative",
+  "bg": "#1e1e24",
+  "ink": "#ffffff",
+  "albums": [
+   {
+    "id": "nirvana-nevermind",
+    "artist": "Nirvana",
+    "title": "Nevermind",
+    "year": 1991,
+    "category": "crown",
+    "spotify": "2guirTSEqLizK7j9i1MTTZ",
+    "cover": "",
+    "why": "It ended one decade and started the next.",
+    "pressing": {
+     "name": "Standard black",
+     "type": "solid",
+     "colors": [
+      "#141414"
+     ],
+     "source": ""
+    }
+   },
+   {
+    "id": "pixies-doolittle",
+    "artist": "Pixies",
+    "title": "Doolittle",
+    "year": 1989,
+    "category": "blueprint",
+    "spotify": "0DQyTVcDhK9wm0f6RaErWO",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273e1b208a8d3229b61263899d1",
+    "why": "Quiet verse, loud chorus. You've heard the results.",
+    "pressing": {
+     "name": "Standard black",
+     "type": "solid",
+     "colors": [
+      "#141414"
+     ],
+     "source": ""
+    }
+   },
+   {
+    "id": "weezer-weezer-blue-album",
+    "artist": "Weezer",
+    "title": "Weezer (Blue Album)",
+    "year": 1994,
+    "category": "gateway",
+    "spotify": "1xpGyKyV26uPstk1Elgp9Q",
+    "cover": "",
+    "why": "Ten songs, ten singalongs, one very blue cover.",
+    "pressing": {
+     "name": "Standard black",
+     "type": "solid",
+     "colors": [
+      "#141414"
+     ],
+     "source": ""
+    },
+    "alias": {
+     "titles": [
+      "Weezer"
+     ]
+    }
+   },
+   {
+    "id": "failure-fantastic-planet",
+    "artist": "Failure",
+    "title": "Fantastic Planet",
+    "year": 1996,
+    "category": "cult",
+    "spotify": "5hbxMCegyQPhpycfjtlW6I",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273dcbdc2e3683a54b5a8132a86",
+    "why": "Space rock that musicians keep trying to hand you.",
+    "pressing": {
+     "name": "Standard black",
+     "type": "solid",
+     "colors": [
+      "#141414"
+     ],
+     "source": ""
+    }
+   },
+   {
+    "id": "fontaines-d-c-romance",
+    "artist": "Fontaines D.C.",
+    "title": "Romance",
+    "year": 2024,
+    "category": "modern",
+    "spotify": "287QQ922OsJYh8aFNGdJG5",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273f69e28716be1331924f25f2e",
+    "why": "Dublin poets go widescreen. Guitar bands are fine.",
+    "pressing": {
+     "name": "Standard black",
+     "type": "solid",
+     "colors": [
+      "#141414"
+     ],
+     "source": ""
+    }
+   }
+  ]
+ },
+ {
+  "id": "classic-rock",
+  "name": "Classic rock",
+  "bg": "#f2b01e",
+  "ink": "#111111",
+  "albums": [
+   {
+    "id": "pink-floyd-the-dark-side-of-the-moon",
+    "artist": "Pink Floyd",
+    "title": "The Dark Side of the Moon",
+    "year": 1973,
+    "category": "crown",
+    "spotify": "4LH4d3cOWNNsVw41Gqt2kv",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273db216ca805faf5fe35df4ee6",
+    "why": "The reason people buy good headphones.",
+    "pressing": {
+     "name": "Standard black",
+     "type": "solid",
+     "colors": [
+      "#141414"
+     ],
+     "source": ""
+    }
+   },
+   {
+    "id": "the-beatles-revolver",
+    "artist": "The Beatles",
+    "title": "Revolver",
+    "year": 1966,
+    "category": "blueprint",
+    "spotify": "3PRoXYsngSwjEQWR5PsHWR",
+    "cover": "",
+    "why": "The studio becomes an instrument. Everyone else starts over.",
+    "pressing": {
+     "name": "Standard black",
+     "type": "solid",
+     "colors": [
+      "#141414"
+     ],
+     "source": ""
+    }
+   },
+   {
+    "id": "fleetwood-mac-rumours",
+    "artist": "Fleetwood Mac",
+    "title": "Rumours",
+    "year": 1977,
+    "category": "gateway",
+    "spotify": "1bt6q2SruMsBtcerNVtpZB",
+    "cover": "https://i.scdn.co/image/ab67616d0000b27357df7ce0eac715cf70e519a7",
+    "why": "Five people breaking up, perfectly in tune.",
+    "pressing": {
+     "name": "Standard black",
+     "type": "solid",
+     "colors": [
+      "#141414"
+     ],
+     "source": ""
+    }
+   },
+   {
+    "id": "big-star-1-record",
+    "artist": "Big Star",
+    "title": "#1 Record",
+    "year": 1972,
+    "category": "cult",
+    "spotify": "1BumwwIEw1EC3xAHyf1ive",
+    "cover": "",
+    "why": "It wasn't one. It should have been.",
+    "pressing": {
+     "name": "Standard black",
+     "type": "solid",
+     "colors": [
+      "#141414"
+     ],
+     "source": ""
+    }
+   },
+   {
+    "id": "the-war-on-drugs-lost-in-the-dream",
+    "artist": "The War on Drugs",
+    "title": "Lost in the Dream",
+    "year": 2014,
+    "category": "modern",
+    "spotify": "51VxHZphGLsI7aUPqIkJaz",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273f34338e9270f9c0561cf4c7e",
+    "why": "Highway music for people who never stopped loving the eighties.",
+    "pressing": {
+     "name": "Standard black",
+     "type": "solid",
+     "colors": [
+      "#141414"
+     ],
+     "source": ""
+    }
+   }
+  ]
+ },
+ {
+  "id": "jam-bands",
+  "name": "Jam bands",
+  "bg": "#7a1fa2",
+  "ink": "#ffffff",
+  "albums": [
+   {
+    "id": "grateful-dead-europe-72",
+    "artist": "Grateful Dead",
+    "title": "Europe '72",
+    "year": 1972,
+    "category": "crown",
+    "spotify": "09fKoRSQnIP9SAWKSZkWa9",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2733fe2dcad32d5fce830e836b3",
+    "why": "The band at full glow, on the road and loving it.",
+    "pressing": {
+     "name": "Standard black",
+     "type": "solid",
+     "colors": [
+      "#141414"
+     ],
+     "source": ""
+    }
+   },
+   {
+    "id": "the-allman-brothers-band-at-fillmore-east",
+    "artist": "The Allman Brothers Band",
+    "title": "At Fillmore East",
+    "year": 1971,
+    "category": "blueprint",
+    "spotify": "5Fk98C255zupZ17srJxary",
+    "cover": "",
+    "why": "The live album other live albums are scared of.",
+    "pressing": {
+     "name": "Standard black",
+     "type": "solid",
+     "colors": [
+      "#141414"
+     ],
+     "source": ""
+    }
+   },
+   {
+    "id": "dave-matthews-band-under-the-table-and-dreaming",
+    "artist": "Dave Matthews Band",
+    "title": "Under the Table and Dreaming",
+    "year": 1994,
+    "category": "gateway",
+    "spotify": "0SeRWS3scHWplJhMppd6rJ",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2738691f3580a9747e8c5c1093e",
+    "why": "The gateway jam, hiding in your cousin's car since 1994.",
+    "pressing": {
+     "name": "Standard black",
+     "type": "solid",
+     "colors": [
+      "#141414"
+     ],
+     "source": ""
+    }
+   },
+   {
+    "id": "widespread-panic-space-wrangler",
+    "artist": "Widespread Panic",
+    "title": "Space Wrangler",
+    "year": 1988,
+    "category": "cult",
+    "spotify": "5J44eT4AJ527QfHZbxHFAY",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273c7549cb4cddaa59e3ea891a7",
+    "why": "Athens, Georgia, before the arenas. Diehards start here.",
+    "pressing": {
+     "name": "Standard black",
+     "type": "solid",
+     "colors": [
+      "#141414"
+     ],
+     "source": ""
+    }
+   },
+   {
+    "id": "goose-dripfield",
+    "artist": "Goose",
+    "title": "Dripfield",
+    "year": 2022,
+    "category": "modern",
+    "spotify": "3NwJRNY5uYjQP62rkQEXyV",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273733e03cc9ba4c360e64a0ab6",
+    "why": "The scene's next headliner, with actual songs.",
+    "pressing": {
+     "name": "Standard black",
+     "type": "solid",
+     "colors": [
+      "#141414"
+     ],
+     "source": ""
+    }
+   }
+  ]
+ },
+ {
+  "id": "reggaeton",
+  "name": "Reggaeton",
+  "bg": "#ff3d00",
+  "ink": "#111111",
+  "albums": [
+   {
+    "id": "daddy-yankee-barrio-fino",
+    "artist": "Daddy Yankee",
+    "title": "Barrio Fino",
+    "year": 2004,
+    "category": "crown",
+    "spotify": "4pLuE50wL9T26lSv42X0J2",
+    "cover": "",
+    "why": "The one that took it worldwide. You can hear the gas pedal.",
+    "pressing": {
+     "name": "Standard black",
+     "type": "solid",
+     "colors": [
+      "#141414"
+     ],
+     "source": ""
+    }
+   },
+   {
+    "id": "tego-calderon-el-abayarde",
+    "artist": "Tego Calderón",
+    "title": "El Abayarde",
+    "year": 2002,
+    "category": "blueprint",
+    "spotify": "6Q1kiSijkaHwoCwZUHW6IY",
+    "cover": "https://i.scdn.co/image/ab67616d0000b27372b621a4c23f797307d35f11",
+    "why": "Salsa, rap and swagger. The genre's first great album artist.",
+    "pressing": {
+     "name": "Standard black",
+     "type": "solid",
+     "colors": [
+      "#141414"
+     ],
+     "source": ""
+    }
+   },
+   {
+    "id": "bad-bunny-un-verano-sin-ti",
+    "artist": "Bad Bunny",
+    "title": "Un Verano Sin Ti",
+    "year": 2022,
+    "category": "gateway",
+    "spotify": "3RQQmkQEvNCY4prGKE6oc5",
+    "cover": "https://i.scdn.co/image/ab67616d0000b27349d694203245f241a1bcaa72",
+    "why": "A whole summer in one record. Start anywhere.",
+    "pressing": {
+     "name": "Standard black",
+     "type": "solid",
+     "colors": [
+      "#141414"
+     ],
+     "source": ""
+    }
+   },
+   {
+    "id": "ivy-queen-diva",
+    "artist": "Ivy Queen",
+    "title": "Diva",
+    "year": 2003,
+    "category": "cult",
+    "spotify": "7jNZ2EORtJFXTD73lz73Gl",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2731389c904b350ba39ed931c18",
+    "why": "The queen, outrapping a room full of men.",
+    "pressing": {
+     "name": "Standard black",
+     "type": "solid",
+     "colors": [
+      "#141414"
+     ],
+     "source": ""
+    }
+   },
+   {
+    "id": "karol-g-manana-sera-bonito",
+    "artist": "KAROL G",
+    "title": "Mañana Será Bonito",
+    "year": 2023,
+    "category": "modern",
+    "spotify": "4kS7bSuU0Jm9LYMosFU2x5",
+    "cover": "",
+    "why": "Heartbreak with sunshine on it. Stadium-sized.",
+    "pressing": {
+     "name": "Standard black",
+     "type": "solid",
+     "colors": [
+      "#141414"
+     ],
+     "source": ""
+    }
+   }
+  ]
+ }
+]

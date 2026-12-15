@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Dead Wax</title>
+<meta name="description" content="A record shelf: every record I own, plus five must-haves for each genre I love.">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#e8391f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31' fill='%23111'/%3E%3Ccircle cx='32' cy='32' r='12' fill='%23e8391f'/%3E%3Ccircle cx='32' cy='32' r='2.5' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Familjen+Grotesk:wght@400;500;700&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;background:#111}
+body{margin:0;background:#111;color:#fff;font:17px/1.5 "Familjen Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Dela Gothic One","Arial Black",sans-serif;font-weight:400;line-height:1;margin:0;text-wrap:balance}
+a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:start}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px;border-radius:4px}
+.in{max-width:1240px;margin:0 auto;padding:0 20px}
+header{background:#e8391f;overflow:hidden;position:relative}
+header .in{display:grid;grid-template-columns:1fr 1fr;align-items:center;min-height:min(620px,78vh)}
+h1{font-size:clamp(58px,11vw,150px)}header p{font-size:clamp(19px,2.1vw,25px);line-height:1.35;max-width:22em;margin:22px 0 0;font-weight:500}
+#big{position:relative;width:min(62vw,820px);margin:-60px 0 -60px 4vw}
+.spin{animation:sp 8s linear infinite;transform-origin:50% 50%}@keyframes sp{to{rotate:360deg}}
+.disc{display:block;width:100%;height:auto;overflow:visible;border-radius:50%}
+#lib{background:#111;padding:64px 0 72px}section h2{font-size:clamp(34px,5vw,64px)}
+.head{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:baseline;justify-content:space-between;margin-bottom:30px}
+.n{font-weight:700;font-size:19px;white-space:nowrap}
+.empty{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px;margin-bottom:26px}.empty i{aspect-ratio:1;border:2px dashed #ffffff40;border-radius:3px}.empty i:nth-child(n+7){display:none}
+nav{background:#fff;color:#111;padding:26px 0}nav .in{display:flex;flex-wrap:wrap;gap:8px}nav a{text-decoration:none;font-weight:700;padding:10px 15px;min-height:44px;border-radius:3px}
+.genre{padding:58px 0 64px;content-visibility:auto;contain-intrinsic-size:auto 520px}
+.row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:26px 22px}
+#shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:30px 22px}
+.row,#shelf{align-items:start}.rec{display:block;width:100%;align-self:start}.art{position:relative;display:block;aspect-ratio:1.24;margin-bottom:13px}
+.art>.disc,.art>.d{position:absolute;right:0;top:2%;width:77.4%;transition:translate .35s cubic-bezier(.2,.8,.2,1),rotate .6s}
+.rec:hover .d{translate:5% 0;rotate:40deg}
+.sleeve{position:absolute;left:0;top:0;width:80.6%;aspect-ratio:1;background:#f6f4ef;color:#111;border-radius:2px;overflow:hidden;box-shadow:0 8px 22px #0005;display:flex;flex-direction:column;padding:8%;transition:translate .35s}
+.sleeve img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#111}
+.sleeve b{font:400 clamp(13px,1.25vw,17px)/1.08 "Dela Gothic One","Arial Black",sans-serif;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.sleeve small{font-size:13px;font-weight:700;margin-top:auto;line-height:1.2}
+.wrap::after{content:"";position:absolute;inset:0;background:linear-gradient(112deg,#fff0 22%,#ffffffb8 30%,#fff0 36%,#fff0 58%,#ffffff70 63%,#fff0 70%),linear-gradient(#0000000d,#0000001f);box-shadow:inset 0 0 0 2px #ffffffa0}
+.cat{display:block;font-weight:700;font-size:15px}.ttl{display:block;font-weight:700;font-size:18px;line-height:1.2;margin-top:2px;overflow-wrap:anywhere}.by{display:block;font-size:16px;line-height:1.3}
+.got{display:inline-block;background:#fff;color:#111;font-weight:700;font-size:14px;line-height:1;padding:5px 8px;border-radius:2px;rotate:-3deg;margin-bottom:5px}
+footer{background:#111;padding:44px 0 60px;color:#cfcfcf;font-size:15px}
+dialog{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;overflow:auto;overscroll-behavior:contain}dialog::backdrop{background:#000}
+.bar{display:flex;gap:8px;justify-content:flex-end;padding:16px 20px}.bar button{min-width:48px;min-height:48px;padding:0 16px;border:2px solid currentColor;border-radius:3px;font-weight:700}
+.open{max-width:1240px;margin:0 auto;padding:10px 20px 50px;display:grid;grid-template-columns:1.25fr 1fr;gap:50px;align-items:center}
+.stage{position:relative;aspect-ratio:1.5}.stage .d{position:absolute;right:0;top:1.5%;width:64.6%;animation:out .8s .25s cubic-bezier(.2,.85,.2,1) backwards}@keyframes out{from{translate:-52% 0;rotate:-120deg}}
+.stage .sleeve{width:66.6%;padding:5%}.stage .sleeve b{font-size:clamp(20px,3vw,38px)}.stage .sleeve small{font-size:16px}
+.peel{position:absolute;inset:0;background:#f6f4ef;animation:peel .9s .15s cubic-bezier(.7,0,.3,1) forwards}@keyframes peel{from{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}to{clip-path:polygon(0 0,0 0,0 0,0 0);visibility:hidden}}
+.d .turn{display:block;animation:sp 2.2s linear infinite;animation-play-state:paused}.playing .turn{animation-play-state:running}
+.info h2{font-size:clamp(30px,3.9vw,54px);margin:8px 0 12px;overflow-wrap:anywhere}.info .who{font-size:21px;font-weight:700;margin:0}.info .why{font-size:20px;line-height:1.4;margin:16px 0}.info .press{margin:0 0 20px}
+#player{min-height:352px;border-radius:12px}#player iframe{border-radius:12px;display:block}
+@media(max-width:900px){.row{display:flex;overflow-x:auto;scroll-snap-type:x proximity;margin:0 -20px;padding:4px 20px 14px;gap:18px;scrollbar-width:none}.row>*{flex:0 0 min(62vw,240px);scroll-snap-align:center}.open{grid-template-columns:1fr;gap:26px}}
+@media(max-width:700px){header .in{grid-template-columns:1fr;min-height:0;padding-top:52px}#big{width:118vw;margin:24px 0 -58vw 6vw}#shelf{grid-template-columns:repeat(2,minmax(0,1fr))}.sleeve b{font-size:15px}.genre{padding:44px 0 40px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.peel{display:none}}
+</style></head><body>
+<header><div class="in"><div><h1>Dead Wax</h1><p>Every record I own, and the ones worth hunting for. Tap any of them to hear it.</p></div><div id="big"></div></div></header>
+<main><section id="lib"><div class="in"><div class="head"><h2>My library</h2><span class="n" id="count"></span></div><div id="shelf"></div></div></section>
+<nav aria-label="Genres"><div class="in" id="nav"></div></nav><div id="genres"></div></main>
+<footer><div class="in">Covers and music come from Spotify. Pressings are drawn from real releases, so colors are close, not exact. Collection data comes from Discogs.</div></footer>
+<dialog id="dlg" aria-labelledby="dt"></dialog>
+<script>{
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const CAT={crown:'👑 The Crown',blueprint:'🧱 Blueprint',gateway:'🚪 Gateway',cult:'🕳️ Cult classic',modern:'🔥 Modern essential'};
+const SAY={crown:'If you own only one',blueprint:'What everyone built on',gateway:'What to hand a newcomer',cult:'What the diehards swear by',modern:"Proof it's still alive"};
+const BLACK={name:'Standard black',type:'solid',colors:['#141414']};
+let uid=0;
+const rng=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return()=>{h=Math.imul(h^h>>>15,2246822507);h=Math.imul(h^h>>>13,3266489909);return((h^=h>>>16)>>>0)/4294967296}};
+const pol=(r,a)=>[100+r*Math.cos(a),100+r*Math.sin(a)].map(n=>n.toFixed(1)).join(' ');
+function blob(x,y,r,R){const n=9,p=[];for(let i=0;i<n;i++){const a=i/n*6.283,q=r*(.6+R()*.75);p.push([x+q*Math.cos(a),y+q*Math.sin(a)])}
+  let d='';p.forEach((a,i)=>{const b=p[(i+1)%n],m=[(a[0]+b[0])/2,(a[1]+b[1])/2].map(v=>v.toFixed(1));d+=i?`Q${a.map(v=>v.toFixed(1))} ${m}`:`M${m}`});const a=p[0],b=p[1];return d+`Q${a.map(v=>v.toFixed(1))} ${[(a[0]+b[0])/2,(a[1]+b[1])/2].map(v=>v.toFixed(1))}Z`}
+function disc(p,label,seed,cls='d'){
+  const R=rng(seed),id='c'+uid++,c=p.colors,see=p.type==='clear'||['smoke','inside'].includes(p.type);let f=`<circle cx="100" cy="100" r="99" fill="${c[0]}" ${see?'fill-opacity=".86"':''}/>`;
+  if(p.type==='splatter'){for(let i=0;i<46;i++){const a=R()*6.283,r=24+R()*76,w=1+R()*R()*7,l=4+R()*R()*30;f+=`<path d="${blob(0,0,w,R)}" transform="translate(${pol(r,a)}) rotate(${(a*57.3).toFixed()}) scale(${(1+l/12).toFixed(2)} 1)" fill="${c[1+i%(c.length-1)]}"/>`}}
+  if(p.type==='marble')for(let i=0;i<15;i++){const a=R()*6.283,r=R()*95;f+=`<path d="${blob(100+r*Math.cos(a),100+r*Math.sin(a),9+R()*20,R)}" fill="${c[1]}" opacity="${(.45+R()*.5).toFixed(2)}"/>`}
+  if(p.type==='smoke')for(let i=0;i<13;i++){const a=R()*6.283,r=20+R()*70;f+=`<path d="${blob(100+r*Math.cos(a),100+r*Math.sin(a),10+R()*22,R)}" fill="${c[1]}" opacity="${(.25+R()*.45).toFixed(2)}"/>`}
+  if(p.type==='swirl')for(let i=0;i<7;i++){const a=i/7*6.283+R()*.3;f+=`<path d="M${pol(20,a)}Q${pol(60,a+.15)} ${pol(101,a+1)}L${pol(101,a+1.35+R()*.2)}Q${pol(62,a+.6)} ${pol(20,a+.3)}Z" fill="${c[1]}"/>`}
+  if(p.type==='halves')f+=`<path d="M0 100a100 100 0 0 0 200 0Z" fill="${c[1]}"/>`;
+  if(p.type==='burst')for(let i=0;i<22;i++){const a=i/22*6.283,w=.05+R()*.09;f+=`<path d="M100 100L${pol(101,a-w)}L${pol(101,a+w)}Z" fill="${c[1+i%2]}"/>`}
+  if(p.type==='inside'){f+=`<path d="${blob(100,100,66,R)}" fill="${c[1]}"/>`;for(let i=0;i<34;i++){f+=`<path d="${blob(0,0,1+R()*R()*6,R)}" transform="translate(${pol(26+R()*72,R()*6.283)})" fill="${c[2]}"/>`}}
+  const dark=p.type==='solid'&&c[0]==='#141414';let g='';for(let r=42;r<98;r+=dark?3.4:4.6)g+=`<circle cx="100" cy="100" r="${r.toFixed(1)}"/>`;
+  const svg=`<svg class="disc" viewBox="0 0 200 200" aria-hidden="true"><defs><clipPath id="${id}"><circle cx="100" cy="100" r="99"/></clipPath></defs><g clip-path="url(#${id})">${f}</g><g fill="none" stroke="${dark?'#fff':'#000'}" stroke-opacity="${dark?.11:.16}" stroke-width=".7">${g}</g><circle cx="100" cy="100" r="98.5" fill="none" stroke="${dark?'#fff':'#000'}" stroke-opacity="${dark?.5:.35}"/><path d="M100 100L${pol(98,-1.05)}A98 98 0 0 1 ${pol(98,-.62)}ZM100 100L${pol(98,2.09)}A98 98 0 0 1 ${pol(98,2.52)}Z" fill="#fff" opacity=".17"/><circle cx="100" cy="100" r="34" fill="${label}"/><circle cx="100" cy="100" r="29" fill="none" stroke="#000" stroke-opacity=".28"/><path d="M78 88h44M84 113h32M88 119h24" stroke="#000" stroke-opacity=".5" stroke-width="2.4"/><circle cx="100" cy="100" r="3.2" fill="#111"/></svg>`;
+  return cls?`<span class="${cls}"><span class="turn">${svg}</span></span>`:svg}
+const norm=s=>s.normalize('NFKD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/\s*[([][^)\]]*(deluxe|edition|anniversary|remaster|reissue|expanded)[^)\]]*[)\]]/g,'').replace(/&/g,' and ').replace(/[^\p{L}\p{N}]+/gu,' ').trim().replace(/^the /,'');
+const keys=a=>[a.artist,...a.alias?.artists||[]].flatMap(x=>[a.title,...a.alias?.titles||[]].map(t=>norm(x)+'|'+norm(t)));
+const sleeve=(a,open)=>`<span class="sleeve ${a.owned||open?'':'wrap'}"><b>${esc(a.title)}</b><small>${esc(a.artist)}</small>${(a.owned||open)&&a.cover?`<img src="${esc(a.cover)}" alt="" loading="lazy" onerror="this.remove()">`:''}</span>`;
+const card=a=>`<button class="rec" data-id="${esc(a.id)}"><span class="art">${disc(a.pressing,a.bg,a.id)}${sleeve(a)}</span>${a.owned&&a.category&&!a.inLib?'<span class="got">Got it</span><br>':''}${a.category&&!a.inLib?`<span class="cat">${CAT[a.category]}</span>`:''}<span class="ttl">${esc(a.title)}</span><span class="by">${esc(a.artist)}</span></button>`;
+const all=new Map();let order=[],ctl=null,api=null,cur=null;
+const dlg=$('#dlg');
+function show(id){
+  const a=all.get(id);if(!a)return;cur=id;ctl?.destroy?.();ctl=null;
+  dlg.style.background=a.bg;dlg.style.color=a.ink;dlg.classList.remove('playing');
+  dlg.innerHTML=`<div class="bar"><button data-go="-1" aria-label="Previous record">←</button><button data-go="1" aria-label="Next record">→</button><button data-x>Close</button></div><div class="open"><div class="stage">${disc(a.pressing,a.bg==='#111111'?'#e8391f':a.bg,a.id)}${sleeve(a,1).replace('</span>',(a.owned?'':'<i class="peel wrap"></i>')+'</span>')}</div><div class="info">${a.category?`<div class="cat">${CAT[a.category]}, ${esc(a.genre)}. ${SAY[a.category]}.</div>`:''}<h2 id="dt">${esc(a.title)}</h2><p class="who">${esc(a.artist)}${a.year?', '+esc(a.year):''}</p>${a.why?`<p class="why">${esc(a.why)}</p>`:''}<p class="press">${a.owned?'<b>On my shelf.</b> ':''}${a.pressing.name==='Standard black'?'Plain black vinyl.':`Shown on ${/^https:\/\//.test(a.pressing.source)?`<a href="${esc(a.pressing.source)}" target="_blank" rel="noopener">${esc(a.pressing.name)}</a>`:esc(a.pressing.name)}.`}</p><div id="player"></div><p><a href="https://open.spotify.com/${a.spotify?'album/'+esc(a.spotify):'search/'+encodeURIComponent(a.artist+' '+a.title)}" target="_blank" rel="noopener">Open in Spotify</a></p></div></div>`;
+  if(!dlg.open)dlg.showModal();dlg.scrollTop=0;document.body.style.overflow='hidden';
+  if(location.hash!=='#'+id)history.replaceState(null,'','#'+id);
+  const box=$('#player');if(!a.spotify){box.remove();return}
+  const plain=()=>{if(cur===id&&!ctl&&!box.querySelector('iframe'))box.innerHTML=`<iframe title="Spotify player" width="100%" height="352" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" src="https://open.spotify.com/embed/album/${esc(a.spotify)}"></iframe>`};
+  if(api){const el=document.createElement('div');box.append(el);api.createController(el,{uri:'spotify:album:'+a.spotify,width:'100%',height:352},c=>{if(cur!==id){c.destroy();return}ctl=c;c.addListener('playback_update',e=>dlg.classList.toggle('playing',!e.data.isPaused))})}else plain()}
+function shut(){cur=null;ctl?.destroy?.();ctl=null;dlg.innerHTML='';document.body.style.overflow='';history.replaceState(null,'',location.pathname+location.search)}
+dlg.addEventListener('close',shut);
+const step=n=>{const i=order.indexOf(cur);show(order[(i+n+order.length)%order.length])};
+dlg.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;b.dataset.go?step(+b.dataset.go):'x'in b.dataset&&dlg.close()});
+dlg.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+document.querySelector('main').addEventListener('click',e=>{const r=e.target.closest('.rec');if(r)show(r.dataset.id)});
+window.onSpotifyIframeApiReady=x=>{if(location.protocol!=='file:')api=x};
+$('#big').innerHTML=`<div class="spin">${disc({type:'splatter',colors:['#16120f','#ffd400','#ff6fae','#19b5e6','#f6f4ef']},'#ffd400','dead wax','')}</div>`;
+const get=f=>fetch('data/'+f,{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(f);return r.json()});
+Promise.all([get('must-haves.json'),get('library.json'),get('covers.json').catch(()=>({})),get('extras.json').catch(()=>({}))]).then(([G,L,C,X])=>{
+  const idx=new Map();
+  for(const g of G)for(const a of g.albums){Object.assign(a,{genre:g.name,bg:g.bg,ink:g.ink,cover:a.cover||C[a.spotify]||'',owned:false});all.set(a.id,a);for(const k of keys(a))if(!idx.has(k))idx.set(k,a)}
+  const lib=L.records.map(r=>{const m=idx.get(norm(r.artist)+'|'+norm(r.title));if(m){m.owned=true;return m}
+    const x=X[r.id]||{},a={id:'lib-'+r.id,artist:r.artist,title:r.title,year:r.year,bg:'#111111',ink:'#ffffff',owned:true,spotify:x.spotify||'',cover:x.cover||C[x.spotify]||'',pressing:x.pressing||BLACK};all.set(a.id,a);return a});
+  const uniq=[...new Set(lib)];order=[...new Set([...uniq.map(a=>a.id),...all.keys()])];
+  $('#count').textContent=uniq.length?`${uniq.length} record${uniq.length>1?'s':''}`:'';
+  $('#shelf').innerHTML=uniq.map(a=>card({...a,inLib:1,bg:a.bg==='#111111'?'#e8391f':a.bg})).join('');
+  if(!uniq.length){$('#shelf').style.display='block';$('#shelf').innerHTML=`<div class="empty">${'<i></i>'.repeat(6)}</div>Still unpacking. Records show up here as they get added on Discogs.`}
+  $('#nav').innerHTML=G.map(g=>`<a href="#${g.id}" style="background:${g.bg};color:${g.ink}">${esc(g.name)}</a>`).join('');
+  $('#genres').innerHTML=G.map(g=>`<section class="genre" id="${g.id}" style="background:${g.bg};color:${g.ink}"><div class="in"><div class="head"><h2>${esc(g.name)}</h2><span class="n">${g.albums.filter(a=>a.owned).length} of ${g.albums.length} owned</span></div><div class="row">${g.albums.map(card).join('')}</div></div></section>`).join('');
+  const go=()=>{const h=decodeURIComponent(location.hash.slice(1));if(all.has(h))show(h);else if(h)document.getElementById(h)?.scrollIntoView()};addEventListener('hashchange',go);go();
+}).catch(e=>{console.error(e);$('#shelf').textContent="The shelf didn't load. Refresh to try again."});
+}</script><script src="https://open.spotify.com/embed/iframe-api/v1" async></script>
+</body></html>
