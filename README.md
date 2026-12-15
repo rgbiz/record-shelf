@@ -6,6 +6,7 @@ A record shelf with three rooms: my crates, a record store, and the legends. The
 - `data/must-haves.json`: genres, albums and pressings
 - `data/extras.json`: Spotify ID and pressing for records outside the must-haves, keyed by `Artist|Title`
 - `data/pressings.json`: special pressings for anything in the store, keyed the same way
+- `data/spotify.json`: the Spotify app's public Client ID. Never put a client secret here. Empty means no Connect Spotify button
 - `scripts/sync.mjs`: runs daily in GitHub Actions and updates `data/library.json`. Needs a Discogs token in the `DISCOGS_TOKEN` repo secret
 
 Full playback and most covers come from Spotify. The record store, single-song previews and the remaining covers come from Apple's free iTunes Search API. Pressings are drawn, not photographed.
