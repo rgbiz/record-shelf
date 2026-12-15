@@ -1,11 +1,16 @@
 {
- "updated": "2026-12-15T18:50:00Z",
+ "updated": "2026-12-15T19:19:24.117Z",
  "records": [
   {
    "artist": "Allman Joys",
    "title": "Early Allman (Featuring Duane And Gregg Allman)",
    "year": 1973,
    "format": "Pitman Pressing",
+   "styles": [
+    "Rock & Roll",
+    "Southern Rock",
+    "Rock"
+   ],
    "label": "Dial",
    "cat": "DL 6005"
   },
@@ -14,6 +19,10 @@
    "title": "Ramblin Man",
    "year": 1973,
    "format": "",
+   "styles": [
+    "Southern Rock",
+    "Rock"
+   ],
    "label": "Capricorn Records",
    "cat": "CPR 0027"
   },
@@ -22,6 +31,11 @@
    "title": "Red Rose Speedway",
    "year": 1973,
    "format": "Winchester Pressing, Gatefold",
+   "styles": [
+    "Pop Rock",
+    "Rock",
+    "Pop"
+   ],
    "label": "Apple Records",
    "cat": "SMAL-3409"
   },
@@ -30,6 +44,12 @@
    "title": "Star Wars / The Empire Strikes Back",
    "year": 1980,
    "format": "72 - Richmond Press",
+   "styles": [
+    "Soundtrack",
+    "Contemporary",
+    "Classical",
+    "Stage & Screen"
+   ],
    "label": "RSO",
    "cat": "RS-2-4201"
   },
@@ -38,6 +58,10 @@
    "title": "Fly Like An Eagle",
    "year": 1976,
    "format": "Los Angeles Pressing",
+   "styles": [
+    "Pop Rock",
+    "Rock"
+   ],
    "label": "Capitol Records",
    "cat": "ST-11497"
   },
@@ -46,14 +70,24 @@
    "title": "Sgt. Pepper's Lonely Hearts Club Band",
    "year": 1978,
    "format": "Terre Haute Pressing",
+   "styles": [
+    "Soundtrack",
+    "Rock",
+    "Pop",
+    "Stage & Screen"
+   ],
    "label": "RSO",
    "cat": "RS-2-4100"
   },
   {
-   "artist": "The Rolling Stones",
+   "artist": "Rolling Stones",
    "title": "Tattoo You",
    "year": 1981,
    "format": "Impact Pressing",
+   "styles": [
+    "Classic Rock",
+    "Rock"
+   ],
    "label": "Rolling Stones Records",
    "cat": "XCOC 16052"
   },
@@ -62,6 +96,10 @@
    "title": "Emotional Rescue",
    "year": 1980,
    "format": "Presswell Pressing",
+   "styles": [
+    "Classic Rock",
+    "Rock"
+   ],
    "label": "Rolling Stones Records",
    "cat": "COC 16015"
   },
@@ -70,6 +108,13 @@
    "title": "Some Girls",
    "year": 1978,
    "format": "2nd Version (Faces Removed), Quality Pressing",
+   "styles": [
+    "Blues Rock",
+    "Rock & Roll",
+    "Disco",
+    "Classic Rock",
+    "Rock"
+   ],
    "label": "Rolling Stones Records",
    "cat": "COC 39108"
   },
@@ -78,14 +123,23 @@
    "title": "Undercover",
    "year": 1983,
    "format": "NO Peel-out Stickers",
+   "styles": [
+    "Classic Rock",
+    "Rock"
+   ],
    "label": "Rolling Stones Records",
    "cat": "79 01201"
   },
   {
-   "artist": "The Rolling Stones",
+   "artist": "Rolling Stones",
    "title": "Still Life (American Concert 1981)",
    "year": 1982,
    "format": "",
+   "styles": [
+    "Pop Rock",
+    "Classic Rock",
+    "Rock"
+   ],
    "label": "Rolling Stones Records",
    "cat": "XCOC 39113"
   },
@@ -94,6 +148,12 @@
    "title": "More Hot Rocks (Big Hits & Fazed Cookies)",
    "year": null,
    "format": "",
+   "styles": [
+    "Rock & Roll",
+    "Pop Rock",
+    "Blues Rock",
+    "Rock"
+   ],
    "label": "London Records",
    "cat": "2PS 626/7"
   },
@@ -101,7 +161,11 @@
    "artist": "The Rolling Stones",
    "title": "Hot Rocks 1964-1971",
    "year": null,
-   "format": "Gatefold",
+   "format": "Gatefold ",
+   "styles": [
+    "Classic Rock",
+    "Rock"
+   ],
    "label": "London Records",
    "cat": "2PS 606/7"
   },
@@ -110,6 +174,12 @@
    "title": "Hot August Night",
    "year": 1972,
    "format": "Gatefold",
+   "styles": [
+    "Pop Rock",
+    "Vocal",
+    "Rock",
+    "Pop"
+   ],
    "label": "MCA Records",
    "cat": "MCA 2-8000"
   },
@@ -118,6 +188,12 @@
    "title": "Thriller",
    "year": 1982,
    "format": "Pitman Pressing, Gatefold",
+   "styles": [
+    "Disco",
+    "Soul",
+    "Funk / Soul",
+    "Pop"
+   ],
    "label": "Epic",
    "cat": "QE 38112"
   },
@@ -126,6 +202,10 @@
    "title": "Mavis Staples",
    "year": 2018,
    "format": "Orange/Black/White Marble, 180 Gram",
+   "styles": [
+    "Soul",
+    "Funk / Soul"
+   ],
    "label": "Volt",
    "cat": "CR00146"
   },
@@ -134,6 +214,11 @@
    "title": "Greatest Hits",
    "year": 1980,
    "format": "SP-Specialty Records Pressing",
+   "styles": [
+    "Blues Rock",
+    "Psychedelic Rock",
+    "Rock"
+   ],
    "label": "Elektra",
    "cat": "5E-515"
   },
@@ -142,6 +227,11 @@
    "title": "Waiting For The Sun",
    "year": 1968,
    "format": "Terre Haute Pressing, Unipak",
+   "styles": [
+    "Blues Rock",
+    "Psychedelic Rock",
+    "Rock"
+   ],
    "label": "Elektra",
    "cat": "EKS-74024"
   },
@@ -150,6 +240,10 @@
    "title": "Strange Days",
    "year": 1974,
    "format": "",
+   "styles": [
+    "Psychedelic Rock",
+    "Rock"
+   ],
    "label": "Elektra",
    "cat": "EKS-74014"
   },
@@ -158,6 +252,10 @@
    "title": "Briefcase Full Of Blues",
    "year": 1978,
    "format": "RI - PRC Richmond Pressing",
+   "styles": [
+    "Chicago Blues",
+    "Blues"
+   ],
    "label": "Atlantic",
    "cat": "SD 19217"
   },
@@ -166,6 +264,12 @@
    "title": "Devotion",
    "year": 2018,
    "format": "Clear w/ Gold Splatter [Gold Cloud Burst], 180g",
+   "styles": [
+    "Indie Rock",
+    "Dream Pop",
+    "Rock",
+    "Pop"
+   ],
    "label": "Vinyl Me, Please",
    "cat": "VMP-027"
   },
@@ -174,6 +278,10 @@
    "title": "The Best Of The Animals",
    "year": 1966,
    "format": "Gatefold",
+   "styles": [
+    "Rock & Roll",
+    "Rock"
+   ],
    "label": "MGM Records",
    "cat": "SE-4324"
   },
@@ -182,6 +290,10 @@
    "title": "Summer Days (And Summer Nights!!)",
    "year": 1965,
    "format": "Scranton Pressing",
+   "styles": [
+    "Surf",
+    "Rock"
+   ],
    "label": "Capitol Records",
    "cat": "T 2354"
   },
@@ -190,6 +302,10 @@
    "title": "The Band",
    "year": 1970,
    "format": "Gatefold, Winchester Pressing",
+   "styles": [
+    "Folk Rock",
+    "Rock"
+   ],
    "label": "Capitol Records",
    "cat": "STAO-132"
   },
@@ -197,7 +313,14 @@
    "artist": "The Beatles",
    "title": "1967-1970",
    "year": 1973,
-   "format": "Winchester Pressing",
+   "format": "Winchester Pressing ",
+   "styles": [
+    "Rock & Roll",
+    "Pop Rock",
+    "Psychedelic Rock",
+    "Rock",
+    "Pop"
+   ],
    "label": "Apple Records",
    "cat": "SKBO 3404"
   },
@@ -206,6 +329,13 @@
    "title": "1962-1966",
    "year": 1973,
    "format": "Gatefold",
+   "styles": [
+    "Beat",
+    "Pop Rock",
+    "Rock & Roll",
+    "Rock",
+    "Pop"
+   ],
    "label": "Apple Records",
    "cat": "SKBO 3403"
   },
@@ -214,6 +344,12 @@
    "title": "The Mark, Tom And Travis Show (The Enema Strikes Back!)",
    "year": 2016,
    "format": "180g",
+   "styles": [
+    "Punk",
+    "Pop Rock",
+    "Pop Punk",
+    "Rock"
+   ],
    "label": "Geffen Records",
    "cat": "B0025292-01"
   },
@@ -222,6 +358,10 @@
    "title": "Another Side Of Bob Dylan",
    "year": 1964,
    "format": "Guaranteed High Fidelity Label",
+   "styles": [
+    "Folk",
+    "Folk, World, & Country"
+   ],
    "label": "Columbia",
    "cat": "CL 2193"
   },
@@ -230,6 +370,15 @@
    "title": "Hard Rain",
    "year": 1976,
    "format": "Pitman",
+   "styles": [
+    "Folk Rock",
+    "Rock & Roll",
+    "Harmonica Blues",
+    "AOR",
+    "Rock",
+    "Blues",
+    "Folk, World, & Country"
+   ],
    "label": "Columbia",
    "cat": "PC 34349"
   },
@@ -238,6 +387,12 @@
    "title": "Highway 61 Revisited",
    "year": 1965,
    "format": "Pitman Pressing",
+   "styles": [
+    "Folk Rock",
+    "Blues Rock",
+    "Rock",
+    "Folk, World, & Country"
+   ],
    "label": "Columbia",
    "cat": "CL 2389"
   },
@@ -246,6 +401,11 @@
    "title": "Deja Entendu",
    "year": null,
    "format": "",
+   "styles": [
+    "Punk",
+    "Emo",
+    "Rock"
+   ],
    "label": "Triple Crown Records",
    "cat": ""
   },
@@ -254,6 +414,10 @@
    "title": "The Wild, The Innocent & The E Street Shuffle",
    "year": 1973,
    "format": "Pitman pressing",
+   "styles": [
+    "Classic Rock",
+    "Rock"
+   ],
    "label": "Columbia",
    "cat": "KC 32432"
   },
@@ -262,6 +426,10 @@
    "title": "Live/1975-85",
    "year": 1986,
    "format": "Electrosound Midwest Pressing",
+   "styles": [
+    "Pop Rock",
+    "Rock"
+   ],
    "label": "Columbia",
    "cat": "C5X 40558"
   },
@@ -270,6 +438,12 @@
    "title": "Mr. Tambourine Man",
    "year": 1965,
    "format": "",
+   "styles": [
+    "Folk Rock",
+    "Garage Rock",
+    "Pop Rock",
+    "Rock"
+   ],
    "label": "Columbia",
    "cat": "CL 2372"
   },
@@ -278,6 +452,11 @@
    "title": "Turn! Turn! Turn!",
    "year": 1965,
    "format": "",
+   "styles": [
+    "Folk Rock",
+    "Psychedelic Rock",
+    "Rock"
+   ],
    "label": "Columbia",
    "cat": "CL 2454"
   },
@@ -286,6 +465,11 @@
    "title": "Disraeli Gears",
    "year": 2015,
    "format": "180 Gram",
+   "styles": [
+    "Psychedelic Rock",
+    "Blues Rock",
+    "Rock"
+   ],
    "label": "Polydor",
    "cat": "535 484-3"
   },
@@ -294,6 +478,12 @@
    "title": "Greatest Hits",
    "year": 1974,
    "format": "",
+   "styles": [
+    "Pop Rock",
+    "Soft Rock",
+    "Rock",
+    "Pop"
+   ],
    "label": "MCA Records",
    "cat": "MCA 2128"
   },
@@ -302,6 +492,12 @@
    "title": "Captain Fantastic And The Brown Dirt Cowboy",
    "year": 1975,
    "format": "Gloversville Pressing, Gatefold",
+   "styles": [
+    "Pop Rock",
+    "Rock & Roll",
+    "Rock",
+    "Pop"
+   ],
    "label": "MCA Records",
    "cat": "MCA-2142"
   },
@@ -310,6 +506,12 @@
    "title": "Friends",
    "year": 1971,
    "format": "Monarch Press",
+   "styles": [
+    "Soundtrack",
+    "Pop Rock",
+    "Rock",
+    "Stage & Screen"
+   ],
    "label": "Paramount Records",
    "cat": "PAS 6004"
   },
@@ -318,6 +520,16 @@
    "title": "Wonderwall Music",
    "year": 1968,
    "format": "Jacksonville Pressing",
+   "styles": [
+    "Soundtrack",
+    "Psychedelic Rock",
+    "Novelty",
+    "Avantgarde",
+    "Indian Classical",
+    "Rock",
+    "Folk, World, & Country",
+    "Stage & Screen"
+   ],
    "label": "Apple Records",
    "cat": "ST-3350"
   },
@@ -325,7 +537,12 @@
    "artist": "Eric Clapton",
    "title": "Slowhand",
    "year": 1977,
-   "format": "Santa Maria Pressing",
+   "format": "Santa Maria Pressing, Polydor imprint on label",
+   "styles": [
+    "Blues Rock",
+    "Classic Rock",
+    "Rock"
+   ],
    "label": "RSO",
    "cat": "RS-1-3030"
   },
@@ -333,7 +550,11 @@
    "artist": "Eric Clapton",
    "title": "461 Ocean Boulevard",
    "year": 1974,
-   "format": "Gatefold",
+   "format": "LY - Shelley Products Pressing, No Specialty Stamp, Gatefold",
+   "styles": [
+    "Blues Rock",
+    "Rock"
+   ],
    "label": "RSO",
    "cat": "SO 4801"
   },
@@ -342,14 +563,22 @@
    "title": "Foo Fighters",
    "year": 2011,
    "format": "",
+   "styles": [
+    "Alternative Rock",
+    "Rock"
+   ],
    "label": "RCA",
-   "cat": "88697983211"
+   "cat": "88697983211RE1"
   },
   {
    "artist": "Jimi Hendrix Experience",
    "title": "Smash Hits",
    "year": 1969,
    "format": "",
+   "styles": [
+    "Classic Rock",
+    "Rock"
+   ],
    "label": "Reprise Records",
    "cat": "MS 2025"
   },
@@ -358,6 +587,11 @@
    "title": "Electric Ladyland",
    "year": 1968,
    "format": "2-Tone Labels",
+   "styles": [
+    "Psychedelic Rock",
+    "Blues Rock",
+    "Rock"
+   ],
    "label": "Reprise Records",
    "cat": "2RS 6307"
   },
@@ -366,6 +600,10 @@
    "title": "Good Kid, M.A.A.D City",
    "year": 2012,
    "format": "",
+   "styles": [
+    "Conscious",
+    "Hip Hop"
+   ],
    "label": "Interscope Records",
    "cat": "B0017695-01"
   },
@@ -374,6 +612,11 @@
    "title": "Untitled",
    "year": 2014,
    "format": "180g, Gatefold",
+   "styles": [
+    "Hard Rock",
+    "Blues Rock",
+    "Rock"
+   ],
    "label": "Atlantic",
    "cat": "R1-535340"
   },
@@ -382,6 +625,11 @@
    "title": "Collection II",
    "year": 1996,
    "format": "",
+   "styles": [
+    "Hardcore",
+    "Punk",
+    "Rock"
+   ],
    "label": "Caroline Records",
    "cat": "CAROL 7515-1"
   },
@@ -390,6 +638,11 @@
    "title": "Kill 'Em All",
    "year": 2016,
    "format": "",
+   "styles": [
+    "Thrash",
+    "Speed Metal",
+    "Rock"
+   ],
    "label": "Blackened",
    "cat": "00602547885289"
   },
@@ -398,6 +651,12 @@
    "title": "Rust Never Sleeps",
    "year": 2017,
    "format": "",
+   "styles": [
+    "Folk Rock",
+    "Hard Rock",
+    "Rock",
+    "Folk, World, & Country"
+   ],
    "label": "Reprise Records",
    "cat": "093624917571"
   },
@@ -406,6 +665,11 @@
    "title": "In Utero",
    "year": 2015,
    "format": "180 Gram",
+   "styles": [
+    "Grunge",
+    "Alternative Rock",
+    "Rock"
+   ],
    "label": "Geffen Records",
    "cat": "0720642453612"
   },
@@ -414,6 +678,12 @@
    "title": "The Wall",
    "year": 1979,
    "format": "Santa Maria, Second Sleeve",
+   "styles": [
+    "Prog Rock",
+    "Classic Rock",
+    "Art Rock",
+    "Rock"
+   ],
    "label": "Columbia",
    "cat": "PC2 36183"
   },
@@ -422,6 +692,12 @@
    "title": "The Dark Side Of The Moon",
    "year": 2022,
    "format": "180 Gram, Gatefold",
+   "styles": [
+    "Prog Rock",
+    "Pop Rock",
+    "Classic Rock",
+    "Rock"
+   ],
    "label": "Pink Floyd Records",
    "cat": "PFRLP8"
   },
@@ -430,6 +706,10 @@
    "title": "Californication",
    "year": 2021,
    "format": "",
+   "styles": [
+    "Alternative Rock",
+    "Rock"
+   ],
    "label": "Warner Records",
    "cat": "093624738619"
   },
@@ -438,22 +718,38 @@
    "title": "Parsley, Sage, Rosemary And Thyme",
    "year": null,
    "format": "",
+   "styles": [
+    "Folk Rock",
+    "Rock",
+    "Pop"
+   ],
    "label": "CBS",
-   "cat": "S 62825"
+   "cat": "62825"
   },
   {
    "artist": "Simon & Garfunkel",
    "title": "Bookends",
    "year": null,
    "format": "Sunburst Labels",
+   "styles": [
+    "Folk Rock",
+    "Rock",
+    "Stage & Screen"
+   ],
    "label": "CBS",
-   "cat": "S 63101"
+   "cat": "63101"
   },
   {
    "artist": "Santana",
    "title": "Abraxas",
    "year": 1970,
    "format": "Gatefold",
+   "styles": [
+    "Fusion",
+    "Hard Rock",
+    "Psychedelic Rock",
+    "Rock"
+   ],
    "label": "Columbia",
    "cat": "KC 30130"
   },
@@ -462,6 +758,11 @@
    "title": "The Low End Theory",
    "year": 1996,
    "format": "B&W Label",
+   "styles": [
+    "Conscious",
+    "Jazzy Hip-Hop",
+    "Hip Hop"
+   ],
    "label": "Jive",
    "cat": "01241-41418-1"
   },
@@ -470,7 +771,12 @@
    "title": "Enter The Wu-Tang (36 Chambers)",
    "year": 2016,
    "format": "180g",
-   "label": "Loud Records",
+   "styles": [
+    "Hardcore Hip-Hop",
+    "Boom Bap",
+    "Hip Hop"
+   ],
+   "label": "RCA",
    "cat": "88875169851"
   }
  ]
