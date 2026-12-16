@@ -38,6 +38,37 @@ jobs:
         run: |
           mkdir _site && cp -r index.html favicon.ico img data _site/
           .github/deploy/node_modules/.bin/wrangler pages deploy _site --project-name goinggoldrecords --branch main
+  # A look before publishing: run this by hand on any other branch and it goes to a private preview address on Cloudflare,
+  # never to goinggoldvinyl.com. Previews have no database or keys, so signing in and parties don't work there.
+  preview:
+    if: github.repository == 'rgbiz/record-shelf' && github.event_name == 'workflow_dispatch' && github.ref != 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions: {contents: read}
+    steps:
+      - id: ready
+        env: {TOKEN: '${{ secrets.CLOUDFLARE_API_TOKEN }}'}
+        run: if [ -n "$TOKEN" ]; then echo "go=yes" >> "$GITHUB_OUTPUT"; else echo "No Cloudflare token yet, so nothing to do."; fi
+      - if: steps.ready.outputs.go
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: {persist-credentials: false}
+      - name: Install safe-chain
+        if: steps.ready.outputs.go
+        run: |
+          curl -fsSL https://github.com/AikidoSec/safe-chain/releases/download/1.5.27/install-safe-chain.sh -o "$RUNNER_TEMP/safe-chain.sh"
+          echo "600ebddcb3aaf1fd53653a8d7985df44528722c0f5ee7eb9fff86f26a1a4e5a8  $RUNNER_TEMP/safe-chain.sh" | sha256sum -c -
+          sh "$RUNNER_TEMP/safe-chain.sh" --ci
+      - name: Install the deploy tool
+        if: steps.ready.outputs.go
+        run: |
+          case "$(command -v npm)" in *safe-chain*) ;; *) echo "::error::safe-chain is not in front of npm"; exit 1;; esac
+          cd .github/deploy && npm ci --ignore-scripts --no-audit --no-fund
+      - name: Send to a preview address
+        if: steps.ready.outputs.go
+        env: {CLOUDFLARE_API_TOKEN: '${{ secrets.CLOUDFLARE_API_TOKEN }}', CLOUDFLARE_ACCOUNT_ID: 57c92a12f27de54c7261d63f2f924553, WRANGLER_SEND_METRICS: 'false'}
+        run: |
+          mkdir _site && cp -r index.html favicon.ico img data _site/
+          .github/deploy/node_modules/.bin/wrangler pages deploy _site --project-name goinggoldrecords --branch preview
   # The old address. It only sends people to goinggoldvinyl.com.
   old-address:
     if: github.repository == 'rgbiz/record-shelf' && github.ref == 'refs/heads/main'
