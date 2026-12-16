@@ -5,3 +5,5 @@ CREATE INDEX IF NOT EXISTS asks_party ON asks(party);
 -- Which YouTube videos make up an album, so each one is only searched for once. Rechecked monthly.
 CREATE TABLE IF NOT EXISTS tubes(album TEXT PRIMARY KEY,vids TEXT NOT NULL,at INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS used(day TEXT PRIMARY KEY,n INTEGER NOT NULL);
+-- A host's crates, for one Jam. Deleted when the Jam ends, or after six hours without a refresh.
+CREATE TABLE IF NOT EXISTS shelves(name TEXT PRIMARY KEY,data TEXT NOT NULL,at INTEGER NOT NULL,ends INTEGER NOT NULL);

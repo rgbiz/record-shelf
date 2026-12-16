@@ -13,7 +13,7 @@ const tmp=mkdtempSync(join(tmpdir(),'check-'));
 for(const f of [...walk('functions'),...walk('lib'),...walk('scripts')].filter(f=>/\.m?js$/.test(f))){const p=join(tmp,'x.mjs');writeFileSync(p,text(f));parses(f,p)}
 rmSync(tmp,{recursive:true});
 
-for(const f of ['config.json',...walk('data').filter(f=>f.endsWith('.json'))])try{JSON.parse(text(f))}catch(e){say(f,e.message)}
+for(const f of walk('data').filter(f=>f.endsWith('.json')))try{JSON.parse(text(f))}catch(e){say(f,e.message)}
 const L='data/must-haves.json',G=JSON.parse(text(L)),SPOTS='crown,blueprint,gateway,cult,modern',ids=new Set();
 for(const g of G){if(g.albums.map(a=>a.category).join()!==SPOTS)say(L,`${g.name} needs one each of ${SPOTS}, in that order`);
   for(const a of g.albums){const n=`${a.artist}, ${a.title}`;if(ids.has(a.id))say(L,`${a.id} is there twice`);ids.add(a.id);if(!a.year||!a.why)say(L,`${n} needs a year and a why`);if(!a.sources?.length||[...a.sources,a.read].some(s=>!s?.by||!/^https:\/\/\S+$/.test(s.url)))say(L,`${n} needs sources, each with a name and an https link`)}}

@@ -1,39 +1,51 @@
 {
  "The Allman Brothers Band|Ramblin Man": {
-  "spotify": "track:7JoVDtikVJuXzKyARTrXKN"
+  "spotify": "track:7JoVDtikVJuXzKyARTrXKN",
+  "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02b0c32abbda322b85417c9a73"
  },
  "Paul McCartney & Wings|Red Rose Speedway": {
-  "spotify": "2N5TbBv7c0I4OIkhPXW64t"
+  "spotify": "2N5TbBv7c0I4OIkhPXW64t",
+  "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e025cd52dff5928f3cbf5c696d9"
  },
  "John Williams, The London Symphony Orchestra|Star Wars / The Empire Strikes Back": {
-  "spotify": "0a5t6HeElUsxiFrdocSlBM"
+  "spotify": "0a5t6HeElUsxiFrdocSlBM",
+  "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02f50f647ba174da416dd9bce0"
  },
  "Steve Miller Band|Fly Like An Eagle": {
-  "spotify": "0fjJOLqG3v7vXRYhz2wxPC"
+  "spotify": "0fjJOLqG3v7vXRYhz2wxPC",
+  "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e022fc23e78e87d793054bba090"
  },
  "The Rolling Stones|Tattoo You": {
-  "spotify": "6tLrsPmam9ho4fOtdZ6nb4"
+  "spotify": "6tLrsPmam9ho4fOtdZ6nb4",
+  "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e022203d00214b0de3d48ff73ad"
  },
  "The Rolling Stones|Emotional Rescue": {
-  "spotify": "3cNLZXZbfmUDKOzviK5VPC"
+  "spotify": "3cNLZXZbfmUDKOzviK5VPC",
+  "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02a11cc555dc35ee5ccbc1bf7f"
  },
  "The Rolling Stones|Some Girls": {
-  "spotify": "1Jv2AqzhgsduUik2p4k3cS"
+  "spotify": "1Jv2AqzhgsduUik2p4k3cS",
+  "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e0205c7aec05eabf142cc33b936"
  },
  "The Rolling Stones|Undercover": {
-  "spotify": "7qHKiPqv019NfMrTak7U2s"
+  "spotify": "7qHKiPqv019NfMrTak7U2s",
+  "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e029ea3695e9729f36e37fc861e"
  },
  "The Rolling Stones|Still Life (American Concert 1981)": {
-  "spotify": "0kWvnaTXuFelO0jogSSD7t"
+  "spotify": "0kWvnaTXuFelO0jogSSD7t",
+  "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02f3aedff756fbb291a29c1c1e"
  },
  "The Rolling Stones|More Hot Rocks (Big Hits & Fazed Cookies)": {
-  "spotify": "58P2QxVBxqTLc3GIgoWTbz"
+  "spotify": "58P2QxVBxqTLc3GIgoWTbz",
+  "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e023ebec86ac993a4168eab64f0"
  },
  "The Rolling Stones|Hot Rocks 1964-1971": {
-  "spotify": "0aqZJlugIkTUWW1sa4BANp"
+  "spotify": "0aqZJlugIkTUWW1sa4BANp",
+  "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02b11b3fc3c89477a7dd473bd7"
  },
  "Neil Diamond|Hot August Night": {
-  "spotify": "085jc806QMPM7AiOH2i350"
+  "spotify": "085jc806QMPM7AiOH2i350",
+  "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02b24158ae3f49513ceb1bc2cb"
  },
  "Michael Jackson|Thriller": {
   "spotify": "2ANVost0y2y52ema1E9xAZ",
@@ -60,16 +72,20 @@
   "cover": "https://i.scdn.co/image/ab67616d0000b273cad79d4a8ac2e2acc58dbfef"
  },
  "The Beach Boys|Summer Days (And Summer Nights!!)": {
-  "spotify": "0ufssvKkaPhpXlSjx7Evsy"
+  "spotify": "0ufssvKkaPhpXlSjx7Evsy",
+  "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e021ded48b0ee7a5dd0f11cc046"
  },
  "The Band|The Band": {
-  "spotify": "4vXFiaDS8zuEl5bOUbW53x"
+  "spotify": "4vXFiaDS8zuEl5bOUbW53x",
+  "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02a6783876afd7e9c96f0869e3"
  },
  "The Beatles|1967-1970": {
-  "spotify": "2AlPRfYeskAMxhJS00xjeP"
+  "spotify": "2AlPRfYeskAMxhJS00xjeP",
+  "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e022ad20d4688bdc999413ece39"
  },
  "Blink-182|The Mark, Tom And Travis Show (The Enema Strikes Back!)": {
-  "spotify": "1rkcABZWlix3sYH6XLUSAz"
+  "spotify": "1rkcABZWlix3sYH6XLUSAz",
+  "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e025e6cb7bd362671e2c2212ff9"
  },
  "Bob Dylan|Another Side Of Bob Dylan": {
   "spotify": "3q1W9iVdyuwVOGKn696Oh0",
@@ -100,22 +116,28 @@
   "cover": "https://i.scdn.co/image/ab67616d0000b2738ebc5d5d4fcf960b083af081"
  },
  "Cream|Disraeli Gears": {
-  "spotify": "6fRqzJT070Kp9RWlSXmKcY"
+  "spotify": "6fRqzJT070Kp9RWlSXmKcY",
+  "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02f7d3ba2473d4452b83ba61c4"
  },
  "Elton John|Greatest Hits": {
-  "spotify": "6T9u7scKy8yDe6V1QmXpoJ"
+  "spotify": "6T9u7scKy8yDe6V1QmXpoJ",
+  "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02ecee84684fcb612c2fe12035"
  },
  "Elton John|Captain Fantastic And The Brown Dirt Cowboy": {
-  "spotify": "4UcpKa4yD9AA3iEHI8MFSF"
+  "spotify": "4UcpKa4yD9AA3iEHI8MFSF",
+  "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02a5cd9f8c221709f64bf6f470"
  },
  "George Harrison|Wonderwall Music": {
-  "spotify": "4dzKcTYMoSVsMfAxrreptk"
+  "spotify": "4dzKcTYMoSVsMfAxrreptk",
+  "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02a839b8f5cf5bc256dce42ccd"
  },
  "Eric Clapton|Slowhand": {
-  "spotify": "1CHN1KX7fySkOFQlvhxuVR"
+  "spotify": "1CHN1KX7fySkOFQlvhxuVR",
+  "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02eeb3349f4d2117db8a575500"
  },
  "Eric Clapton|461 Ocean Boulevard": {
-  "spotify": "73cxqemPE6sVoCkwRuPU6E"
+  "spotify": "73cxqemPE6sVoCkwRuPU6E",
+  "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02b367abd1c70d41d6ee4b2a6e"
  },
  "Foo Fighters|Foo Fighters": {
   "spotify": "4EnNuo8fG7dMoxMefbApRY",
@@ -130,20 +152,24 @@
   "cover": "https://i.scdn.co/image/ab67616d0000b273522088789d49e216d9818292"
  },
  "Kendrick Lamar|Good Kid, M.A.A.D City": {
-  "spotify": "3DGQ1iZ9XKUQxAUWjfC34w"
+  "spotify": "3DGQ1iZ9XKUQxAUWjfC34w",
+  "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02d58e537cea05c2156792c53d"
  },
  "The Misfits|Collection II": {
-  "spotify": "7dUrduNuWHYQ8pdDKtBedD"
+  "spotify": "7dUrduNuWHYQ8pdDKtBedD",
+  "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e023b5f421e03b66186de38c4ef"
  },
  "Metallica|Kill 'Em All": {
-  "spotify": "1aGapZGHBovnmhwqVNI6JZ"
+  "spotify": "1aGapZGHBovnmhwqVNI6JZ",
+  "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02d30fcf6340831edbafb45e38"
  },
  "Neil Young & Crazy Horse|Rust Never Sleeps": {
   "spotify": "2QqocFdpBkxOBLcIRo6UuJ",
   "cover": "https://i.scdn.co/image/ab67616d0000b273db0caaa2b01471d6068053a8"
  },
  "Nirvana|In Utero": {
-  "spotify": "7wOOA7l306K8HfBKfPoafr"
+  "spotify": "7wOOA7l306K8HfBKfPoafr",
+  "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02c4f52ef8782f0e8ede4c1aaf"
  },
  "Pink Floyd|The Wall": {
   "spotify": "5Dbax7G8SWrP9xyzkOvy2F",
@@ -174,18 +200,42 @@
   "cover": "https://i.scdn.co/image/ab67616d0000b2735901aaa980d3e714bf01171c"
  },
  "Brand New|Deja Entendu": {
-  "spotify": "6vDiMhyfSnTn18OY99BSQX"
+  "spotify": "6vDiMhyfSnTn18OY99BSQX",
+  "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e021d421119351d6801a2c99741"
  },
  "The Beatles|1962-1966": {
-  "spotify": "3rCxVyqwgJlkqL8z2dZdHh"
+  "spotify": "3rCxVyqwgJlkqL8z2dZdHh",
+  "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02e1eeb0f7e0ec3d5b9b04eb4b"
  },
  "The Animals|The Best Of The Animals": {
-  "spotify": "0h5qS8o0dAoPfj6bLg3z3Y"
+  "spotify": "0h5qS8o0dAoPfj6bLg3z3Y",
+  "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e023748833f246466f02d2d4fc3"
  },
  "The Doors|Greatest Hits": {
-  "spotify": "3FSpJbq4SofZXOW4kHsaAs"
+  "spotify": "3FSpJbq4SofZXOW4kHsaAs",
+  "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e025858154f1ac99e7833f0d980"
  },
  "Allman Joys|Early Allman (Featuring Duane And Gregg Allman)": {},
  "Various|Sgt. Pepper's Lonely Hearts Club Band": {},
- "Elton John|Friends": {}
+ "Elton John|Friends": {},
+ "Sabrina Carpenter|Espresso": {
+  "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/3a/09/fa/3a09fabd-7a71-d0d7-3e6a-7f3c4c89014e/24UMGIM32304.rgb.jpg/600x600bb.jpg",
+  "apple": 1744253545
+ },
+ "Turnstile|Time & Space": {
+  "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/9f/8e/2b/9f8e2b2f-0b4d-3658-0e0e-1e335122edcc/016861744236.jpg/600x600bb.jpg",
+  "apple": 1332022638
+ },
+ "Minor Threat|Minor Threat": {
+  "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/76/c4/f8/76c4f8e0-86e7-c83c-071b-3c5dbe64d532/643859012024.jpg/600x600bb.jpg",
+  "apple": 784725777
+ },
+ "Post Malone|Long Bed": {
+  "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/79/b7/24/79b724d8-c248-8d5b-07d1-4c8c341fe983/24UMGIM86335.rgb.jpg/600x600bb.jpg",
+  "apple": 1762454246
+ },
+ "Daisy Jones & The Six|Daisy Jones & The Six": {
+  "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/a9/4e/f5/a94ef52c-6d56-b754-5872-dfbd39d2e6f7/075679700476.jpg/600x600bb.jpg",
+  "apple": 1666114835
+ }
 }

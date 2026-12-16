@@ -9,10 +9,11 @@ const yt=async(env,path,p)=>{const r=await fetch(`${env.YOUTUBE_API||'https://ww
 async function spend(db){const day=new Date().toISOString().slice(0,10);const r=await db.prepare('INSERT INTO used(day,n) VALUES(?,1) ON CONFLICT(day) DO UPDATE SET n=n+1 WHERE n<?').bind(day,SEARCHES).run();return r.meta.changes>0}
 const JUNK=/\b(cover|covers|karaoke|reaction|review|tribute|lesson|tutorial|8 ?bit|slowed|nightcore|instrumental)\b/i;
 // The videos behind some IDs, in order, with how long each runs. Ones that can't play on other sites stay in, marked off, so the track list is whole.
-async function lookUp(env,ids){if(!ids.length)return[];const d=await yt(env,'videos',{part:'status,contentDetails,snippet',id:ids.slice(0,50).join(',')}),by=new Map((d.items||[]).map(v=>[v.id,v]));
-  return ids.slice(0,50).map(i=>by.get(i)).filter(v=>v&&v.status?.privacyStatus!=='private').map(v=>({id:v.id,s:secs(v.contentDetails.duration),t:v.snippet?.title||'',by:v.snippet?.channelTitle||'',...(!v.status?.embeddable||v.contentDetails?.contentRating?.ytRating)&&{off:1}}))}
+async function lookUp(env,ids){if(!ids.length)return[];const l=ids.slice(0,150),by=new Map();for(let i=0;i<l.length;i+=50)for(const v of(await yt(env,'videos',{part:'status,contentDetails,snippet',id:l.slice(i,i+50).join(',')})).items||[])by.set(v.id,v);
+  return l.map(i=>by.get(i)).filter(v=>v&&v.status?.privacyStatus!=='private').map(v=>({id:v.id,s:secs(v.contentDetails.duration),t:v.snippet?.title||'',by:v.snippet?.channelTitle||'',...(!v.status?.embeddable||v.contentDetails?.contentRating?.ytRating)&&{off:1}}))}
 const on=v=>v.filter(x=>!x.off),total=l=>l.reduce((n,v)=>n+v.s,0),tidy=v=>v.map(({by,...x})=>x),topic=x=>/ - topic$/i.test(x||'');
-const listOf=async(env,id)=>lookUp(env,((await yt(env,'playlistItems',{part:'contentDetails',maxResults:'50',playlistId:id})).items||[]).map(i=>i.contentDetails?.videoId).filter(Boolean));
+// YouTube hands a playlist over 50 songs at a time, so long albums take more than one ask.
+const listOf=async(env,id)=>{const l=[];let more='';do{const d=await yt(env,'playlistItems',{part:'contentDetails',maxResults:'50',playlistId:id,...more&&{pageToken:more}});l.push(...(d.items||[]).map(i=>i.contentDetails?.videoId).filter(Boolean));more=d.nextPageToken}while(more&&l.length<150);return lookUp(env,l)};
 // YouTube Music's own album playlists start with OLAK5uy_. After those, the artist's own channel, then anyone's, with lyric videos and live sets last.
 const official=x=>/^OLAK5uy_/.test(x.id.playlistId)||/^album - /i.test(x.snippet.title);
 const rank=x=>(official(x)?0:topic(x.snippet.channelTitle)?1:3)+(/lyric|live|remix|demo/i.test(x.snippet.title)?4:0);

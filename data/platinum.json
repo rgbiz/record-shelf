@@ -36,7 +36,9 @@
   "read": {
    "by": "Yahoo",
    "url": "https://www.yahoo.com/lifestyle/articles/most-valuable-vinyl-records-collectors-160000746.html"
-  }
+  },
+  "spotify": "1klALx0u4AavZNEvC4LrTL",
+  "cover": "https://i.scdn.co/image/ab67616d0000b2734ce8b4e42588bf18182a1ad2"
  },
  {
   "artist": "Black Sabbath",
@@ -95,7 +97,9 @@
   "read": {
    "by": "Engadget",
    "url": "https://www.engadget.com/2014/05/06/jack-whites-lazaretto-ultra-lp/"
-  }
+  },
+  "spotify": "36LXzRarDP8TU8K0REGpt6",
+  "cover": "https://i.scdn.co/image/ab67616d0000b27375bf15fcbfe07607c6cfeebe"
  },
  {
   "artist": "Joy Division",
@@ -152,7 +156,9 @@
   "read": {
    "by": "Yahoo",
    "url": "https://www.yahoo.com/lifestyle/articles/most-valuable-vinyl-records-collectors-160000746.html"
-  }
+  },
+  "spotify": "3ycjBixZf7S3WpC5WZhhUK",
+  "cover": "https://i.scdn.co/image/ab67616d0000b2736f2f499c1df1f210c9b34b32"
  },
  {
   "artist": "Led Zeppelin",
@@ -229,7 +235,9 @@
   "read": {
    "by": "Mobile Fidelity",
    "url": "https://mofi.com/shop/music/vinyl/michael-jackson-thriller-limited-edition-ultradisc-one-step-33-3rpm-vinyl-lp-box-set/"
-  }
+  },
+  "cover": "https://i.scdn.co/image/ab67616d0000b27332a7d87248d1b75463483df5",
+  "spotify": "2ANVost0y2y52ema1E9xAZ"
  },
  {
   "artist": "Miles Davis",
@@ -269,7 +277,9 @@
   "read": {
    "by": "Sprudge",
    "url": "https://sprudge.com/sabrina-carpenter-releases-coffee-filled-vinyl-for-hit-song-espresso-318846.html"
-  }
+  },
+  "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/3a/09/fa/3a09fabd-7a71-d0d7-3e6a-7f3c4c89014e/24UMGIM32304.rgb.jpg/600x600bb.jpg",
+  "spotify": ""
  },
  {
   "artist": "Simon & Garfunkel",

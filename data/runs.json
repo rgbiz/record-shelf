@@ -14,15 +14,15 @@
     "artist": "Stevie Wonder",
     "title": "The 12 Year Old Genius",
     "year": 1963,
-    "spotify": "",
-    "cover": ""
+    "spotify": "301mSh9KqO3WWCiPP3beZ1",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273f0a04956f472f6ee7d95ff35"
    },
    {
     "artist": "The Supremes",
     "title": "The Supremes A' Go-Go",
     "year": 1966,
-    "spotify": "",
-    "cover": "",
+    "spotify": "5fpOmAuZaVyEXPlQ4oOqJ6",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273a16ea5e673cc4c6e8f91d5ca",
     "alias": {
      "titles": [
       "Supremes A' Go-Go"
@@ -60,45 +60,46 @@
     "artist": "Diana Ross",
     "title": "Lady Sings the Blues",
     "year": 1972,
-    "spotify": "",
-    "cover": ""
+    "spotify": "7cVlD1xaBLou7tBLwKxpST",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273d6a71bb286911201d34b5294"
    },
    {
     "artist": "Stevie Wonder",
     "title": "Fulfillingness' First Finale",
     "year": 1974,
-    "spotify": "",
-    "cover": ""
+    "spotify": "1kda4McF274Jl5x3aOAmPJ",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273de0ccd19b3f72c1c4db92497"
    },
    {
     "artist": "Stevie Wonder",
     "title": "Songs in the Key of Life",
     "year": 1976,
-    "spotify": "",
-    "cover": ""
+    "spotify": "4wC0XLEoaivBh8wFbYI6xx",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2730f1fe539dd4b582349e39e4c"
    },
    {
     "artist": "Lionel Richie",
     "title": "Can't Slow Down",
     "year": 1983,
-    "spotify": "",
-    "cover": ""
+    "spotify": "3alZBOvPaK3hgMEEymw4Yr",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2737ebe4ccb79ca0dc76356b9bb"
    },
    {
     "artist": "Lionel Richie",
     "title": "Dancing on the Ceiling",
     "year": 1986,
-    "spotify": "",
-    "cover": ""
+    "spotify": "5IvqScO5vIXQ2zrxtpCVHf",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2732c33399e119cec9b0fcde564"
    },
    {
     "artist": "Boyz II Men",
     "title": "II",
     "year": 1994,
-    "spotify": "",
-    "cover": ""
+    "spotify": "1IWhZEOwEoXbOB4a40XaR3",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2736b3b28022871bae1a5d0f057"
    }
-  ]
+  ],
+  "short": "Motown|No. 1s"
  },
  {
   "id": "death-row",
@@ -115,15 +116,15 @@
     "artist": "Dr. Dre",
     "title": "The Chronic",
     "year": 1992,
-    "spotify": "",
-    "cover": ""
+    "spotify": "2V5rhszUpCudPcb01zevOt",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2739710731c9d7baec635f1bab1"
    },
    {
     "artist": "Snoop Doggy Dogg",
     "title": "Doggystyle",
     "year": 1993,
-    "spotify": "",
-    "cover": "",
+    "spotify": "5IFOummNcGXY3qCBWRchqP",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273733af86f8dea9692a3f59d29",
     "hear": {
      "artist": "Snoop Dogg",
      "title": "Doggystyle"
@@ -138,22 +139,22 @@
     "artist": "Tha Dogg Pound",
     "title": "Dogg Food",
     "year": 1995,
-    "spotify": "",
-    "cover": ""
+    "spotify": "7ckn7E8vMphRkOhbAsMY1W",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273bfa6359d3b8390dd70794315"
    },
    {
     "artist": "2Pac",
     "title": "All Eyez on Me",
     "year": 1996,
-    "spotify": "",
-    "cover": ""
+    "spotify": "78iX7tMceN0FsnmabAtlOC",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273073aebff28f79959d2543596"
    },
    {
     "artist": "Makaveli",
     "title": "The Don Killuminati: The 7 Day Theory",
     "year": 1996,
-    "spotify": "",
-    "cover": "",
+    "spotify": "2gWrUaBkh1uQARjbjvUGNp",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273c151cbd53f57496d757a0154",
     "hear": {
      "artist": "Makaveli",
      "title": "The Don Killuminati: The 7 Day Theory"
@@ -163,8 +164,8 @@
     "artist": "Snoop Doggy Dogg",
     "title": "Tha Doggfather",
     "year": 1996,
-    "spotify": "",
-    "cover": "",
+    "spotify": "0vOm2bkcuDCXS6AQqWXyAQ",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2735ad6c8d36eb04f6a177cbbcc",
     "hear": {
      "artist": "Snoop Dogg",
      "title": "Tha Doggfather"
@@ -179,28 +180,29 @@
     "artist": "The Lady of Rage",
     "title": "Necessary Roughness",
     "year": 1997,
-    "spotify": "",
-    "cover": ""
+    "spotify": "7FUdFlVuYQIE286u3ZR9gX",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273b1422b1af3516c4382a87f5f"
    },
    {
     "artist": "Daz Dillinger",
     "title": "Retaliation, Revenge and Get Back",
     "year": 1998,
-    "spotify": "",
-    "cover": ""
+    "spotify": "6I6228qmfRgmNhPcsTthck",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2739c8e99d4b2881134be12ed57"
    },
    {
     "artist": "2Pac & Outlawz",
     "title": "Still I Rise",
     "year": 1999,
-    "spotify": "",
-    "cover": "",
+    "spotify": "79fKra4fmUcktHD2BlUk8e",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273b095d1f050501b6f11b1de0c",
     "hear": {
      "artist": "2Pac",
      "title": "Still I Rise"
     }
    }
-  ]
+  ],
+  "short": "Death|Row"
  },
  {
   "id": "george-martin",
@@ -217,71 +219,71 @@
     "artist": "The Beatles",
     "title": "Please Please Me",
     "year": 1963,
-    "spotify": "",
-    "cover": ""
+    "spotify": "4vkHXltssKf82vywLPQCMZ",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273116a4217606931063c1b43f8"
    },
    {
     "artist": "The Beatles",
     "title": "With the Beatles",
     "year": 1963,
-    "spotify": "",
-    "cover": ""
+    "spotify": "1aYdiJk6XKeHWGO3FzHHTr",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273608a63ad5b18e99da94a3f73"
    },
    {
     "artist": "The Beatles",
     "title": "A Hard Day's Night",
     "year": 1964,
-    "spotify": "",
-    "cover": ""
+    "spotify": "6wCttLq0ADzkPgtRnUihLV",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273e230f303815e82a86713eedd"
    },
    {
     "artist": "The Beatles",
     "title": "Beatles for Sale",
     "year": 1964,
-    "spotify": "",
-    "cover": ""
+    "spotify": "1vANZV20H5B4Fk6yf7Ot9a",
+    "cover": "https://i.scdn.co/image/ab67616d0000b27355612ece447bec5d62c68375"
    },
    {
     "artist": "The Beatles",
     "title": "Help!",
     "year": 1965,
-    "spotify": "",
-    "cover": ""
+    "spotify": "3Zl2mKpZWfC0N1rzu68mTK",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273c17c6282651f14f10e833b7c"
    },
    {
     "artist": "The Beatles",
     "title": "Rubber Soul",
     "year": 1965,
-    "spotify": "",
-    "cover": ""
+    "spotify": "5TIQEIzrI6RQfUVQ5Y571D",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273e7a521e208610c3f187c70e4"
    },
    {
     "artist": "The Beatles",
     "title": "Revolver",
     "year": 1966,
-    "spotify": "",
-    "cover": ""
+    "spotify": "4nQ5UtCV2XCnOZ9nHCufVs",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273893bfa687e41740d9ba00976"
    },
    {
     "artist": "The Beatles",
     "title": "Sgt. Pepper's Lonely Hearts Club Band",
     "year": 1967,
-    "spotify": "",
-    "cover": ""
+    "spotify": "2KGC4mwJwXTz0jDAKxK3q3",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273828a28a84d1d8bccc51f7561"
    },
    {
     "artist": "The Beatles",
     "title": "Magical Mystery Tour",
     "year": 1967,
-    "spotify": "",
-    "cover": ""
+    "spotify": "3tFzU03DAwHLWXZXQ9sWrJ",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273a01519f3165de1efbcfdd8eb"
    },
    {
     "artist": "The Beatles",
     "title": "The Beatles",
     "year": 1968,
-    "spotify": "",
-    "cover": "",
+    "spotify": "1klALx0u4AavZNEvC4LrTL",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2734ce8b4e42588bf18182a1ad2",
     "hear": {
      "artist": "The Beatles",
      "title": "The Beatles (Remastered)"
@@ -297,17 +299,18 @@
     "artist": "The Beatles",
     "title": "Yellow Submarine",
     "year": 1969,
-    "spotify": "",
-    "cover": ""
+    "spotify": "3o4jmUdskVHqJOL03s1R45",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273cf9d6a6b737e88f352b0712f"
    },
    {
     "artist": "The Beatles",
     "title": "Abbey Road",
     "year": 1969,
-    "spotify": "",
-    "cover": ""
+    "spotify": "5gRj0X8Bl2dKidoC428AoB",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273a984372b8d5d53961dc867f3"
    }
-  ]
+  ],
+  "short": "George|Martin"
  },
  {
   "id": "quincy-jones",
@@ -318,14 +321,14 @@
    "by": "Wikipedia",
    "url": "https://en.wikipedia.org/wiki/Quincy_Jones_production_discography"
   },
-  "bg": "#d94f8a",
+  "bg": "#a8245f",
   "albums": [
    {
     "artist": "Michael Jackson",
     "title": "Off the Wall",
     "year": 1979,
-    "spotify": "",
-    "cover": ""
+    "spotify": "2ZytN2cY4Zjrr9ukb2rqTP",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2732b74bf21c7e4f56758610949"
    },
    {
     "artist": "Michael Jackson",
@@ -338,10 +341,11 @@
     "artist": "Michael Jackson",
     "title": "Bad",
     "year": 1987,
-    "spotify": "",
-    "cover": ""
+    "spotify": "3Us57CjssWnHjTUIXBuIeH",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273eb2087dcd1eb61f833bdedff"
    }
-  ]
+  ],
+  "short": "Quincy|Jones"
  },
  {
   "id": "rick-rubin",
@@ -358,15 +362,15 @@
     "artist": "Johnny Cash",
     "title": "American Recordings",
     "year": 1994,
-    "spotify": "",
-    "cover": ""
+    "spotify": "19rYWxZfMdEOxTDODFjLyb",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2730cbed275ddbcb58346d22944"
    },
    {
     "artist": "Johnny Cash",
     "title": "Unchained",
     "year": 1996,
-    "spotify": "",
-    "cover": "",
+    "spotify": "0VrnGvLLDxV1GiVH0R5dEJ",
+    "cover": "https://i.scdn.co/image/ab67616d0000b27308d570b67ea76115b26daa8f",
     "alias": {
      "titles": [
       "American II: Unchained"
@@ -377,31 +381,32 @@
     "artist": "Johnny Cash",
     "title": "American III: Solitary Man",
     "year": 2000,
-    "spotify": "",
-    "cover": ""
+    "spotify": "2zCyI9fuV5JrQzrO3kMwbw",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273c26357620e211089bf6b45e9"
    },
    {
     "artist": "Johnny Cash",
     "title": "American IV: The Man Comes Around",
     "year": 2002,
-    "spotify": "",
-    "cover": ""
+    "spotify": "2BlL4Gv2DLPu8p58Wcmlm9",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2736f4f62da3d811b6501a69ffa"
    },
    {
     "artist": "Johnny Cash",
     "title": "American V: A Hundred Highways",
     "year": 2006,
-    "spotify": "",
-    "cover": ""
+    "spotify": "16VJRQuM2mXHkuppi3SNAh",
+    "cover": "https://i.scdn.co/image/ab67616d0000b27390c9072fbd484299e0f624ca"
    },
    {
     "artist": "Johnny Cash",
     "title": "American VI: Ain't No Grave",
     "year": 2010,
-    "spotify": "",
-    "cover": ""
+    "spotify": "5PhCQ5zV8DEsMBnyiZbwKd",
+    "cover": "https://i.scdn.co/image/ab67616d0000b27343d978694566927455ced3c6"
    }
-  ]
+  ],
+  "short": "Rick|Rubin"
  },
  {
   "id": "dr-dre",
@@ -418,8 +423,8 @@
     "artist": "N.W.A",
     "title": "Straight Outta Compton",
     "year": 1988,
-    "spotify": "",
-    "cover": "",
+    "spotify": "0Y7qkJVZ06tS2GUCDptzyW",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273c79a70e8167cc1a4fab83781",
     "alias": {
      "artists": [
       "N.W.A."
@@ -445,15 +450,15 @@
     "artist": "Dr. Dre",
     "title": "The Chronic",
     "year": 1992,
-    "spotify": "",
-    "cover": ""
+    "spotify": "2V5rhszUpCudPcb01zevOt",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2739710731c9d7baec635f1bab1"
    },
    {
     "artist": "Dr. Dre",
     "title": "2001",
     "year": 1999,
-    "spotify": "",
-    "cover": "",
+    "spotify": "4zAy084VKE74mjySXPMlaW",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273cbbcf07e91f38775bfd09da5",
     "hear": {
      "artist": "Dr. Dre",
      "title": "2001"
@@ -463,10 +468,11 @@
     "artist": "Dr. Dre",
     "title": "Compton",
     "year": 2015,
-    "spotify": "",
-    "cover": ""
+    "spotify": "6ZnMFVV5HDv2xmHG7bn7et",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2732fc5548485c214ab53477a96"
    }
-  ]
+  ],
+  "short": "Dr.|Dre"
  },
  {
   "id": "grammy-album",
@@ -483,29 +489,29 @@
     "artist": "Henry Mancini",
     "title": "The Music from Peter Gunn",
     "year": 1958,
-    "spotify": "",
-    "cover": ""
+    "spotify": "7oEvg2276GEaBmjNO2w1VL",
+    "cover": "https://i.scdn.co/image/ab67616d0000b27348e1c0b224e132e3cd982c48"
    },
    {
     "artist": "Frank Sinatra",
     "title": "Come Dance with Me!",
     "year": 1959,
-    "spotify": "",
-    "cover": ""
+    "spotify": "2XgFfM6SNKtNLGcN3joZro",
+    "cover": "https://i.scdn.co/image/ab67616d0000b27375030531b99f5060604cb0de"
    },
    {
     "artist": "Bob Newhart",
     "title": "The Button-Down Mind of Bob Newhart",
     "year": 1960,
-    "spotify": "",
-    "cover": ""
+    "spotify": "7hX0ROeIkqTmnMYr9aGvYV",
+    "cover": "https://i.scdn.co/image/ab67616d0000b27346066d577254d3f9b4ce754f"
    },
    {
     "artist": "Judy Garland",
     "title": "Judy at Carnegie Hall",
     "year": 1961,
-    "spotify": "",
-    "cover": ""
+    "spotify": "3M0RdVAdvPETjcEvPj7AI0",
+    "cover": "https://i.scdn.co/image/ab67616d0000b27310415b13ce85418161fd73db"
    },
    {
     "artist": "Vaughn Meader",
@@ -519,14 +525,14 @@
     "title": "The Barbra Streisand Album",
     "year": 1963,
     "spotify": "",
-    "cover": ""
+    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music/f0/d4/4a/mzi.lffpqlnn.jpg/600x600bb.jpg"
    },
    {
     "artist": "Stan Getz & João Gilberto",
     "title": "Getz/Gilberto",
     "year": 1964,
-    "spotify": "",
-    "cover": "",
+    "spotify": "73ZRKdD3Ds43IjHrhKgucY",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273bbf35173afc8f6ae9041b6c3",
     "hear": {
      "artist": "Stan Getz",
      "title": "Getz/Gilberto"
@@ -546,36 +552,36 @@
     "artist": "Frank Sinatra",
     "title": "September of My Years",
     "year": 1965,
-    "spotify": "",
-    "cover": ""
+    "spotify": "3DdN3GRJj8YS0V0fiyXtbt",
+    "cover": "https://i.scdn.co/image/ab67616d0000b27371c86926f93afe990f1b00e3"
    },
    {
     "artist": "Frank Sinatra",
     "title": "A Man and His Music",
     "year": 1966,
-    "spotify": "",
-    "cover": ""
+    "spotify": "6lmuhQkwg4qkjytuho7Oxz",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2732da5c7f20a33bf0d4d048ae3"
    },
    {
     "artist": "The Beatles",
     "title": "Sgt. Pepper's Lonely Hearts Club Band",
     "year": 1967,
-    "spotify": "",
-    "cover": ""
+    "spotify": "2KGC4mwJwXTz0jDAKxK3q3",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273828a28a84d1d8bccc51f7561"
    },
    {
     "artist": "Glen Campbell",
     "title": "By the Time I Get to Phoenix",
     "year": 1967,
-    "spotify": "",
-    "cover": ""
+    "spotify": "29tTA46kurlOioRkjBqOMS",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2738269eff7407544ab98f1907c"
    },
    {
     "artist": "Blood, Sweat & Tears",
     "title": "Blood, Sweat & Tears",
     "year": 1968,
-    "spotify": "",
-    "cover": ""
+    "spotify": "7qFad1a6Q3kUJ1oAz6fT9m",
+    "cover": "https://i.scdn.co/image/ab67616d0000b27321cc849fda119fe2255e1af1"
    },
    {
     "artist": "Simon & Garfunkel",
@@ -588,15 +594,15 @@
     "artist": "Carole King",
     "title": "Tapestry",
     "year": 1971,
-    "spotify": "",
-    "cover": ""
+    "spotify": "12n11cgnpjXKLeqrnIERoS",
+    "cover": "https://i.scdn.co/image/ab67616d0000b27308fe0c9b647742b06d3b9f87"
    },
    {
     "artist": "George Harrison & Friends",
     "title": "The Concert for Bangladesh",
     "year": 1971,
-    "spotify": "",
-    "cover": "",
+    "spotify": "6chnsCpxLbisc2CYyGqFzK",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2734dcfeb858a28bbe4c1e5e6ee",
     "hear": {
      "artist": "George Harrison",
      "title": "The Concert for Bangladesh"
@@ -615,29 +621,29 @@
     "artist": "Stevie Wonder",
     "title": "Innervisions",
     "year": 1973,
-    "spotify": "",
-    "cover": ""
+    "spotify": "5jgI8Eminx9MmLBontDWq8",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273ea8ab1a548312b79ac955266"
    },
    {
     "artist": "Stevie Wonder",
     "title": "Fulfillingness' First Finale",
     "year": 1974,
-    "spotify": "",
-    "cover": ""
+    "spotify": "1kda4McF274Jl5x3aOAmPJ",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273de0ccd19b3f72c1c4db92497"
    },
    {
     "artist": "Paul Simon",
     "title": "Still Crazy After All These Years",
     "year": 1975,
-    "spotify": "",
-    "cover": ""
+    "spotify": "4A366gjTrYQwmRtkTezF2W",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273f081c7a1a21fb8f983a9d3cb"
    },
    {
     "artist": "Stevie Wonder",
     "title": "Songs in the Key of Life",
     "year": 1976,
-    "spotify": "",
-    "cover": ""
+    "spotify": "4wC0XLEoaivBh8wFbYI6xx",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2730f1fe539dd4b582349e39e4c"
    },
    {
     "artist": "Fleetwood Mac",
@@ -661,22 +667,22 @@
     "artist": "Billy Joel",
     "title": "52nd Street",
     "year": 1978,
-    "spotify": "",
-    "cover": ""
+    "spotify": "1HmCO8VK98AU6EXPOjGYyI",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2738ccac298c81dd975fd266e82"
    },
    {
     "artist": "Christopher Cross",
     "title": "Christopher Cross",
     "year": 1979,
-    "spotify": "",
-    "cover": ""
+    "spotify": "0PzbNbHhENUPHC7aqhW7G6",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2731907599d9de81df72ad1890f"
    },
    {
     "artist": "John Lennon & Yoko Ono",
     "title": "Double Fantasy",
     "year": 1980,
-    "spotify": "",
-    "cover": "",
+    "spotify": "1NWA2fPLUAW5df7UGI5thp",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2730488a5c4e21edc24526652ae",
     "hear": {
      "artist": "John Lennon",
      "title": "Double Fantasy"
@@ -691,8 +697,8 @@
     "artist": "Toto",
     "title": "Toto IV",
     "year": 1982,
-    "spotify": "",
-    "cover": ""
+    "spotify": "62U7xIHcID94o20Of5ea4D",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273ebd6d20c0082524244ef83df"
    },
    {
     "artist": "Michael Jackson",
@@ -705,29 +711,29 @@
     "artist": "Lionel Richie",
     "title": "Can't Slow Down",
     "year": 1983,
-    "spotify": "",
-    "cover": ""
+    "spotify": "3alZBOvPaK3hgMEEymw4Yr",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2737ebe4ccb79ca0dc76356b9bb"
    },
    {
     "artist": "Phil Collins",
     "title": "No Jacket Required",
     "year": 1985,
-    "spotify": "",
-    "cover": ""
+    "spotify": "0W4sJvHbfC93pt74eOQAZZ",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273d7fda735228397e5fb68e3c3"
    },
    {
     "artist": "Paul Simon",
     "title": "Graceland",
     "year": 1986,
-    "spotify": "",
-    "cover": ""
+    "spotify": "4WoQ94qzwQj28n3nlSOVLB",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273dd83eef605c1ce2f27722ea1"
    },
    {
     "artist": "U2",
     "title": "The Joshua Tree",
     "year": 1987,
-    "spotify": "",
-    "cover": "",
+    "spotify": "5vBZRYu2GLA65nfxBvG1a7",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273f8996a3f97e80d9d700635c3",
     "alias": {
      "titles": [
       "Joshua Tree"
@@ -738,43 +744,43 @@
     "artist": "George Michael",
     "title": "Faith",
     "year": 1987,
-    "spotify": "",
-    "cover": ""
+    "spotify": "34K1Kvskt9arWy8E1Gz3Lw",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273b7a9a6a2bf311630d3fc6956"
    },
    {
     "artist": "Bonnie Raitt",
     "title": "Nick of Time",
     "year": 1989,
-    "spotify": "",
-    "cover": ""
+    "spotify": "6wxpS5o0ty5CLqyH5fIRln",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273245c235e7ecf5e8c6969759f"
    },
    {
     "artist": "Quincy Jones",
     "title": "Back on the Block",
     "year": 1989,
-    "spotify": "",
-    "cover": ""
+    "spotify": "1HKufBhZpXP71BVBOQkBWv",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2736e2c7430d8497f77541ea0f7"
    },
    {
     "artist": "Natalie Cole",
     "title": "Unforgettable... with Love",
     "year": 1991,
-    "spotify": "",
-    "cover": ""
+    "spotify": "4ilUfGGQXin7hr1srDDXF0",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273dfb2b41e8669c38536b7c3b6"
    },
    {
     "artist": "Eric Clapton",
     "title": "Unplugged",
     "year": 1992,
-    "spotify": "",
-    "cover": ""
+    "spotify": "6zxsfP7TdXLAS9QEGNN0Uy",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2734e36eb543ce3731ac913845c"
    },
    {
     "artist": "Whitney Houston",
     "title": "The Bodyguard",
     "year": 1992,
-    "spotify": "",
-    "cover": "",
+    "spotify": "7JVJlkNNobS0GSoy4tCS96",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273456c0b5d0316a80dc600802e",
     "hear": {
      "artist": "Whitney Houston",
      "title": "The Bodyguard - Original Soundtrack Album"
@@ -792,8 +798,8 @@
     "artist": "Tony Bennett",
     "title": "MTV Unplugged",
     "year": 1994,
-    "spotify": "",
-    "cover": "",
+    "spotify": "2y2RzWSrqQsOZwGlhkPp6D",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273139d3930bb3e3a44b472820f",
     "alias": {
      "titles": [
       "Tony Bennett MTV Unplugged"
@@ -804,22 +810,22 @@
     "artist": "Alanis Morissette",
     "title": "Jagged Little Pill",
     "year": 1995,
-    "spotify": "",
-    "cover": ""
+    "spotify": "09AwlP99cHfKVNKv4FC8VW",
+    "cover": "https://i.scdn.co/image/ab67616d0000b27392c885317fbe4bfa680109b4"
    },
    {
     "artist": "Celine Dion",
     "title": "Falling into You",
     "year": 1996,
     "spotify": "",
-    "cover": ""
+    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/fd/2c/fa/fd2cfa89-c6c4-e564-8e6e-7f03a5377744/886447854761.jpg/600x600bb.jpg"
    },
    {
     "artist": "Bob Dylan",
     "title": "Time Out of Mind",
     "year": 1997,
-    "spotify": "",
-    "cover": ""
+    "spotify": "185DHT5SvszXRrezx3lOjt",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273165220f75a89802cbf505678"
    },
    {
     "artist": "Lauryn Hill",
@@ -836,22 +842,22 @@
     "artist": "Santana",
     "title": "Supernatural",
     "year": 1999,
-    "spotify": "",
-    "cover": ""
+    "spotify": "10aiDpdFGyfCFEcqpx6XTq",
+    "cover": "https://i.scdn.co/image/ab67616d0000b27347eb3ea5a92904c19e102e54"
    },
    {
     "artist": "Steely Dan",
     "title": "Two Against Nature",
     "year": 2000,
-    "spotify": "",
-    "cover": ""
+    "spotify": "2MJc2N3eFVT0ZabBN4zc32",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273f5e9d575b1727f2ce6fec86e"
    },
    {
     "artist": "Various Artists",
     "title": "O Brother, Where Art Thou?",
     "year": 2000,
-    "spotify": "",
-    "cover": "",
+    "spotify": "7gzX88qS3Vx2r87g5pbdfJ",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273a7e90e0f6a18e36a594d39c2",
     "alias": {
      "titles": [
       "O Brother, Where Art Thou? (Music From The Motion Picture)",
@@ -866,36 +872,36 @@
     "artist": "Norah Jones",
     "title": "Come Away with Me",
     "year": 2002,
-    "spotify": "",
-    "cover": ""
+    "spotify": "3ul9GmXlTkmRMh3OciXxFR",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273f029ff168b1abcfc766c8e8c"
    },
    {
     "artist": "OutKast",
     "title": "Speakerboxxx/The Love Below",
     "year": 2003,
-    "spotify": "",
-    "cover": ""
+    "spotify": "11ScOUVhEgmsqSDhs7Ymt0",
+    "cover": "https://i.scdn.co/image/ab67616d0000b27315b62abc4b14254c4ad8621d"
    },
    {
     "artist": "Ray Charles",
     "title": "Genius Loves Company",
     "year": 2004,
-    "spotify": "",
-    "cover": ""
+    "spotify": "1q7GZdqLKlHHwJ6vEISxKE",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2732c2f661a9c283bf33a991dd1"
    },
    {
     "artist": "U2",
     "title": "How to Dismantle an Atomic Bomb",
     "year": 2004,
-    "spotify": "",
-    "cover": ""
+    "spotify": "5PQPur1PEZFDkI0AXbxFlB",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273c1c82c472d758f4945ac15a8"
    },
    {
     "artist": "The Chicks",
     "title": "Taking the Long Way",
     "year": 2006,
-    "spotify": "",
-    "cover": "",
+    "spotify": "2NeJdEWras0uSuzLPlJZk5",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273ed795dc9883d624d716db437",
     "alias": {
      "artists": [
       "Dixie Chicks"
@@ -906,15 +912,15 @@
     "artist": "Herbie Hancock",
     "title": "River: The Joni Letters",
     "year": 2007,
-    "spotify": "",
-    "cover": ""
+    "spotify": "3GwR5VxaMzB01ay6qIT3Yq",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273470c84db4973aa3d28ad692e"
    },
    {
     "artist": "Robert Plant & Alison Krauss",
     "title": "Raising Sand",
     "year": 2007,
-    "spotify": "",
-    "cover": "",
+    "spotify": "54GfJ3ZEY2b6PKmvETmj1n",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273a181a1b7cfa51375ae7b2a97",
     "hear": {
      "artist": "Robert Plant",
      "title": "Raising Sand"
@@ -929,43 +935,43 @@
     "artist": "Taylor Swift",
     "title": "Fearless",
     "year": 2008,
-    "spotify": "",
-    "cover": ""
+    "spotify": "2dqn5yOQWdyGwOpOIi9O4x",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2737b25c072237f29ee50025fdc"
    },
    {
     "artist": "Arcade Fire",
     "title": "The Suburbs",
     "year": 2010,
-    "spotify": "",
-    "cover": ""
+    "spotify": "3DrgM5X3yX1JP1liNLAOHI",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273532391d63cfd6d32677f7af6"
    },
    {
     "artist": "Adele",
     "title": "21",
     "year": 2011,
-    "spotify": "",
-    "cover": ""
+    "spotify": "0Lg1uZvI312TPqxNWShFXL",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2737e7e5dd9d1ab19fcded8a17f"
    },
    {
     "artist": "Mumford & Sons",
     "title": "Babel",
     "year": 2012,
-    "spotify": "",
-    "cover": ""
+    "spotify": "3Nh0tCxlg0iax1EGg6fjbh",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2738d6914f32e180a2ac6a54dd9"
    },
    {
     "artist": "Daft Punk",
     "title": "Random Access Memories",
     "year": 2013,
-    "spotify": "",
-    "cover": ""
+    "spotify": "4m2880jivSbbyEGAKfITCa",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2739b9b36b0e22870b9f542d937"
    },
    {
     "artist": "Beck",
     "title": "Morning Phase",
     "year": 2014,
-    "spotify": "",
-    "cover": ""
+    "spotify": "2Qx7dgA5VjX8JDQaXVxzHu",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273f585024d184f024efbd5d3a1"
    },
    {
     "artist": "Taylor Swift",
@@ -978,15 +984,15 @@
     "artist": "Adele",
     "title": "25",
     "year": 2015,
-    "spotify": "",
-    "cover": ""
+    "spotify": "3AvPX1B1HiFROvYjLb5Qwi",
+    "cover": "https://i.scdn.co/image/ab67616d0000b27347ce408fb4926d69da6713c2"
    },
    {
     "artist": "Bruno Mars",
     "title": "24K Magic",
     "year": 2016,
-    "spotify": "",
-    "cover": ""
+    "spotify": "4PgleR09JVnm3zY1fW3XBA",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273232711f7d66a1e19e89e28c5"
    },
    {
     "artist": "Kacey Musgraves",
@@ -999,43 +1005,43 @@
     "artist": "Billie Eilish",
     "title": "When We All Fall Asleep, Where Do We Go?",
     "year": 2019,
-    "spotify": "",
-    "cover": ""
+    "spotify": "0S0KGZnfBGSIssfF54WSJh",
+    "cover": "https://i.scdn.co/image/ab67616d0000b27350a3147b4edd7701a876c6ce"
    },
    {
     "artist": "Taylor Swift",
     "title": "folklore",
     "year": 2020,
-    "spotify": "",
-    "cover": ""
+    "spotify": "2fenSS68JI1h4Fo296JfGr",
+    "cover": "https://i.scdn.co/image/ab67616d0000b27395f754318336a07e85ec59bc"
    },
    {
     "artist": "Jon Batiste",
     "title": "We Are",
     "year": 2021,
-    "spotify": "",
-    "cover": ""
+    "spotify": "6kHFkPvL2X3rZPuS3CEMUE",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273185c1d65f3b51465282c1a68"
    },
    {
     "artist": "Harry Styles",
     "title": "Harry's House",
     "year": 2022,
-    "spotify": "",
-    "cover": ""
+    "spotify": "5r36AJ6VOJtp00oxSkBZ5h",
+    "cover": "https://i.scdn.co/image/ab67616d0000b27382ce362511fb3d9dda6578ee"
    },
    {
     "artist": "Taylor Swift",
     "title": "Midnights",
     "year": 2022,
-    "spotify": "",
-    "cover": ""
+    "spotify": "151w1FgRZfnKZA9FEcg9Z3",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273bb54dde68cd23e2a268ae0f5"
    },
    {
     "artist": "Beyoncé",
     "title": "Cowboy Carter",
     "year": 2024,
-    "spotify": "",
-    "cover": "",
+    "spotify": "6BzxX6zkDsYKFJ04ziU5xQ",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273208e593c3565dae1295b5a26",
     "alias": {
      "titles": [
       "Act II: Cowboy Carter"
@@ -1046,10 +1052,11 @@
     "artist": "Bad Bunny",
     "title": "Debí Tirar Más Fotos",
     "year": 2025,
-    "spotify": "",
-    "cover": ""
+    "spotify": "5K79FLRUCSysQnVESLcTdb",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273bbd45c8d36e0e045ef640411"
    }
-  ]
+  ],
+  "short": "Grammy|Album|of Year"
  },
  {
   "id": "mercury-prize",
@@ -1066,36 +1073,36 @@
     "artist": "Primal Scream",
     "title": "Screamadelica",
     "year": 1991,
-    "spotify": "",
-    "cover": ""
+    "spotify": "4TECsw2dFHZ1ULrT7OA3OL",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2734bd22ff5ca55d5fdab3345eb"
    },
    {
     "artist": "Suede",
     "title": "Suede",
     "year": 1993,
     "spotify": "",
-    "cover": ""
+    "cover": "https://coverartarchive.org/release/de944158-01ca-4270-8549-a9b8317264e5/33797584686-500.jpg"
    },
    {
     "artist": "M People",
     "title": "Elegant Slumming",
     "year": 1993,
-    "spotify": "",
-    "cover": ""
+    "spotify": "2kzpbjeggfOH19GSrcyJ3L",
+    "cover": "https://i.scdn.co/image/ab67616d0000b27317971d7cb1d2117270eaac0f"
    },
    {
     "artist": "Portishead",
     "title": "Dummy",
     "year": 1994,
-    "spotify": "",
-    "cover": ""
+    "spotify": "3539EbNgIdEDGBKkUf4wno",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273dc20397b139223620af148f6"
    },
    {
     "artist": "Pulp",
     "title": "Different Class",
     "year": 1995,
-    "spotify": "",
-    "cover": ""
+    "spotify": "3ly9T2L4pqTZijFgQssd3x",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273fd952bece8f049dbcd7df93f"
    },
    {
     "artist": "Roni Size & Reprazent",
@@ -1108,57 +1115,57 @@
     "artist": "Gomez",
     "title": "Bring It On",
     "year": 1998,
-    "spotify": "",
-    "cover": ""
+    "spotify": "3TfA5qAwyI3iy3YbRc28qL",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273347497bec044e18d5f2cde27"
    },
    {
     "artist": "Talvin Singh",
     "title": "OK",
     "year": 1998,
-    "spotify": "",
-    "cover": ""
+    "spotify": "3BX2BQbQhcjoEP79UsQOAK",
+    "cover": "https://i.scdn.co/image/ab67616d0000b27327bf26a410e6c0d9a79b635c"
    },
    {
     "artist": "Badly Drawn Boy",
     "title": "The Hour of Bewilderbeast",
     "year": 2000,
-    "spotify": "",
-    "cover": ""
+    "spotify": "7y0QwysyQgSf9fyBFr6Q3x",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273254f5b9a048c746142be98bc"
    },
    {
     "artist": "PJ Harvey",
     "title": "Stories from the City, Stories from the Sea",
     "year": 2000,
-    "spotify": "",
-    "cover": ""
+    "spotify": "0hBWhJEmVyNPG2Jq71CJXz",
+    "cover": "https://i.scdn.co/image/ab67616d0000b27309e4ac9a68d9ea5ef0ad9b05"
    },
    {
     "artist": "Ms. Dynamite",
     "title": "A Little Deeper",
     "year": 2002,
-    "spotify": "",
-    "cover": ""
+    "spotify": "4hF66CtQgAPU6LzedAQi4V",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2731fb38f685d2f4413e2f6bd2a"
    },
    {
     "artist": "Dizzee Rascal",
     "title": "Boy in da Corner",
     "year": 2003,
-    "spotify": "",
-    "cover": ""
+    "spotify": "4YTIXKkNoBKiGK8lzexYCS",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273635a01cba8b183d53b245530"
    },
    {
     "artist": "Franz Ferdinand",
     "title": "Franz Ferdinand",
     "year": 2004,
-    "spotify": "",
-    "cover": ""
+    "spotify": "0vi5ePiEHrGZJF7QhnDW2z",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273a5d1c06a8172d4861367953c"
    },
    {
     "artist": "Antony and the Johnsons",
     "title": "I Am a Bird Now",
     "year": 2005,
-    "spotify": "",
-    "cover": "",
+    "spotify": "24Xm5zS2KvwojChzxLGdn9",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273a5792e860aa2d97801021029",
     "hear": {
      "artist": "Antony and the Johnsons",
      "title": "I Am a Bird Now"
@@ -1168,148 +1175,148 @@
     "artist": "Arctic Monkeys",
     "title": "Whatever People Say I Am, That's What I'm Not",
     "year": 2006,
-    "spotify": "",
-    "cover": ""
+    "spotify": "50Zz8CkIhATKUlQMbHO3k1",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2736b3fa88bdd4af566fbbf2bbf"
    },
    {
     "artist": "Klaxons",
     "title": "Myths of the Near Future",
     "year": 2007,
-    "spotify": "",
-    "cover": ""
+    "spotify": "6NfykVXaIiJG0JkkNI3Ubg",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273a6ba454df44d588fbc6bc983"
    },
    {
     "artist": "Elbow",
     "title": "The Seldom Seen Kid",
     "year": 2008,
-    "spotify": "",
-    "cover": ""
+    "spotify": "3n4bVHopJCFFavXpJxtCmP",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273c7c64710db7658edb058434e"
    },
    {
     "artist": "Speech Debelle",
     "title": "Speech Therapy",
     "year": 2009,
-    "spotify": "",
-    "cover": ""
+    "spotify": "0MfWtt0lm3NQ2choboFWpz",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273d8ae7f0f3fd095f4697fa288"
    },
    {
     "artist": "The xx",
     "title": "xx",
     "year": 2009,
-    "spotify": "",
-    "cover": ""
+    "spotify": "2av2ZSHlvD7rvLSsMvtYCG",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273a46d603701aa0342e8cca64e"
    },
    {
     "artist": "PJ Harvey",
     "title": "Let England Shake",
     "year": 2011,
-    "spotify": "",
-    "cover": ""
+    "spotify": "2JfiVMvVhdueC48EmskS7t",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2730682f13c108d0aa9fb3a7e7a"
    },
    {
     "artist": "alt-J",
     "title": "An Awesome Wave",
     "year": 2012,
-    "spotify": "",
-    "cover": ""
+    "spotify": "6k3vC8nep1BfqAIJ81L6OL",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273609c89ad17eb28c2013c56c6"
    },
    {
     "artist": "James Blake",
     "title": "Overgrown",
     "year": 2013,
-    "spotify": "",
-    "cover": ""
+    "spotify": "53FEYOXnplxBWoQMmWn82U",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273d134dbb0fad78dda23d777ff"
    },
    {
     "artist": "Young Fathers",
     "title": "Dead",
     "year": 2014,
-    "spotify": "",
-    "cover": ""
+    "spotify": "4PishS8bjccWUr4CVrosmb",
+    "cover": "https://i.scdn.co/image/ab67616d0000b27312105fa696e60bf2e3106178"
    },
    {
     "artist": "Benjamin Clementine",
     "title": "At Least for Now",
     "year": 2015,
-    "spotify": "",
-    "cover": ""
+    "spotify": "57C441GacSIgBNQzcDAw0Y",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273296dda28780aec1fa9efb711"
    },
    {
     "artist": "Skepta",
     "title": "Konnichiwa",
     "year": 2016,
-    "spotify": "",
-    "cover": ""
+    "spotify": "6s4vWWWxNrGcKhrOFYRZzk",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273969de80dfcad2d496da82410"
    },
    {
     "artist": "Sampha",
     "title": "Process",
     "year": 2017,
-    "spotify": "",
-    "cover": ""
+    "spotify": "4fRcYn1zNOHY5LJXuRmJHI",
+    "cover": "https://i.scdn.co/image/ab67616d0000b27372d10386e7f4918a1740bd78"
    },
    {
     "artist": "Wolf Alice",
     "title": "Visions of a Life",
     "year": 2017,
-    "spotify": "",
-    "cover": ""
+    "spotify": "7BJmbXNSX1tUPmVjvrlqvz",
+    "cover": "https://i.scdn.co/image/ab67616d0000b27348b01d78f25468fa27897c55"
    },
    {
     "artist": "Dave",
     "title": "Psychodrama",
     "year": 2019,
-    "spotify": "",
-    "cover": ""
+    "spotify": "4LU4HbH4wC2pW40UT6mnPv",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273565f69a950084775df6a4e77"
    },
    {
     "artist": "Michael Kiwanuka",
     "title": "Kiwanuka",
     "year": 2019,
-    "spotify": "",
-    "cover": ""
+    "spotify": "1yIqauTni1V7l7djYAKSsZ",
+    "cover": "https://i.scdn.co/image/ab67616d0000b27360ada139840fb439d6750f27"
    },
    {
     "artist": "Arlo Parks",
     "title": "Collapsed in Sunbeams",
     "year": 2021,
-    "spotify": "",
-    "cover": ""
+    "spotify": "42joEEymK7EIHODfNB4yug",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2730f5b85c5d4a8131d01aca941"
    },
    {
     "artist": "Little Simz",
     "title": "Sometimes I Might Be Introvert",
     "year": 2021,
-    "spotify": "",
-    "cover": ""
+    "spotify": "4nOym5RKE8Opauf3rMxPAW",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273aede85ed28c2237a33b63dba"
    },
    {
     "artist": "Ezra Collective",
     "title": "Where I'm Meant to Be",
     "year": 2022,
-    "spotify": "",
-    "cover": ""
+    "spotify": "4bFZYpPPKHvsVsmYEYnIRk",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2739e73e717b9ae9e903c2dafa0"
    },
    {
     "artist": "English Teacher",
     "title": "This Could Be Texas",
     "year": 2024,
-    "spotify": "",
-    "cover": ""
+    "spotify": "4gd3XcQ7dR37m8GimBfiYT",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2736cc7c430c1c388fccab8c9ea"
    },
    {
     "artist": "Sam Fender",
     "title": "People Watching",
     "year": 2025,
-    "spotify": "",
-    "cover": ""
+    "spotify": "6Abecbed8BYAdHy9RaVoY7",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273236df2fbddaf61fe0926284f"
    },
    {
     "artist": "Raye",
     "title": "This Music May Contain Hope",
     "year": 2026,
-    "spotify": "",
-    "cover": "",
+    "spotify": "3ZN01xzenGMhWHdC5kfAe9",
+    "cover": "https://i.scdn.co/image/ab67616d0000b27397c0928704e5a2bd8d4c5b90",
     "hear": {
      "artist": "RAYE",
      "title": "This Music May Contain Hope"
@@ -1320,6 +1327,7 @@
      ]
     }
    }
-  ]
+  ],
+  "short": "Mercury|Prize"
  }
 ]
