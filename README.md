@@ -9,6 +9,7 @@ A record shelf with three rooms: my crates, a record store, and the legends. The
 - `data/spotify.json`: the Spotify app's public Client ID. Never put a client secret here. Empty means no Connect Spotify button
 - `scripts/sync.mjs`: runs every four hours in GitHub Actions and updates `data/library.json`. Needs a Discogs token in the `DISCOGS_TOKEN` repo secret
 - `functions/`, `schema.sql`: the record party, which runs on Cloudflare Pages with a small D1 database bound as `DB`. Party data is deleted when a party ends, or after 12 hours
+- `functions/auth/`, `functions/api/discogs/`, `lib/discogs.js`: Sign in with Discogs, live shelves and one-tap adds. Needs three secrets in Cloudflare: `DISCOGS_KEY`, `DISCOGS_SECRET` and `COOKIE_KEY` (any long random text)
 - `.github/deploy/`: the locked tool that sends the site to Cloudflare. Needs a `CLOUDFLARE_API_TOKEN` repo secret, and is skipped without one
 
 Full playback and most covers come from Spotify. The record store, single-song previews and the remaining covers come from Apple's free iTunes Search API. Pressings are drawn, not photographed.
