@@ -7,6 +7,3 @@ CREATE TABLE IF NOT EXISTS tubes(album TEXT PRIMARY KEY,vids TEXT NOT NULL,at IN
 CREATE TABLE IF NOT EXISTS used(day TEXT PRIMARY KEY,n INTEGER NOT NULL);
 -- A host's crates, for one Jam. Deleted when the Jam ends, or after six hours without a refresh.
 CREATE TABLE IF NOT EXISTS shelves(name TEXT PRIMARY KEY,data TEXT NOT NULL,at INTEGER NOT NULL,ends INTEGER NOT NULL);
-
--- Albums someone saved to Digital, kept with their Discogs name until they delete them.
-CREATE TABLE IF NOT EXISTS digital(name TEXT PRIMARY KEY,data TEXT NOT NULL,at INTEGER NOT NULL);
