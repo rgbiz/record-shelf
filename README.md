@@ -20,12 +20,12 @@ Ideas, fixes and better-sourced legends are welcome. Start with [CONTRIBUTING.md
 The site is one page, `index.html`, with no framework and no dependencies. It runs on Cloudflare Pages.
 
 - `data/must-haves.json`: the 27 genres and their five legends each, with the sources behind every pick. `hear` is the name streaming services use when it differs
-- `data/runs.json`: runs, which are complete lists to collect for one badge. Each links to where its list comes from
+- `data/runs.json`: runs. Any five records from one earn its badge. A label run counts every record on that label (`label` is a pattern), the others count the albums listed
 - `data/platinum.json`: rare pressings, 1,000 copies or fewer or one of a kind. `match` is what Discogs calls that pressing, `pressed` is its year
-- `data/extras.json`: Spotify IDs and covers for some records outside the legends, keyed by `Artist|Title`
+- `data/extras.json`: Spotify IDs and covers for some records outside the legends, and colored pressings to show on the turntable, keyed by `Artist|Title`
 - `data/spotify.json`: the Spotify app's public Client ID. Never put a client secret here
 - `functions/`, `lib/`: the server parts. Sign in with Discogs, Jam pages, and finding each album on Spotify and YouTube
-- `schema.sql`: the small D1 database, bound as `DB`. Jam pages are deleted when they close, or after 12 hours. A host's crates go along with their Jam and are deleted with it. Nobody else's are ever saved
+- `schema.sql`: the small D1 database, bound as `DB`. Jam pages are deleted when they close, or after 12 hours. A host's crates go along with their Jam and are deleted with it. Nobody else's are ever saved. Albums saved to Digital are kept with their owner's Discogs name until they delete them
 - `scripts/check.mjs`: the check that runs on every pull request
 - `.github/deploy/`: the locked tool that sends the site to Cloudflare
 
