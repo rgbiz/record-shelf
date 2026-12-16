@@ -1,12 +1,19 @@
-// Sign in with Discogs (OAuth 1.0a). The login ends up in one encrypted cookie that scripts can't read. No accounts database.
-import {ready,seal,open,drop,IN,TRY,DAYS90,oauth,call,no,say} from '../../lib/discogs.js';
-const back=x=>typeof x==='string'&&/^\/(?![\/\\])[^\s\\]{0,200}$/.test(x)?x:'/';
-const go=(to,cookies=[])=>{const h=new Headers({location:to,'cache-control':'no-store','referrer-policy':'no-referrer'});for(const c of cookies)h.append('set-cookie',c);return new Response(null,{status:302,headers:h})};
-const home=(q,to,why)=>{const u=new URL(back(to),q.url);if(why)u.searchParams.set('login',why);return u.href};
+// Sign in with Discogs (OAuth 1.0a). The server signs each step and the visitor's browser sends it, because Discogs limits requests by
+// address and Cloudflare's shared ones are usually used up. The login ends up in one encrypted cookie that scripts can't read.
+import {ready,seal,open,drop,IN,TRY,DAYS90,sign,no,say} from '../../lib/discogs.js';
+const back=x=>typeof x==='string'&&/^\/(?![\/\\])[^\s\\]{0,200}$/.test(x)?x:'/',tok=x=>typeof x==='string'&&/^[\w-]{4,100}$/.test(x)?x:'';
+const go=(u,to,q={},cookie)=>{const x=new URL(back(to),u);for(const[k,v]of Object.entries(q))x.searchParams.set(k,v);return new Response(null,{status:302,headers:{location:x.href,'cache-control':'no-store','referrer-policy':'no-referrer',...cookie&&{'set-cookie':cookie}}})};
 export async function onRequest({request:q,env,params}){const u=new URL(q.url),step=params.step;
-  if(step==='out'){if(q.method!=='POST'||q.headers.get('origin')!==u.origin)return no('origin',403);return say({ok:true},200,{'set-cookie':drop(IN)})}
-  if(q.method!=='GET')return no('method',405);if(!ready(env))return go(home(q,'/','off'));
-  if(step==='start'){const to=back(u.searchParams.get('back'));try{const d=new URLSearchParams(await(await call(env,'/oauth/request_token',{auth:oauth(env,{oauth_callback:u.origin+'/auth/callback'}),form:true})).text()),t=d.get('oauth_token'),s=d.get('oauth_token_secret');if(!t||!s)throw 0;return go('https://www.discogs.com/oauth/authorize?oauth_token='+encodeURIComponent(t),[await seal(env,TRY,{t,s,to},600)])}catch{return go(home(q,to,'failed'))}}
-  if(step==='callback'){const t=await open(env,q,TRY);if(!t)return go(home(q,'/','expired'),[drop(TRY)]);if(u.searchParams.has('denied'))return go(home(q,t.to,'no'),[drop(TRY)]);if(u.searchParams.get('oauth_token')!==t.t||!u.searchParams.get('oauth_verifier'))return go(home(q,t.to,'failed'),[drop(TRY)]);
-    try{const d=new URLSearchParams(await(await call(env,'/oauth/access_token',{method:'POST',auth:oauth(env,{oauth_token:t.t,oauth_verifier:u.searchParams.get('oauth_verifier')},t.s),form:true})).text()),me={t:d.get('oauth_token'),s:d.get('oauth_token_secret')};if(!me.t||!me.s)throw 0;me.u=(await(await call(env,'/oauth/identity',{me})).json()).username;if(!me.u)throw 0;return go(home(q,t.to),[await seal(env,IN,me,DAYS90),drop(TRY)])}catch{return go(home(q,t.to,'failed'),[drop(TRY)])}}
+  if(q.method==='GET'){if(!ready(env))return go(u,'/',{login:'off'});if(step!=='callback')return go(u,'/',{login:'failed'});
+    const t=await open(env,q,TRY);if(!t)return go(u,'/',{login:'expired'},drop(TRY));if(u.searchParams.has('denied'))return go(u,t.to,{login:'no'},drop(TRY));const v=tok(u.searchParams.get('oauth_verifier'));if(!v||u.searchParams.get('oauth_token')!==t.t)return go(u,t.to,{login:'failed'},drop(TRY));
+    return go(u,t.to,{login:'finish'},await seal(env,TRY,{t:t.t,s:t.s,to:t.to,v},300))}
+  if(q.method!=='POST')return no('method',405);if(q.headers.get('origin')!==u.origin)return no('origin',403);if(step==='out')return say({ok:true},200,{'set-cookie':drop(IN)});if(!ready(env))return no('off',503);
+  const raw=await q.text();if(raw.length>2000)return no('big',413);let b;try{b=raw?JSON.parse(raw):{}}catch{return no('json')}if(!b||typeof b!=='object')return no('json');
+  if(step==='hello')return say(await sign(env,'GET','/oauth/request_token',null,{oauth_callback:u.origin+'/auth/callback'},true));
+  if(step==='keep'){const t=tok(b.t),s=tok(b.s);return t&&s?say({go:'https://www.discogs.com/oauth/authorize?oauth_token='+encodeURIComponent(t)},200,{'set-cookie':await seal(env,TRY,{t,s,to:back(b.back)},600)}):no('failed')}
+  // The rest only works right after Discogs sent this same browser back here with a yes.
+  const t=await open(env,q,TRY);if(!t?.v)return no('expired',401);
+  if(step==='trade')return say(await sign(env,'POST','/oauth/access_token',t,{oauth_verifier:t.v},true));
+  const me={t:tok(b.t),s:tok(b.s)};if(!me.t||!me.s)return no('failed');if(step==='who')return say(await sign(env,'GET','/oauth/identity',me,{},true));
+  if(step==='done'&&/^[\w.-]{1,40}$/.test(b.u||'')){const h=new Headers({'content-type':'application/json','cache-control':'no-store'});h.append('set-cookie',await seal(env,IN,{...me,u:b.u},DAYS90));h.append('set-cookie',drop(TRY));return new Response('{"ok":true}',{headers:h})}
   return no('method',404)}
