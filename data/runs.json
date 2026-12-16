@@ -1,0 +1,1325 @@
+[
+ {
+  "id": "motown",
+  "name": "Motown number ones",
+  "type": "label",
+  "rule": "The ten number-one albums in Motown's own countdown.",
+  "source": {
+   "by": "Classic Motown",
+   "url": "https://classic.motown.com/story/motowns-top-10-the-number-one-albums/"
+  },
+  "bg": "#3b1a78",
+  "albums": [
+   {
+    "artist": "Stevie Wonder",
+    "title": "The 12 Year Old Genius",
+    "year": 1963,
+    "spotify": "",
+    "cover": ""
+   },
+   {
+    "artist": "The Supremes",
+    "title": "The Supremes A' Go-Go",
+    "year": 1966,
+    "spotify": "",
+    "cover": "",
+    "alias": {
+     "titles": [
+      "Supremes A' Go-Go"
+     ]
+    }
+   },
+   {
+    "artist": "Diana Ross & The Supremes",
+    "title": "Greatest Hits",
+    "year": 1967,
+    "spotify": "",
+    "cover": ""
+   },
+   {
+    "artist": "Diana Ross & The Supremes & The Temptations",
+    "title": "TCB",
+    "year": 1968,
+    "spotify": "",
+    "cover": "",
+    "hear": {
+     "artist": "Diana Ross & The Supremes",
+     "title": "TCB"
+    },
+    "alias": {
+     "titles": [
+      "T.C.B."
+     ],
+     "artists": [
+      "Diana Ross & The Supremes",
+      "Diana Ross And The Supremes With The Temptations"
+     ]
+    }
+   },
+   {
+    "artist": "Diana Ross",
+    "title": "Lady Sings the Blues",
+    "year": 1972,
+    "spotify": "",
+    "cover": ""
+   },
+   {
+    "artist": "Stevie Wonder",
+    "title": "Fulfillingness' First Finale",
+    "year": 1974,
+    "spotify": "",
+    "cover": ""
+   },
+   {
+    "artist": "Stevie Wonder",
+    "title": "Songs in the Key of Life",
+    "year": 1976,
+    "spotify": "",
+    "cover": ""
+   },
+   {
+    "artist": "Lionel Richie",
+    "title": "Can't Slow Down",
+    "year": 1983,
+    "spotify": "",
+    "cover": ""
+   },
+   {
+    "artist": "Lionel Richie",
+    "title": "Dancing on the Ceiling",
+    "year": 1986,
+    "spotify": "",
+    "cover": ""
+   },
+   {
+    "artist": "Boyz II Men",
+    "title": "II",
+    "year": 1994,
+    "spotify": "",
+    "cover": ""
+   }
+  ]
+ },
+ {
+  "id": "death-row",
+  "name": "Death Row in the nineties",
+  "type": "label",
+  "rule": "The label's nineties studio albums that made the Billboard 200.",
+  "source": {
+   "by": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Death_Row_Records_discography"
+  },
+  "bg": "#b3111f",
+  "albums": [
+   {
+    "artist": "Dr. Dre",
+    "title": "The Chronic",
+    "year": 1992,
+    "spotify": "",
+    "cover": ""
+   },
+   {
+    "artist": "Snoop Doggy Dogg",
+    "title": "Doggystyle",
+    "year": 1993,
+    "spotify": "",
+    "cover": "",
+    "hear": {
+     "artist": "Snoop Dogg",
+     "title": "Doggystyle"
+    },
+    "alias": {
+     "artists": [
+      "Snoop Dogg"
+     ]
+    }
+   },
+   {
+    "artist": "Tha Dogg Pound",
+    "title": "Dogg Food",
+    "year": 1995,
+    "spotify": "",
+    "cover": ""
+   },
+   {
+    "artist": "2Pac",
+    "title": "All Eyez on Me",
+    "year": 1996,
+    "spotify": "",
+    "cover": ""
+   },
+   {
+    "artist": "Makaveli",
+    "title": "The Don Killuminati: The 7 Day Theory",
+    "year": 1996,
+    "spotify": "",
+    "cover": "",
+    "hear": {
+     "artist": "Makaveli",
+     "title": "The Don Killuminati: The 7 Day Theory"
+    }
+   },
+   {
+    "artist": "Snoop Doggy Dogg",
+    "title": "Tha Doggfather",
+    "year": 1996,
+    "spotify": "",
+    "cover": "",
+    "hear": {
+     "artist": "Snoop Dogg",
+     "title": "Tha Doggfather"
+    },
+    "alias": {
+     "artists": [
+      "Snoop Dogg"
+     ]
+    }
+   },
+   {
+    "artist": "The Lady of Rage",
+    "title": "Necessary Roughness",
+    "year": 1997,
+    "spotify": "",
+    "cover": ""
+   },
+   {
+    "artist": "Daz Dillinger",
+    "title": "Retaliation, Revenge and Get Back",
+    "year": 1998,
+    "spotify": "",
+    "cover": ""
+   },
+   {
+    "artist": "2Pac & Outlawz",
+    "title": "Still I Rise",
+    "year": 1999,
+    "spotify": "",
+    "cover": "",
+    "hear": {
+     "artist": "2Pac",
+     "title": "Still I Rise"
+    }
+   }
+  ]
+ },
+ {
+  "id": "george-martin",
+  "name": "George Martin and The Beatles",
+  "type": "producer",
+  "rule": "Every Beatles album he produced. Let It Be had Phil Spector finish it, so it sits out.",
+  "source": {
+   "by": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/The_Beatles_albums_discography"
+  },
+  "bg": "#1d6f6b",
+  "albums": [
+   {
+    "artist": "The Beatles",
+    "title": "Please Please Me",
+    "year": 1963,
+    "spotify": "",
+    "cover": ""
+   },
+   {
+    "artist": "The Beatles",
+    "title": "With the Beatles",
+    "year": 1963,
+    "spotify": "",
+    "cover": ""
+   },
+   {
+    "artist": "The Beatles",
+    "title": "A Hard Day's Night",
+    "year": 1964,
+    "spotify": "",
+    "cover": ""
+   },
+   {
+    "artist": "The Beatles",
+    "title": "Beatles for Sale",
+    "year": 1964,
+    "spotify": "",
+    "cover": ""
+   },
+   {
+    "artist": "The Beatles",
+    "title": "Help!",
+    "year": 1965,
+    "spotify": "",
+    "cover": ""
+   },
+   {
+    "artist": "The Beatles",
+    "title": "Rubber Soul",
+    "year": 1965,
+    "spotify": "",
+    "cover": ""
+   },
+   {
+    "artist": "The Beatles",
+    "title": "Revolver",
+    "year": 1966,
+    "spotify": "",
+    "cover": ""
+   },
+   {
+    "artist": "The Beatles",
+    "title": "Sgt. Pepper's Lonely Hearts Club Band",
+    "year": 1967,
+    "spotify": "",
+    "cover": ""
+   },
+   {
+    "artist": "The Beatles",
+    "title": "Magical Mystery Tour",
+    "year": 1967,
+    "spotify": "",
+    "cover": ""
+   },
+   {
+    "artist": "The Beatles",
+    "title": "The Beatles",
+    "year": 1968,
+    "spotify": "",
+    "cover": "",
+    "hear": {
+     "artist": "The Beatles",
+     "title": "The Beatles (Remastered)"
+    },
+    "alias": {
+     "titles": [
+      "The Beatles (White Album)",
+      "White Album"
+     ]
+    }
+   },
+   {
+    "artist": "The Beatles",
+    "title": "Yellow Submarine",
+    "year": 1969,
+    "spotify": "",
+    "cover": ""
+   },
+   {
+    "artist": "The Beatles",
+    "title": "Abbey Road",
+    "year": 1969,
+    "spotify": "",
+    "cover": ""
+   }
+  ]
+ },
+ {
+  "id": "quincy-jones",
+  "name": "Quincy Jones and Michael Jackson",
+  "type": "producer",
+  "rule": "The three albums they made together.",
+  "source": {
+   "by": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Quincy_Jones_production_discography"
+  },
+  "bg": "#d94f8a",
+  "albums": [
+   {
+    "artist": "Michael Jackson",
+    "title": "Off the Wall",
+    "year": 1979,
+    "spotify": "",
+    "cover": ""
+   },
+   {
+    "artist": "Michael Jackson",
+    "title": "Thriller",
+    "year": 1982,
+    "spotify": "",
+    "cover": ""
+   },
+   {
+    "artist": "Michael Jackson",
+    "title": "Bad",
+    "year": 1987,
+    "spotify": "",
+    "cover": ""
+   }
+  ]
+ },
+ {
+  "id": "rick-rubin",
+  "name": "Rick Rubin's American Recordings",
+  "type": "producer",
+  "rule": "All six albums in the series he made with Johnny Cash.",
+  "source": {
+   "by": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/American_Recordings_(album_series)"
+  },
+  "bg": "#26262b",
+  "albums": [
+   {
+    "artist": "Johnny Cash",
+    "title": "American Recordings",
+    "year": 1994,
+    "spotify": "",
+    "cover": ""
+   },
+   {
+    "artist": "Johnny Cash",
+    "title": "Unchained",
+    "year": 1996,
+    "spotify": "",
+    "cover": "",
+    "alias": {
+     "titles": [
+      "American II: Unchained"
+     ]
+    }
+   },
+   {
+    "artist": "Johnny Cash",
+    "title": "American III: Solitary Man",
+    "year": 2000,
+    "spotify": "",
+    "cover": ""
+   },
+   {
+    "artist": "Johnny Cash",
+    "title": "American IV: The Man Comes Around",
+    "year": 2002,
+    "spotify": "",
+    "cover": ""
+   },
+   {
+    "artist": "Johnny Cash",
+    "title": "American V: A Hundred Highways",
+    "year": 2006,
+    "spotify": "",
+    "cover": ""
+   },
+   {
+    "artist": "Johnny Cash",
+    "title": "American VI: Ain't No Grave",
+    "year": 2010,
+    "spotify": "",
+    "cover": ""
+   }
+  ]
+ },
+ {
+  "id": "dr-dre",
+  "name": "Dr. Dre, start to finish",
+  "type": "producer",
+  "rule": "His own albums, and the two full N.W.A albums he produced.",
+  "source": {
+   "by": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Dr._Dre_discography"
+  },
+  "bg": "#2f7d32",
+  "albums": [
+   {
+    "artist": "N.W.A",
+    "title": "Straight Outta Compton",
+    "year": 1988,
+    "spotify": "",
+    "cover": "",
+    "alias": {
+     "artists": [
+      "N.W.A."
+     ]
+    }
+   },
+   {
+    "artist": "N.W.A",
+    "title": "Niggaz4Life",
+    "year": 1991,
+    "spotify": "",
+    "cover": "",
+    "alias": {
+     "titles": [
+      "Efil4zaggin"
+     ],
+     "artists": [
+      "N.W.A."
+     ]
+    }
+   },
+   {
+    "artist": "Dr. Dre",
+    "title": "The Chronic",
+    "year": 1992,
+    "spotify": "",
+    "cover": ""
+   },
+   {
+    "artist": "Dr. Dre",
+    "title": "2001",
+    "year": 1999,
+    "spotify": "",
+    "cover": "",
+    "hear": {
+     "artist": "Dr. Dre",
+     "title": "2001"
+    }
+   },
+   {
+    "artist": "Dr. Dre",
+    "title": "Compton",
+    "year": 2015,
+    "spotify": "",
+    "cover": ""
+   }
+  ]
+ },
+ {
+  "id": "grammy-album",
+  "name": "Grammy Album of the Year",
+  "type": "list",
+  "rule": "Every winner since the first one in 1959.",
+  "source": {
+   "by": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Grammy_Award_for_Album_of_the_Year"
+  },
+  "bg": "#7a5200",
+  "albums": [
+   {
+    "artist": "Henry Mancini",
+    "title": "The Music from Peter Gunn",
+    "year": 1958,
+    "spotify": "",
+    "cover": ""
+   },
+   {
+    "artist": "Frank Sinatra",
+    "title": "Come Dance with Me!",
+    "year": 1959,
+    "spotify": "",
+    "cover": ""
+   },
+   {
+    "artist": "Bob Newhart",
+    "title": "The Button-Down Mind of Bob Newhart",
+    "year": 1960,
+    "spotify": "",
+    "cover": ""
+   },
+   {
+    "artist": "Judy Garland",
+    "title": "Judy at Carnegie Hall",
+    "year": 1961,
+    "spotify": "",
+    "cover": ""
+   },
+   {
+    "artist": "Vaughn Meader",
+    "title": "The First Family",
+    "year": 1962,
+    "spotify": "",
+    "cover": ""
+   },
+   {
+    "artist": "Barbra Streisand",
+    "title": "The Barbra Streisand Album",
+    "year": 1963,
+    "spotify": "",
+    "cover": ""
+   },
+   {
+    "artist": "Stan Getz & João Gilberto",
+    "title": "Getz/Gilberto",
+    "year": 1964,
+    "spotify": "",
+    "cover": "",
+    "hear": {
+     "artist": "Stan Getz",
+     "title": "Getz/Gilberto"
+    },
+    "alias": {
+     "titles": [
+      "Getz / Gilberto"
+     ],
+     "artists": [
+      "Stan Getz / Joao Gilberto",
+      "Stan Getz / João Gilberto",
+      "Stan Getz"
+     ]
+    }
+   },
+   {
+    "artist": "Frank Sinatra",
+    "title": "September of My Years",
+    "year": 1965,
+    "spotify": "",
+    "cover": ""
+   },
+   {
+    "artist": "Frank Sinatra",
+    "title": "A Man and His Music",
+    "year": 1966,
+    "spotify": "",
+    "cover": ""
+   },
+   {
+    "artist": "The Beatles",
+    "title": "Sgt. Pepper's Lonely Hearts Club Band",
+    "year": 1967,
+    "spotify": "",
+    "cover": ""
+   },
+   {
+    "artist": "Glen Campbell",
+    "title": "By the Time I Get to Phoenix",
+    "year": 1967,
+    "spotify": "",
+    "cover": ""
+   },
+   {
+    "artist": "Blood, Sweat & Tears",
+    "title": "Blood, Sweat & Tears",
+    "year": 1968,
+    "spotify": "",
+    "cover": ""
+   },
+   {
+    "artist": "Simon & Garfunkel",
+    "title": "Bridge Over Troubled Water",
+    "year": 1970,
+    "spotify": "",
+    "cover": ""
+   },
+   {
+    "artist": "Carole King",
+    "title": "Tapestry",
+    "year": 1971,
+    "spotify": "",
+    "cover": ""
+   },
+   {
+    "artist": "George Harrison & Friends",
+    "title": "The Concert for Bangladesh",
+    "year": 1971,
+    "spotify": "",
+    "cover": "",
+    "hear": {
+     "artist": "George Harrison",
+     "title": "The Concert for Bangladesh"
+    },
+    "alias": {
+     "titles": [
+      "The Concert For Bangla Desh"
+     ],
+     "artists": [
+      "George Harrison",
+      "Various"
+     ]
+    }
+   },
+   {
+    "artist": "Stevie Wonder",
+    "title": "Innervisions",
+    "year": 1973,
+    "spotify": "",
+    "cover": ""
+   },
+   {
+    "artist": "Stevie Wonder",
+    "title": "Fulfillingness' First Finale",
+    "year": 1974,
+    "spotify": "",
+    "cover": ""
+   },
+   {
+    "artist": "Paul Simon",
+    "title": "Still Crazy After All These Years",
+    "year": 1975,
+    "spotify": "",
+    "cover": ""
+   },
+   {
+    "artist": "Stevie Wonder",
+    "title": "Songs in the Key of Life",
+    "year": 1976,
+    "spotify": "",
+    "cover": ""
+   },
+   {
+    "artist": "Fleetwood Mac",
+    "title": "Rumours",
+    "year": 1977,
+    "spotify": "",
+    "cover": ""
+   },
+   {
+    "artist": "Bee Gees & Various Artists",
+    "title": "Saturday Night Fever",
+    "year": 1977,
+    "spotify": "",
+    "cover": "",
+    "hear": {
+     "artist": "Various Artists",
+     "title": "Saturday Night Fever"
+    }
+   },
+   {
+    "artist": "Billy Joel",
+    "title": "52nd Street",
+    "year": 1978,
+    "spotify": "",
+    "cover": ""
+   },
+   {
+    "artist": "Christopher Cross",
+    "title": "Christopher Cross",
+    "year": 1979,
+    "spotify": "",
+    "cover": ""
+   },
+   {
+    "artist": "John Lennon & Yoko Ono",
+    "title": "Double Fantasy",
+    "year": 1980,
+    "spotify": "",
+    "cover": "",
+    "hear": {
+     "artist": "John Lennon",
+     "title": "Double Fantasy"
+    },
+    "alias": {
+     "artists": [
+      "John Lennon"
+     ]
+    }
+   },
+   {
+    "artist": "Toto",
+    "title": "Toto IV",
+    "year": 1982,
+    "spotify": "",
+    "cover": ""
+   },
+   {
+    "artist": "Michael Jackson",
+    "title": "Thriller",
+    "year": 1982,
+    "spotify": "",
+    "cover": ""
+   },
+   {
+    "artist": "Lionel Richie",
+    "title": "Can't Slow Down",
+    "year": 1983,
+    "spotify": "",
+    "cover": ""
+   },
+   {
+    "artist": "Phil Collins",
+    "title": "No Jacket Required",
+    "year": 1985,
+    "spotify": "",
+    "cover": ""
+   },
+   {
+    "artist": "Paul Simon",
+    "title": "Graceland",
+    "year": 1986,
+    "spotify": "",
+    "cover": ""
+   },
+   {
+    "artist": "U2",
+    "title": "The Joshua Tree",
+    "year": 1987,
+    "spotify": "",
+    "cover": "",
+    "alias": {
+     "titles": [
+      "Joshua Tree"
+     ]
+    }
+   },
+   {
+    "artist": "George Michael",
+    "title": "Faith",
+    "year": 1987,
+    "spotify": "",
+    "cover": ""
+   },
+   {
+    "artist": "Bonnie Raitt",
+    "title": "Nick of Time",
+    "year": 1989,
+    "spotify": "",
+    "cover": ""
+   },
+   {
+    "artist": "Quincy Jones",
+    "title": "Back on the Block",
+    "year": 1989,
+    "spotify": "",
+    "cover": ""
+   },
+   {
+    "artist": "Natalie Cole",
+    "title": "Unforgettable... with Love",
+    "year": 1991,
+    "spotify": "",
+    "cover": ""
+   },
+   {
+    "artist": "Eric Clapton",
+    "title": "Unplugged",
+    "year": 1992,
+    "spotify": "",
+    "cover": ""
+   },
+   {
+    "artist": "Whitney Houston",
+    "title": "The Bodyguard",
+    "year": 1992,
+    "spotify": "",
+    "cover": "",
+    "hear": {
+     "artist": "Whitney Houston",
+     "title": "The Bodyguard - Original Soundtrack Album"
+    },
+    "alias": {
+     "titles": [
+      "The Bodyguard (Original Soundtrack Album)"
+     ],
+     "artists": [
+      "Various"
+     ]
+    }
+   },
+   {
+    "artist": "Tony Bennett",
+    "title": "MTV Unplugged",
+    "year": 1994,
+    "spotify": "",
+    "cover": "",
+    "alias": {
+     "titles": [
+      "Tony Bennett MTV Unplugged"
+     ]
+    }
+   },
+   {
+    "artist": "Alanis Morissette",
+    "title": "Jagged Little Pill",
+    "year": 1995,
+    "spotify": "",
+    "cover": ""
+   },
+   {
+    "artist": "Celine Dion",
+    "title": "Falling into You",
+    "year": 1996,
+    "spotify": "",
+    "cover": ""
+   },
+   {
+    "artist": "Bob Dylan",
+    "title": "Time Out of Mind",
+    "year": 1997,
+    "spotify": "",
+    "cover": ""
+   },
+   {
+    "artist": "Lauryn Hill",
+    "title": "The Miseducation of Lauryn Hill",
+    "year": 1998,
+    "spotify": "",
+    "cover": "",
+    "hear": {
+     "artist": "Ms. Lauryn Hill",
+     "title": "The Miseducation of Lauryn Hill"
+    }
+   },
+   {
+    "artist": "Santana",
+    "title": "Supernatural",
+    "year": 1999,
+    "spotify": "",
+    "cover": ""
+   },
+   {
+    "artist": "Steely Dan",
+    "title": "Two Against Nature",
+    "year": 2000,
+    "spotify": "",
+    "cover": ""
+   },
+   {
+    "artist": "Various Artists",
+    "title": "O Brother, Where Art Thou?",
+    "year": 2000,
+    "spotify": "",
+    "cover": "",
+    "alias": {
+     "titles": [
+      "O Brother, Where Art Thou? (Music From The Motion Picture)",
+      "O Brother, Where Art Thou? (Music From A Film By Joel Coen & Ethan Coen)"
+     ],
+     "artists": [
+      "Various"
+     ]
+    }
+   },
+   {
+    "artist": "Norah Jones",
+    "title": "Come Away with Me",
+    "year": 2002,
+    "spotify": "",
+    "cover": ""
+   },
+   {
+    "artist": "OutKast",
+    "title": "Speakerboxxx/The Love Below",
+    "year": 2003,
+    "spotify": "",
+    "cover": ""
+   },
+   {
+    "artist": "Ray Charles",
+    "title": "Genius Loves Company",
+    "year": 2004,
+    "spotify": "",
+    "cover": ""
+   },
+   {
+    "artist": "U2",
+    "title": "How to Dismantle an Atomic Bomb",
+    "year": 2004,
+    "spotify": "",
+    "cover": ""
+   },
+   {
+    "artist": "The Chicks",
+    "title": "Taking the Long Way",
+    "year": 2006,
+    "spotify": "",
+    "cover": "",
+    "alias": {
+     "artists": [
+      "Dixie Chicks"
+     ]
+    }
+   },
+   {
+    "artist": "Herbie Hancock",
+    "title": "River: The Joni Letters",
+    "year": 2007,
+    "spotify": "",
+    "cover": ""
+   },
+   {
+    "artist": "Robert Plant & Alison Krauss",
+    "title": "Raising Sand",
+    "year": 2007,
+    "spotify": "",
+    "cover": "",
+    "hear": {
+     "artist": "Robert Plant",
+     "title": "Raising Sand"
+    },
+    "alias": {
+     "artists": [
+      "Robert Plant | Alison Krauss"
+     ]
+    }
+   },
+   {
+    "artist": "Taylor Swift",
+    "title": "Fearless",
+    "year": 2008,
+    "spotify": "",
+    "cover": ""
+   },
+   {
+    "artist": "Arcade Fire",
+    "title": "The Suburbs",
+    "year": 2010,
+    "spotify": "",
+    "cover": ""
+   },
+   {
+    "artist": "Adele",
+    "title": "21",
+    "year": 2011,
+    "spotify": "",
+    "cover": ""
+   },
+   {
+    "artist": "Mumford & Sons",
+    "title": "Babel",
+    "year": 2012,
+    "spotify": "",
+    "cover": ""
+   },
+   {
+    "artist": "Daft Punk",
+    "title": "Random Access Memories",
+    "year": 2013,
+    "spotify": "",
+    "cover": ""
+   },
+   {
+    "artist": "Beck",
+    "title": "Morning Phase",
+    "year": 2014,
+    "spotify": "",
+    "cover": ""
+   },
+   {
+    "artist": "Taylor Swift",
+    "title": "1989",
+    "year": 2014,
+    "spotify": "",
+    "cover": ""
+   },
+   {
+    "artist": "Adele",
+    "title": "25",
+    "year": 2015,
+    "spotify": "",
+    "cover": ""
+   },
+   {
+    "artist": "Bruno Mars",
+    "title": "24K Magic",
+    "year": 2016,
+    "spotify": "",
+    "cover": ""
+   },
+   {
+    "artist": "Kacey Musgraves",
+    "title": "Golden Hour",
+    "year": 2018,
+    "spotify": "",
+    "cover": ""
+   },
+   {
+    "artist": "Billie Eilish",
+    "title": "When We All Fall Asleep, Where Do We Go?",
+    "year": 2019,
+    "spotify": "",
+    "cover": ""
+   },
+   {
+    "artist": "Taylor Swift",
+    "title": "folklore",
+    "year": 2020,
+    "spotify": "",
+    "cover": ""
+   },
+   {
+    "artist": "Jon Batiste",
+    "title": "We Are",
+    "year": 2021,
+    "spotify": "",
+    "cover": ""
+   },
+   {
+    "artist": "Harry Styles",
+    "title": "Harry's House",
+    "year": 2022,
+    "spotify": "",
+    "cover": ""
+   },
+   {
+    "artist": "Taylor Swift",
+    "title": "Midnights",
+    "year": 2022,
+    "spotify": "",
+    "cover": ""
+   },
+   {
+    "artist": "Beyoncé",
+    "title": "Cowboy Carter",
+    "year": 2024,
+    "spotify": "",
+    "cover": "",
+    "alias": {
+     "titles": [
+      "Act II: Cowboy Carter"
+     ]
+    }
+   },
+   {
+    "artist": "Bad Bunny",
+    "title": "Debí Tirar Más Fotos",
+    "year": 2025,
+    "spotify": "",
+    "cover": ""
+   }
+  ]
+ },
+ {
+  "id": "mercury-prize",
+  "name": "Mercury Prize",
+  "type": "list",
+  "rule": "Every winner since 1992.",
+  "source": {
+   "by": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Mercury_Prize"
+  },
+  "bg": "#14509e",
+  "albums": [
+   {
+    "artist": "Primal Scream",
+    "title": "Screamadelica",
+    "year": 1991,
+    "spotify": "",
+    "cover": ""
+   },
+   {
+    "artist": "Suede",
+    "title": "Suede",
+    "year": 1993,
+    "spotify": "",
+    "cover": ""
+   },
+   {
+    "artist": "M People",
+    "title": "Elegant Slumming",
+    "year": 1993,
+    "spotify": "",
+    "cover": ""
+   },
+   {
+    "artist": "Portishead",
+    "title": "Dummy",
+    "year": 1994,
+    "spotify": "",
+    "cover": ""
+   },
+   {
+    "artist": "Pulp",
+    "title": "Different Class",
+    "year": 1995,
+    "spotify": "",
+    "cover": ""
+   },
+   {
+    "artist": "Roni Size & Reprazent",
+    "title": "New Forms",
+    "year": 1997,
+    "spotify": "",
+    "cover": ""
+   },
+   {
+    "artist": "Gomez",
+    "title": "Bring It On",
+    "year": 1998,
+    "spotify": "",
+    "cover": ""
+   },
+   {
+    "artist": "Talvin Singh",
+    "title": "OK",
+    "year": 1998,
+    "spotify": "",
+    "cover": ""
+   },
+   {
+    "artist": "Badly Drawn Boy",
+    "title": "The Hour of Bewilderbeast",
+    "year": 2000,
+    "spotify": "",
+    "cover": ""
+   },
+   {
+    "artist": "PJ Harvey",
+    "title": "Stories from the City, Stories from the Sea",
+    "year": 2000,
+    "spotify": "",
+    "cover": ""
+   },
+   {
+    "artist": "Ms. Dynamite",
+    "title": "A Little Deeper",
+    "year": 2002,
+    "spotify": "",
+    "cover": ""
+   },
+   {
+    "artist": "Dizzee Rascal",
+    "title": "Boy in da Corner",
+    "year": 2003,
+    "spotify": "",
+    "cover": ""
+   },
+   {
+    "artist": "Franz Ferdinand",
+    "title": "Franz Ferdinand",
+    "year": 2004,
+    "spotify": "",
+    "cover": ""
+   },
+   {
+    "artist": "Antony and the Johnsons",
+    "title": "I Am a Bird Now",
+    "year": 2005,
+    "spotify": "",
+    "cover": "",
+    "hear": {
+     "artist": "Antony and the Johnsons",
+     "title": "I Am a Bird Now"
+    }
+   },
+   {
+    "artist": "Arctic Monkeys",
+    "title": "Whatever People Say I Am, That's What I'm Not",
+    "year": 2006,
+    "spotify": "",
+    "cover": ""
+   },
+   {
+    "artist": "Klaxons",
+    "title": "Myths of the Near Future",
+    "year": 2007,
+    "spotify": "",
+    "cover": ""
+   },
+   {
+    "artist": "Elbow",
+    "title": "The Seldom Seen Kid",
+    "year": 2008,
+    "spotify": "",
+    "cover": ""
+   },
+   {
+    "artist": "Speech Debelle",
+    "title": "Speech Therapy",
+    "year": 2009,
+    "spotify": "",
+    "cover": ""
+   },
+   {
+    "artist": "The xx",
+    "title": "xx",
+    "year": 2009,
+    "spotify": "",
+    "cover": ""
+   },
+   {
+    "artist": "PJ Harvey",
+    "title": "Let England Shake",
+    "year": 2011,
+    "spotify": "",
+    "cover": ""
+   },
+   {
+    "artist": "alt-J",
+    "title": "An Awesome Wave",
+    "year": 2012,
+    "spotify": "",
+    "cover": ""
+   },
+   {
+    "artist": "James Blake",
+    "title": "Overgrown",
+    "year": 2013,
+    "spotify": "",
+    "cover": ""
+   },
+   {
+    "artist": "Young Fathers",
+    "title": "Dead",
+    "year": 2014,
+    "spotify": "",
+    "cover": ""
+   },
+   {
+    "artist": "Benjamin Clementine",
+    "title": "At Least for Now",
+    "year": 2015,
+    "spotify": "",
+    "cover": ""
+   },
+   {
+    "artist": "Skepta",
+    "title": "Konnichiwa",
+    "year": 2016,
+    "spotify": "",
+    "cover": ""
+   },
+   {
+    "artist": "Sampha",
+    "title": "Process",
+    "year": 2017,
+    "spotify": "",
+    "cover": ""
+   },
+   {
+    "artist": "Wolf Alice",
+    "title": "Visions of a Life",
+    "year": 2017,
+    "spotify": "",
+    "cover": ""
+   },
+   {
+    "artist": "Dave",
+    "title": "Psychodrama",
+    "year": 2019,
+    "spotify": "",
+    "cover": ""
+   },
+   {
+    "artist": "Michael Kiwanuka",
+    "title": "Kiwanuka",
+    "year": 2019,
+    "spotify": "",
+    "cover": ""
+   },
+   {
+    "artist": "Arlo Parks",
+    "title": "Collapsed in Sunbeams",
+    "year": 2021,
+    "spotify": "",
+    "cover": ""
+   },
+   {
+    "artist": "Little Simz",
+    "title": "Sometimes I Might Be Introvert",
+    "year": 2021,
+    "spotify": "",
+    "cover": ""
+   },
+   {
+    "artist": "Ezra Collective",
+    "title": "Where I'm Meant to Be",
+    "year": 2022,
+    "spotify": "",
+    "cover": ""
+   },
+   {
+    "artist": "English Teacher",
+    "title": "This Could Be Texas",
+    "year": 2024,
+    "spotify": "",
+    "cover": ""
+   },
+   {
+    "artist": "Sam Fender",
+    "title": "People Watching",
+    "year": 2025,
+    "spotify": "",
+    "cover": ""
+   },
+   {
+    "artist": "Raye",
+    "title": "This Music May Contain Hope",
+    "year": 2026,
+    "spotify": "",
+    "cover": "",
+    "hear": {
+     "artist": "RAYE",
+     "title": "This Music May Contain Hope"
+    },
+    "alias": {
+     "artists": [
+      "RAYE"
+     ]
+    }
+   }
+  ]
+ }
+]
