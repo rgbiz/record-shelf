@@ -1,6 +1,6 @@
 # Dig
 
-Records come up one at a time. Swipe, and your shelf fills in. Not built yet: the design gets shown and agreed first.
+Records come up one at a time. Swipe, and your shelf fills in. Not built yet. Build it first, then show it: no design sign-off needed before starting.
 
 ## Two ways in
 
@@ -38,7 +38,7 @@ Keep it easy. A swipe adds the main vinyl pressing and never asks which one. Any
 
 One idea for an exception: if the album has a Platinum pressing, ask a single yes or no, like "Is yours the coffee-filled one?" That's the one case where the pressing changes what you earn.
 
-## To settle before building
+## Use good judgment on these, and say what was picked
 
 - **When to ask for the sign-in.** On arrival, or after a first round, when there's a pile worth saving? Asking later probably loses fewer people.
 - **Speed.** Discogs allows about 60 requests a minute and each record takes a few, so a pile needs a progress bar.

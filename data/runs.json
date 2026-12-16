@@ -1208,7 +1208,7 @@
   "id": "dr-dre",
   "name": "Dr. Dre",
   "type": "producer",
-  "rule": "Any five albums he produced.",
+  "rule": "Any five albums he produced, in full or in good part.",
   "source": {
    "by": "Wikipedia",
    "url": "https://en.wikipedia.org/wiki/Dr._Dre_discography"
@@ -1241,6 +1241,12 @@
     "year": 1989,
     "spotify": "3wAMdnbT6F7EM1c4mVe6zD",
     "cover": "https://i.scdn.co/image/ab67616d0000b273dab52e69d447177045fb917a"
+   },
+   {
+    "artist": "Above the Law",
+    "title": "Livin' Like Hustlers",
+    "year": 1990,
+    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music/14/4f/27/mzi.okffjsem.jpg/600x600bb.jpg"
    },
    {
     "artist": "N.W.A",
@@ -1286,6 +1292,59 @@
      "artist": "Dr. Dre",
      "title": "2001"
     }
+   },
+   {
+    "artist": "Eminem",
+    "title": "The Slim Shady LP",
+    "year": 1999,
+    "spotify": "0vE6mttRTBXRe9rKghyr1l",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2739bef45ee387f274ea3198c55"
+   },
+   {
+    "artist": "Eminem",
+    "title": "The Marshall Mathers LP",
+    "year": 2000,
+    "spotify": "6t7956yu5zYf5A829XRiHC",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273dbb3dd82da45b7d7f31b1b42"
+   },
+   {
+    "artist": "Eminem",
+    "title": "The Eminem Show",
+    "year": 2002,
+    "spotify": "2cWBwpqMsDJC1ZUwz813lo",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2736ca5c90113b30c3c43ffb8f4"
+   },
+   {
+    "artist": "50 Cent",
+    "title": "Get Rich or Die Tryin'",
+    "year": 2003,
+    "spotify": "4ycNE7y1rp5215g1kkqk1P",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273f7f74100d5cc850e01172cbf"
+   },
+   {
+    "artist": "Eminem",
+    "title": "Encore",
+    "year": 2004,
+    "spotify": "7tsXPtLqhab1zWeubbf6JH",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273dfd0ebe9b4b99f621f376453"
+   },
+   {
+    "artist": "The Game",
+    "title": "The Documentary",
+    "year": 2005,
+    "spotify": "4PrPbmm0gKvaD3rerOXFg8",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273b1d860ab1ba847e778b2796d",
+    "alias": {
+     "artists": [
+      "Game"
+     ]
+    }
+   },
+   {
+    "artist": "Eminem",
+    "title": "Relapse",
+    "year": 2009,
+    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/27/96/e3/2796e35a-484d-f1de-5098-dbde88d5fb56/00602527032139.rgb.jpg/600x600bb.jpg"
    },
    {
     "artist": "Dr. Dre",
