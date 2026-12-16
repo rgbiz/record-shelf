@@ -1826,6 +1826,14 @@
     "read": {
      "by": "Consequence",
      "url": "https://www.yahoo.com/entertainment/50-best-hip-hop-albums-150027213.html"
+    },
+    "pressing": {
+     "name": "White vinyl",
+     "type": "solid",
+     "colors": [
+      "#f3f1ec"
+     ],
+     "source": "https://recordstoreday.com/UPC/194397011012"
     }
    },
    {
@@ -1846,6 +1854,15 @@
     "read": {
      "by": "Consequence",
      "url": "https://www.yahoo.com/entertainment/50-best-hip-hop-albums-150027213.html"
+    },
+    "pressing": {
+     "name": "NY to LA, 20 Years of HHV",
+     "type": "marble",
+     "colors": [
+      "#22994f",
+      "#141414"
+     ],
+     "source": "https://www.stonesthrow.com/store/madvillainy-20-years-of-hhv-ny-to-la-colored-gatefold-vinyl/"
     }
    },
    {
@@ -2162,12 +2179,12 @@
     "cover": "https://i.scdn.co/image/ab67616d0000b273387a29c90de3b2398c29c34f",
     "why": "Two sessions, mostly first full takes.",
     "pressing": {
-     "name": "Standard black",
-     "type": "solid",
+     "name": "Analogue Productions UHQR",
+     "type": "clear",
      "colors": [
-      "#141414"
+      "#e3e8e8"
      ],
-     "source": ""
+     "source": "https://www.analogplanet.com/content/analogue-productions-launches-25000-copy-uhqr-miles-davis-kind-blue-1"
     },
     "sources": [
      {

@@ -21,7 +21,7 @@ The site is one page, `index.html`, with no framework and no dependencies. It ru
 
 - `data/must-haves.json`: the 27 genres and their five legends each, with the sources behind every pick. `hear` is the name streaming services use when it differs
 - `data/runs.json`: runs, which are complete lists to collect for one badge. Each links to where its list comes from
-- `data/platinum.json`: special pressings worth hunting. `match` is what Discogs calls that pressing
+- `data/platinum.json`: rare pressings, 1,000 copies or fewer or one of a kind. `match` is what Discogs calls that pressing, `pressed` is its year
 - `data/extras.json`: Spotify IDs and covers for some records outside the legends, keyed by `Artist|Title`
 - `data/spotify.json`: the Spotify app's public Client ID. Never put a client secret here
 - `functions/`, `lib/`: the server parts. Sign in with Discogs, Jam pages, and finding each album on Spotify and YouTube
