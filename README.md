@@ -5,7 +5,7 @@ Own the legends. Go gold. A gamified-ish way to collect records: each genre has 
 **[goinggoldvinyl.com](https://goinggoldvinyl.com)**
 
 - **Works with Discogs.** Sign in and your records file themselves into crates by genre. Add to your collection or wantlist with one tap.
-- **Plays on a turntable.** Pick a record, drop the needle, and listen through Spotify's or YouTube's own player.
+- **Plays on a turntable.** Pick a record, drop the needle, and listen through Spotify's own player. On a phone, one tap opens the whole album in the Spotify app. YouTube only fills in at a Spin Party.
 - **Runs and Platinum.** Own five records from a label, producer or award list for its gold plaque, and hunt the rarest and strangest pressings.
 - **Shares well.** Every record has its own link, with its cover and story on the card in Slack and messages.
 - **Coming later.** Spin Party, where your laptop plays and friends add picks from their phones, and Radio.
@@ -41,7 +41,7 @@ Fork it, connect your own Cloudflare account, and create your own Discogs and Sp
 | Cloudflare | `DISCOGS_KEY`, `DISCOGS_SECRET` | Sign in with Discogs |
 | Cloudflare | `COOKIE_KEY` | Encrypting sign-ins. Any long random text |
 | Cloudflare | `SPOTIFY_SECRET` | Finding albums on Spotify |
-| Cloudflare | `YOUTUBE_KEY` | Finding albums on YouTube |
+| Cloudflare | `YOUTUBE_KEY` | Finding songs on YouTube for Spin Parties |
 | GitHub | `CLOUDFLARE_API_TOKEN` | Publishing |
 
 Sign-in addresses: `https://your-domain/auth/callback` in the Discogs app. The Spotify app needs no sign-in address, because nobody signs in to it.
