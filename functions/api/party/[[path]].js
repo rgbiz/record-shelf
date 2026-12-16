@@ -11,12 +11,12 @@ export function jamLink(x){let u;try{u=new URL(text(x,300))}catch{return''}if(u.
   if(/^(spotify\.link|spotify\.app\.link)$/.test(u.hostname)&&/^\/[\w-]{4,64}$/.test(u.pathname))return u.origin+u.pathname;
   if(u.hostname==='open.spotify.com'&&/^\/(intl-[a-z]+\/)?socialsession\/[\w-]{6,80}$/.test(u.pathname))return u.origin+u.pathname;return''}
 const on=(x,host)=>{try{const u=new URL(x);return u.protocol==='https:'&&u.hostname===host&&x.length<200?u.href:''}catch{return''}};
-const track=n=>n&&typeof n==='object'&&text(n.title,200)?{title:text(n.title,200),artist:text(n.artist,200),song:text(n.song,200),year:+n.year||null,cover:on(n.cover,'i.scdn.co'),link:on(n.link,'open.spotify.com'),playing:!!n.playing,frac:Math.min(1,Math.max(0,+n.frac||0))}:null;
+const track=n=>n&&typeof n==='object'&&text(n.title,200)?{title:text(n.title,200),artist:text(n.artist,200),song:text(n.song,200),year:+n.year||null,cover:on(n.cover,'i.scdn.co'),link:on(n.link,'open.spotify.com'),playing:!!n.playing,frac:Math.min(1,Math.max(0,+n.frac||0)),next:(Array.isArray(n.next)?n.next:[]).slice(0,10).map(x=>({song:text(x?.song,120),artist:text(x?.artist,100),cover:on(x?.cover,'i.scdn.co')})).filter(x=>x.song)}:null;
 async function view(db,p,host){const l=(await db.prepare("SELECT n,name,song,artist,state FROM asks WHERE party=? AND (?=1 OR state<>'gone') ORDER BY n DESC LIMIT 40").bind(p.id,host?1:0).all()).results;
   return{id:p.id,jam:p.jam,shelf:p.shelf,now:p.now?JSON.parse(p.now):null,live:Date.now()-p.seen<45e3,ends:p.ends,approve:!!p.approve,cap:p.cap,paused:!!p.paused,asks:l.filter(a=>a.state!=='gone')}}
 export async function onRequest({request:q,env}){
   const db=env.DB,url=new URL(q.url),[id='',act='']=url.pathname.replace(/^\/api\/party\/?/,'').split('/'),now=Date.now();if(!db)return no('off',503);
-  let body={};if(q.method!=='GET'){if(q.headers.get('origin')!==url.origin)return no('origin',403);const t=await q.text();if(t.length>4000)return no('big',413);try{body=t?JSON.parse(t):{}}catch{return no('json')}if(!body||typeof body!=='object')return no('json')}
+  let body={};if(q.method!=='GET'){if(q.headers.get('origin')!==url.origin)return no('origin',403);const t=await q.text();if(t.length>9000)return no('big',413);try{body=t?JSON.parse(t):{}}catch{return no('json')}if(!body||typeof body!=='object')return no('json')}
   if(!id){if(q.method!=='POST')return no('method',405);const jam=jamLink(body.jam);if(!jam)return no('link');const shelf=text(body.shelf,40).toLowerCase();if(shelf&&!/^[\w.-]+$/.test(shelf))return no('shelf');
     await db.batch([db.prepare('DELETE FROM asks WHERE party IN (SELECT id FROM parties WHERE ends<?)').bind(now),db.prepare('DELETE FROM parties WHERE ends<?').bind(now)]);
     if((await db.prepare('SELECT COUNT(*) AS c FROM parties').first()).c>=MAX_PARTIES)return no('full',503);
