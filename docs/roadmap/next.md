@@ -25,7 +25,9 @@ Cataloging a shelf record by record is why many collectors never do it. Crate Fl
 
 ## 4. Fuller producer runs
 
-Dr. Dre's run left out Eminem, 50 Cent and The Game. The bar is now three or more songs produced on the album, checked against its credits. The other eleven producers still need the same check.
+Built. Dr. Dre's run left out Eminem, 50 Cent and The Game. The bar is now three or more songs produced on the album, checked against its credits (for Steve Albini, recorded). All twelve producer runs have had that check: 47 albums were added and one came off (Big Black's *Atomizer*, which Iain Burgess engineered). Albums with no cover of ours take Apple's when a run page or a Crate Flip card shows them.
+
+Still worth a second look: Garbage's two albums (the band is credited, and Butch Vig is in it), Ummah tracks on A Tribe Called Quest albums, albums that only just reach three songs (*She's the Boss*, *Aaliyah*), and *Ys* and *Journal for Plague Lovers* for Albini.
 
 ## Later
 
