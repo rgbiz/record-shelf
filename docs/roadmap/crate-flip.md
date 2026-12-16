@@ -1,10 +1,10 @@
-# Dig
+# Crate Flip
 
-Records come up one at a time. Swipe, and your shelf fills in. Not built yet. Build it first, then show it: no design sign-off needed before starting.
+Records come up one at a time, like flipping through a crate. Swipe, and your shelf fills in. Called Dig until December 16, 2026. First version built on the branch `claude/project-thread-vv5yve`: Crates, then Crate Flip.
 
 ## Two ways in
 
-| You have | Dig does |
+| You have | Crate Flip does |
 |---|---|
 | An empty Discogs, or none yet | Helps you find what you already own |
 | Records on your shelf | Deals you things to hunt for |
@@ -28,7 +28,7 @@ No AI needed. It's lookups and a running score for each artist, label and genre.
 ## Discogs
 
 - On arrival, ask people to sign in or create a free account, and say why: it's where the collection lives, so it's theirs and it goes with them.
-- An empty collection leads straight into Dig.
+- An empty collection leads straight into Crate Flip.
 - Offer the Discogs app as the other way in, for people who'd rather scan barcodes. Don't build a scanner.
 - Swipes wait in a pile. At the end of a round, one tap adds the whole pile, after a look at what's in it.
 
@@ -43,3 +43,14 @@ One idea for an exception: if the album has a Platinum pressing, ask a single ye
 - **When to ask for the sign-in.** On arrival, or after a first round, when there's a pile worth saving? Asking later probably loses fewer people.
 - **Speed.** Discogs allows about 60 requests a minute and each record takes a few, so a pile needs a progress bar.
 - **Where learning is kept.** This browser is simplest. Following someone between devices means storing it.
+
+## What the first version picked
+
+- **One flipping experience, with sources.** A row of chips picks where records come from: **For you** (the Twenty Questions above, with Up my alley and Surprise me mixed in), **Runs** (records that finish a run you've started), **Wish list**, and **A friend's crate** (type a Discogs name). Sets can join the row when they exist.
+- **Sign-in comes after the first round.** Anyone can flip. The ask comes at the end of a round with a pile worth saving, and brings you back to that pile.
+- **Learning stays in this browser.** Swipes, passes and the pile are kept in local storage. Nothing is stored on the server, so nothing new to run or pay for.
+- **Speed.** One record about every 4.5 seconds, with a progress bar. If Discogs says it's busy, wait a minute and try once more. Anything that fails stays in the pile.
+- **Pressings.** A swipe adds the first vinyl LP pressing Discogs lists for the album. The Platinum yes-or-no question isn't built yet.
+- **Finding albums.** Artist lists and covers come from Apple's free search, in the visitor's browser. Discogs is only asked when adding.
+- **Colours.** Got it is green, Want it is blue, Pass is grey. Gold stays for things earned.
+- **Keys.** Left arrow passes, right arrow is Got it, up arrow is Want it.

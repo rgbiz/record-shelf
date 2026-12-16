@@ -4,7 +4,7 @@ Planning notes only. Not decided, and nothing is being built yet.
 
 ## Mobile web
 
-- The website stays fully supported on phones: crates, wish list, store, Legends, Runs, Dig, Hauls, Listen.
+- The website stays fully supported on phones: crates, wish list, store, Legends, Runs, Crate Flip, Hauls, Listen.
 - The Spotify embed often gives 30-second previews on iPhone and Safari. So every Play also offers:
   - **Open in Spotify**: a deep link to the Spotify app. Full songs, no API connection, works for free users (with Spotify's usual ads and limits).
   - **YouTube** as the fallback.
@@ -14,7 +14,7 @@ Planning notes only. Not decided, and nothing is being built yet.
 **What it is.** If we build one, it's the collector's companion:
 
 - Crates, badges, wish list and prices while digging in a record store
-- Dig swipes
+- Crate Flip swipes
 - Posting Hauls
 - Joining a Spin Party as a guest
 

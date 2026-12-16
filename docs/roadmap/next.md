@@ -6,22 +6,22 @@ Agreed on December 16, 2026. In this order unless something changes.
 
 Spotify sometimes refuses the site's lookups. When it does, albums without a saved Spotify link can't be previewed, and some can't be matched on YouTube.
 
-- Find the album and its song list through Apple first. The store search already does this, in the visitor's browser, for free.
-- Use Apple's song list to check YouTube matches, so YouTube works while Spotify is down.
+- Find the album and its song list through Apple first. The store search already does this, in the visitor's browser, for free. Built.
+- Use Apple's song list to check YouTube matches at a Spin Party, so the party works while Spotify is down. Built.
 - Ask Spotify last, and only for its link. Never look albums up in bulk: that's what got the site blocked.
 - Tried and skipped: MusicBrainz for Spotify links. It had one for 1 of 5 albums checked.
 
-## 2. Phones are for collecting
+## 2. Listening helps the collecting
 
-Computers are the listening room. Phones are for browsing, the hunt, your wall and sharing.
+Changed December 16, 2026: YouTube is no longer a way to listen to your own records. Listening is there to help the collecting, not the other way round.
 
-- Music on a phone is one tap on YouTube.
-- Drop the big "Play in the Spotify app" button. Keep a small Spotify link on the record.
-- No Spotify player on phones, since it mostly plays previews there.
+- Everyday listening is Spotify's own player. On a phone, a small "Open in Spotify" link takes you to the whole album in the Spotify app.
+- The big "Play in the Spotify app" button is gone.
+- YouTube stays only at a Spin Party, filling in when Spotify can't. Radio, when it's built, is planned on YouTube too: decide that again before building it.
 
-## 3. Dig, and building your collection by swiping
+## 3. Crate Flip, and building your collection by swiping
 
-Cataloging a shelf record by record is why many collectors never do it. Dig makes it a game. See [dig.md](dig.md).
+Cataloging a shelf record by record is why many collectors never do it. Crate Flip makes it a game. See [crate-flip.md](crate-flip.md).
 
 ## 4. Fuller producer runs
 
@@ -32,6 +32,8 @@ Dr. Dre's run left out Eminem, 50 Cent and The Game. The bar is now three or mor
 - **Spin Party.** Built and hidden. Open `/?try=party` to try it. It needs one real test first: a laptop, a friend's phone and three songs. Check that each song starts by itself and that full songs play, not previews.
 - **Radio.** Stations that play from YouTube, with everyone hearing about the same thing at once.
 - **Community runs, then a Hauls feed, then following friends.**
+- **Google sign-in.** Low priority.
+- **A paid Backstage tier.** Much later, just an idea for now.
 - **Covers.** 16 Platinum records only have a photo on Discogs, which shows it to signed-in visitors only.
 
 ## Rules that stay
