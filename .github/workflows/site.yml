@@ -39,7 +39,7 @@ jobs:
           git diff --cached --quiet && exit 0
           git commit -m "Update shelf from Discogs"
           git push "https://x-access-token:${PUSH_TOKEN}@github.com/${GITHUB_REPOSITORY}" HEAD:main
-      - run: mkdir _site && cp -r index.html data _site/
+      - run: mkdir _site && cp -r index.html favicon.ico img data _site/
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
   publish:
     needs: update
@@ -80,5 +80,5 @@ jobs:
         if: steps.ready.outputs.go
         env: {CLOUDFLARE_API_TOKEN: '${{ secrets.CLOUDFLARE_API_TOKEN }}', CLOUDFLARE_ACCOUNT_ID: 57c92a12f27de54c7261d63f2f924553, WRANGLER_SEND_METRICS: 'false'}
         run: |
-          mkdir _site && cp -r index.html data _site/
+          mkdir _site && cp -r index.html favicon.ico img data _site/
           .github/deploy/node_modules/.bin/wrangler pages deploy _site --project-name goinggoldrecords --branch main
