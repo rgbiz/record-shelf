@@ -1,7 +1,7 @@
 name: Update shelf and publish
 # Discogs data can't be shown once it's over six hours old, so this runs every four hours.
 # Supply-chain rules: actions are pinned to exact commits, safe-chain guards any package install,
-# and each job and step gets only the access it needs. Nothing here installs packages today.
+# and each job and step gets only the access it needs. The only install is the locked Cloudflare deploy tool, with install scripts off.
 on:
   push: {branches: [main]}
   schedule: [{cron: '17 */4 * * *'}]
@@ -52,3 +52,33 @@ jobs:
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
       - if: needs.update.outputs.sync == 'failure'
         run: echo "::error::The site was published, but the Discogs sync failed. See the Read Discogs step." && exit 1
+  # The home that can host parties. Skips itself until the Cloudflare token is added as a repo secret.
+  cloudflare:
+    needs: update
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions: {contents: read}
+    steps:
+      - id: ready
+        env: {TOKEN: '${{ secrets.CLOUDFLARE_API_TOKEN }}'}
+        run: if [ -n "$TOKEN" ]; then echo "go=yes" >> "$GITHUB_OUTPUT"; else echo "No Cloudflare token yet, so nothing to do."; fi
+      - if: steps.ready.outputs.go
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: {ref: main, persist-credentials: false}
+      - name: Install safe-chain
+        if: steps.ready.outputs.go
+        run: |
+          curl -fsSL https://github.com/AikidoSec/safe-chain/releases/download/1.5.27/install-safe-chain.sh -o "$RUNNER_TEMP/safe-chain.sh"
+          echo "600ebddcb3aaf1fd53653a8d7985df44528722c0f5ee7eb9fff86f26a1a4e5a8  $RUNNER_TEMP/safe-chain.sh" | sha256sum -c -
+          sh "$RUNNER_TEMP/safe-chain.sh" --ci
+      - name: Install the deploy tool
+        if: steps.ready.outputs.go
+        run: |
+          case "$(command -v npm)" in *safe-chain*) ;; *) echo "::error::safe-chain is not in front of npm"; exit 1;; esac
+          cd .github/deploy && npm ci --ignore-scripts --no-audit --no-fund
+      - name: Send to Cloudflare
+        if: steps.ready.outputs.go
+        env: {CLOUDFLARE_API_TOKEN: '${{ secrets.CLOUDFLARE_API_TOKEN }}', CLOUDFLARE_ACCOUNT_ID: 57c92a12f27de54c7261d63f2f924553, WRANGLER_SEND_METRICS: 'false'}
+        run: |
+          mkdir _site && cp -r index.html data _redirects _site/
+          .github/deploy/node_modules/.bin/wrangler pages deploy _site --project-name goinggoldrecords --branch main
