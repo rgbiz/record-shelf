@@ -7,8 +7,7 @@ Own the legends. Go gold. A gamified-ish way to collect records: each genre has 
 - **Works with Discogs.** Sign in and your records file themselves into crates by genre. Add to your collection or wantlist with one tap.
 - **Plays on a turntable.** Pick a record, drop the needle, and listen through Spotify's or YouTube's own player.
 - **Runs and Platinum.** Own five records from a label, producer or award list for its badge, and hunt the rarest and strangest pressings.
-- **Spin Party.** Your laptop plays the music, friends scan a code and add picks from their phones, and everyone watches the same record turn. Nobody connects anything.
-- **Radio is coming.**
+- **Coming later.** Spin Party, where your laptop plays and friends add picks from their phones, and Radio.
 
 This is a fun side project, shared as is, with no promised support.
 
