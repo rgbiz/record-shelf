@@ -191,7 +191,7 @@ const drawer=$('#drawer'),box=$('#sleeve'),deck=$('#deck'),arm=d=>$('#arm').styl
 const memo=new Map(),apple=q=>{if(!memo.has(q)){const p=fetch('https://itunes.apple.com/'+q+'&country=US').then(r=>{if(!r.ok)throw Error('Apple '+r.status);return r.json()}).then(d=>d.results);p.catch(()=>memo.delete(q));memo.set(q,p)}return memo.get(q)};
 const bare=s=>norm(String(s).replace(/ - (single|ep)$/i,'')),same=(a,b)=>{a=norm(a);b=norm(b);return a===b||a.startsWith(b+' ')||b.startsWith(a+' ')};
 const by=(a,x)=>[a.artist,...a.alias?.artists||[]].some(n=>same(n,x)),titled=(a,x)=>[a.title,...a.alias?.titles||[]].some(n=>{n=bare(n);x=bare(x);const w=norm(a.artist)+' ';if(x.startsWith(w)&&!n.startsWith(w))x=x.slice(w.length);return n===x||x.startsWith(n+' ')});
-function stock(r){const k=norm(r.artistName)+'|'+bare(r.collectionName),had=idx.get(k);if(had)return had;const id='apple-'+r.collectionId;if(all.has(id))return all.get(id);const c=PAL[r.collectionId%PAL.length],a={id,artist:r.artistName,title:r.collectionName.replace(/ - (Single|EP)$/,''),year:+(r.releaseDate||'').slice(0,4)||null,bg:c[0],ink:c[1],owned:false,spotify:'',appleId:r.collectionId,link:r.collectionViewUrl,cover:(r.artworkUrl100||'').replace('100x100','600x600'),pressing:BLACK,genre:r.primaryGenreName,shop:true};all.set(id,a);return a}
+function stock(r){const k=norm(r.artistName)+'|'+bare(r.collectionName),had=idx.get(k);if(had)return had;const id='apple-'+r.collectionId;if(all.has(id))return all.get(id);const c=PAL[r.collectionId%PAL.length],a={id,artist:r.artistName,title:r.collectionName.replace(/ - (Single|EP)$/,'').replace(/\s*[([][^)\]]*(deluxe|edition|anniversary|remaster|reissue|expanded|version|mono|stereo|bonus|audio)[^)\]]*[)\]]/gi,'').trim()||r.collectionName,year:+(r.releaseDate||'').slice(0,4)||null,bg:c[0],ink:c[1],owned:false,spotify:'',appleId:r.collectionId,link:r.collectionViewUrl,cover:(r.artworkUrl100||'').replace('100x100','600x600'),pressing:BLACK,genre:r.primaryGenreName,shop:true};all.set(id,a);return a}
 async function oneSong(a){const ok=r=>r.previewUrl&&by(a,r.artistName),s=await apple('search?entity=song&limit=25&term='+encodeURIComponent(a.artist+' '+a.title.replace(/\(.*?\)/g,'')));
   const m=s.filter(r=>ok(r)&&titled(a,r.collectionName));let t=m.find(r=>bare(r.trackName)===bare(a.title))||m[0];if(!t)t=(await songs(a))[0];return t||null}
 async function songs(a){let id=a.appleId;if(!id){const l=await apple('search?entity=album&limit=15&term='+encodeURIComponent(a.artist+' '+a.title.replace(/\(.*?\)/g,'')));id=a.appleId=l.find(r=>by(a,r.artistName)&&titled(a,r.collectionName))?.collectionId}return id?(await apple('lookup?entity=song&limit=80&id='+id)).filter(r=>r.wrapperType==='track'&&r.previewUrl):[]}
@@ -604,7 +604,14 @@ function flipGenres(){const m=new Map(),by=new Map();for(const c of crates)if(c.
   return a=>m.get(a.id)||(a.crate&&a.crate!=='odds'?a.crate:'')||by.get(norm(a.artist))||(a.genre?'apple:'+norm(a.genre):'')}
 const gName=g=>crates.find(c=>c.id===g)?.name||'';
 // An artist's albums from Apple, best-known first. Singles and tributes stay out.
-const albumsBy=n=>apple('search?entity=album&attribute=artistTerm&limit=25&term='+encodeURIComponent(n)).then(l=>pressed(l.filter(r=>same(n,r.artistName)&&r.trackCount>4&&!/ - (Single|EP)$/.test(r.collectionName)))).catch(()=>[]);
+// An artist's studio albums: find the artist on Apple, then list their albums, one per title, skipping
+// singles, live sets, best-ofs and clean versions. Apple's search alone misses most of a catalogue.
+const albumsBy=async n=>{try{const who=(await apple('search?entity=musicArtist&limit=5&term='+encodeURIComponent(n))).find(r=>same(n,r.artistName));
+  if(!who)return[];const one=new Map();
+  for(const r of await apple('lookup?entity=album&limit=200&id='+who.artistId)){
+    if(r.wrapperType!=='collection'||!same(n,r.artistName)||r.trackCount<5||r.collectionExplicitness==='cleaned'||/ - (Single|EP)$|\b(live|greatest|hits|best of|collection|anthology|essentials?|remix(es)?|instrumentals?|a cappella|karaoke|sessions)\b/i.test(r.collectionName))continue;
+    const k=bare(r.collectionName),had=one.get(k);if(!had||had.collectionName.length>r.collectionName.length)one.set(k,r)}
+  return pressed([...one.values()])}catch{return[]}};
 function flipRoom(){const m=flipMem();if(!fl)fl={src:'you',q:[],done:new Set(),n:0,view:'',extra:new Map(),followed:new Set(),passes:[],friend:null,cards:[]};fl.G=flipGenres();if(PARTY)return body('<p class="note">Crate Flip is off during a Spin Party.</p>');
   const pick=k=>{fl.src=k;fl.q=[];fl.view='';fl.n=0;fl.card=null;subs(FROMS,k,pick);flipDraw()};subs(FROMS,fl.src,pick);
   if(fl.src==='you'&&mine.length&&m.mode==='alley'&&!fl.warm){fl.warm=1;warmAlley()}flipDraw()}
@@ -763,7 +770,7 @@ function openCrate(id){if(id.startsWith('spot-')){const c=spotBins.find(c=>c.id=
 async function aisle(c){const shop={...c,five:null,full:false},me=++asked,top=c.five.filter(a=>!a.owned);dig(shop,top);const mineSet=set;
   const got=await Promise.allSettled([...new Set(c.five.map(a=>a.artist))].filter(n=>!/various/i.test(n)).map(n=>apple('search?entity=album&attribute=artistTerm&limit=25&term='+encodeURIComponent(n)).then(l=>pressed(l.filter(r=>same(n,r.artistName))).filter(a=>!a.category).slice(0,5))));
   const more=got.flatMap(r=>r.value||[]).filter(a=>!a.owned);if(!more.length)return;const l=alpha(new Set([...top,...more]));if(!top.length&&me===asked&&!box.open)return dig(shop,l);if(!box.open||set!==mineSet)return;const held=[heard2,up];set=l.map(a=>a.id);bin={c:shop,set};if(held[0])return flip(set.indexOf(cur));show(cur)}
-const pressed=l=>[...new Set(l.filter(r=>r.collectionId&&r.trackCount>0&&!/ - Single$|karaoke|tribute/i.test(r.collectionName)).map(stock))];
+const pressed=l=>{const k=new Set;return[...new Set(l.filter(r=>r.collectionId&&r.trackCount>0&&!/ - Single$|karaoke|tribute/i.test(r.collectionName)).map(stock))].filter(a=>{const x=norm(a.artist)+'|'+bare(a.title);return!k.has(x)&&k.add(x)})};
 // Search forgives typos and missing words, then ranks by how much of the query a record explains.
 let asked=0,timer;const SMALL=/^(the|and|a|an|of|in|on|to|by|s|t)$/,JUNK=/karaoke|tribute|lullab|for babies|string quartet|piano (version|cover|rendition)|made famous|8.?bit|renditions? of|in the style of|originally performed/i;
 function near(a,b,max){if(Math.abs(a.length-b.length)>max)return false;let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const r=[i];for(let j=1;j<=b.length;j++)r[j]=Math.min(p[j]+1,r[j-1]+1,p[j-1]+(a[i-1]!==b[j-1]));p=r}return p[b.length]<=max}
