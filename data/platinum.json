@@ -89,7 +89,8 @@
    "url": "https://www.thehouseofmarley.com/blog/7-unique-and-rare-vinyl-records"
   },
   "pressed": 1994,
-  "kind": "scarce"
+  "kind": "scarce",
+  "discogs": 482493
  },
  {
   "artist": "Barren Harvest",
@@ -315,7 +316,8 @@
    "by": "Wikipedia",
    "url": "https://en.wikipedia.org/wiki/Unusual_types_of_gramophone_records"
   },
-  "kind": "odd"
+  "kind": "odd",
+  "discogs": 1182836
  },
  {
   "artist": "Chiwoniso",
@@ -619,7 +621,8 @@
    "by": "Exclaim!",
    "url": "https://exclaim.ca/music/article/10_must-have_vinyl_releases_from_jack_whites_third_man_records"
   },
-  "kind": "odd"
+  "kind": "odd",
+  "discogs": 2538177
  },
  {
   "artist": "The Durutti Column",
@@ -910,7 +913,8 @@
     "A I R (Air In Resort)"
    ]
   },
-  "kind": "odd"
+  "kind": "odd",
+  "discogs": 819661
  },
  {
   "artist": "Isaac Hayes",
@@ -1174,7 +1178,8 @@
    "by": "Stereophile",
    "url": "https://stereophile.com/content/listening-127-page-2"
   },
-  "kind": "scarce"
+  "kind": "scarce",
+  "discogs": 5608318
  },
  {
   "artist": "John Linnell",
@@ -1288,7 +1293,8 @@
    "by": "Mixmag",
    "url": "https://mixmag.net/feature/the-10-craziest-things-pressed-into-vinyl"
   },
-  "kind": "odd"
+  "kind": "odd",
+  "discogs": 2849534
  },
  {
   "artist": "Kate Bush",
@@ -1412,7 +1418,8 @@
     "Split"
    ]
   },
-  "kind": "odd"
+  "kind": "odd",
+  "discogs": 1533373
  },
  {
   "artist": "Lemon Demon",
@@ -1485,7 +1492,8 @@
    "by": "Cheapism",
    "url": "https://www.cheapism.com/vinyl-records-that-can-be-worth-a-lot-today/"
   },
-  "kind": "scarce"
+  "kind": "scarce",
+  "discogs": 4142694
  },
  {
   "artist": "Liars",
@@ -1570,7 +1578,8 @@
     "Four Walls"
    ]
   },
-  "kind": "scarce"
+  "kind": "scarce",
+  "discogs": 3184385
  },
  {
   "artist": "Mastodon",
@@ -1619,7 +1628,8 @@
     "Bolero"
    ]
   },
-  "kind": "odd"
+  "kind": "odd",
+  "discogs": 4310089
  },
  {
   "artist": "Mayhem",
@@ -1743,7 +1753,8 @@
     "Cough / Cool"
    ]
   },
-  "kind": "scarce"
+  "kind": "scarce",
+  "discogs": 418333
  },
  {
   "artist": "Monty Python",
@@ -2155,7 +2166,8 @@
     "Lee 'Scratch' Perry"
    ]
   },
-  "kind": "scarce"
+  "kind": "scarce",
+  "discogs": 7872615
  },
  {
   "artist": "The Rolling Stones",
@@ -2178,7 +2190,8 @@
   },
   "spotify": "5Xw8WI9363TkwROhHlQGOq",
   "pressed": 1968,
-  "kind": "scarce"
+  "kind": "scarce",
+  "discogs": 9725263
  },
  {
   "artist": "The Rolling Stones",
@@ -2385,7 +2398,8 @@
    "url": "https://collectorsweekly.com/articles/?p=56419"
   },
   "pressed": 1931,
-  "kind": "scarce"
+  "kind": "scarce",
+  "discogs": 4014615
  },
  {
   "artist": "Skrillex",
@@ -2568,7 +2582,8 @@
    "url": "https://www.headphonesty.com/2026/07/most-expensive-records-recalls-rejects-flaws/"
   },
   "pressed": 1930,
-  "kind": "scarce"
+  "kind": "scarce",
+  "discogs": 5075372
  },
  {
   "artist": "Tool",
@@ -2619,7 +2634,8 @@
    ]
   },
   "kind": "odd",
-  "spotify": "62U7xIHcID94o20Of5ea4D"
+  "spotify": "62U7xIHcID94o20Of5ea4D",
+  "discogs": 1542194
  },
  {
   "artist": "U2",
