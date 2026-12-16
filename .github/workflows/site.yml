@@ -1,63 +1,16 @@
-name: Update shelf and publish
-# Discogs data can't be shown once it's over six hours old, so this runs every four hours.
+name: Publish
 # Supply-chain rules: actions are pinned to exact commits, safe-chain guards any package install,
-# and each job and step gets only the access it needs. This never runs for pull requests, so forks can't reach its secrets.
-# The refreshed shelf is saved on the shelf-data branch, so main can require pull requests. The only install is the locked Cloudflare deploy tool, with install scripts off.
+# and each job gets only the access it needs. This never runs for pull requests, so forks can't reach its secrets.
+# The only install is the locked Cloudflare deploy tool, with install scripts off.
 on:
   push: {branches: [main]}
-  schedule: [{cron: '17 */4 * * *'}]
   workflow_dispatch:
 permissions: {contents: read}
 concurrency: {group: site, cancel-in-progress: false}
 jobs:
-  update:
-    if: github.repository == 'rgbiz/record-shelf' && github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    permissions: {contents: write}
-    outputs: {sync: '${{ steps.sync.outcome }}'}
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with: {persist-credentials: false}
-      - name: Install safe-chain
-        run: |
-          curl -fsSL https://github.com/AikidoSec/safe-chain/releases/download/1.5.27/install-safe-chain.sh -o "$RUNNER_TEMP/safe-chain.sh"
-          echo "600ebddcb3aaf1fd53653a8d7985df44528722c0f5ee7eb9fff86f26a1a4e5a8  $RUNNER_TEMP/safe-chain.sh" | sha256sum -c -
-          sh "$RUNNER_TEMP/safe-chain.sh" --ci
-      - name: Check safe-chain is guarding npm
-        run: |
-          command -v npm
-          case "$(command -v npm)" in *safe-chain*) ;; *) echo "::error::safe-chain is not in front of npm"; exit 1;; esac
-      - name: Bring in the latest saved shelf
-        run: if git fetch --depth 1 origin shelf-data; then git checkout FETCH_HEAD -- data/library.json data/covers.json data/wants.json data/apple.json && git reset -q; else echo "Nothing saved yet, using main's copy."; fi
-      - id: sync
-        name: Read Discogs
-        run: node scripts/sync.mjs
-        continue-on-error: true
-        env: {DISCOGS_TOKEN: '${{ secrets.DISCOGS_TOKEN }}'}
-      - name: Save the shelf to its own branch
-        env: {PUSH_TOKEN: '${{ github.token }}'}
-        run: |
-          git config user.name "record-shelf sync"; git config user.email "actions@users.noreply.github.com"
-          export GIT_INDEX_FILE="$RUNNER_TEMP/shelf"
-          git add -f data/library.json data/covers.json data/wants.json data/apple.json
-          git push --force "https://x-access-token:${PUSH_TOKEN}@github.com/${GITHUB_REPOSITORY}" "$(git commit-tree "$(git write-tree)" -m 'Saved shelf from Discogs'):refs/heads/shelf-data"
-      - run: mkdir _site && cp -r index.html favicon.ico img data _site/
-      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
-  publish:
-    needs: update
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    permissions: {pages: write, id-token: write}
-    environment: {name: github-pages, url: '${{ steps.d.outputs.page_url }}'}
-    steps:
-      - id: d
-        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
-      - if: needs.update.outputs.sync == 'failure'
-        run: echo "::error::The site was published, but the Discogs sync failed. See the Read Discogs step." && exit 1
   # The home that can host parties. Skips itself until the Cloudflare token is added as a repo secret.
   cloudflare:
-    needs: update
+    if: github.repository == 'rgbiz/record-shelf' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions: {contents: read}
@@ -74,9 +27,6 @@ jobs:
           curl -fsSL https://github.com/AikidoSec/safe-chain/releases/download/1.5.27/install-safe-chain.sh -o "$RUNNER_TEMP/safe-chain.sh"
           echo "600ebddcb3aaf1fd53653a8d7985df44528722c0f5ee7eb9fff86f26a1a4e5a8  $RUNNER_TEMP/safe-chain.sh" | sha256sum -c -
           sh "$RUNNER_TEMP/safe-chain.sh" --ci
-      - name: Bring in the latest saved shelf
-        if: steps.ready.outputs.go
-        run: if git fetch --depth 1 origin shelf-data; then git checkout FETCH_HEAD -- data/library.json data/covers.json data/wants.json data/apple.json && git reset -q; else echo "Nothing saved yet, using main's copy."; fi
       - name: Install the deploy tool
         if: steps.ready.outputs.go
         run: |
@@ -88,3 +38,17 @@ jobs:
         run: |
           mkdir _site && cp -r index.html favicon.ico img data _site/
           .github/deploy/node_modules/.bin/wrangler pages deploy _site --project-name goinggoldrecords --branch main
+  # The old address. It only sends people to goinggoldvinyl.com.
+  old-address:
+    if: github.repository == 'rgbiz/record-shelf' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions: {contents: read, pages: write, id-token: write}
+    environment: {name: github-pages, url: '${{ steps.d.outputs.page_url }}'}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: {persist-credentials: false}
+      - run: mkdir _site && cp -r index.html favicon.ico img data _site/
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+      - id: d
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

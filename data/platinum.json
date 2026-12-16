@@ -1,0 +1,303 @@
+[
+ {
+  "artist": "Bad Brains",
+  "title": "Bad Brains",
+  "year": 1982,
+  "pressing": {
+   "name": "Banana Peel, yellow and black",
+   "type": "marble",
+   "colors": [
+    "#ffd91a",
+    "#16130a"
+   ],
+   "source": "https://shop.rockhall.com/products/bad-brains-bad-brains-banana-peel-color-vinyl-lp"
+  },
+  "why": "Yellow and black, like the peel.",
+  "match": "banana|yellow",
+  "read": {
+   "by": "Rock Hall Shop",
+   "url": "https://shop.rockhall.com/products/bad-brains-bad-brains-banana-peel-color-vinyl-lp"
+  }
+ },
+ {
+  "artist": "The Beatles",
+  "title": "The Beatles",
+  "year": 1968,
+  "pressing": {
+   "name": "Numbered first pressing",
+   "type": "solid",
+   "colors": [
+    "#141414"
+   ],
+   "source": "https://www.yahoo.com/lifestyle/articles/most-valuable-vinyl-records-collectors-160000746.html"
+  },
+  "why": "Early copies of the White Album had their own number stamped on the sleeve. Ringo owned number one.",
+  "match": "number",
+  "read": {
+   "by": "Yahoo",
+   "url": "https://www.yahoo.com/lifestyle/articles/most-valuable-vinyl-records-collectors-160000746.html"
+  },
+  "spotify": "1klALx0u4AavZNEvC4LrTL",
+  "cover": "https://i.scdn.co/image/ab67616d0000b2734ce8b4e42588bf18182a1ad2"
+ },
+ {
+  "artist": "Black Sabbath",
+  "title": "Paranoid",
+  "year": 1970,
+  "pressing": {
+   "name": "Red and black splatter, Record Store Day 2024",
+   "type": "splatter",
+   "colors": [
+    "#c41a1f",
+    "#111111",
+    "#111111"
+   ],
+   "source": "https://towerrecords.com/products/black-sabbath-paranoid-limited-red-black-splatter-colored-vinyl"
+  },
+  "why": "A splatter edition made for Record Store Day.",
+  "match": "splatter",
+  "read": {
+   "by": "Tower Records",
+   "url": "https://towerrecords.com/products/black-sabbath-paranoid-limited-red-black-splatter-colored-vinyl"
+  }
+ },
+ {
+  "artist": "Green Day",
+  "title": "Dookie",
+  "year": 1994,
+  "pressing": {
+   "name": "30th anniversary baby blue",
+   "type": "solid",
+   "colors": [
+    "#8fd0f0"
+   ],
+   "source": "https://shop.rockhall.com/products/green-day-dookie-30th-anniversary-edition-blue-color-vinyl-lp"
+  },
+  "why": "Baby blue for its thirtieth birthday.",
+  "match": "blue",
+  "read": {
+   "by": "Rock Hall Shop",
+   "url": "https://shop.rockhall.com/products/green-day-dookie-30th-anniversary-edition-blue-color-vinyl-lp"
+  }
+ },
+ {
+  "artist": "Jack White",
+  "title": "Lazaretto",
+  "year": 2014,
+  "pressing": {
+   "name": "Ultra LP",
+   "type": "solid",
+   "colors": [
+    "#141414"
+   ],
+   "source": "https://www.engadget.com/2014/05/06/jack-whites-lazaretto-ultra-lp/"
+  },
+  "why": "Hidden tracks under the label, two grooves, and a hologram that floats while it spins.",
+  "match": "ultra",
+  "read": {
+   "by": "Engadget",
+   "url": "https://www.engadget.com/2014/05/06/jack-whites-lazaretto-ultra-lp/"
+  },
+  "spotify": "36LXzRarDP8TU8K0REGpt6",
+  "cover": "https://i.scdn.co/image/ab67616d0000b27375bf15fcbfe07607c6cfeebe"
+ },
+ {
+  "artist": "Joy Division",
+  "title": "Unknown Pleasures",
+  "year": 1979,
+  "pressing": {
+   "name": "40th anniversary ruby red",
+   "type": "clear",
+   "colors": [
+    "#b5102a"
+   ],
+   "source": "https://us.rarevinyl.com/products/joy-division-unknown-pleasures-180gm-red-vinyl-uk-vinyl-lp-album-record-fact1040-788943"
+  },
+  "why": "Forty years on, in see-through red.",
+  "match": "ruby|red",
+  "read": {
+   "by": "RareVinyl",
+   "url": "https://us.rarevinyl.com/products/joy-division-unknown-pleasures-180gm-red-vinyl-uk-vinyl-lp-album-record-fact1040-788943"
+  }
+ },
+ {
+  "artist": "Lauryn Hill",
+  "title": "The Miseducation of Lauryn Hill",
+  "year": 1998,
+  "pressing": {
+   "name": "White vinyl",
+   "type": "solid",
+   "colors": [
+    "#f3f1ec"
+   ],
+   "source": "https://recordstoreday.com/UPC/194397011012"
+  },
+  "why": "A limited color edition of the double album.",
+  "match": "white",
+  "read": {
+   "by": "Record Store Day",
+   "url": "https://recordstoreday.com/UPC/194397011012"
+  }
+ },
+ {
+  "artist": "Led Zeppelin",
+  "title": "Led Zeppelin",
+  "year": 1969,
+  "pressing": {
+   "name": "Turquoise lettering sleeve",
+   "type": "solid",
+   "colors": [
+    "#141414"
+   ],
+   "source": "https://www.yahoo.com/lifestyle/articles/most-valuable-vinyl-records-collectors-160000746.html"
+  },
+  "why": "The first print had turquoise type before it changed to orange.",
+  "match": "turquoise",
+  "read": {
+   "by": "Yahoo",
+   "url": "https://www.yahoo.com/lifestyle/articles/most-valuable-vinyl-records-collectors-160000746.html"
+  },
+  "spotify": "3ycjBixZf7S3WpC5WZhhUK",
+  "cover": "https://i.scdn.co/image/ab67616d0000b2736f2f499c1df1f210c9b34b32"
+ },
+ {
+  "artist": "Led Zeppelin",
+  "title": "Led Zeppelin IV",
+  "year": 1971,
+  "pressing": {
+   "name": "Crystal clear",
+   "type": "clear",
+   "colors": [
+    "#e6eef0"
+   ],
+   "source": "https://uk.rarevinyl.com/products/led-zeppelin-led-zeppelin-iv-180gm-crystal-clear-vinyl-uk-vinyl-lp-album-record-rcv17208-844214"
+  },
+  "why": "See-through, with nothing on the cover to explain it.",
+  "match": "clear",
+  "read": {
+   "by": "RareVinyl",
+   "url": "https://uk.rarevinyl.com/products/led-zeppelin-led-zeppelin-iv-180gm-crystal-clear-vinyl-uk-vinyl-lp-album-record-rcv17208-844214"
+  }
+ },
+ {
+  "artist": "Madvillain",
+  "title": "Madvillainy",
+  "year": 2004,
+  "pressing": {
+   "name": "NY to LA, 20 Years of HHV",
+   "type": "marble",
+   "colors": [
+    "#22994f",
+    "#141414"
+   ],
+   "source": "https://www.stonesthrow.com/store/madvillainy-20-years-of-hhv-ny-to-la-colored-gatefold-vinyl/"
+  },
+  "why": "A marbled edition that sold out.",
+  "match": "hhv|ny to la|garden|marble",
+  "read": {
+   "by": "Stones Throw",
+   "url": "https://www.stonesthrow.com/store/madvillainy-20-years-of-hhv-ny-to-la-colored-gatefold-vinyl/"
+  }
+ },
+ {
+  "artist": "Marvin Gaye",
+  "title": "What's Going On",
+  "year": 1971,
+  "pressing": {
+   "name": "MoFi UltraDisc One-Step",
+   "type": "solid",
+   "colors": [
+    "#141414"
+   ],
+   "source": "https://vinylreviews.com/mofi-announces-new-ultradisk-one-step-limited-release-of-marvin-gayes-whats-going-on/"
+  },
+  "why": "A limited box set for listening closely.",
+  "match": "one-?step|ultradisc",
+  "read": {
+   "by": "Vinyl Reviews",
+   "url": "https://vinylreviews.com/mofi-announces-new-ultradisk-one-step-limited-release-of-marvin-gayes-whats-going-on/"
+  }
+ },
+ {
+  "artist": "Michael Jackson",
+  "title": "Thriller",
+  "year": 1982,
+  "pressing": {
+   "name": "MoFi UltraDisc One-Step",
+   "type": "solid",
+   "colors": [
+    "#141414"
+   ],
+   "source": "https://mofi.com/shop/music/vinyl/michael-jackson-thriller-limited-edition-ultradisc-one-step-33-3rpm-vinyl-lp-box-set/"
+  },
+  "why": "A numbered box set, 40,000 made.",
+  "match": "one-?step|ultradisc",
+  "read": {
+   "by": "Mobile Fidelity",
+   "url": "https://mofi.com/shop/music/vinyl/michael-jackson-thriller-limited-edition-ultradisc-one-step-33-3rpm-vinyl-lp-box-set/"
+  },
+  "cover": "https://i.scdn.co/image/ab67616d0000b27332a7d87248d1b75463483df5",
+  "spotify": "2ANVost0y2y52ema1E9xAZ"
+ },
+ {
+  "artist": "Miles Davis",
+  "title": "Kind of Blue",
+  "year": 1959,
+  "pressing": {
+   "name": "Analogue Productions UHQR",
+   "type": "clear",
+   "colors": [
+    "#e3e8e8"
+   ],
+   "source": "https://www.analogplanet.com/content/analogue-productions-launches-25000-copy-uhqr-miles-davis-kind-blue-1"
+  },
+  "why": "A 25,000-copy audiophile pressing on clear-formula vinyl.",
+  "match": "clarity|uhqr|200 ?g",
+  "read": {
+   "by": "AnalogPlanet",
+   "url": "https://www.analogplanet.com/content/analogue-productions-launches-25000-copy-uhqr-miles-davis-kind-blue-1"
+  }
+ },
+ {
+  "artist": "Sabrina Carpenter",
+  "title": "Espresso",
+  "year": 2024,
+  "pressing": {
+   "name": "Coffee-filled vinyl",
+   "type": "liquid",
+   "colors": [
+    "#efe3d2",
+    "#4a2410",
+    "#b9793c"
+   ],
+   "source": "https://sprudge.com/sabrina-carpenter-releases-coffee-filled-vinyl-for-hit-song-espresso-318846.html"
+  },
+  "why": "Real coffee sealed inside the record.",
+  "match": "espresso|coffee|liquid|filled",
+  "read": {
+   "by": "Sprudge",
+   "url": "https://sprudge.com/sabrina-carpenter-releases-coffee-filled-vinyl-for-hit-song-espresso-318846.html"
+  },
+  "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/3a/09/fa/3a09fabd-7a71-d0d7-3e6a-7f3c4c89014e/24UMGIM32304.rgb.jpg/600x600bb.jpg",
+  "spotify": ""
+ },
+ {
+  "artist": "Simon & Garfunkel",
+  "title": "Bridge Over Troubled Water",
+  "year": 1970,
+  "pressing": {
+   "name": "MoFi UltraDisc One-Step",
+   "type": "solid",
+   "colors": [
+    "#141414"
+   ],
+   "source": "https://elusivedisc.com/simon-garfunkel-bridge-over-troubled-water-numbered-limited-edition-180g-45rpm-2lp-box-set/"
+  },
+  "why": "A numbered 45 RPM box set.",
+  "match": "one-?step|ultradisc",
+  "read": {
+   "by": "Elusive Disc",
+   "url": "https://elusivedisc.com/simon-garfunkel-bridge-over-troubled-water-numbered-limited-edition-180g-45rpm-2lp-box-set/"
+  }
+ }
+]

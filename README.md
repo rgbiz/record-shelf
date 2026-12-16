@@ -19,19 +19,19 @@ Ideas, fixes and better-sourced legends are welcome. Start with [CONTRIBUTING.md
 
 The site is one page, `index.html`, with no framework and no dependencies. It runs on Cloudflare Pages.
 
-- `config.json`: the Discogs username for the saved shelf
 - `data/must-haves.json`: the 27 genres and their five legends each, with the sources behind every pick. `hear` is the name streaming services use when it differs
-- `data/extras.json`, `data/pressings.json`: Spotify IDs and special pressings, keyed by `Artist|Title`
+- `data/runs.json`: runs, which are complete lists to collect for one badge. Each links to where its list comes from
+- `data/platinum.json`: special pressings worth hunting. `match` is what Discogs calls that pressing
+- `data/extras.json`: Spotify IDs and covers for some records outside the legends, keyed by `Artist|Title`
 - `data/spotify.json`: the Spotify app's public Client ID. Never put a client secret here
 - `functions/`, `lib/`: the server parts. Sign in with Discogs, Jam pages, and finding each album on Spotify and YouTube
-- `schema.sql`: the small D1 database, bound as `DB`. Jam pages are deleted when they close, or after 12 hours
-- `scripts/sync.mjs`: refreshes the saved shelf from Discogs every four hours. The result goes to the `shelf-data` branch, and each publish picks it up from there
+- `schema.sql`: the small D1 database, bound as `DB`. Jam pages are deleted when they close, or after 12 hours. A host's crates go along with their Jam and are deleted with it. Nobody else's are ever saved
 - `scripts/check.mjs`: the check that runs on every pull request
 - `.github/deploy/`: the locked tool that sends the site to Cloudflare
 
 ### Running your own
 
-Fork it, connect your own Cloudflare account, and create your own Discogs and Spotify apps. Set `config.json` and `data/spotify.json` to yours, and change the address, project and account names in `index.html` and `.github/workflows/site.yml`.
+Fork it, connect your own Cloudflare account, and create your own Discogs and Spotify apps. Set `data/spotify.json` to yours, and change the address, project and account names in `index.html` and `.github/workflows/site.yml`.
 
 | Where | Name | For |
 | --- | --- | --- |
@@ -39,7 +39,6 @@ Fork it, connect your own Cloudflare account, and create your own Discogs and Sp
 | Cloudflare | `COOKIE_KEY` | Encrypting sign-ins. Any long random text |
 | Cloudflare | `SPOTIFY_SECRET` | Finding albums on Spotify |
 | Cloudflare | `YOUTUBE_KEY` | Finding albums on YouTube |
-| GitHub | `DISCOGS_TOKEN` | The four-hourly shelf refresh |
 | GitHub | `CLOUDFLARE_API_TOKEN` | Publishing |
 
 Sign-in addresses: `https://your-domain/auth/callback` in the Discogs app, and `https://your-domain/` in the Spotify app.

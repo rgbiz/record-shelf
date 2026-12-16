@@ -10,7 +10,7 @@ Most of the site is one file, `index.html`. There is nothing to build.
 python3 -m http.server 8000
 ```
 
-Open http://localhost:8000/?shelf=hellobiz. Browsing, the crates and the legends all work this way.
+Open http://localhost:8000. The store, legends, runs and platinum finds all work this way.
 
 Sign in, YouTube lookups and Jam pages need the server parts in `functions/`. To run those too:
 
