@@ -6,7 +6,8 @@ Own the legends. Go gold. A gamified-ish way to collect records: each genre has 
 
 - **Works with Discogs.** Sign in and your records file themselves into crates by genre. Add to your collection or wantlist with one tap.
 - **Plays on a turntable.** Pick a record, drop the needle, and listen through Spotify's or YouTube's own player.
-- **Runs and Platinum.** Own five records from a label, producer or award list for its badge, and hunt the rarest and strangest pressings.
+- **Runs and Platinum.** Own five records from a label, producer or award list for its gold plaque, and hunt the rarest and strangest pressings.
+- **Shares well.** Every record has its own link, with its cover and story on the card in Slack and messages.
 - **Coming later.** Spin Party, where your laptop plays and friends add picks from their phones, and Radio.
 
 This is a fun side project, shared as is, with no promised support.
@@ -20,7 +21,7 @@ Ideas, fixes and better-sourced legends are welcome. Start with [CONTRIBUTING.md
 The site is one page, `index.html`, with no framework and no dependencies. It runs on Cloudflare Pages.
 
 - `data/must-haves.json`: the 27 genres and their five legends each, with the sources behind every pick. `hear` is the name streaming services use when it differs
-- `data/runs.json`: runs. Any five records from one earn its badge. A label run counts every record on that label (`label` is a pattern), the others count the albums listed
+- `data/runs.json`: runs. Any five records from one earn its plaque. A label run counts every record on that label (`label` is a pattern), the others count the albums listed
 - `data/platinum.json`: rare pressings. `kind` is `scarce` (1,000 copies or fewer, or withdrawn) or `odd` (nothing else is like it), and `rare` says why in a few words. `match` is what Discogs calls that pressing, `pressed` is its year
 - `data/extras.json`: Spotify IDs and covers for some records outside the legends, and colored pressings to show on the turntable, keyed by `Artist|Title`
 - `functions/`, `lib/`: the server parts. Sign in with Discogs, Spin Parties, and finding each album on Spotify and YouTube
