@@ -21,11 +21,10 @@ async function art(env,url){const db=env.DB,now=Date.now(),H=36e5,ids=[...new Se
   await db.prepare("DELETE FROM tubes WHERE album LIKE 'art|%' AND (at<? OR vids='' AND at<?)").bind(now-5*H,now-H/6).run();for(const r of(await db.prepare("SELECT album,vids FROM tubes WHERE album LIKE 'art|%'").all()).results)kept.set(r.album,r.vids);
   let busy=false;for(const id of ids){const k='art|'+id;let u=kept.get(k);if(u===undefined&&!busy){u='';try{const x=await Promise.race([call(env,'/releases/'+id),new Promise((_,f)=>setTimeout(()=>f(Error('slow')),4000))]),l=(await x.json()).images||[],i=l.find(i=>i.type==='primary')||l[0];if(/^https:\/\/i\.discogs\.com\//.test(i?.uri||''))u=i.uri}catch(e){busy=e.code!=='none';console.log('art '+id+': '+e.message)}
     await db.prepare('INSERT INTO tubes(album,vids,at) VALUES(?,?,?) ON CONFLICT(album) DO UPDATE SET vids=excluded.vids,at=excluded.at').bind(k,u,now).run()}if(u)out[id]=u}
-  // What's still missing goes back as signed requests, for the visitor's own browser to send.
-  const ask={};for(const id of ids)if(!out[id])ask[id]=(await sign(env,'GET','/releases/'+id,null,{},true)).url;return{art:out,ask}}
+  return{art:out}}
 export async function onRequest(ctx){const{request:q,env}=ctx,u=new URL(q.url),[what='']=u.pathname.replace(/^\/api\/discogs\/?/,'').split('/');if(!ready(env))return no('off',503);const me=await open(env,q,IN);
   try{if(q.method==='GET'&&what==='me')return say({name:me?.u||null});
-    if(q.method==='GET'&&what==='art'){const from=q.headers.get('sec-fetch-site');if(from&&from!=='same-origin')return no('origin',403);return say(env.DB?await art(env,u):{art:{},ask:{}})}
+    if(q.method==='GET'&&what==='art'){const from=q.headers.get('sec-fetch-site');if(from&&from!=='same-origin')return no('origin',403);return say(env.DB?await art(env,u):{art:{}})}
     if(q.method==='POST'&&what==='sign'){if(q.headers.get('origin')!==u.origin)return no('origin',403);const t=await q.text();if(t.length>2000)return no('big',413);let b;try{b=JSON.parse(t)}catch{return no('json')}if(!b||typeof b!=='object')return no('json');if(!me)return no('login',401);const p=plan(b,me);return p?say(await sign(env,p[0],p[1],me)):no('name')}
     return no('method',405)
   }catch(e){if(e instanceof Oops)return no(e.code,e.status);console.error('discogs',e.message);return no('discogs',502)}}
