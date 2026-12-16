@@ -1,5 +1,8 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Going Gold</title>
+<link rel="canonical" href="https://goinggoldvinyl.com/">
+<script>/* The old addresses, and plain http, carry on at the new one with the same shelf, record or Jam. */
+{const h=location.hostname,o='goinggoldvinyl.com';if(h==='rgbiz.github.io'||h==='goinggoldrecords.pages.dev'||h==='www.'+o||h===o&&location.protocol==='http:')location.replace('https://'+o+'/'+location.search+location.hash)}</script>
 <meta name="description" content="Own the legends. Go gold. Five records per genre. Own the vinyl, earn the sticker. A sticker album for record collectors, on a working turntable.">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#e8391f">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31' fill='%23111'/%3E%3Ccircle cx='32' cy='32' r='12' fill='%23e8391f'/%3E%3Ccircle cx='32' cy='32' r='2.5' fill='%23fff'/%3E%3C/svg%3E">
@@ -335,7 +338,7 @@ function settle(a){forget();bins();strip();if(on===a)swap(a);if(cur===a.id){cons
 let GEN=[];function bins(){mine=[...new Set([...all.values()].filter(a=>a.owned))].sort((a,b)=>norm(a.artist).localeCompare(norm(b.artist))||(a.year||0)-(b.year||0));const G=GEN,odds=mine.filter(a=>a.crate==='odds');
   crates=[...[{id:'all',name:PARTY?'The whole shelf':'Everything I own',bg:'#f6f4ef',ink:'#111',have:mine},...G.map(g=>({id:g.id,name:g.name,bg:g.bg,ink:g.ink,have:mine.filter(a=>a.crates.includes(g.id)),five:Object.keys(CAT).map(k=>g.albums.find(a=>a.category===k))})).map(c=>({...c,n:c.five.filter(a=>a.owned).length,full:c.five.every(a=>a.owned)})),...MORE.map(g=>({...g,have:mine.filter(a=>a.crates.includes(g.id))}))].sort((a,b)=>a.id==='all'?-1:b.id==='all'?1:a.name.localeCompare(b.name)),...(odds.length?[{id:'odds',name:'Odds and ends',bg:'#8b8f98',ink:'#0b0b0b',have:odds}]:[])];}
 // ---------- Record party. Spotify runs the Jam; this shows what's on and passes along what friends pick. Only where the party server exists. ----------
-const API=/(^|\.)goinggoldrecords\.pages\.dev$|^localhost$/.test(location.hostname),HOST='going-gold.party',ME='going-gold.guest',QUEUE=true;let party=null,hosting=null,wobble='';
+const API=/^goinggoldvinyl\.com$|\.goinggoldrecords\.pages\.dev$|^localhost$/.test(location.hostname),HOST='going-gold.party',ME='going-gold.guest',QUEUE=true;let party=null,hosting=null,wobble='';
 async function pt(method,path='',body,key){let r;try{r=await fetch('/api/party'+path,{method,headers:{...body&&{'Content-Type':'application/json'},...key&&{Authorization:'Bearer '+key}},...body&&{body:JSON.stringify(body)}})}catch{throw oops('net')}const d=await r.json().catch(()=>({}));if(!r.ok)throw oops(d.error||'odd');return d}
 const spotifyLink=x=>(String(x).match(/https:\/\/\S+/)||[''])[0].replace(/[).,]+$/,'');
 // A worker's clock keeps time when the tab is in the background, which is where a host's tab usually is.

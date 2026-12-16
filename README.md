@@ -1,5 +1,9 @@
 # Going Gold
 
+**https://goinggoldvinyl.com**
+
+The old addresses, `rgbiz.github.io/record-shelf` and `goinggoldrecords.pages.dev`, send people there with their shelf, record or Jam link intact. The Cloudflare Pages project is still called `goinggoldrecords`.
+
 A record shelf with three rooms: my crates, a record store, and the legends. The library and want list come from a public Discogs profile; `data/must-haves.json` holds five legends per genre. Own one and it gets its gold sticker.
 
 - `config.json`: the Discogs username
@@ -11,6 +15,7 @@ A record shelf with three rooms: my crates, a record store, and the legends. The
 - `functions/`, `schema.sql`: the record party, which runs on Cloudflare Pages with a small D1 database bound as `DB`. Party data is deleted when a party ends, or after 12 hours
 - `functions/auth/`, `functions/api/discogs/`, `lib/discogs.js`: Sign in with Discogs, live shelves and one-tap adds. Needs three secrets in Cloudflare: `DISCOGS_KEY`, `DISCOGS_SECRET` and `COOKIE_KEY` (any long random text)
 - `functions/api/listen.js`, `lib/spotify.js`: finds each album on Spotify and YouTube, and saves the answer. Needs `SPOTIFY_SECRET` and `YOUTUBE_KEY` in Cloudflare
+- Sign-in addresses: `https://goinggoldvinyl.com/auth/callback` in the Discogs app, `https://goinggoldvinyl.com/` in the Spotify app
 - `.github/deploy/`: the locked tool that sends the site to Cloudflare. Needs a `CLOUDFLARE_API_TOKEN` repo secret, and is skipped without one
 
 Full playback and most covers come from Spotify. The record store, single-song previews and the remaining covers come from Apple's free iTunes Search API. Pressings are drawn, not photographed.
