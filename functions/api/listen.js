@@ -1,4 +1,6 @@
-// How to hear an album: its Spotify ID, and the YouTube videos that make it up. YouTube allows 100 searches a day for the whole site,
+// How to hear an album: its Spotify ID, and for a Spin Party the YouTube videos that make it up. Apple's free catalog is asked first for the songs,
+// and Spotify only when the visitor wants its player. Spotify blocks sites that look albums up in bulk, so it's only ever asked about one album.
+// YouTube YouTube allows 100 searches a day for the whole site,
 // so every answer is saved and only new albums are ever searched for.
 import {album,byId,plain} from '../../lib/spotify.js';
 import {call} from '../../lib/discogs.js';
@@ -39,19 +41,30 @@ async function hunt(env,db,artist,title,tracks){const A=plain(artist),T=plain(ti
   return whole.length?{full:1,v:tidy(whole.slice(0,1))}:spare||{v:[]}}
 // Records the site itself lists still deserve a look on YouTube when Spotify doesn't carry them, or isn't answering.
 const listed=async(env,q,artist,title)=>{for(const f of['must-haves','platinum','runs'])try{const G=await(await env.ASSETS.fetch(new URL(`/data/${f}.json`,q.url))).json();if(G.some(g=>(g.albums||[g]).some(a=>{const h=a.hear||a;return h.artist===artist&&h.title===title})))return true}catch{}return false};
+// Apple's song list for one album, by the ID the visitor's browser found. Free, no key. Kept a week, like Spotify's answers.
+async function onApple(env,id,artist){const db=env.DB,key='apple|'+id,now=Date.now();let had=null;try{had=await db?.prepare('SELECT vids,at FROM tubes WHERE album=?').bind(key).first()}catch{}
+  if(had&&now-had.at<7*DAY)return JSON.parse(had.vids);let l=null;try{const r=await fetch(`${env.APPLE_API||'https://itunes.apple.com'}/lookup?`+new URLSearchParams({id,entity:'song',limit:'200',country:'US'}));if(r.ok)l=(await r.json()).results||[]}catch{}
+  if(!l)return had?JSON.parse(had.vids):null;const c=l.find(x=>x.wrapperType==='collection'),A=plain(artist);
+  // The ID comes from the browser, so it has to be this artist's album, not anything Apple sells.
+  if(!c||!plain(c.artistName||'').includes(A)&&!A.includes(plain(c.artistName||'')))return null;
+  const x={tracks:l.filter(t=>t.wrapperType==='track'&&t.kind==='song').sort((a,b)=>(a.discNumber-b.discNumber)||(a.trackNumber-b.trackNumber)).map(t=>({name:t.trackName,ms:t.trackTimeMillis||0}))};if(!x.tracks.length)return null;
+  try{await db?.prepare('INSERT INTO tubes(album,vids,at) VALUES(?,?,?) ON CONFLICT(album) DO UPDATE SET vids=excluded.vids,at=excluded.at').bind(key,JSON.stringify(x),now).run()}catch{}return x}
 // Spotify only answers so many questions, so each answer is kept for a week. If it won't answer, last week's answer still does. With none, that's "busy", never "not there".
 async function onSpotify(env,artist,title,id){const db=env.DB,key='spotify2|'+(id||plain(artist)+'|'+plain(title)),now=Date.now();let had=null;try{had=await db?.prepare('SELECT vids,at FROM tubes WHERE album=?').bind(key).first()}catch{}
   if(had&&now-had.at<7*DAY)return JSON.parse(had.vids);let x;try{x=id?await byId(env,id):await album(env,artist,title)}catch(e){if(had)return JSON.parse(had.vids);throw e}try{if(x)await db?.prepare('INSERT INTO tubes(album,vids,at) VALUES(?,?,?) ON CONFLICT(album) DO UPDATE SET vids=excluded.vids,at=excluded.at').bind(key,JSON.stringify(x),now).run()}catch{}return x}
 export async function onRequestGet({request:q,env}){const u=new URL(q.url),artist=(u.searchParams.get('artist')||'').trim().slice(0,150),title=(u.searchParams.get('title')||'').trim().slice(0,150),from=q.headers.get('sec-fetch-site');if(!artist||!title)return say({error:'name'},400);if(from&&from!=='same-origin')return say({error:'origin'},403);
-  const out={spotify:null,videos:[]};if(env.SPOTIFY_SECRET)try{out.spotify=await onSpotify(env,artist,title,/^[A-Za-z0-9]{22}$/.test(u.searchParams.get('id')||'')?u.searchParams.get('id'):'')}catch(e){console.error(e.message);out.busy=true}
-  if(u.searchParams.get('on')!=='youtube'||!env.YOUTUBE_KEY||!env.DB)return say(out);const key=plain(artist)+'|'+plain(title),now=Date.now();
+  const out={spotify:null,videos:[]},tube=u.searchParams.get('on')==='youtube',ap=/^\d{1,12}$/.test(u.searchParams.get('apple')||'')?u.searchParams.get('apple'):'';
+  // A Spin Party's YouTube lookups only need the song list, so Apple's is enough and Spotify isn't asked at all.
+  const apple=tube&&ap?await onApple(env,ap,artist):null;if(apple)out.songs=apple.tracks;
+  if(env.SPOTIFY_SECRET&&!apple)try{out.spotify=await onSpotify(env,artist,title,/^[A-Za-z0-9]{22}$/.test(u.searchParams.get('id')||'')?u.searchParams.get('id'):'')}catch(e){console.error(e.message);out.busy=true}
+  if(!tube||!env.YOUTUBE_KEY||!env.DB)return say(out);const key=plain(artist)+'|'+plain(title),now=Date.now();
   // Saved answers are {list,full,v}. The playlist is only ever searched for once: after a month its songs are read again by ID, as YouTube asks.
   try{const had=await env.DB.prepare('SELECT vids,at FROM tubes WHERE album=?').bind(key).first(),kept=had?JSON.parse(had.vids):null,old=Array.isArray(kept)?null:kept,give=x=>{out.videos=x.v;if(x.list)out.list=x.list;if(x.full&&x.v.length)out.full=true};
-    const songs=out.spotify?.tracks||[],fine=old&&(!old.v.length||old.full||right(old.v,songs));
+    const songs=apple?.tracks||out.spotify?.tracks||[],fine=old&&(!old.v.length||old.full||right(old.v,songs));
     if(fine&&now-had.at<(old.v.length?28:1)*DAY)give(old);else{let x=null;
       if(fine&&old.v.length){const v=tidy(old.list?await listOf(env,old.list):await lookUp(env,old.v.map(x=>x.id)));if(on(v).length>=old.v.length*.5)x={...old,v}}
       // Only real albums get searched for, so made-up names can't use up the day's searches.
       // With no song list to check against, a self-titled album can't be told from the band's others, so it waits.
-      if(!x&&!(out.busy&&plain(artist)===plain(title))&&(out.spotify||await listed(env,q,artist,title)))x=await hunt(env,env.DB,artist,title,songs);
+      if(!x&&!(out.busy&&plain(artist)===plain(title))&&(songs.length||out.spotify||await listed(env,q,artist,title)))x=await hunt(env,env.DB,artist,title,songs);
       if(x){give(x);await env.DB.prepare('INSERT INTO tubes(album,vids,at) VALUES(?,?,?) ON CONFLICT(album) DO UPDATE SET vids=excluded.vids,at=excluded.at').bind(key,JSON.stringify(x),now).run()}else if(fine&&old.v.length)give(old);else if(out.busy)out.wait=true;else out.later=true}}catch(e){console.error(e.message);out.later=true}
   return say(out)}
