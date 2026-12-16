@@ -12,7 +12,7 @@ python3 -m http.server 8000
 
 Open http://localhost:8000. The store, legends, runs and platinum finds all work this way.
 
-Sign in, YouTube lookups and Jam pages need the server parts in `functions/`. To run those too:
+Sign in, YouTube lookups and Spin Parties need the server parts in `functions/`. To run those too:
 
 ```sh
 cd .github/deploy && npm ci --ignore-scripts && cd ../..

@@ -237,5 +237,36 @@
  "Daisy Jones & The Six|Daisy Jones & The Six": {
   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/a9/4e/f5/a94ef52c-6d56-b754-5872-dfbd39d2e6f7/075679700476.jpg/600x600bb.jpg",
   "apple": 1666114835
+ },
+ "Lauryn Hill|The Miseducation of Lauryn Hill": {
+  "pressing": {
+   "name": "White vinyl",
+   "type": "solid",
+   "colors": [
+    "#f3f1ec"
+   ],
+   "source": "https://recordstoreday.com/UPC/194397011012"
+  }
+ },
+ "Madvillain|Madvillainy": {
+  "pressing": {
+   "name": "NY to LA, 20 Years of HHV",
+   "type": "marble",
+   "colors": [
+    "#22994f",
+    "#141414"
+   ],
+   "source": "https://www.stonesthrow.com/store/madvillainy-20-years-of-hhv-ny-to-la-colored-gatefold-vinyl/"
+  }
+ },
+ "Miles Davis|Kind of Blue": {
+  "pressing": {
+   "name": "Analogue Productions UHQR",
+   "type": "clear",
+   "colors": [
+    "#e3e8e8"
+   ],
+   "source": "https://www.analogplanet.com/content/analogue-productions-launches-25000-copy-uhqr-miles-davis-kind-blue-1"
+  }
  }
 }

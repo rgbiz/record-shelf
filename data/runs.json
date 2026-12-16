@@ -1,116 +1,184 @@
 [
  {
-  "id": "motown",
-  "name": "Motown number ones",
+  "id": "4ad",
+  "name": "4AD",
   "type": "label",
-  "rule": "The ten number-one albums in Motown's own countdown.",
+  "label": "^4ad\\b",
+  "rule": "Any five records on 4AD.",
   "source": {
-   "by": "Classic Motown",
-   "url": "https://classic.motown.com/story/motowns-top-10-the-number-one-albums/"
+   "by": "The Manual",
+   "url": "https://www.themanual.com/culture/most-influential-record-labels-of-all-time/"
   },
-  "bg": "#3b1a78",
+  "bg": "#37474f",
+  "short": "4AD",
   "albums": [
    {
-    "artist": "Stevie Wonder",
-    "title": "The 12 Year Old Genius",
-    "year": 1963,
-    "spotify": "301mSh9KqO3WWCiPP3beZ1",
-    "cover": "https://i.scdn.co/image/ab67616d0000b273f0a04956f472f6ee7d95ff35"
+    "artist": "Cocteau Twins",
+    "title": "Heaven or Las Vegas",
+    "year": 1990,
+    "spotify": "5lEphbceIgaK1XxWeSrC9E",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273fe6211303e796f3d5b7a0e02"
    },
    {
-    "artist": "The Supremes",
-    "title": "The Supremes A' Go-Go",
-    "year": 1966,
-    "spotify": "5fpOmAuZaVyEXPlQ4oOqJ6",
-    "cover": "https://i.scdn.co/image/ab67616d0000b273a16ea5e673cc4c6e8f91d5ca",
-    "alias": {
-     "titles": [
-      "Supremes A' Go-Go"
-     ]
-    }
+    "artist": "Pixies",
+    "title": "Doolittle",
+    "year": 1989,
+    "spotify": "0DQyTVcDhK9wm0f6RaErWO",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273e1b208a8d3229b61263899d1"
    },
    {
-    "artist": "Diana Ross & The Supremes",
-    "title": "Greatest Hits",
-    "year": 1967,
-    "spotify": "",
-    "cover": ""
+    "artist": "Cocteau Twins",
+    "title": "Treasure",
+    "year": 1984,
+    "spotify": "7pBPB9vwqCMLKNmUCK4k62",
+    "cover": "https://i.scdn.co/image/ab67616d0000b27308036980eb9381f0ec3d28e9"
    },
    {
-    "artist": "Diana Ross & The Supremes & The Temptations",
-    "title": "TCB",
-    "year": 1968,
-    "spotify": "",
-    "cover": "",
-    "hear": {
-     "artist": "Diana Ross & The Supremes",
-     "title": "TCB"
-    },
-    "alias": {
-     "titles": [
-      "T.C.B."
-     ],
-     "artists": [
-      "Diana Ross & The Supremes",
-      "Diana Ross And The Supremes With The Temptations"
-     ]
-    }
+    "artist": "The Breeders",
+    "title": "Last Splash",
+    "year": 1993,
+    "spotify": "57F44c0MTziVzHPEuJtH9A",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273fbf772eed6abce36ddf9233c"
    },
    {
-    "artist": "Diana Ross",
-    "title": "Lady Sings the Blues",
-    "year": 1972,
-    "spotify": "7cVlD1xaBLou7tBLwKxpST",
-    "cover": "https://i.scdn.co/image/ab67616d0000b273d6a71bb286911201d34b5294"
+    "artist": "Dead Can Dance",
+    "title": "Within the Realm of a Dying Sun",
+    "year": 1987,
+    "spotify": "4WGpRBfDu7OJ4Rimkzu9jp",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273370fbbc6d63b83df767204d4"
    },
    {
-    "artist": "Stevie Wonder",
-    "title": "Fulfillingness' First Finale",
-    "year": 1974,
-    "spotify": "1kda4McF274Jl5x3aOAmPJ",
-    "cover": "https://i.scdn.co/image/ab67616d0000b273de0ccd19b3f72c1c4db92497"
-   },
-   {
-    "artist": "Stevie Wonder",
-    "title": "Songs in the Key of Life",
-    "year": 1976,
-    "spotify": "4wC0XLEoaivBh8wFbYI6xx",
-    "cover": "https://i.scdn.co/image/ab67616d0000b2730f1fe539dd4b582349e39e4c"
-   },
-   {
-    "artist": "Lionel Richie",
-    "title": "Can't Slow Down",
-    "year": 1983,
-    "spotify": "3alZBOvPaK3hgMEEymw4Yr",
-    "cover": "https://i.scdn.co/image/ab67616d0000b2737ebe4ccb79ca0dc76356b9bb"
-   },
-   {
-    "artist": "Lionel Richie",
-    "title": "Dancing on the Ceiling",
-    "year": 1986,
-    "spotify": "5IvqScO5vIXQ2zrxtpCVHf",
-    "cover": "https://i.scdn.co/image/ab67616d0000b2732c33399e119cec9b0fcde564"
-   },
-   {
-    "artist": "Boyz II Men",
-    "title": "II",
-    "year": 1994,
-    "spotify": "1IWhZEOwEoXbOB4a40XaR3",
-    "cover": "https://i.scdn.co/image/ab67616d0000b2736b3b28022871bae1a5d0f057"
+    "artist": "The National",
+    "title": "High Violet",
+    "year": 2010,
+    "spotify": "3mX8oKajxXEBNNATCKLLPd",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273287369f0a8e0d5e2c81e5afa"
    }
-  ],
-  "short": "Motown|No. 1s"
+  ]
+ },
+ {
+  "id": "blue-note",
+  "name": "Blue Note",
+  "type": "label",
+  "label": "^blue note\\b",
+  "rule": "Any five records on Blue Note.",
+  "source": {
+   "by": "Variety",
+   "url": "https://variety.com/2017/music/news/music-critics-favorite-record-labels-atlantic-columbia-warner-bros-blue-note-1202545424"
+  },
+  "bg": "#14509e",
+  "short": "Blue|Note",
+  "albums": [
+   {
+    "artist": "John Coltrane",
+    "title": "Blue Train",
+    "year": 1958,
+    "spotify": "2Z11cXWEa2qqYQBGkJrCga",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273611ea3fb281f7956ffd33b77"
+   },
+   {
+    "artist": "Art Blakey & The Jazz Messengers",
+    "title": "Moanin'",
+    "year": 1959,
+    "spotify": "5PzlTnVafjgt5RtjTdIKoC",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2731b477a89a10fa567b1e0fd6e"
+   },
+   {
+    "artist": "Cannonball Adderley",
+    "title": "Somethin' Else",
+    "year": 1958,
+    "spotify": "3Wu0chxAm4GxSeRnIIf2Om",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2730f81ed1bf84b3585a8492d3d"
+   },
+   {
+    "artist": "Eric Dolphy",
+    "title": "Out to Lunch!",
+    "year": 1964,
+    "spotify": "3PIVqZzL1PnrxFZDzuT1aX",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273897c908969917eb7d620e0d1"
+   },
+   {
+    "artist": "Herbie Hancock",
+    "title": "Maiden Voyage",
+    "year": 1965,
+    "spotify": "7huPJTTsWVt854oZkr88mf",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273b6f936d535913e3f425e5bbe"
+   },
+   {
+    "artist": "Lee Morgan",
+    "title": "The Sidewinder",
+    "year": 1964,
+    "spotify": "1n1trPeeY9Q5H4eLbbHHRg",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2734f0d33b45323215e8a04f564"
+   }
+  ]
+ },
+ {
+  "id": "chess",
+  "name": "Chess",
+  "type": "label",
+  "label": "^chess\\b",
+  "rule": "Any five records on Chess.",
+  "source": {
+   "by": "Variety",
+   "url": "https://variety.com/2017/music/news/music-critics-favorite-record-labels-atlantic-columbia-warner-bros-blue-note-1202545424"
+  },
+  "bg": "#7a5200",
+  "short": "Chess",
+  "albums": [
+   {
+    "artist": "Howlin' Wolf",
+    "title": "Moanin' in the Moonlight",
+    "year": 1959,
+    "spotify": "76MT4lqzC1oSvSYnHHjMam",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2736181b1ed45a906d5b2c89af3"
+   },
+   {
+    "artist": "Muddy Waters",
+    "title": "At Newport 1960",
+    "year": 1960
+   },
+   {
+    "artist": "Muddy Waters",
+    "title": "The Best of Muddy Waters",
+    "year": 1958,
+    "spotify": "6xU8hHhpGaDmFdOVEGRzpY",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273f961bcc3e202a14cafe8ee7c"
+   },
+   {
+    "artist": "Chuck Berry",
+    "title": "The Great Twenty-Eight",
+    "year": 1982,
+    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/20/0c/da/200cdaef-faf4-aaca-96d6-b3d394751321/24UMGIM34828.rgb.jpg/600x600bb.jpg"
+   },
+   {
+    "artist": "Howlin' Wolf",
+    "title": "Howlin' Wolf",
+    "year": 1962,
+    "spotify": "26TtzBrPdUkHMSTPSbctbl",
+    "cover": "https://i.scdn.co/image/ab67616d0000b27301dd571c86f5e43f8d5d27bc"
+   },
+   {
+    "artist": "Little Walter",
+    "title": "The Best of Little Walter",
+    "year": 1958,
+    "spotify": "2yIkYQJevVxZADVieZX1Bx",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273f275d3e716a09801540e9fb3"
+   }
+  ]
  },
  {
   "id": "death-row",
-  "name": "Death Row in the nineties",
+  "name": "Death Row",
   "type": "label",
-  "rule": "The label's nineties studio albums that made the Billboard 200.",
+  "label": "^death row\\b",
+  "rule": "Any five records on Death Row.",
   "source": {
-   "by": "Wikipedia",
-   "url": "https://en.wikipedia.org/wiki/Death_Row_Records_discography"
+   "by": "Billboard",
+   "url": "https://billboard.com/lists/hip-hop-record-labels"
   },
   "bg": "#b3111f",
+  "short": "Death|Row",
   "albums": [
    {
     "artist": "Dr. Dre",
@@ -201,19 +269,1044 @@
      "title": "Still I Rise"
     }
    }
-  ],
-  "short": "Death|Row"
+  ]
+ },
+ {
+  "id": "def-jam",
+  "name": "Def Jam",
+  "type": "label",
+  "label": "^def jam\\b",
+  "rule": "Any five records on Def Jam.",
+  "source": {
+   "by": "Billboard",
+   "url": "https://billboard.com/lists/hip-hop-record-labels"
+  },
+  "bg": "#26262b",
+  "short": "Def|Jam",
+  "albums": [
+   {
+    "artist": "Public Enemy",
+    "title": "It Takes a Nation of Millions to Hold Us Back",
+    "year": 1988,
+    "spotify": "1Rj1daFzMlYzLv7lJl14hz",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273c713ac7a7e884bed1b068d95"
+   },
+   {
+    "artist": "Beastie Boys",
+    "title": "Licensed to Ill",
+    "year": 1986,
+    "spotify": "11oR0ZuqB3ucZwb5TGbZxb",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273a7ea08ab3914c5fb2084a8ac"
+   },
+   {
+    "artist": "LL Cool J",
+    "title": "Radio",
+    "year": 1985,
+    "cover": "https://coverartarchive.org/release-group/32511a9b-a392-35ce-8173-b4b262229fc4/front-500"
+   },
+   {
+    "artist": "Slick Rick",
+    "title": "The Great Adventures of Slick Rick",
+    "year": 1988,
+    "spotify": "71mmTJdWvpkzQNmVfFbRdN",
+    "cover": "https://i.scdn.co/image/ab67616d0000b27331d320cf8e982c7f1a5f9d29"
+   },
+   {
+    "artist": "Method Man",
+    "title": "Tical",
+    "year": 1994,
+    "spotify": "26RDYvX2sIuiEUhqVPkNaf",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2737c260658bbca551489ef8975"
+   },
+   {
+    "artist": "DMX",
+    "title": "It's Dark and Hell Is Hot",
+    "year": 1998,
+    "spotify": "2xIhksIizs6gWdRBYdiTLc",
+    "cover": "https://i.scdn.co/image/ab67616d0000b27311658b970e0518be491871df"
+   }
+  ]
+ },
+ {
+  "id": "dischord",
+  "name": "Dischord",
+  "type": "label",
+  "label": "^dischord\\b",
+  "rule": "Any five records on Dischord.",
+  "source": {
+   "by": "uDiscover Music",
+   "url": "https://www.udiscovermusic.com/stories/best-indie-labels/"
+  },
+  "bg": "#2f7d32",
+  "short": "Dischord",
+  "albums": [
+   {
+    "artist": "Minor Threat",
+    "title": "Minor Threat",
+    "year": 1984
+   },
+   {
+    "artist": "Fugazi",
+    "title": "Repeater",
+    "year": 1990,
+    "cover": "https://coverartarchive.org/release-group/c7c2de8e-3c98-3923-a4d9-54c4295d20b4/front-500"
+   },
+   {
+    "artist": "Fugazi",
+    "title": "13 Songs",
+    "year": 1989,
+    "spotify": "1FcRwT7uoNdO8L9wbYsfAY",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273f18ce5dc5f6b0843d3acb3a1"
+   },
+   {
+    "artist": "Rites of Spring",
+    "title": "Rites of Spring",
+    "year": 1985,
+    "spotify": "0pU2blS70BzVWyC1tVyaLg",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273a984083292be8361ff69932e"
+   },
+   {
+    "artist": "Dag Nasty",
+    "title": "Can I Say",
+    "year": 1986,
+    "spotify": "6eSqKJG6HCmYmUUrJWtR93",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273b10b9b3c48426e36ff49d7b4"
+   },
+   {
+    "artist": "Embrace",
+    "title": "Embrace",
+    "year": 1987,
+    "spotify": "0VsPyt2jSYqnz6QahNbta3",
+    "cover": "https://i.scdn.co/image/ab67616d0000b27323c3de2b3f8fa929d99781ac"
+   }
+  ]
+ },
+ {
+  "id": "ecm",
+  "name": "ECM",
+  "type": "label",
+  "label": "^ecm\\b",
+  "rule": "Any five records on ECM.",
+  "source": {
+   "by": "Variety",
+   "url": "https://variety.com/2017/music/news/music-critics-favorite-record-labels-atlantic-columbia-warner-bros-blue-note-1202545424"
+  },
+  "bg": "#3c5a73",
+  "short": "ECM",
+  "albums": [
+   {
+    "artist": "Keith Jarrett",
+    "title": "The Köln Concert",
+    "year": 1975,
+    "spotify": "0I8vpSE1bSmysN2PhmHoQg",
+    "cover": "https://i.scdn.co/image/ab67616d0000b27364d8292b7825888183e4da28"
+   },
+   {
+    "artist": "Pat Metheny",
+    "title": "Bright Size Life",
+    "year": 1976,
+    "spotify": "1wyaHGxXkIGaLGSQTTgKzw",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273350c66a0cdc9ac9aaf2334f0"
+   },
+   {
+    "artist": "Steve Reich",
+    "title": "Music for 18 Musicians",
+    "year": 1978,
+    "spotify": "1w9O7mS9WEp5xlZUpYbDt9",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273b006c8c2be37c63d9549aa00"
+   },
+   {
+    "artist": "Chick Corea",
+    "title": "Return to Forever",
+    "year": 1972,
+    "spotify": "6M0IAJHwQ6dFNtTkFsXCJc",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2731c240ae01af9a9fe5cc5396a"
+   },
+   {
+    "artist": "Arvo Pärt",
+    "title": "Tabula Rasa",
+    "year": 1984
+   },
+   {
+    "artist": "Jan Garbarek & The Hilliard Ensemble",
+    "title": "Officium",
+    "year": 1994,
+    "spotify": "6EZ4ZARjmbOF8M9yRzxMxE",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2735d584ff8b11e730555e302af"
+   }
+  ]
+ },
+ {
+  "id": "factory",
+  "name": "Factory",
+  "type": "label",
+  "label": "^factory( records| communications.*)?$",
+  "rule": "Any five records on Factory.",
+  "source": {
+   "by": "uDiscover Music",
+   "url": "https://www.udiscovermusic.com/stories/best-indie-labels/"
+  },
+  "bg": "#a8245f",
+  "short": "Factory",
+  "albums": [
+   {
+    "artist": "Joy Division",
+    "title": "Unknown Pleasures",
+    "year": 1979,
+    "spotify": "5Dgqy4bBg09Rdw7CQM545s",
+    "cover": "https://i.scdn.co/image/ab67616d0000b27327cc8b0ed297111f53009772"
+   },
+   {
+    "artist": "Joy Division",
+    "title": "Closer",
+    "year": 1980,
+    "spotify": "0KBdfMTMxi0oD1oVqApTjr",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2732a6822eba903a21913896ab1"
+   },
+   {
+    "artist": "New Order",
+    "title": "Power, Corruption & Lies",
+    "year": 1983,
+    "spotify": "6NTrwu1XJ56jBPx7HMksbZ",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273a0bb93884823982d57cb2004"
+   },
+   {
+    "artist": "New Order",
+    "title": "Low-Life",
+    "year": 1985,
+    "spotify": "6ls958BLJbeFT3OqAYTvQB",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273d3495c4785236068ebc7fdc8"
+   },
+   {
+    "artist": "Happy Mondays",
+    "title": "Pills 'n' Thrills and Bellyaches",
+    "year": 1990,
+    "spotify": "2Qo9lJydzuAmcBUjGOvrMQ",
+    "cover": "https://i.scdn.co/image/ab67616d0000b27328a5bd2e694c7ffcd8b28cc4"
+   },
+   {
+    "artist": "The Durutti Column",
+    "title": "LC",
+    "year": 1981,
+    "spotify": "6KCZbjfik8Tdswe0uw8tc8",
+    "cover": "https://i.scdn.co/image/ab67616d0000b27315091665b49544448c7eda23"
+   }
+  ]
+ },
+ {
+  "id": "impulse",
+  "name": "Impulse!",
+  "type": "label",
+  "label": "^impulse",
+  "rule": "Any five records on Impulse!.",
+  "source": {
+   "by": "Variety",
+   "url": "https://variety.com/2017/music/news/music-critics-favorite-record-labels-atlantic-columbia-warner-bros-blue-note-1202545424"
+  },
+  "bg": "#b8480a",
+  "short": "Impulse!",
+  "albums": [
+   {
+    "artist": "John Coltrane",
+    "title": "A Love Supreme",
+    "year": 1965,
+    "spotify": "7Eoz7hJvaX1eFkbpQxC5PA",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273ea42191f549dce4d9c8ecd1a"
+   },
+   {
+    "artist": "Charles Mingus",
+    "title": "The Black Saint and the Sinner Lady",
+    "year": 1963,
+    "spotify": "6Sts4Yh7KsDFwq2yTWrGGV",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273eb5b1b39c6c992b79b27651e"
+   },
+   {
+    "artist": "Oliver Nelson",
+    "title": "The Blues and the Abstract Truth",
+    "year": 1961,
+    "spotify": "6lxRA8Rl9a9XoZDCVWBzBY",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2739ab9b4e0d804541ca54c3f6c"
+   },
+   {
+    "artist": "Alice Coltrane",
+    "title": "Journey in Satchidananda",
+    "year": 1971,
+    "spotify": "6zV55F6W8kh1qe8LHhqRbz",
+    "cover": "https://i.scdn.co/image/ab67616d0000b27355c9b757d8d511d196350bfa"
+   },
+   {
+    "artist": "Pharoah Sanders",
+    "title": "Karma",
+    "year": 1969,
+    "spotify": "04sSPjO9MQFQ6fG4lpBI3G",
+    "cover": "https://i.scdn.co/image/ab67616d0000b27349f8ab3adcdfd7d6acaa2e3a"
+   },
+   {
+    "artist": "John Coltrane",
+    "title": "Ballads",
+    "year": 1963,
+    "spotify": "2fdnSzyVkyG5R0VJgo9Gv5",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273f77fcda504e98ae5e826ee3d"
+   }
+  ]
+ },
+ {
+  "id": "motown",
+  "name": "Motown",
+  "type": "label",
+  "label": "^(motown|tamla|gordy)\\b",
+  "rule": "Any five records on Motown.",
+  "source": {
+   "by": "Variety",
+   "url": "https://variety.com/2017/music/news/music-critics-favorite-record-labels-atlantic-columbia-warner-bros-blue-note-1202545424"
+  },
+  "bg": "#3b1a78",
+  "short": "Motown",
+  "albums": [
+   {
+    "artist": "Stevie Wonder",
+    "title": "The 12 Year Old Genius",
+    "year": 1963,
+    "spotify": "301mSh9KqO3WWCiPP3beZ1",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273f0a04956f472f6ee7d95ff35"
+   },
+   {
+    "artist": "The Supremes",
+    "title": "The Supremes A' Go-Go",
+    "year": 1966,
+    "spotify": "5fpOmAuZaVyEXPlQ4oOqJ6",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273a16ea5e673cc4c6e8f91d5ca",
+    "alias": {
+     "titles": [
+      "Supremes A' Go-Go"
+     ]
+    }
+   },
+   {
+    "artist": "Diana Ross & The Supremes",
+    "title": "Greatest Hits",
+    "year": 1967,
+    "spotify": "",
+    "cover": ""
+   },
+   {
+    "artist": "Diana Ross & The Supremes & The Temptations",
+    "title": "TCB",
+    "year": 1968,
+    "spotify": "",
+    "cover": "",
+    "hear": {
+     "artist": "Diana Ross & The Supremes",
+     "title": "TCB"
+    },
+    "alias": {
+     "titles": [
+      "T.C.B."
+     ],
+     "artists": [
+      "Diana Ross & The Supremes",
+      "Diana Ross And The Supremes With The Temptations"
+     ]
+    }
+   },
+   {
+    "artist": "Diana Ross",
+    "title": "Lady Sings the Blues",
+    "year": 1972,
+    "spotify": "7cVlD1xaBLou7tBLwKxpST",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273d6a71bb286911201d34b5294"
+   },
+   {
+    "artist": "Stevie Wonder",
+    "title": "Fulfillingness' First Finale",
+    "year": 1974,
+    "spotify": "1kda4McF274Jl5x3aOAmPJ",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273de0ccd19b3f72c1c4db92497"
+   },
+   {
+    "artist": "Stevie Wonder",
+    "title": "Songs in the Key of Life",
+    "year": 1976,
+    "spotify": "4wC0XLEoaivBh8wFbYI6xx",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2730f1fe539dd4b582349e39e4c"
+   },
+   {
+    "artist": "Lionel Richie",
+    "title": "Can't Slow Down",
+    "year": 1983,
+    "spotify": "3alZBOvPaK3hgMEEymw4Yr",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2737ebe4ccb79ca0dc76356b9bb"
+   },
+   {
+    "artist": "Lionel Richie",
+    "title": "Dancing on the Ceiling",
+    "year": 1986,
+    "spotify": "5IvqScO5vIXQ2zrxtpCVHf",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2732c33399e119cec9b0fcde564"
+   },
+   {
+    "artist": "Boyz II Men",
+    "title": "II",
+    "year": 1994,
+    "spotify": "1IWhZEOwEoXbOB4a40XaR3",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2736b3b28022871bae1a5d0f057"
+   }
+  ]
+ },
+ {
+  "id": "stax",
+  "name": "Stax",
+  "type": "label",
+  "label": "^(stax|volt)\\b",
+  "rule": "Any five records on Stax.",
+  "source": {
+   "by": "Variety",
+   "url": "https://variety.com/2017/music/news/music-critics-favorite-record-labels-atlantic-columbia-warner-bros-blue-note-1202545424"
+  },
+  "bg": "#1d6f6b",
+  "short": "Stax",
+  "albums": [
+   {
+    "artist": "Booker T. & The M.G.'s",
+    "title": "Green Onions",
+    "year": 1962,
+    "spotify": "2aGFVLz0oQPa3uxCfq9lcU",
+    "cover": "https://i.scdn.co/image/ab67616d0000b27346007ceff2f1c33c9b9ec19c"
+   },
+   {
+    "artist": "Otis Redding",
+    "title": "Otis Blue",
+    "year": 1965,
+    "spotify": "2P0TLZSGxpDmYdp16bI4hv",
+    "cover": "https://i.scdn.co/image/ab67616d0000b27324f0c2f7b98deaf178f769f5",
+    "alias": {
+     "titles": [
+      "Otis Blue / Otis Redding Sings Soul"
+     ]
+    }
+   },
+   {
+    "artist": "Albert King",
+    "title": "Born Under a Bad Sign",
+    "year": 1967,
+    "spotify": "42WQ76qWDQmHlHvJa6Z3Uw",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273599bb610f6243326e6176663"
+   },
+   {
+    "artist": "The Staple Singers",
+    "title": "Be Altitude: Respect Yourself",
+    "year": 1972,
+    "spotify": "5p37E64oAYyCKVSW5Kg9Z0",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273b2ab737f6a57a42a04cb5e19"
+   },
+   {
+    "artist": "Sam & Dave",
+    "title": "Soul Men",
+    "year": 1967,
+    "spotify": "1DThdjKvkvxYaqlDUnQGzK",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273d526e12f9cf41ae9069660a8"
+   },
+   {
+    "artist": "Isaac Hayes",
+    "title": "Hot Buttered Soul",
+    "year": 1973,
+    "spotify": "71rxIr6MJYUzDG9ge6Jq3J",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2736c3db7e63a6f392a678635ba"
+   }
+  ]
+ },
+ {
+  "id": "stones-throw",
+  "name": "Stones Throw",
+  "type": "label",
+  "label": "^stones throw\\b",
+  "rule": "Any five records on Stones Throw.",
+  "source": {
+   "by": "Billboard",
+   "url": "https://billboard.com/lists/hip-hop-record-labels"
+  },
+  "bg": "#6b4023",
+  "short": "Stones|Throw",
+  "albums": [
+   {
+    "artist": "Madvillain",
+    "title": "Madvillainy",
+    "year": 2004,
+    "spotify": "19bQiwEKhXUBJWY6oV3KZk",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2733e3bb917af94bd82074c5d47"
+   },
+   {
+    "artist": "J Dilla",
+    "title": "Donuts",
+    "year": 2006,
+    "spotify": "5fMlysqhFE0itGn4KezMBW",
+    "cover": "https://i.scdn.co/image/ab67616d0000b27383bb78285449998bb974da45"
+   },
+   {
+    "artist": "Quasimoto",
+    "title": "The Unseen",
+    "year": 2000,
+    "spotify": "0dCxrv92J8gKDh4zObd2ZZ",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273045b6b9b857f2bd8acd1870a"
+   },
+   {
+    "artist": "Jaylib",
+    "title": "Champion Sound",
+    "year": 2003,
+    "spotify": "0zkhTVHYyDMxFdhVCKGNFa",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273967aa4dc16ce84800b14a47f"
+   },
+   {
+    "artist": "Aloe Blacc",
+    "title": "Good Things",
+    "year": 2010,
+    "spotify": "6G9PvX9f6Dq26JzsiVHIdl",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273da3cc2c4204afde1c08431d5"
+   },
+   {
+    "artist": "Mayer Hawthorne",
+    "title": "A Strange Arrangement",
+    "year": 2009,
+    "spotify": "0kI88dzVn3VuvjfNS2JElU",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2736eeb7b57c79f947a44e1e8d9"
+   }
+  ]
+ },
+ {
+  "id": "sub-pop",
+  "name": "Sub Pop",
+  "type": "label",
+  "label": "^sub pop\\b",
+  "rule": "Any five records on Sub Pop.",
+  "source": {
+   "by": "uDiscover Music",
+   "url": "https://www.udiscovermusic.com/stories/best-indie-labels/"
+  },
+  "bg": "#5b1a2b",
+  "short": "Sub|Pop",
+  "albums": [
+   {
+    "artist": "Nirvana",
+    "title": "Bleach",
+    "year": 1989,
+    "spotify": "1KVGLuPtrMrLlyy4Je6df7",
+    "cover": "https://i.scdn.co/image/ab67616d0000b27397507fd22fb690cb9085a864"
+   },
+   {
+    "artist": "Mudhoney",
+    "title": "Superfuzz Bigmuff",
+    "year": 1988,
+    "spotify": "318b6Is2MnqkuL079NnPko",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273ee12dbf5c60f5da6ff45636b"
+   },
+   {
+    "artist": "The Postal Service",
+    "title": "Give Up",
+    "year": 2003,
+    "spotify": "1BSwkKATGVCMgNuN8ve7mz",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273df6e579914fc309b0e0bd745"
+   },
+   {
+    "artist": "The Shins",
+    "title": "Oh, Inverted World",
+    "year": 2001,
+    "spotify": "1OXUnUd8QPoVJpStlBGn0J",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273bcf47dc308162706db7b4fb0"
+   },
+   {
+    "artist": "Fleet Foxes",
+    "title": "Fleet Foxes",
+    "year": 2008,
+    "spotify": "5GRnydamKvIeG46dycID6v",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2733818b4c636e2a7fdea3bf965"
+   },
+   {
+    "artist": "Sleater-Kinney",
+    "title": "The Woods",
+    "year": 2005,
+    "spotify": "73ctstwnbNifu5U902X2zL",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2737d7487703050853d8d952bb7"
+   }
+  ]
+ },
+ {
+  "id": "sun",
+  "name": "Sun",
+  "type": "label",
+  "label": "^sun( record.*)?$",
+  "rule": "Any five records on Sun.",
+  "source": {
+   "by": "Variety",
+   "url": "https://variety.com/2017/music/news/music-critics-favorite-record-labels-atlantic-columbia-warner-bros-blue-note-1202545424"
+  },
+  "bg": "#8a5a00",
+  "short": "Sun",
+  "albums": [
+   {
+    "artist": "Johnny Cash",
+    "title": "With His Hot and Blue Guitar",
+    "year": 1957,
+    "spotify": "69VdHsS8kzUBjVZwAmmOTx",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2733b5426d9dc1f073abc4f0023"
+   },
+   {
+    "artist": "Carl Perkins",
+    "title": "Dance Album of Carl Perkins",
+    "year": 1957,
+    "cover": "https://coverartarchive.org/release-group/6e7405e6-b9ce-3350-a4c2-8fc1f1fc2a79/front-500"
+   },
+   {
+    "artist": "Jerry Lee Lewis",
+    "title": "Jerry Lee Lewis",
+    "year": 1958,
+    "spotify": "5aM9tWqAb4gF45Kor8muEp",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2733f7e5a7a11c47a3ed304376c"
+   },
+   {
+    "artist": "Roy Orbison",
+    "title": "At the Rock House",
+    "year": 1961,
+    "spotify": "6NtnE5oCnvZynn3p1Mr3m2",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273c5d264a7e1fc9b390751416d"
+   },
+   {
+    "artist": "Johnny Cash",
+    "title": "Sings the Songs That Made Him Famous",
+    "year": 1958,
+    "spotify": "728q1BoushtITrqNQzjWSu",
+    "cover": "https://i.scdn.co/image/ab67616d0000b27378ef912291a7f741d87bb1a9"
+   }
+  ]
+ },
+ {
+  "id": "trojan",
+  "name": "Trojan",
+  "type": "label",
+  "label": "^trojan\\b",
+  "rule": "Any five records on Trojan.",
+  "source": {
+   "by": "uDiscover Music",
+   "url": "https://www.udiscovermusic.com/stories/best-indie-labels/"
+  },
+  "bg": "#1f6b3a",
+  "short": "Trojan",
+  "albums": [
+   {
+    "artist": "Toots & The Maytals",
+    "title": "Funky Kingston",
+    "year": 1973,
+    "spotify": "029odeqOrzAcAxp4DQXmGe",
+    "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e021be2c0a82e85fa5bb96ca2b2",
+    "alias": {
+     "artists": [
+      "The Maytals"
+     ]
+    }
+   },
+   {
+    "artist": "The Upsetters",
+    "title": "Return of Django",
+    "year": 1969,
+    "spotify": "5tyJerdUNMi6TFBwHWKJGP",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2732baefff69b1020c660570744"
+   },
+   {
+    "artist": "Jimmy Cliff",
+    "title": "Jimmy Cliff",
+    "year": 1969,
+    "spotify": "3hqBhBuIg1KjeQv83zRtZK",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2736223ed920c94ca022defd627"
+   },
+   {
+    "artist": "Bob & Marcia",
+    "title": "Young, Gifted and Black",
+    "year": 1970,
+    "spotify": "0Vzuuk08qIyyAb8LQPQFRe",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273e78c9973a29e68530b4e458c"
+   },
+   {
+    "artist": "Dave & Ansel Collins",
+    "title": "Double Barrel",
+    "year": 1971,
+    "spotify": "6cBlj7YayKfIc1rJedAZBy",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273d2482697d5b93c95916e1455"
+   }
+  ]
+ },
+ {
+  "id": "warp",
+  "name": "Warp",
+  "type": "label",
+  "label": "^warp\\b",
+  "rule": "Any five records on Warp.",
+  "source": {
+   "by": "uDiscover Music",
+   "url": "https://www.udiscovermusic.com/stories/best-indie-labels/"
+  },
+  "bg": "#4a2fa8",
+  "short": "Warp",
+  "albums": [
+   {
+    "artist": "Aphex Twin",
+    "title": "Selected Ambient Works Volume II",
+    "year": 1994,
+    "spotify": "2SZZihZiCsFo87NKxDfxlH",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2738155dc4dae262f31d39d8296"
+   },
+   {
+    "artist": "Boards of Canada",
+    "title": "Music Has the Right to Children",
+    "year": 1998,
+    "spotify": "6LZiNXaDvhzvnXUubVOmNU",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2739effb26eea559ce6f3fed751"
+   },
+   {
+    "artist": "LFO",
+    "title": "Frequencies",
+    "year": 1991,
+    "spotify": "1USvljUnnceyGwsJFf9IR8",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273b22ad5a9d7ffd4f4ff41b334"
+   },
+   {
+    "artist": "Autechre",
+    "title": "Tri Repetae",
+    "year": 1995,
+    "spotify": "3p1ZD8q3sGC6tf81QeVrYI",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273724f0b53986218fbd8ef40ad"
+   },
+   {
+    "artist": "Flying Lotus",
+    "title": "Cosmogramma",
+    "year": 2010,
+    "spotify": "26yWpyWgFK6xuxi1UsLUFW",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2736f0c962b04f02c839726f41f"
+   },
+   {
+    "artist": "Broadcast",
+    "title": "Tender Buttons",
+    "year": 2005,
+    "spotify": "6xBYjKF7uvteMN51uxVNJv",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273efeb5afb5e7bcb9c6660fe39"
+   }
+  ]
+ },
+ {
+  "id": "brian-eno",
+  "name": "Brian Eno",
+  "type": "producer",
+  "rule": "Any five albums he produced.",
+  "source": {
+   "by": "Radio X",
+   "url": "https://radiox.co.uk/features/x-lists/best-music-producers-of-all-time"
+  },
+  "bg": "#2b5d78",
+  "short": "Brian|Eno",
+  "albums": [
+   {
+    "artist": "Brian Eno",
+    "title": "Another Green World",
+    "year": 1975,
+    "spotify": "6uoeezh45SYEb8lcT8gDTY",
+    "cover": "https://i.scdn.co/image/ab67616d0000b27384d9788915697efd5cbf56f4"
+   },
+   {
+    "artist": "Talking Heads",
+    "title": "More Songs About Buildings and Food",
+    "year": 1978,
+    "spotify": "39jsLMRmrTpfdq2vE4TCUe",
+    "cover": "https://i.scdn.co/image/ab67616d0000b27391237668384c4d646b30c05c"
+   },
+   {
+    "artist": "Devo",
+    "title": "Q: Are We Not Men? A: We Are Devo!",
+    "year": 1978,
+    "spotify": "1u2Qni8cVRptDTaA00fmBC",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273934f2515d6a4079ec4de04d2"
+   },
+   {
+    "artist": "Brian Eno",
+    "title": "Ambient 1: Music for Airports",
+    "year": 1978,
+    "spotify": "063f8Ej8rLVTz9KkjQKEMa",
+    "cover": "https://i.scdn.co/image/ab67616d0000b27337a379ca6520eaf191de6ff2",
+    "alias": {
+     "titles": [
+      "Ambient 1 (Music For Airports)",
+      "Music For Airports"
+     ]
+    }
+   },
+   {
+    "artist": "Talking Heads",
+    "title": "Fear of Music",
+    "year": 1979,
+    "spotify": "4OLsnJQPTX0S6lODXw1MqC",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273874328096de13649dd64c790"
+   },
+   {
+    "artist": "Talking Heads",
+    "title": "Remain in Light",
+    "year": 1980,
+    "spotify": "1JvXxLsm0PxlGH4LXzqMGq",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273e49a405217bda217816f7bf5"
+   },
+   {
+    "artist": "U2",
+    "title": "The Unforgettable Fire",
+    "year": 1984,
+    "spotify": "3FFosIE1A9HGRrinKTcBQ3",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273f3a97984c9fb5074f87e938d"
+   },
+   {
+    "artist": "U2",
+    "title": "The Joshua Tree",
+    "year": 1987,
+    "spotify": "5vBZRYu2GLA65nfxBvG1a7",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273f8996a3f97e80d9d700635c3",
+    "alias": {
+     "titles": [
+      "Joshua Tree"
+     ]
+    }
+   },
+   {
+    "artist": "U2",
+    "title": "Achtung Baby",
+    "year": 1991,
+    "spotify": "5n52kyQKeUZs5ObZJejLQd",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273831c51426c89ade9bf275a77"
+   },
+   {
+    "artist": "U2",
+    "title": "Zooropa",
+    "year": 1993,
+    "spotify": "0IYjMBLA9PgtXyRPlLmTDE",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2730e58384ac2789bb3ff8d6346"
+   },
+   {
+    "artist": "James",
+    "title": "Laid",
+    "year": 1993,
+    "spotify": "1Uru2ile8XxHKZaGa6BceS",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273431f35b58ff9de2713b3947f"
+   },
+   {
+    "artist": "David Bowie",
+    "title": "1. Outside",
+    "year": 1995,
+    "spotify": "6lo9vk77R6NAzAg3tTcJxc",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273640f7ad4ecaafb1816c98fd8"
+   },
+   {
+    "artist": "U2",
+    "title": "All That You Can't Leave Behind",
+    "year": 2000,
+    "spotify": "7gskILm9UyDvFlmmAoqn2g",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273e3f4221446f724b575a9aafb"
+   },
+   {
+    "artist": "Coldplay",
+    "title": "Viva la Vida or Death and All His Friends",
+    "year": 2008,
+    "spotify": "1CEODgTmTwLyabvwd7HBty",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273e21cc1db05580b6f2d2a3b6e"
+   }
+  ]
+ },
+ {
+  "id": "butch-vig",
+  "name": "Butch Vig",
+  "type": "producer",
+  "rule": "Any five albums he produced.",
+  "source": {
+   "by": "Radio X",
+   "url": "https://radiox.co.uk/features/x-lists/best-music-producers-of-all-time"
+  },
+  "bg": "#b3111f",
+  "short": "Butch|Vig",
+  "albums": [
+   {
+    "artist": "Nirvana",
+    "title": "Nevermind",
+    "year": 1991,
+    "spotify": "2guirTSEqLizK7j9i1MTTZ",
+    "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02e175a19e530c898d167d39bf"
+   },
+   {
+    "artist": "The Smashing Pumpkins",
+    "title": "Gish",
+    "year": 1991,
+    "spotify": "7wJTn94PWzZ3zE0lg3qhld",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273595413e021bc54c8d1c4a86a"
+   },
+   {
+    "artist": "Sonic Youth",
+    "title": "Dirty",
+    "year": 1992,
+    "spotify": "7oNRvhXwhNCfHEUGER5EhG",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273bc89a9404a3e534cbcef352d"
+   },
+   {
+    "artist": "L7",
+    "title": "Bricks Are Heavy",
+    "year": 1992,
+    "spotify": "0z7Dc7FRsDH7E4kj32mKyM",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273946c2a344a47393f80170cdc"
+   },
+   {
+    "artist": "The Smashing Pumpkins",
+    "title": "Siamese Dream",
+    "year": 1993,
+    "spotify": "0bQglEvsHphrS19FGODEGo",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2735274788f34fc7656d2856dfd"
+   },
+   {
+    "artist": "Garbage",
+    "title": "Garbage",
+    "year": 1995,
+    "spotify": "5oBySdXAQniFqWOgxPWQSs",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273977d6d63ddf4d51e3b7f33c8"
+   },
+   {
+    "artist": "Garbage",
+    "title": "Version 2.0",
+    "year": 1998,
+    "spotify": "0MlCKmop4QxUkk0okLaxw8",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2738864ad8682d71b2fa925a69c"
+   },
+   {
+    "artist": "AFI",
+    "title": "Sing the Sorrow",
+    "year": 2003,
+    "spotify": "1eIzVBHA5NvX0wo2nLACew",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2739e57b6a85a91b3d08d20cc3a"
+   },
+   {
+    "artist": "Green Day",
+    "title": "21st Century Breakdown",
+    "year": 2009,
+    "spotify": "1AHZd3C3S8m8fFrhFxyk79",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273c2ced39899b0d67cd5a724fa"
+   },
+   {
+    "artist": "Foo Fighters",
+    "title": "Wasting Light",
+    "year": 2011,
+    "spotify": "5lnQLEUiVDkLbFJHXHQu9m",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273fc14d5117520d5bce369a543"
+   },
+   {
+    "artist": "Foo Fighters",
+    "title": "Sonic Highways",
+    "year": 2014,
+    "spotify": "2qwN15acAl3sm3Idce5vK9",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273d12b9349b2ab140c4f6364e0"
+   }
+  ]
+ },
+ {
+  "id": "dr-dre",
+  "name": "Dr. Dre",
+  "type": "producer",
+  "rule": "Any five albums he produced.",
+  "source": {
+   "by": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Dr._Dre_discography"
+  },
+  "bg": "#2f7d32",
+  "short": "Dr.|Dre",
+  "albums": [
+   {
+    "artist": "N.W.A",
+    "title": "Straight Outta Compton",
+    "year": 1988,
+    "spotify": "0Y7qkJVZ06tS2GUCDptzyW",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273c79a70e8167cc1a4fab83781",
+    "alias": {
+     "artists": [
+      "N.W.A."
+     ]
+    }
+   },
+   {
+    "artist": "Eazy-E",
+    "title": "Eazy-Duz-It",
+    "year": 1988,
+    "spotify": "6qsnXmkzANWhE6Y44Z3s5L",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273096cc6cfdb626b93f69a0fb8"
+   },
+   {
+    "artist": "The D.O.C.",
+    "title": "No One Can Do It Better",
+    "year": 1989,
+    "spotify": "3wAMdnbT6F7EM1c4mVe6zD",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273dab52e69d447177045fb917a"
+   },
+   {
+    "artist": "N.W.A",
+    "title": "Niggaz4Life",
+    "year": 1991,
+    "spotify": "",
+    "cover": "",
+    "alias": {
+     "titles": [
+      "Efil4zaggin"
+     ],
+     "artists": [
+      "N.W.A."
+     ]
+    }
+   },
+   {
+    "artist": "Dr. Dre",
+    "title": "The Chronic",
+    "year": 1992,
+    "spotify": "2V5rhszUpCudPcb01zevOt",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2739710731c9d7baec635f1bab1"
+   },
+   {
+    "artist": "Snoop Doggy Dogg",
+    "title": "Doggystyle",
+    "year": 1993,
+    "spotify": "5IFOummNcGXY3qCBWRchqP",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273733af86f8dea9692a3f59d29",
+    "alias": {
+     "artists": [
+      "Snoop Dogg"
+     ]
+    }
+   },
+   {
+    "artist": "Dr. Dre",
+    "title": "2001",
+    "year": 1999,
+    "spotify": "4zAy084VKE74mjySXPMlaW",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273cbbcf07e91f38775bfd09da5",
+    "hear": {
+     "artist": "Dr. Dre",
+     "title": "2001"
+    }
+   },
+   {
+    "artist": "Dr. Dre",
+    "title": "Compton",
+    "year": 2015,
+    "spotify": "6ZnMFVV5HDv2xmHG7bn7et",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2732fc5548485c214ab53477a96"
+   }
+  ]
  },
  {
   "id": "george-martin",
-  "name": "George Martin and The Beatles",
+  "name": "George Martin",
   "type": "producer",
-  "rule": "Every Beatles album he produced. Let It Be had Phil Spector finish it, so it sits out.",
+  "rule": "Any five albums he produced.",
   "source": {
-   "by": "Wikipedia",
-   "url": "https://en.wikipedia.org/wiki/The_Beatles_albums_discography"
+   "by": "Radio X",
+   "url": "https://radiox.co.uk/features/x-lists/best-music-producers-of-all-time"
   },
   "bg": "#1d6f6b",
+  "short": "George|Martin",
   "albums": [
    {
     "artist": "The Beatles",
@@ -308,27 +1401,356 @@
     "year": 1969,
     "spotify": "5gRj0X8Bl2dKidoC428AoB",
     "cover": "https://i.scdn.co/image/ab67616d0000b273a984372b8d5d53961dc867f3"
+   },
+   {
+    "artist": "America",
+    "title": "Holiday",
+    "year": 1974,
+    "spotify": "4jOItHaJyNyXJxz8toGytx",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2736f1376d1c0ec3fcd2e366cba"
+   },
+   {
+    "artist": "Jeff Beck",
+    "title": "Blow by Blow",
+    "year": 1975,
+    "spotify": "6fhTDVBs7qeoP3254hMu6u",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273b4602dce4645a9fe1f54137c"
+   },
+   {
+    "artist": "Jeff Beck",
+    "title": "Wired",
+    "year": 1976,
+    "spotify": "0vo9nZNFMaFASINLCzmzcU",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273a61d599da027ae2d67c2c011"
+   },
+   {
+    "artist": "Paul McCartney",
+    "title": "Tug of War",
+    "year": 1982,
+    "spotify": "5g5wxDWLoyR1wyPjGTiD7n",
+    "cover": "https://i.scdn.co/image/ab67616d0000b27389289af092e4b233c6165ebb"
    }
-  ],
-  "short": "George|Martin"
+  ]
+ },
+ {
+  "id": "j-dilla",
+  "name": "J Dilla",
+  "type": "producer",
+  "rule": "Any five albums he produced.",
+  "source": {
+   "by": "Musician Wave",
+   "url": "https://www.musicianwave.com/best-music-producers-of-all-time/"
+  },
+  "bg": "#7a5200",
+  "short": "J|Dilla",
+  "albums": [
+   {
+    "artist": "Slum Village",
+    "title": "Fan-Tas-Tic, Vol. 1",
+    "year": 1997,
+    "spotify": "7dsf4PgMDH1eW46QItjvCf",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273ef26061dd46df592d3ff7447"
+   },
+   {
+    "artist": "Slum Village",
+    "title": "Fantastic, Vol. 2",
+    "year": 2000,
+    "spotify": "1EykgOV8vI7Ta7ZncEHZzT",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273957a1024f2f466a32b27ec31"
+   },
+   {
+    "artist": "Common",
+    "title": "Like Water for Chocolate",
+    "year": 2000,
+    "spotify": "72GMOkq47rXzdAMJrjf4RV",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2737bf7e051d397970737661d05"
+   },
+   {
+    "artist": "J Dilla",
+    "title": "Welcome 2 Detroit",
+    "year": 2001,
+    "spotify": "3xEiNn9V52PQ6lxllKzF5i",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273db668c3e4cd74d66d19e4375"
+   },
+   {
+    "artist": "J Dilla",
+    "title": "Ruff Draft",
+    "year": 2003,
+    "spotify": "1TRrUIWutAg8Xe99cAzmbm",
+    "cover": "https://i.scdn.co/image/ab67616d0000b27372260794c227425fb33a7000"
+   },
+   {
+    "artist": "Jaylib",
+    "title": "Champion Sound",
+    "year": 2003,
+    "spotify": "0zkhTVHYyDMxFdhVCKGNFa",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273967aa4dc16ce84800b14a47f"
+   },
+   {
+    "artist": "J Dilla",
+    "title": "Donuts",
+    "year": 2006,
+    "spotify": "5fMlysqhFE0itGn4KezMBW",
+    "cover": "https://i.scdn.co/image/ab67616d0000b27383bb78285449998bb974da45"
+   },
+   {
+    "artist": "J Dilla",
+    "title": "The Shining",
+    "year": 2006,
+    "spotify": "6hXXKsVVTfDbRTEuHaInI5",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273201ae994b1a3f01802d65c2d"
+   }
+  ]
+ },
+ {
+  "id": "nigel-godrich",
+  "name": "Nigel Godrich",
+  "type": "producer",
+  "rule": "Any five albums he produced.",
+  "source": {
+   "by": "Radio X",
+   "url": "https://radiox.co.uk/features/x-lists/best-music-producers-of-all-time"
+  },
+  "bg": "#37474f",
+  "short": "Nigel|Godrich",
+  "albums": [
+   {
+    "artist": "Radiohead",
+    "title": "OK Computer",
+    "year": 1997,
+    "spotify": "6dVIqQ8qmQ5GBnJ9shOYGE",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273c8b444df094279e70d0ed856"
+   },
+   {
+    "artist": "Beck",
+    "title": "Mutations",
+    "year": 1998,
+    "spotify": "2RcMU32LTkLjqjkjuQSPP2",
+    "cover": "https://i.scdn.co/image/ab67616d0000b27325e51318194fdc2dbfd601a5"
+   },
+   {
+    "artist": "Travis",
+    "title": "The Man Who",
+    "year": 1999,
+    "spotify": "1cUp1HbKtGF7CiSl962vH5",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2732951c50b6cfcf7e0e26279aa"
+   },
+   {
+    "artist": "Radiohead",
+    "title": "Kid A",
+    "year": 2000,
+    "spotify": "6GjwtEZcfenmOf6l18N7T7",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2736c7112082b63beefffe40151"
+   },
+   {
+    "artist": "Radiohead",
+    "title": "Amnesiac",
+    "year": 2001,
+    "spotify": "1HrMmB5useeZ0F5lHrMvl0",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273863e0e305637100311c91aa7"
+   },
+   {
+    "artist": "Beck",
+    "title": "Sea Change",
+    "year": 2002,
+    "spotify": "5ieP11rJQvuYz0Ov3k03cy",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273e7fc5b50ff71f92809db9d79"
+   },
+   {
+    "artist": "Radiohead",
+    "title": "Hail to the Thief",
+    "year": 2003,
+    "spotify": "5mzoI3VH0ZWk1pLFR6RoYy",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2730da53e8f58e59f28a79c10c7"
+   },
+   {
+    "artist": "Air",
+    "title": "Talkie Walkie",
+    "year": 2004,
+    "spotify": "0hQOqvZv1nQvPiBjzyn363",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2736400fab74f28e90759ac8815"
+   },
+   {
+    "artist": "Paul McCartney",
+    "title": "Chaos and Creation in the Backyard",
+    "year": 2005,
+    "spotify": "0XcNHzWiVE1RAQrQ4tvtOZ",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273aa38a0266db60587ae0babe6"
+   },
+   {
+    "artist": "Thom Yorke",
+    "title": "The Eraser",
+    "year": 2006,
+    "spotify": "4X8Y79gWo6xm7Osdapg58E",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273691b5e122dee32f6dcb7894b"
+   },
+   {
+    "artist": "Radiohead",
+    "title": "In Rainbows",
+    "year": 2007,
+    "spotify": "5vkqYmiPBYLaalcmjujWxK",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273de3c04b5fc750b68899b20a9"
+   },
+   {
+    "artist": "Radiohead",
+    "title": "The King of Limbs",
+    "year": 2011,
+    "spotify": "3P17levwUPzmFfLYdAK3A7",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273a9be6a9b8b5831a4c431ab9f"
+   },
+   {
+    "artist": "Radiohead",
+    "title": "A Moon Shaped Pool",
+    "year": 2016,
+    "spotify": "2ix8vWvvSp2Yo7rKMiWpkg",
+    "cover": "https://i.scdn.co/image/ab67616d0000b27345643f5cf119cbc9d2811c22"
+   }
+  ]
+ },
+ {
+  "id": "nile-rodgers",
+  "name": "Nile Rodgers",
+  "type": "producer",
+  "rule": "Any five albums he produced.",
+  "source": {
+   "by": "Radio X",
+   "url": "https://radiox.co.uk/features/x-lists/best-music-producers-of-all-time"
+  },
+  "bg": "#a8245f",
+  "short": "Nile|Rodgers",
+  "albums": [
+   {
+    "artist": "Chic",
+    "title": "C'est Chic",
+    "year": 1978,
+    "spotify": "4a1EmaXGBiQ61Y4m6SNcYi",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273e37d5190acaf635f06cfcc4b"
+   },
+   {
+    "artist": "Chic",
+    "title": "Risqué",
+    "year": 1979,
+    "spotify": "7rAk4WPpYlYr0fElVfXTOF",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273dbb735f620859d5be2073920"
+   },
+   {
+    "artist": "Sister Sledge",
+    "title": "We Are Family",
+    "year": 1979,
+    "spotify": "4GSidaoqyGNwaG5mNKmuLT",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273f66d92378b233aa8253e71d2"
+   },
+   {
+    "artist": "Diana Ross",
+    "title": "Diana",
+    "year": 1980,
+    "spotify": "2r05fWtfSBpLSj4L7V7Ix9",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2733e58082f362590e07334fbbd"
+   },
+   {
+    "artist": "Debbie Harry",
+    "title": "KooKoo",
+    "year": 1981,
+    "spotify": "6ienHM68vnUy29Gpgp72Ei",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273c93a3b19ab818ac6ccb619ba"
+   },
+   {
+    "artist": "David Bowie",
+    "title": "Let's Dance",
+    "year": 1983,
+    "spotify": "4NwG11AsDJluT732lSjMrV",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273db0917ddd4139153bc1d1a1a"
+   },
+   {
+    "artist": "Madonna",
+    "title": "Like a Virgin",
+    "year": 1984,
+    "spotify": "2IU9ftOgyRL2caQGWK1jjX",
+    "cover": "https://i.scdn.co/image/ab67616d0000b27399d424b0873a9a714279a9f3"
+   },
+   {
+    "artist": "Duran Duran",
+    "title": "Notorious",
+    "year": 1986,
+    "spotify": "0XDQSfVgj5DM0P6w9qKQqP",
+    "cover": "https://i.scdn.co/image/ab67616d0000b27302c0cf5dde3badcd9825f8c4"
+   },
+   {
+    "artist": "The B-52's",
+    "title": "Cosmic Thing",
+    "year": 1989,
+    "spotify": "5BAzAODqIwttjj7wxmlNMS",
+    "cover": "https://i.scdn.co/image/ab67616d0000b27393bf4c5e67f6a72149d94c94"
+   },
+   {
+    "artist": "David Bowie",
+    "title": "Black Tie White Noise",
+    "year": 1993,
+    "spotify": "329GKhK03PzYbbhaWg9K70",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2737cfe99aa886574ace60de5f8"
+   }
+  ]
  },
  {
   "id": "quincy-jones",
-  "name": "Quincy Jones and Michael Jackson",
+  "name": "Quincy Jones",
   "type": "producer",
-  "rule": "The three albums they made together.",
+  "rule": "Any five albums he produced.",
   "source": {
-   "by": "Wikipedia",
-   "url": "https://en.wikipedia.org/wiki/Quincy_Jones_production_discography"
+   "by": "Magnetic Magazine",
+   "url": "https://magneticmag.com/2024/07/the-greatest-music-producers-of-all-time/"
   },
-  "bg": "#a8245f",
+  "bg": "#3b1a78",
+  "short": "Quincy|Jones",
   "albums": [
+   {
+    "artist": "Lesley Gore",
+    "title": "I'll Cry If I Want To",
+    "year": 1963,
+    "spotify": "7KSrseQi4wJDUfMT4mxNo8",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273b71c2bb954c78c4a605a095a"
+   },
+   {
+    "artist": "Quincy Jones",
+    "title": "Body Heat",
+    "year": 1974,
+    "spotify": "3lvSxvMmdUz694tDBXkPmv",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2733b8377a1e08900d334c5f46f"
+   },
+   {
+    "artist": "The Brothers Johnson",
+    "title": "Look Out for #1",
+    "year": 1976,
+    "spotify": "5IzEY3pod97kHrdt5Qt1RB",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273537ebc1940f248ab6f1b42f3"
+   },
    {
     "artist": "Michael Jackson",
     "title": "Off the Wall",
     "year": 1979,
     "spotify": "2ZytN2cY4Zjrr9ukb2rqTP",
     "cover": "https://i.scdn.co/image/ab67616d0000b2732b74bf21c7e4f56758610949"
+   },
+   {
+    "artist": "Rufus & Chaka Khan",
+    "title": "Masterjam",
+    "year": 1979,
+    "spotify": "2myey2664YObEQ2hs2YJeE",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273b46b1e8d62b80f9f87ee413c"
+   },
+   {
+    "artist": "George Benson",
+    "title": "Give Me the Night",
+    "year": 1980,
+    "spotify": "6qwOcN9wZgVF0bishcfFsh",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2739877c2b01fca3367809f9e27"
+   },
+   {
+    "artist": "Quincy Jones",
+    "title": "The Dude",
+    "year": 1981,
+    "spotify": "2GD9TjWG3Tu4JygAZniBY0",
+    "cover": "https://i.scdn.co/image/ab67616d0000b27394c75a1bf1c69bb2af35d937"
    },
    {
     "artist": "Michael Jackson",
@@ -338,26 +1760,100 @@
     "cover": ""
    },
    {
+    "artist": "Frank Sinatra",
+    "title": "L.A. Is My Lady",
+    "year": 1984,
+    "spotify": "4zvku3SSgsUaVRsvcCZ1aU",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273b5f9d048d29057ea7b872ea3"
+   },
+   {
     "artist": "Michael Jackson",
     "title": "Bad",
     "year": 1987,
     "spotify": "3Us57CjssWnHjTUIXBuIeH",
     "cover": "https://i.scdn.co/image/ab67616d0000b273eb2087dcd1eb61f833bdedff"
+   },
+   {
+    "artist": "Quincy Jones",
+    "title": "Back on the Block",
+    "year": 1989,
+    "spotify": "1HKufBhZpXP71BVBOQkBWv",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2736e2c7430d8497f77541ea0f7"
    }
-  ],
-  "short": "Quincy|Jones"
+  ]
  },
  {
   "id": "rick-rubin",
-  "name": "Rick Rubin's American Recordings",
+  "name": "Rick Rubin",
   "type": "producer",
-  "rule": "All six albums in the series he made with Johnny Cash.",
+  "rule": "Any five albums he produced.",
   "source": {
-   "by": "Wikipedia",
-   "url": "https://en.wikipedia.org/wiki/American_Recordings_(album_series)"
+   "by": "Musician Wave",
+   "url": "https://www.musicianwave.com/best-music-producers-of-all-time/"
   },
   "bg": "#26262b",
+  "short": "Rick|Rubin",
   "albums": [
+   {
+    "artist": "LL Cool J",
+    "title": "Radio",
+    "year": 1985,
+    "cover": "https://coverartarchive.org/release-group/32511a9b-a392-35ce-8173-b4b262229fc4/front-500"
+   },
+   {
+    "artist": "Run-DMC",
+    "title": "Raising Hell",
+    "year": 1986
+   },
+   {
+    "artist": "Beastie Boys",
+    "title": "Licensed to Ill",
+    "year": 1986,
+    "spotify": "11oR0ZuqB3ucZwb5TGbZxb",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273a7ea08ab3914c5fb2084a8ac"
+   },
+   {
+    "artist": "Slayer",
+    "title": "Reign in Blood",
+    "year": 1986,
+    "spotify": "3V3XXF9jna4BvTVAumDbYK",
+    "cover": "https://i.scdn.co/image/ab67616d0000b27380a99dcf52a34999e87571dd"
+   },
+   {
+    "artist": "The Cult",
+    "title": "Electric",
+    "year": 1987,
+    "spotify": "40P0nhd8xLFpuWt6TmR4lB",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273ca8a324a5d0fce617bb2613d"
+   },
+   {
+    "artist": "Slayer",
+    "title": "South of Heaven",
+    "year": 1988,
+    "spotify": "09ghSsJ7jalI4jWtf7E08b",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273247bba379dd1511a5e934ed8"
+   },
+   {
+    "artist": "Danzig",
+    "title": "Danzig",
+    "year": 1988,
+    "spotify": "3elIDlrTtrgKfbxYVgp3uW",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273bc8d8db760af7b9d0c91747f"
+   },
+   {
+    "artist": "Red Hot Chili Peppers",
+    "title": "Blood Sugar Sex Magik",
+    "year": 1991,
+    "spotify": "1DCI2yWmV4UI7Aga71yx9B",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273e7957730bc48a85ee53657fd"
+   },
+   {
+    "artist": "Tom Petty",
+    "title": "Wildflowers",
+    "year": 1994,
+    "spotify": "3ZGUBwDiY5HPOcWv4SBPQg",
+    "cover": "https://i.scdn.co/image/ab67616d0000b27341be6d9cf0ec0067d095a072"
+   },
    {
     "artist": "Johnny Cash",
     "title": "American Recordings",
@@ -378,11 +1874,39 @@
     }
    },
    {
+    "artist": "System of a Down",
+    "title": "System of a Down",
+    "year": 1998,
+    "spotify": "7p5mnxLTjbvs4kInkK8za9",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2738fc454734a3d19585bc12dd1"
+   },
+   {
+    "artist": "Red Hot Chili Peppers",
+    "title": "Californication",
+    "year": 1999,
+    "spotify": "0fLhefnjlIV3pGNF9Wo8CD",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273a9249ebb15ca7a5b75f16a90"
+   },
+   {
     "artist": "Johnny Cash",
     "title": "American III: Solitary Man",
     "year": 2000,
     "spotify": "2zCyI9fuV5JrQzrO3kMwbw",
     "cover": "https://i.scdn.co/image/ab67616d0000b273c26357620e211089bf6b45e9"
+   },
+   {
+    "artist": "System of a Down",
+    "title": "Toxicity",
+    "year": 2001,
+    "spotify": "6jWde94ln40epKIQCd8XUh",
+    "cover": "https://i.scdn.co/image/ab67616d0000b27307bc7d2a745636c356b4d0aa"
+   },
+   {
+    "artist": "Red Hot Chili Peppers",
+    "title": "By the Way",
+    "year": 2002,
+    "spotify": "1jWKVgnHX8nwR551hQNx5K",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273fdbcee40748537ff80a7af70"
    },
    {
     "artist": "Johnny Cash",
@@ -399,86 +1923,312 @@
     "cover": "https://i.scdn.co/image/ab67616d0000b27390c9072fbd484299e0f624ca"
    },
    {
+    "artist": "Metallica",
+    "title": "Death Magnetic",
+    "year": 2008,
+    "spotify": "0lf5ceMub7KQhLfGxCdM06",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273dfe44d577f07e08564ec73ed"
+   },
+   {
     "artist": "Johnny Cash",
     "title": "American VI: Ain't No Grave",
     "year": 2010,
     "spotify": "5PhCQ5zV8DEsMBnyiZbwKd",
     "cover": "https://i.scdn.co/image/ab67616d0000b27343d978694566927455ced3c6"
+   },
+   {
+    "artist": "The Strokes",
+    "title": "The New Abnormal",
+    "year": 2020,
+    "spotify": "2xkZV2Hl1Omi8rk2D7t5lN",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273e3f1ba3de4659708c25d0f39"
    }
-  ],
-  "short": "Rick|Rubin"
+  ]
  },
  {
-  "id": "dr-dre",
-  "name": "Dr. Dre, start to finish",
+  "id": "steve-albini",
+  "name": "Steve Albini",
   "type": "producer",
-  "rule": "His own albums, and the two full N.W.A albums he produced.",
+  "rule": "Any five albums he recorded.",
   "source": {
-   "by": "Wikipedia",
-   "url": "https://en.wikipedia.org/wiki/Dr._Dre_discography"
+   "by": "Radio X",
+   "url": "https://radiox.co.uk/features/x-lists/best-music-producers-of-all-time"
   },
-  "bg": "#2f7d32",
+  "bg": "#5b1a2b",
+  "short": "Steve|Albini",
   "albums": [
    {
-    "artist": "N.W.A",
-    "title": "Straight Outta Compton",
+    "artist": "Big Black",
+    "title": "Atomizer",
+    "year": 1986,
+    "spotify": "329GMS2ylgBXJUXx26vyae",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273521b7d2c73ef8ec3530216a5"
+   },
+   {
+    "artist": "Pixies",
+    "title": "Surfer Rosa",
     "year": 1988,
-    "spotify": "0Y7qkJVZ06tS2GUCDptzyW",
-    "cover": "https://i.scdn.co/image/ab67616d0000b273c79a70e8167cc1a4fab83781",
-    "alias": {
-     "artists": [
-      "N.W.A."
-     ]
-    }
+    "spotify": "50j4Wm1b9hLpSpPIA39Vp9",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2738aa545a0ea869940cce358b5"
    },
    {
-    "artist": "N.W.A",
-    "title": "Niggaz4Life",
+    "artist": "The Breeders",
+    "title": "Pod",
+    "year": 1990,
+    "spotify": "0xx56m5AMEIMZlSjdJwxf5",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273fba193475f38ae5e4ffc5220"
+   },
+   {
+    "artist": "The Jesus Lizard",
+    "title": "Goat",
     "year": 1991,
-    "spotify": "",
-    "cover": "",
-    "alias": {
-     "titles": [
-      "Efil4zaggin"
-     ],
-     "artists": [
-      "N.W.A."
-     ]
-    }
+    "spotify": "7uweroXf5R6hWxC1kDXJg3",
+    "cover": "https://i.scdn.co/image/ab67616d0000b27331797d4a2082d8077e1e38df"
    },
    {
-    "artist": "Dr. Dre",
-    "title": "The Chronic",
+    "artist": "The Jesus Lizard",
+    "title": "Liar",
     "year": 1992,
-    "spotify": "2V5rhszUpCudPcb01zevOt",
-    "cover": "https://i.scdn.co/image/ab67616d0000b2739710731c9d7baec635f1bab1"
+    "spotify": "3NB6ddIwEHykimIztj8kuK",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2734c20475be2d221ec93ba8a2b"
    },
    {
-    "artist": "Dr. Dre",
-    "title": "2001",
-    "year": 1999,
-    "spotify": "4zAy084VKE74mjySXPMlaW",
-    "cover": "https://i.scdn.co/image/ab67616d0000b273cbbcf07e91f38775bfd09da5",
-    "hear": {
-     "artist": "Dr. Dre",
-     "title": "2001"
-    }
+    "artist": "PJ Harvey",
+    "title": "Rid of Me",
+    "year": 1993,
+    "spotify": "2fDJpBJhtloxzUENHlU9JB",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2735950e19534bed4e25b6048f1"
    },
    {
-    "artist": "Dr. Dre",
-    "title": "Compton",
-    "year": 2015,
-    "spotify": "6ZnMFVV5HDv2xmHG7bn7et",
-    "cover": "https://i.scdn.co/image/ab67616d0000b2732fc5548485c214ab53477a96"
+    "artist": "Nirvana",
+    "title": "In Utero",
+    "year": 1993,
+    "spotify": "7wOOA7l306K8HfBKfPoafr",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273c4f52ef8782f0e8ede4c1aaf"
+   },
+   {
+    "artist": "Jimmy Page & Robert Plant",
+    "title": "Walking into Clarksdale",
+    "year": 1998,
+    "cover": "https://coverartarchive.org/release-group/4d18fb7d-c4b3-3b4a-9e4e-a0b2e018ad44/front-500"
+   },
+   {
+    "artist": "Low",
+    "title": "Things We Lost in the Fire",
+    "year": 2001,
+    "spotify": "3YWmAFuOtr9YIDdqJ2Gius",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273b55352581f8eeade34f70f6b"
+   },
+   {
+    "artist": "Mclusky",
+    "title": "Mclusky Do Dallas",
+    "year": 2002,
+    "spotify": "6VrBKifHnEcJz4sOVXhIKC",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273cd8feb6e26f483d36c6e049c"
+   },
+   {
+    "artist": "Songs: Ohia",
+    "title": "The Magnolia Electric Co.",
+    "year": 2003,
+    "spotify": "5MqGZZtQ36zsETrTK2uy04",
+    "cover": "https://i.scdn.co/image/ab67616d0000b27389b54a2385458cbe68bc35c6"
+   },
+   {
+    "artist": "Cloud Nothings",
+    "title": "Attack on Memory",
+    "year": 2012,
+    "spotify": "1siXezO0rAWku1Aoi5vVMa",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273e41b33b77fa66e9b75a6f9f1"
    }
-  ],
-  "short": "Dr.|Dre"
+  ]
+ },
+ {
+  "id": "timbaland",
+  "name": "Timbaland",
+  "type": "producer",
+  "rule": "Any five albums he produced.",
+  "source": {
+   "by": "Magnetic Magazine",
+   "url": "https://magneticmag.com/2024/07/the-greatest-music-producers-of-all-time/"
+  },
+  "bg": "#1f4fa1",
+  "short": "Timbaland",
+  "albums": [
+   {
+    "artist": "Aaliyah",
+    "title": "One in a Million",
+    "year": 1996,
+    "spotify": "5VT7ND2Rq0MhfqxkAzBNz3",
+    "cover": "https://i.scdn.co/image/ab67616d0000b27398cd43a5e15ef95b67661cde"
+   },
+   {
+    "artist": "Ginuwine",
+    "title": "Ginuwine... the Bachelor",
+    "year": 1996,
+    "spotify": "4cEX2rhss4PBg5EU5Vs0Uj",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273dcdd9491f951ab39df5d203f"
+   },
+   {
+    "artist": "Missy Elliott",
+    "title": "Supa Dupa Fly",
+    "year": 1997,
+    "spotify": "6UkdyvPElK6JDkyeRClbI2",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273f27571e59cac2e7a4624c9c4"
+   },
+   {
+    "artist": "Missy Elliott",
+    "title": "Da Real World",
+    "year": 1999,
+    "spotify": "47QQsqlgvkxme4jrh5QQ4i",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273a8fa4a75357e83f95cfaab3b"
+   },
+   {
+    "artist": "Missy Elliott",
+    "title": "Miss E... So Addictive",
+    "year": 2001,
+    "spotify": "20t54K6C80QQH7vbcpfJcP",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2732e3969990abe1229c0879a7b"
+   },
+   {
+    "artist": "Missy Elliott",
+    "title": "Under Construction",
+    "year": 2002,
+    "spotify": "6DeU398qrJ1bLuryetSmup",
+    "cover": "https://i.scdn.co/image/ab67616d0000b27395d8583bba8f3cd794fa5bae"
+   },
+   {
+    "artist": "Bubba Sparxxx",
+    "title": "Deliverance",
+    "year": 2003,
+    "spotify": "1Su7jQECJV3scrqYw55XvD",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273e82286b51cca2e5643b14352"
+   },
+   {
+    "artist": "Nelly Furtado",
+    "title": "Loose",
+    "year": 2006,
+    "spotify": "2yboV2QBcVGEhcRlYuPpDT",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273a6f439c8957170652f9410e2"
+   },
+   {
+    "artist": "Justin Timberlake",
+    "title": "FutureSex/LoveSounds",
+    "year": 2006,
+    "spotify": "2scB1uhcCI1TSf6b9TCZK3",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273c6ba98fd3f3b396a6c6f7091"
+   },
+   {
+    "artist": "Justin Timberlake",
+    "title": "The 20/20 Experience",
+    "year": 2013,
+    "spotify": "0O82niJ0NpcptYRxogeEZu",
+    "cover": "https://i.scdn.co/image/ab67616d0000b27356d5fb0cc9cec001d8ae0c8c"
+   }
+  ]
+ },
+ {
+  "id": "tony-visconti",
+  "name": "Tony Visconti",
+  "type": "producer",
+  "rule": "Any five albums he produced.",
+  "source": {
+   "by": "Radio X",
+   "url": "https://radiox.co.uk/features/x-lists/best-music-producers-of-all-time"
+  },
+  "bg": "#b8480a",
+  "short": "Tony|Visconti",
+  "albums": [
+   {
+    "artist": "David Bowie",
+    "title": "The Man Who Sold the World",
+    "year": 1970,
+    "spotify": "4h9rWFWhgCSSrvIEQ0YhYG",
+    "cover": "https://i.scdn.co/image/ab67616d0000b27346926e777bd6665f03128d29"
+   },
+   {
+    "artist": "T. Rex",
+    "title": "Electric Warrior",
+    "year": 1971,
+    "spotify": "6k1iylSzWOs7SgavxlJ8kt",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2737762663eeab308df9d240cd0"
+   },
+   {
+    "artist": "T. Rex",
+    "title": "The Slider",
+    "year": 1972,
+    "spotify": "5lL8N073N1d9ENpzM9Wtj5",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2737f68864eb75373f5d201fb91"
+   },
+   {
+    "artist": "David Bowie",
+    "title": "Young Americans",
+    "year": 1975,
+    "spotify": "0lITGovWgaQGi42EfqcE5P",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273b3bd6493ad6e29dcd2ad5a37"
+   },
+   {
+    "artist": "Sparks",
+    "title": "Indiscreet",
+    "year": 1975,
+    "spotify": "0HdB6en7O4K3rCCQEnYVT0",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273b29a4577eeb9e731e72cfa06"
+   },
+   {
+    "artist": "David Bowie",
+    "title": "Low",
+    "year": 1977,
+    "spotify": "2de6LD7eOW8zrlorbS28na",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273481e219b2d0a0218681ad612"
+   },
+   {
+    "artist": "David Bowie",
+    "title": "\"Heroes\"",
+    "year": 1977,
+    "spotify": "4I5zzKYd2SKDgZ9DRf5LVk",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273204f41d52743c6a9efd62985"
+   },
+   {
+    "artist": "Thin Lizzy",
+    "title": "Bad Reputation",
+    "year": 1977,
+    "spotify": "73wZ57icuDWSL6FNYFFYb0",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2738df8ed53fa686969f95ecf9b"
+   },
+   {
+    "artist": "David Bowie",
+    "title": "Lodger",
+    "year": 1979,
+    "spotify": "0S5nxDIEprOH23QeDoMeFK",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273a2ccdace3ef687bb25303798"
+   },
+   {
+    "artist": "David Bowie",
+    "title": "Scary Monsters (and Super Creeps)",
+    "year": 1980,
+    "spotify": "5fxvWHvIDPIALfTfRiwyB0",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273b62b49cec67e610f6f3d1221"
+   },
+   {
+    "artist": "David Bowie",
+    "title": "The Next Day",
+    "year": 2013,
+    "spotify": "3BOWUQOSQEXqAzV5ctVIxO",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2735544c2677853da2429b5040f"
+   },
+   {
+    "artist": "David Bowie",
+    "title": "Blackstar",
+    "year": 2016,
+    "spotify": "0vxg8oJKDu3i0bXQu7vEpi",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273edaa573d262bc9eddca6519b"
+   }
+  ]
  },
  {
   "id": "grammy-album",
   "name": "Grammy Album of the Year",
   "type": "list",
-  "rule": "Every winner since the first one in 1959.",
+  "rule": "Any five winners.",
   "source": {
    "by": "Wikipedia",
    "url": "https://en.wikipedia.org/wiki/Grammy_Award_for_Album_of_the_Year"
@@ -1062,7 +2812,7 @@
   "id": "mercury-prize",
   "name": "Mercury Prize",
   "type": "list",
-  "rule": "Every winner since 1992.",
+  "rule": "Any five winners.",
   "source": {
    "by": "Wikipedia",
    "url": "https://en.wikipedia.org/wiki/Mercury_Prize"

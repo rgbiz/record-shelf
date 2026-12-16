@@ -16,11 +16,11 @@ Planning notes only. Not decided, and nothing is being built yet.
 - Crates, badges, wish list and prices while digging in a record store
 - Dig swipes
 - Posting Hauls
-- Joining a Jam as a guest
+- Joining a Spin Party as a guest
 
 **No in-app music player.** Embeds inside an app run in a browser that isn't signed in to Spotify, so they play previews only. Play hands off to the Spotify app with a deep link.
 
-**Desktop web is the listening room:** full player, Radio, hosting a Jam.
+**Desktop web is the listening room:** full player, Radio, hosting a Spin Party.
 
 ## Limits to know about
 

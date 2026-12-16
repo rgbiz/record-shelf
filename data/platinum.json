@@ -1,84 +1,962 @@
 [
  {
-  "artist": "Bad Brains",
-  "title": "Bad Brains",
-  "year": 1982,
+  "artist": "Agalloch",
+  "title": "Pale Folklore",
+  "year": 1999,
+  "rare": "400 made",
   "pressing": {
-   "name": "Banana Peel, yellow and black",
-   "type": "marble",
+   "name": "Double blue vinyl",
+   "type": "solid",
    "colors": [
-    "#ffd91a",
-    "#16130a"
+    "#2463c9"
    ],
-   "source": "https://shop.rockhall.com/products/bad-brains-bad-brains-banana-peel-color-vinyl-lp"
+   "source": "https://vinylom.com/blog/Some-of-the-most-expensive-Black-Metal-Vinyl-Records-ever-sold"
   },
-  "why": "Yellow and black, like the peel.",
-  "match": "banana|yellow",
+  "why": "The first time it came out on vinyl.",
+  "match": "blue",
   "read": {
-   "by": "Rock Hall Shop",
-   "url": "https://shop.rockhall.com/products/bad-brains-bad-brains-banana-peel-color-vinyl-lp"
-  }
+   "by": "Vinylom",
+   "url": "https://vinylom.com/blog/Some-of-the-most-expensive-Black-Metal-Vinyl-Records-ever-sold"
+  },
+  "pressed": 2005,
+  "kind": "scarce",
+  "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/e7/0b/c6/e70bc6ad-28b5-a987-3788-20e69e96834a/0654436072102.jpg/600x600bb.jpg"
  },
  {
-  "artist": "The Beatles",
-  "title": "The Beatles",
-  "year": 1968,
+  "artist": "Alice Cooper",
+  "title": "School's Out",
+  "year": 1972,
+  "rare": "Opens like a school desk",
   "pressing": {
-   "name": "Numbered first pressing",
+   "name": "Desk sleeve with paper underwear",
    "type": "solid",
    "colors": [
     "#141414"
    ],
-   "source": "https://www.yahoo.com/lifestyle/articles/most-valuable-vinyl-records-collectors-160000746.html"
+   "source": "https://www.grunge.com/2255348/wildest-album-packaging-gimmicks/"
   },
-  "why": "Early copies of the White Album had their own number stamped on the sleeve. Ringo owned number one.",
-  "match": "number",
+  "why": "The record came wrapped in paper underwear, until someone noticed it could catch fire.",
+  "match": "desk|panties|paper",
   "read": {
-   "by": "Yahoo",
-   "url": "https://www.yahoo.com/lifestyle/articles/most-valuable-vinyl-records-collectors-160000746.html"
+   "by": "Grunge",
+   "url": "https://www.grunge.com/2255348/wildest-album-packaging-gimmicks/"
   },
-  "spotify": "1klALx0u4AavZNEvC4LrTL",
-  "cover": "https://i.scdn.co/image/ab67616d0000b2734ce8b4e42588bf18182a1ad2"
+  "pressed": 1972,
+  "kind": "odd",
+  "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/87/6d/ba/876dba99-aba4-1f03-43fd-a41bbdddb24a/081227858766.jpg/600x600bb.jpg"
  },
  {
-  "artist": "Black Sabbath",
-  "title": "Paranoid",
-  "year": 1970,
-  "pressing": {
-   "name": "Red and black splatter, Record Store Day 2024",
-   "type": "splatter",
-   "colors": [
-    "#c41a1f",
-    "#111111",
-    "#111111"
-   ],
-   "source": "https://towerrecords.com/products/black-sabbath-paranoid-limited-red-black-splatter-colored-vinyl"
-  },
-  "why": "A splatter edition made for Record Store Day.",
-  "match": "splatter",
-  "read": {
-   "by": "Tower Records",
-   "url": "https://towerrecords.com/products/black-sabbath-paranoid-limited-red-black-splatter-colored-vinyl"
-  }
- },
- {
-  "artist": "Green Day",
-  "title": "Dookie",
+  "artist": "Alice in Chains",
+  "title": "Jar of Flies",
   "year": 1994,
+  "rare": "Real flies inside",
   "pressing": {
-   "name": "30th anniversary baby blue",
+   "name": "Fly-filled vinyl",
+   "type": "inside",
+   "colors": [
+    "#e3e8e8",
+    "#cfd6d6",
+    "#23252c"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Unusual_types_of_gramophone_records"
+  },
+  "why": "They took the title literally.",
+  "match": "flies|filled",
+  "read": {
+   "by": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Unusual_types_of_gramophone_records"
+  },
+  "kind": "odd",
+  "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/bd/d6/37/bdd6373e-dc26-e86e-1d31-9bb1f7656968/5099747485527.jpg/600x600bb.jpg"
+ },
+ {
+  "artist": "Aphex Twin",
+  "title": "Caustic Window",
+  "year": 1994,
+  "rare": "A handful made",
+  "pressing": {
+   "name": "Test pressing",
    "type": "solid",
    "colors": [
-    "#8fd0f0"
+    "#141414"
    ],
-   "source": "https://shop.rockhall.com/products/green-day-dookie-30th-anniversary-edition-blue-color-vinyl-lp"
+   "source": "https://www.thehouseofmarley.com/blog/7-unique-and-rare-vinyl-records"
   },
-  "why": "Baby blue for its thirtieth birthday.",
-  "match": "blue",
+  "why": "The album was shelved, so only the test copies exist.",
+  "match": ".",
   "read": {
-   "by": "Rock Hall Shop",
-   "url": "https://shop.rockhall.com/products/green-day-dookie-30th-anniversary-edition-blue-color-vinyl-lp"
-  }
+   "by": "House of Marley",
+   "url": "https://www.thehouseofmarley.com/blog/7-unique-and-rare-vinyl-records"
+  },
+  "pressed": 1994,
+  "kind": "scarce"
+ },
+ {
+  "artist": "Barren Harvest",
+  "title": "Subtle Cruelties",
+  "year": 2014,
+  "rare": "Autumn leaves inside",
+  "pressing": {
+   "name": "Leaf vinyl, 100 made",
+   "type": "inside",
+   "colors": [
+    "#e3e8e8",
+    "#a8662c",
+    "#7a3d16"
+   ],
+   "source": "https://coloredvinylrecords.com/blog/25-unusual-and-creative-records"
+  },
+  "why": "Real leaves, so every copy sounds a little different.",
+  "match": "lea(f|ves)",
+  "read": {
+   "by": "Colored Vinyl Records",
+   "url": "https://coloredvinylrecords.com/blog/25-unusual-and-creative-records"
+  },
+  "kind": "odd",
+  "cover": "https://coverartarchive.org/release/6da65d56-0640-4747-b4bd-eef5adea8d08/8679554599-500.jpg"
+ },
+ {
+  "artist": "Bathory",
+  "title": "Bathory",
+  "year": 1984,
+  "rare": "1,000 made",
+  "pressing": {
+   "name": "Yellow goat cover",
+   "type": "solid",
+   "colors": [
+    "#141414"
+   ],
+   "source": "https://vinylom.com/blog/Some-of-the-most-expensive-Black-Metal-Vinyl-Records-ever-sold"
+  },
+  "why": "The first thousand had a bright yellow goat.",
+  "match": "yellow|goat",
+  "read": {
+   "by": "Vinylom",
+   "url": "https://vinylom.com/blog/Some-of-the-most-expensive-Black-Metal-Vinyl-Records-ever-sold"
+  },
+  "pressed": 1984,
+  "kind": "scarce",
+  "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/ad/4a/aa/ad4aaa21-1fa2-83b5-a860-38804cd98778/859786354117_cover.jpg/600x600bb.jpg"
+ },
+ {
+  "artist": "The Beatles",
+  "title": "Yesterday And Today",
+  "year": 1966,
+  "rare": "Withdrawn cover",
+  "pressing": {
+   "name": "Butcher cover",
+   "type": "solid",
+   "colors": [
+    "#141414"
+   ],
+   "source": "https://www.cheapism.com/vinyl-records-that-can-be-worth-a-lot-today/"
+  },
+  "why": "Capitol recalled this sleeve. Most were destroyed or pasted over.",
+  "match": "butcher|first state|second state",
+  "read": {
+   "by": "Cheapism",
+   "url": "https://www.cheapism.com/vinyl-records-that-can-be-worth-a-lot-today/"
+  },
+  "cover": "https://coverartarchive.org/release-group/0a4d1024-3463-3c74-8500-ea011bd5d523/front-500",
+  "kind": "scarce"
+ },
+ {
+  "artist": "Bee Gees",
+  "title": "Odessa",
+  "year": 1969,
+  "rare": "Covered in red felt",
+  "pressing": {
+   "name": "Red felt sleeve",
+   "type": "solid",
+   "colors": [
+    "#141414"
+   ],
+   "source": "https://www.grunge.com/2255348/wildest-album-packaging-gimmicks/"
+  },
+  "why": "Felt with gold lettering. It gave factory workers a rash, so it was dropped.",
+  "match": ".",
+  "read": {
+   "by": "Grunge",
+   "url": "https://www.grunge.com/2255348/wildest-album-packaging-gimmicks/"
+  },
+  "pressed": 1969,
+  "kind": "odd",
+  "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/f8/0d/d7/f80dd7db-72cf-ac5a-cbb7-5f53543c305e/06UMGIM56077.rgb.jpg/600x600bb.jpg"
+ },
+ {
+  "artist": "Boards of Canada",
+  "title": "Geogaddi",
+  "year": 2002,
+  "rare": "A side with no music",
+  "pressing": {
+   "name": "Etched sixth side",
+   "type": "solid",
+   "colors": [
+    "#141414"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Unusual_types_of_gramophone_records"
+  },
+  "why": "The last side has a picture etched where the songs would be.",
+  "match": "etched|3 ?x",
+  "read": {
+   "by": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Unusual_types_of_gramophone_records"
+  },
+  "kind": "odd",
+  "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/2e/77/7c/2e777c13-60e3-c231-8be0-b0d43dc91598/mzi.yseuvnlj.jpg/600x600bb.jpg"
+ },
+ {
+  "artist": "Bob Dylan",
+  "title": "The Freewheelin' Bob Dylan",
+  "year": 1963,
+  "rare": "About 25 known",
+  "pressing": {
+   "name": "First version, with four songs later pulled",
+   "type": "solid",
+   "colors": [
+    "#141414"
+   ],
+   "source": "https://www.headphonesty.com/2026/07/most-expensive-records-recalls-rejects-flaws/"
+  },
+  "why": "Four songs were swapped out before it reached most shops.",
+  "match": "withdrawn|deleted tracks|mispress",
+  "read": {
+   "by": "Headphonesty",
+   "url": "https://www.headphonesty.com/2026/07/most-expensive-records-recalls-rejects-flaws/"
+  },
+  "kind": "scarce",
+  "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/63/3c/98/633c98ab-b4f3-3f40-798b-bdb49d923468/074640878626.jpg/600x600bb.jpg"
+ },
+ {
+  "artist": "Bobby Caldwell",
+  "title": "What You Won't Do for Love",
+  "year": 1978,
+  "rare": "Shaped like a heart",
+  "pressing": {
+   "name": "Heart-shaped",
+   "type": "solid",
+   "colors": [
+    "#d02427"
+   ],
+   "source": "https://themusic.com.au/features/from-blood-to-diarrhea-the-worlds-weirdest-vinyl-records/KR-XPTw_PiE/02-01-24"
+  },
+  "why": "Said to be the first heart-shaped record.",
+  "match": "heart|shape",
+  "read": {
+   "by": "The Music",
+   "url": "https://themusic.com.au/features/from-blood-to-diarrhea-the-worlds-weirdest-vinyl-records/KR-XPTw_PiE/02-01-24"
+  },
+  "kind": "odd",
+  "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/90/b9/78/90b9782a-0693-bc3f-8b03-cb9a13f47e56/196626257369.jpg/600x600bb.jpg"
+ },
+ {
+  "artist": "Bonobo",
+  "title": "Cirrus",
+  "year": 2013,
+  "rare": "The label art moves",
+  "pressing": {
+   "name": "Animated picture disc",
+   "type": "burst",
+   "colors": [
+    "#2b5d78",
+    "#f0801c",
+    "#f6d51f"
+   ],
+   "source": "https://www.hmv.com/music/10-of-the-weirdest-vinyl-records-ever-made"
+  },
+  "why": "Hundreds of tiny pictures come alive as it spins.",
+  "match": "picture",
+  "read": {
+   "by": "HMV",
+   "url": "https://www.hmv.com/music/10-of-the-weirdest-vinyl-records-ever-made"
+  },
+  "kind": "odd",
+  "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/27/7a/42/277a422d-6974-6a5b-db9c-69249fb82d1d/5021392814193.png/600x600bb.jpg"
+ },
+ {
+  "artist": "Breakbot",
+  "title": "By Your Side",
+  "year": 2012,
+  "rare": "Made of chocolate",
+  "pressing": {
+   "name": "Chocolate, 120 made",
+   "type": "solid",
+   "colors": [
+    "#4a2412"
+   ],
+   "source": "https://www.euronews.com/culture/2023/05/03/fall-out-boy-have-sold-a-vinyl-with-actual-human-tears-heres-a-roundup-of-strange-pressing"
+  },
+  "why": "Made of real chocolate. Play it once, then eat it.",
+  "match": "chocolate",
+  "read": {
+   "by": "Euronews",
+   "url": "https://www.euronews.com/culture/2023/05/03/fall-out-boy-have-sold-a-vinyl-with-actual-human-tears-heres-a-roundup-of-strange-pressing"
+  },
+  "spotify": "6C9yWt9DLFJixQjOZIkaAT",
+  "cover": "https://i.scdn.co/image/ab67616d0000b2734ac2d979712c58dcc49290e0",
+  "kind": "odd"
+ },
+ {
+  "artist": "The Brothers Johnson",
+  "title": "Strawberry Letter 23",
+  "year": 1977,
+  "rare": "Smells like strawberries",
+  "pressing": {
+   "name": "Strawberry-scented single",
+   "type": "solid",
+   "colors": [
+    "#d02427"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Unusual_types_of_gramophone_records"
+  },
+  "why": "The scent matches the song.",
+  "match": "strawberry|scent",
+  "read": {
+   "by": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Unusual_types_of_gramophone_records"
+  },
+  "kind": "odd"
+ },
+ {
+  "artist": "Chiwoniso",
+  "title": "Zvichapera",
+  "year": 2015,
+  "rare": "350 made",
+  "pressing": {
+   "name": "Silk-screened sleeve",
+   "type": "solid",
+   "colors": [
+    "#141414"
+   ],
+   "source": "https://thevinylfactory.com/features/the-10-most-collectable-records-of-2015/"
+  },
+  "why": "Her last recording, with art printed by hand.",
+  "match": ".",
+  "read": {
+   "by": "The Vinyl Factory",
+   "url": "https://thevinylfactory.com/features/the-10-most-collectable-records-of-2015/"
+  },
+  "kind": "scarce",
+  "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/a2/cd/b1/a2cdb16d-a97d-f2a9-bc28-29f5e7c6fd31/4050486936627_cover.jpg/600x600bb.jpg"
+ },
+ {
+  "artist": "Complex",
+  "title": "Complex",
+  "year": 1971,
+  "rare": "99 made",
+  "pressing": {
+   "name": "Private pressing",
+   "type": "solid",
+   "colors": [
+    "#141414"
+   ],
+   "source": "https://blog.eil.com/2016/07/29/complex-what-makes-this-1971-vinyl-lp-so-rare-and-collectable/"
+  },
+  "why": "They stopped at 99 to stay under a tax.",
+  "match": ".",
+  "read": {
+   "by": "eil.com",
+   "url": "https://blog.eil.com/2016/07/29/complex-what-makes-this-1971-vinyl-lp-so-rare-and-collectable/"
+  },
+  "pressed": 1971,
+  "kind": "scarce",
+  "cover": "https://coverartarchive.org/release/a4eec537-5e3a-424e-b24b-0ac190b3d766/9810210492-500.jpg"
+ },
+ {
+  "artist": "Converge",
+  "title": "Halo in a Haystack",
+  "year": 1994,
+  "rare": "1,000 made",
+  "pressing": {
+   "name": "Original pressing",
+   "type": "solid",
+   "colors": [
+    "#141414"
+   ],
+   "source": "https://www.impericon.com/sv/blogs/magazine/the-rarest-vinyl-records-in-metal-hardcore-and-metalcore"
+  },
+  "why": "Their first album, and it has never been reissued.",
+  "match": ".",
+  "read": {
+   "by": "Impericon",
+   "url": "https://www.impericon.com/sv/blogs/magazine/the-rarest-vinyl-records-in-metal-hardcore-and-metalcore"
+  },
+  "cover": "https://coverartarchive.org/release-group/c7458abc-a721-306d-a911-1afc5d6651bb/front-500",
+  "pressed": 1994,
+  "kind": "scarce"
+ },
+ {
+  "artist": "Curved Air",
+  "title": "Air Conditioning",
+  "year": 1970,
+  "rare": "An early picture disc",
+  "pressing": {
+   "name": "Picture disc",
+   "type": "halves",
+   "colors": [
+    "#f0801c",
+    "#2463c9"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Unusual_types_of_gramophone_records"
+  },
+  "why": "A rock album with the art in the record itself, years before that was common.",
+  "match": "picture",
+  "read": {
+   "by": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Unusual_types_of_gramophone_records"
+  },
+  "pressed": 1970,
+  "kind": "odd",
+  "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/86/0a/13/860a1342-1041-c223-87ad-ca46dfd163db/5037300817408.jpg/600x600bb.jpg"
+ },
+ {
+  "artist": "Cyrus",
+  "title": "Inversion",
+  "year": 1994,
+  "rare": "Plays from the inside out",
+  "pressing": {
+   "name": "Inside-out 12-inch",
+   "type": "solid",
+   "colors": [
+    "#141414"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Unusual_types_of_gramophone_records"
+  },
+  "why": "You drop the needle by the label and it works its way to the edge.",
+  "match": ".",
+  "read": {
+   "by": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Unusual_types_of_gramophone_records"
+  },
+  "alias": {
+   "titles": [
+    "Inversion / Presence",
+    "Presence / Inversion"
+   ]
+  },
+  "kind": "odd",
+  "cover": "https://coverartarchive.org/release/c2a87e7f-b895-45ca-a0a1-657292defb88/24140042964-500.jpg"
+ },
+ {
+  "artist": "Dads",
+  "title": "Pretty Good",
+  "year": 2013,
+  "rare": "Rainbow glitter inside",
+  "pressing": {
+   "name": "Rainbow glitter, 100 made",
+   "type": "splatter",
+   "colors": [
+    "#e3e8e8",
+    "#ff4fa3",
+    "#27c4f5",
+    "#f6d51f",
+    "#22994f"
+   ],
+   "source": "https://coloredvinylrecords.com/blog/25-unusual-and-creative-records"
+  },
+  "why": "Clear vinyl packed with glitter.",
+  "match": "glitter",
+  "read": {
+   "by": "Colored Vinyl Records",
+   "url": "https://coloredvinylrecords.com/blog/25-unusual-and-creative-records"
+  },
+  "kind": "odd",
+  "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/3d/55/78/3d55780c-d047-1f64-178f-f341a782f507/artwork.jpg/600x600bb.jpg"
+ },
+ {
+  "artist": "Dark",
+  "title": "Round the Edges",
+  "year": 1972,
+  "rare": "64 made",
+  "pressing": {
+   "name": "Private pressing",
+   "type": "solid",
+   "colors": [
+    "#141414"
+   ],
+   "source": "https://www.headphonesty.com/2026/07/most-expensive-records-recalls-rejects-flaws/"
+  },
+  "why": "Only twelve got the black and white fold-out sleeve.",
+  "match": ".",
+  "read": {
+   "by": "Headphonesty",
+   "url": "https://www.headphonesty.com/2026/07/most-expensive-records-recalls-rejects-flaws/"
+  },
+  "pressed": 1972,
+  "kind": "scarce",
+  "cover": "https://coverartarchive.org/release-group/d8206147-d272-3eb3-8872-b1cacd95b983/front-500"
+ },
+ {
+  "artist": "David Bowie",
+  "title": "Diamond Dogs",
+  "year": 1974,
+  "rare": "A few known",
+  "pressing": {
+   "name": "Uncensored cover",
+   "type": "solid",
+   "colors": [
+    "#141414"
+   ],
+   "source": "https://www.thehouseofmarley.com/blog/7-unique-and-rare-vinyl-records"
+  },
+  "why": "The first painting showed a bit too much dog. It was airbrushed before release.",
+  "match": "uncensored|genital|withdrawn",
+  "read": {
+   "by": "House of Marley",
+   "url": "https://www.thehouseofmarley.com/blog/7-unique-and-rare-vinyl-records"
+  },
+  "spotify": "72mfhbEsMtXR6s7v9UhKe3",
+  "cover": "https://i.scdn.co/image/ab67616d0000b273ad22c83a6e1567f8453c32b3",
+  "kind": "scarce"
+ },
+ {
+  "artist": "David Bowie",
+  "title": "Scary Monsters (and Super Creeps)",
+  "year": 1980,
+  "rare": "About 20 made",
+  "pressing": {
+   "name": "Purple vinyl",
+   "type": "solid",
+   "colors": [
+    "#6b35b5"
+   ],
+   "source": "https://www.techradar.com/news/do-you-have-any-of-these-rare-records-at-home-they-could-make-you-filthy-rich"
+  },
+  "why": "The best guess is that no more than twenty were pressed in purple.",
+  "match": "purple",
+  "read": {
+   "by": "TechRadar",
+   "url": "https://www.techradar.com/news/do-you-have-any-of-these-rare-records-at-home-they-could-make-you-filthy-rich"
+  },
+  "pressed": 1980,
+  "kind": "scarce",
+  "spotify": "5fxvWHvIDPIALfTfRiwyB0",
+  "cover": "https://i.scdn.co/image/ab67616d0000b273b62b49cec67e610f6f3d1221"
+ },
+ {
+  "artist": "David Wise",
+  "title": "Battletoads",
+  "year": 2015,
+  "rare": "The cover plays music",
+  "pressing": {
+   "name": "Dark Queen edition, 300 made",
+   "type": "solid",
+   "colors": [
+    "#141414"
+   ],
+   "source": "https://thevinylfactory.com/features/the-10-most-collectable-records-of-2015/"
+  },
+  "why": "Open the sleeve and it starts playing.",
+  "match": "dark queen",
+  "read": {
+   "by": "The Vinyl Factory",
+   "url": "https://thevinylfactory.com/features/the-10-most-collectable-records-of-2015/"
+  },
+  "kind": "odd",
+  "cover": "https://coverartarchive.org/release/1a3ca3ca-ebaa-451b-b382-3fcdeb9e1631/15976942178-500.jpg"
+ },
+ {
+  "artist": "De La Soul",
+  "title": "Me Myself and I",
+  "year": 1989,
+  "rare": "Two songs share one side",
+  "pressing": {
+   "name": "Two-groove 12-inch",
+   "type": "solid",
+   "colors": [
+    "#141414"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Unusual_types_of_gramophone_records"
+  },
+  "why": "Which one you hear depends on where the needle lands.",
+  "match": ".",
+  "read": {
+   "by": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Unusual_types_of_gramophone_records"
+  },
+  "pressed": 1989,
+  "kind": "odd",
+  "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/10/90/dc/1090dc5a-378c-aa25-9992-c9414de6660d/810098501910.png/600x600bb.jpg"
+ },
+ {
+  "artist": "The Dead Weather",
+  "title": "Hang You from the Heavens",
+  "year": 2009,
+  "rare": "150 made",
+  "pressing": {
+   "name": "Rarest edition",
+   "type": "solid",
+   "colors": [
+    "#141414"
+   ],
+   "source": "https://www.nme.com/news/music/rarest-jack-white-vinyl-records-revealed-2274448"
+  },
+  "why": "One of the rarest records Jack White has a hand in.",
+  "match": "/ ?150\\b|of 150\\b",
+  "read": {
+   "by": "NME",
+   "url": "https://www.nme.com/news/music/rarest-jack-white-vinyl-records-revealed-2274448"
+  },
+  "kind": "scarce",
+  "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/f0/9b/b3/f09bb398-c896-7453-ee72-d3777e8be242/884977309638.jpg/600x600bb.jpg"
+ },
+ {
+  "artist": "The Dead Weather",
+  "title": "Blue Blood Blues",
+  "year": 2010,
+  "rare": "A record inside a record",
+  "pressing": {
+   "name": "Triple Decker",
+   "type": "solid",
+   "colors": [
+    "#141414"
+   ],
+   "source": "https://exclaim.ca/music/article/10_must-have_vinyl_releases_from_jack_whites_third_man_records"
+  },
+  "why": "There is a hidden 7-inch sealed in the 12-inch. You have to cut it open.",
+  "match": "triple|decker",
+  "read": {
+   "by": "Exclaim!",
+   "url": "https://exclaim.ca/music/article/10_must-have_vinyl_releases_from_jack_whites_third_man_records"
+  },
+  "kind": "odd"
+ },
+ {
+  "artist": "The Durutti Column",
+  "title": "The Return of The Durutti Column",
+  "year": 1980,
+  "rare": "The sleeve is sandpaper",
+  "pressing": {
+   "name": "Sandpaper sleeve",
+   "type": "solid",
+   "colors": [
+    "#141414"
+   ],
+   "source": "https://www.hmv.com/music/10-of-the-weirdest-vinyl-records-ever-made"
+  },
+  "why": "Put together by hand. Ian Curtis helped.",
+  "match": "sandpaper",
+  "read": {
+   "by": "HMV",
+   "url": "https://www.hmv.com/music/10-of-the-weirdest-vinyl-records-ever-made"
+  },
+  "kind": "odd",
+  "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/83/6f/96/836f96f2-2462-76f4-7808-039d423eff15/825646457526.jpg/600x600bb.jpg"
+ },
+ {
+  "artist": "Emperor Yes",
+  "title": "An Island Called Earth",
+  "year": 2014,
+  "rare": "Meteorite inside",
+  "pressing": {
+   "name": "Meteorite dust, 100 made",
+   "type": "splatter",
+   "colors": [
+    "#23252c",
+    "#8d9196",
+    "#c3c7cc"
+   ],
+   "source": "https://mixmag.net/feature/the-10-craziest-things-pressed-into-vinyl"
+  },
+  "why": "Pressed with ground-up meteorite.",
+  "match": "meteorite",
+  "read": {
+   "by": "Mixmag",
+   "url": "https://mixmag.net/feature/the-10-craziest-things-pressed-into-vinyl"
+  },
+  "spotify": "0ItIZ40OrzweFxvPAtXsSU",
+  "cover": "https://i.scdn.co/image/ab67616d0000b27368b9f206482954bfcd0ff667",
+  "kind": "odd"
+ },
+ {
+  "artist": "Fall Out Boy",
+  "title": "So Much (For) Stardust",
+  "year": 2023,
+  "rare": "Real tears inside",
+  "pressing": {
+   "name": "Crynyl, 50 made",
+   "type": "liquid",
+   "colors": [
+    "#dfeaf0",
+    "#8fc3de",
+    "#f4fbff"
+   ],
+   "source": "https://www.euronews.com/culture/2023/05/03/fall-out-boy-have-sold-a-vinyl-with-actual-human-tears-heres-a-roundup-of-strange-pressing"
+  },
+  "why": "Pressed with real human tears.",
+  "match": "crynyl|tears",
+  "read": {
+   "by": "Euronews",
+   "url": "https://www.euronews.com/culture/2023/05/03/fall-out-boy-have-sold-a-vinyl-with-actual-human-tears-heres-a-roundup-of-strange-pressing"
+  },
+  "spotify": "5rHd8n9uWIpq9w0PP5ZcI3",
+  "cover": "https://i.scdn.co/image/ab67616d0000b273c068def23b5b03ecebde0817",
+  "kind": "odd"
+ },
+ {
+  "artist": "Faust",
+  "title": "Faust",
+  "year": 1971,
+  "rare": "You can see right through it",
+  "pressing": {
+   "name": "See-through original",
+   "type": "clear",
+   "colors": [
+    "#e3e8e8"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Unusual_types_of_gramophone_records"
+  },
+  "why": "Clear vinyl, when nearly every record was black.",
+  "match": ".",
+  "read": {
+   "by": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Unusual_types_of_gramophone_records"
+  },
+  "pressed": 1971,
+  "kind": "odd",
+  "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/00/11/16/0011160e-339d-b2a3-85fa-3ea948a7ab2f/00600753272374.rgb.jpg/600x600bb.jpg"
+ },
+ {
+  "artist": "The Flaming Lips",
+  "title": "The Flaming Lips and Heady Fwends",
+  "year": 2012,
+  "rare": "Filled with blood",
+  "pressing": {
+   "name": "Blood vinyl, 10 made",
+   "type": "liquid",
+   "colors": [
+    "#eef0f0",
+    "#8e0f14",
+    "#c4262c"
+   ],
+   "source": "https://www.euronews.com/culture/2023/05/03/fall-out-boy-have-sold-a-vinyl-with-actual-human-tears-heres-a-roundup-of-strange-pressing"
+  },
+  "why": "Filled with the blood of the artists who played on it.",
+  "match": "blood",
+  "read": {
+   "by": "Euronews",
+   "url": "https://www.euronews.com/culture/2023/05/03/fall-out-boy-have-sold-a-vinyl-with-actual-human-tears-heres-a-roundup-of-strange-pressing"
+  },
+  "spotify": "5vIHyC05mGdavofoKHyKot",
+  "cover": "https://i.scdn.co/image/ab67616d0000b273c6671794cde21b1d8c32a0e3",
+  "kind": "odd"
+ },
+ {
+  "artist": "The Fontane Sisters",
+  "title": "The Fortune Teller Song",
+  "year": 1951,
+  "rare": "Four different endings",
+  "pressing": {
+   "name": "Four-ending single",
+   "type": "solid",
+   "colors": [
+    "#141414"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Unusual_types_of_gramophone_records"
+  },
+  "why": "Four grooves on one side, so your fortune changes each time.",
+  "match": ".",
+  "read": {
+   "by": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Unusual_types_of_gramophone_records"
+  },
+  "kind": "odd",
+  "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music5/v4/c4/43/ab/c443ab2a-7a55-23d4-cdd0-d758d29cacff/The_Fontane_Sisters_-_The_Fortune_Teller_Song_Ending_No._3_Version.jpg/600x600bb.jpg"
+ },
+ {
+  "artist": "Frank Wilson",
+  "title": "Do I Love You (Indeed I Do)",
+  "year": 1965,
+  "rare": "A handful known",
+  "pressing": {
+   "name": "Soul label original",
+   "type": "solid",
+   "colors": [
+    "#141414"
+   ],
+   "source": "https://www.thehouseofmarley.com/blog/7-unique-and-rare-vinyl-records"
+  },
+  "why": "Pulled before release. Northern soul collectors still chase it.",
+  "match": ".",
+  "read": {
+   "by": "House of Marley",
+   "url": "https://www.thehouseofmarley.com/blog/7-unique-and-rare-vinyl-records"
+  },
+  "spotify": "2EwU7y3zyLU548O4biXeqq",
+  "cover": "https://i.scdn.co/image/ab67616d0000b2733d0d45bdf21840ce60866d9b",
+  "pressed": 1965,
+  "kind": "scarce"
+ },
+ {
+  "artist": "Glassjaw",
+  "title": "Coloring Book",
+  "year": 2011,
+  "rare": "Comes apart in three pieces",
+  "pressing": {
+   "name": "Puzzle pressing",
+   "type": "burst",
+   "colors": [
+    "#ff4fa3",
+    "#27c4f5",
+    "#f6d51f"
+   ],
+   "source": "https://coloredvinylrecords.com/blog/25-unusual-and-creative-records"
+  },
+  "why": "A 7-inch, a 10-inch ring and a 12-inch ring that fit together.",
+  "match": "random|color|ring",
+  "read": {
+   "by": "Colored Vinyl Records",
+   "url": "https://coloredvinylrecords.com/blog/25-unusual-and-creative-records"
+  },
+  "kind": "odd",
+  "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/58/10/10/58101079-49b8-5499-8106-eff998d7c49f/859744862548_cover.jpg/600x600bb.jpg"
+ },
+ {
+  "artist": "Hank Mobley",
+  "title": "Hank Mobley",
+  "year": 1957,
+  "rare": "Under 1,000 made",
+  "pressing": {
+   "name": "Blue Note 1568 original",
+   "type": "solid",
+   "colors": [
+    "#141414"
+   ],
+   "source": "https://www.cheapism.com/vinyl-records-that-can-be-worth-a-lot-today/"
+  },
+  "why": "The two labels show different Blue Note addresses.",
+  "match": ".",
+  "read": {
+   "by": "Cheapism",
+   "url": "https://www.cheapism.com/vinyl-records-that-can-be-worth-a-lot-today/"
+  },
+  "spotify": "4JZVqlZ5f7pUVU6ZBZOCe1",
+  "cover": "https://i.scdn.co/image/ab67616d0000b273974309e8928da7df2305a600",
+  "pressed": 1957,
+  "kind": "scarce"
+ },
+ {
+  "artist": "Harry Manfredini",
+  "title": "Friday the 13th",
+  "year": 2014,
+  "rare": "Filled with fake blood",
+  "pressing": {
+   "name": "Blood-filled, under 100 made",
+   "type": "liquid",
+   "colors": [
+    "#eef0f0",
+    "#8e0f14",
+    "#c4262c"
+   ],
+   "source": "https://coloredvinylrecords.com/blog/25-unusual-and-creative-records"
+  },
+  "why": "The slasher score, filled to match.",
+  "match": "blood|liquid|filled",
+  "read": {
+   "by": "Colored Vinyl Records",
+   "url": "https://coloredvinylrecords.com/blog/25-unusual-and-creative-records"
+  },
+  "kind": "odd",
+  "cover": "https://coverartarchive.org/release/05603cb4-0d0d-4c6f-a4c8-ee8f554741d7/38373344059-500.jpg"
+ },
+ {
+  "artist": "Hatebreed",
+  "title": "Satisfaction Is the Death of Desire",
+  "year": 1997,
+  "rare": "210 made",
+  "pressing": {
+   "name": "Pink",
+   "type": "solid",
+   "colors": [
+    "#ff8fc0"
+   ],
+   "source": "https://www.impericon.com/sv/blogs/magazine/the-rarest-vinyl-records-in-metal-hardcore-and-metalcore"
+  },
+  "why": "The rarest color of their first album.",
+  "match": "pink",
+  "read": {
+   "by": "Impericon",
+   "url": "https://www.impericon.com/sv/blogs/magazine/the-rarest-vinyl-records-in-metal-hardcore-and-metalcore"
+  },
+  "spotify": "4FSyBxzdZ4uVtyHPUKAnPE",
+  "cover": "https://i.scdn.co/image/ab67616d0000b273ba7230a4c1cac1d433469f02",
+  "pressed": 1997,
+  "kind": "scarce"
+ },
+ {
+  "artist": "Hiroshi Yoshimura",
+  "title": "A・I・R (Air in Resort)",
+  "year": 1984,
+  "rare": "Smells like a pine forest",
+  "pressing": {
+   "name": "Scented original",
+   "type": "clear",
+   "colors": [
+    "#e3e8e8"
+   ],
+   "source": "https://mixdownmag.com.au/features/the-craziest-substances-musicians-have-pressed-into-vinyls/"
+  },
+  "why": "Scented to match the music. Pine, earth and wood.",
+  "match": ".",
+  "read": {
+   "by": "Mixdown",
+   "url": "https://mixdownmag.com.au/features/the-craziest-substances-musicians-have-pressed-into-vinyls/"
+  },
+  "pressed": 1984,
+  "alias": {
+   "titles": [
+    "A.I.R (Air In Resort)",
+    "Air In Resort",
+    "A I R (Air In Resort)"
+   ]
+  },
+  "kind": "odd"
+ },
+ {
+  "artist": "Isaac Hayes",
+  "title": "Black Moses",
+  "year": 1971,
+  "rare": "Unfolds into a cross",
+  "pressing": {
+   "name": "Fold-out sleeve",
+   "type": "solid",
+   "colors": [
+    "#141414"
+   ],
+   "source": "https://www.udiscovermusic.com/stories/album-packaging-amplified-music"
+  },
+  "why": "The sleeve opens into a huge picture of Hayes as Moses.",
+  "match": ".",
+  "read": {
+   "by": "uDiscover Music",
+   "url": "https://www.udiscovermusic.com/stories/album-packaging-amplified-music"
+  },
+  "pressed": 1971,
+  "kind": "odd",
+  "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/ba/ad/e4/baade421-637b-befa-c77b-b5d5ead53255/26CRGIM54485.rgb.jpg/600x600bb.jpg"
+ },
+ {
+  "artist": "Jack White",
+  "title": "Freedom at 21",
+  "year": 2012,
+  "rare": "1,000 made",
+  "pressing": {
+   "name": "Balloon release",
+   "type": "clear",
+   "colors": [
+    "#2463c9"
+   ],
+   "source": "https://www.nme.com/news/music/rarest-jack-white-vinyl-records-revealed-2274448"
+  },
+  "why": "Tied to helium balloons and let go.",
+  "match": "flexi|balloon",
+  "read": {
+   "by": "NME",
+   "url": "https://www.nme.com/news/music/rarest-jack-white-vinyl-records-revealed-2274448"
+  },
+  "spotify": "1wdEQkr7pd195sVNCwPoKc",
+  "cover": "https://i.scdn.co/image/ab67616d0000b27311a849df659a23d6e08de5e5",
+  "kind": "scarce"
  },
  {
   "artist": "Jack White",
@@ -99,45 +977,389 @@
    "url": "https://www.engadget.com/2014/05/06/jack-whites-lazaretto-ultra-lp/"
   },
   "spotify": "36LXzRarDP8TU8K0REGpt6",
-  "cover": "https://i.scdn.co/image/ab67616d0000b27375bf15fcbfe07607c6cfeebe"
+  "cover": "https://i.scdn.co/image/ab67616d0000b27375bf15fcbfe07607c6cfeebe",
+  "rare": "A hologram floats over it",
+  "kind": "odd"
  },
  {
-  "artist": "Joy Division",
-  "title": "Unknown Pleasures",
-  "year": 1979,
+  "artist": "Jack White",
+  "title": "Sixteen Saltines",
+  "year": 2012,
+  "rare": "Filled with blue liquid",
   "pressing": {
-   "name": "40th anniversary ruby red",
-   "type": "clear",
+   "name": "Liquid-filled",
+   "type": "liquid",
    "colors": [
-    "#b5102a"
+    "#e3e8e8",
+    "#2463c9",
+    "#7fb2ee"
    ],
-   "source": "https://us.rarevinyl.com/products/joy-division-unknown-pleasures-180gm-red-vinyl-uk-vinyl-lp-album-record-fact1040-788943"
+   "source": "https://jackwhiteartanddesign.com/work/vinyl/liquid-filled-lp/"
   },
-  "why": "Forty years on, in see-through red.",
-  "match": "ruby|red",
+  "why": "The first liquid-filled record ever sold in shops.",
+  "match": "liquid|filled",
   "read": {
-   "by": "RareVinyl",
-   "url": "https://us.rarevinyl.com/products/joy-division-unknown-pleasures-180gm-red-vinyl-uk-vinyl-lp-album-record-fact1040-788943"
-  }
+   "by": "Jack White Art & Design",
+   "url": "https://jackwhiteartanddesign.com/work/vinyl/liquid-filled-lp/"
+  },
+  "spotify": "0lPeJhxMC3gIYOv9lmdV6V",
+  "cover": "https://i.scdn.co/image/ab67616d0000b2731183ea5ca7197a0acccaedcf",
+  "kind": "odd"
  },
  {
-  "artist": "Lauryn Hill",
-  "title": "The Miseducation of Lauryn Hill",
-  "year": 1998,
+  "artist": "James Horner",
+  "title": "Aliens",
+  "year": 1986,
+  "rare": "Filled with green liquid",
   "pressing": {
-   "name": "White vinyl",
+   "name": "Xenomorph blood, 75 made",
+   "type": "liquid",
+   "colors": [
+    "#e3e8e8",
+    "#63c01f",
+    "#b6ec5a"
+   ],
+   "source": "https://www.euronews.com/culture/2023/05/03/fall-out-boy-have-sold-a-vinyl-with-actual-human-tears-heres-a-roundup-of-strange-pressing"
+  },
+  "why": "Clear vinyl with green alien blood sealed inside.",
+  "match": "xenomorph|blood|liquid|filled",
+  "read": {
+   "by": "Euronews",
+   "url": "https://www.euronews.com/culture/2023/05/03/fall-out-boy-have-sold-a-vinyl-with-actual-human-tears-heres-a-roundup-of-strange-pressing"
+  },
+  "cover": "https://coverartarchive.org/release-group/682e8f2c-b45d-3988-9f02-d65fdc835f73/front-500",
+  "kind": "odd"
+ },
+ {
+  "artist": "Jane's Addiction",
+  "title": "Nothing's Shocking",
+  "year": 1988,
+  "rare": "Wrapped in rubber",
+  "pressing": {
+   "name": "Rubber sleeve",
+   "type": "solid",
+   "colors": [
+    "#141414"
+   ],
+   "source": "https://www.loudersound.com/features/the-vinyl-issue-packaging"
+  },
+  "why": "A ribbed rubber cover that wipes clean.",
+  "match": "rubber",
+  "read": {
+   "by": "Louder",
+   "url": "https://www.loudersound.com/features/the-vinyl-issue-packaging"
+  },
+  "kind": "odd",
+  "spotify": "4DVBJPJyizvHfJQt5pYaCa",
+  "cover": "https://i.scdn.co/image/ab67616d0000b2736253200d8b0f566f252fc3c4"
+ },
+ {
+  "artist": "The Jazz June",
+  "title": "After the Earthquake",
+  "year": 2014,
+  "rare": "Silver glitter inside",
+  "pressing": {
+   "name": "Silver glitter, 200 made",
+   "type": "splatter",
+   "colors": [
+    "#e3e8e8",
+    "#c3c7cc",
+    "#8d9196",
+    "#ffffff"
+   ],
+   "source": "https://coloredvinylrecords.com/blog/25-unusual-and-creative-records"
+  },
+  "why": "Clear vinyl with silver glitter pressed in.",
+  "match": "glitter",
+  "read": {
+   "by": "Colored Vinyl Records",
+   "url": "https://coloredvinylrecords.com/blog/25-unusual-and-creative-records"
+  },
+  "kind": "odd",
+  "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/2c/78/2e/2c782e9b-5461-f5dc-7797-95b0d0a43ce0/86982.jpg/600x600bb.jpg"
+ },
+ {
+  "artist": "Jefferson Airplane",
+  "title": "Bark",
+  "year": 1971,
+  "rare": "Comes in a grocery bag",
+  "pressing": {
+   "name": "Grocery bag sleeve",
+   "type": "solid",
+   "colors": [
+    "#141414"
+   ],
+   "source": "https://www.udiscovermusic.com/stories/album-packaging-amplified-music"
+  },
+  "why": "Brown paper, like it came from the butcher.",
+  "match": ".",
+  "read": {
+   "by": "uDiscover Music",
+   "url": "https://www.udiscovermusic.com/stories/album-packaging-amplified-music"
+  },
+  "pressed": 1971,
+  "kind": "odd",
+  "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/f4/95/49/f4954952-584e-af8e-6576-ee02996294fd/886446313511.jpg/600x600bb.jpg"
+ },
+ {
+  "artist": "Jeromes Dream / Orchid",
+  "title": "Jeromes Dream / Orchid",
+  "year": 2000,
+  "rare": "Shaped like a skull",
+  "pressing": {
+   "name": "Skull-shaped 10-inch",
+   "type": "solid",
+   "colors": [
+    "#141414"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Unusual_types_of_gramophone_records"
+  },
+  "why": "Two bands split one skull.",
+  "match": ".",
+  "read": {
+   "by": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Unusual_types_of_gramophone_records"
+  },
+  "alias": {
+   "artists": [
+    "Jeromes Dream",
+    "Orchid"
+   ],
+   "titles": [
+    "Split"
+   ]
+  },
+  "kind": "odd",
+  "cover": "https://coverartarchive.org/release-group/405e6fca-03fd-39e6-8379-7696d03e22f3/front-500"
+ },
+ {
+  "artist": "Jethro Tull",
+  "title": "Thick as a Brick",
+  "year": 1972,
+  "rare": "The sleeve is a newspaper",
+  "pressing": {
+   "name": "Newspaper sleeve",
+   "type": "solid",
+   "colors": [
+    "#141414"
+   ],
+   "source": "https://www.loudersound.com/features/the-fine-art-of-ludicrous-album-packaging"
+  },
+  "why": "A whole fake local paper wrapped around the record.",
+  "match": ".",
+  "read": {
+   "by": "Louder",
+   "url": "https://www.loudersound.com/features/the-fine-art-of-ludicrous-album-packaging"
+  },
+  "pressed": 1972,
+  "kind": "odd",
+  "spotify": "1ZxChDw03SUFGUz0RC8A8M",
+  "cover": "https://i.scdn.co/image/ab67616d0000b273a9df5b3eff8dc6bdb6a7e550"
+ },
+ {
+  "artist": "Johanna Martzy",
+  "title": "Bach: Sonatas and Partitas for Solo Violin",
+  "rare": "300 made",
+  "pressing": {
+   "name": "Electric Recording Co. edition",
+   "type": "solid",
+   "colors": [
+    "#141414"
+   ],
+   "source": "https://stereophile.com/content/listening-127-page-2"
+  },
+  "why": "Remade by hand.",
+  "match": "electric recording",
+  "read": {
+   "by": "Stereophile",
+   "url": "https://stereophile.com/content/listening-127-page-2"
+  },
+  "kind": "scarce"
+ },
+ {
+  "artist": "John Linnell",
+  "title": "Montana",
+  "year": 1999,
+  "rare": "Shaped like the USA",
+  "pressing": {
+   "name": "State-shaped single",
+   "type": "solid",
+   "colors": [
+    "#2463c9"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Unusual_types_of_gramophone_records"
+  },
+  "why": "From one of They Might Be Giants, for a song about a state.",
+  "match": "shape",
+  "read": {
+   "by": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Unusual_types_of_gramophone_records"
+  },
+  "kind": "odd",
+  "cover": "https://coverartarchive.org/release-group/39f42d18-c839-3458-9f66-08aa1adde8f6/front-500"
+ },
+ {
+  "artist": "John Williams",
+  "title": "Star Wars: The Force Awakens",
+  "year": 2016,
+  "rare": "Starships float over it",
+  "pressing": {
+   "name": "Hologram vinyl",
+   "type": "solid",
+   "colors": [
+    "#141414"
+   ],
+   "source": "https://mixmag.net/feature/the-10-craziest-things-pressed-into-vinyl"
+  },
+  "why": "Shine a light and the Millennium Falcon flies above the record.",
+  "match": "hologram|holograph",
+  "read": {
+   "by": "Mixmag",
+   "url": "https://mixmag.net/feature/the-10-craziest-things-pressed-into-vinyl"
+  },
+  "kind": "odd",
+  "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/a1/4e/44/a14e44cf-60a2-4a81-807b-0b6813fbfc34/00050087340377.rgb.jpg/600x600bb.jpg"
+ },
+ {
+  "artist": "Judge",
+  "title": "Chung King Can Suck It",
+  "year": 1989,
+  "rare": "110 made",
+  "pressing": {
+   "name": "Original pressing",
    "type": "solid",
    "colors": [
     "#f3f1ec"
    ],
-   "source": "https://recordstoreday.com/UPC/194397011012"
+   "source": "https://www.impericon.com/sv/blogs/magazine/the-rarest-vinyl-records-in-metal-hardcore-and-metalcore"
   },
-  "why": "A limited color edition of the double album.",
-  "match": "white",
+  "why": "The band hated the recording, so only the pre-orders got one.",
+  "match": ".",
   "read": {
-   "by": "Record Store Day",
-   "url": "https://recordstoreday.com/UPC/194397011012"
-  }
+   "by": "Impericon",
+   "url": "https://www.impericon.com/sv/blogs/magazine/the-rarest-vinyl-records-in-metal-hardcore-and-metalcore"
+  },
+  "spotify": "6ifXWLuPCuLReZu4Lc4PVz",
+  "cover": "https://i.scdn.co/image/ab67616d0000b273a02ae8b8a34ee78a245050c1",
+  "pressed": 1989,
+  "kind": "scarce"
+ },
+ {
+  "artist": "Karen Elson",
+  "title": "The Ghost Who Walks",
+  "year": 2010,
+  "rare": "Smells like peaches",
+  "pressing": {
+   "name": "Peach-scented, 300 made",
+   "type": "solid",
+   "colors": [
+    "#f6b48f"
+   ],
+   "source": "https://mixmag.net/feature/the-10-craziest-things-pressed-into-vinyl"
+  },
+  "why": "It smells like peaches.",
+  "match": "peach|scent",
+  "read": {
+   "by": "Mixmag",
+   "url": "https://mixmag.net/feature/the-10-craziest-things-pressed-into-vinyl"
+  },
+  "spotify": "3kROejW59eSIewYwDdPtx1",
+  "cover": "https://i.scdn.co/image/ab67616d0000b2739d5ab25d0879baaeec453d28",
+  "kind": "odd"
+ },
+ {
+  "artist": "Karen Elson",
+  "title": "Vicious",
+  "year": 2011,
+  "rare": "Rose petals inside",
+  "pressing": {
+   "name": "Rose petals, 1,000 made",
+   "type": "inside",
+   "colors": [
+    "#e3e8e8",
+    "#f6b48f",
+    "#d0607a"
+   ],
+   "source": "https://mixmag.net/feature/the-10-craziest-things-pressed-into-vinyl"
+  },
+  "why": "Petals sealed in clear vinyl.",
+  "match": "petal|rose",
+  "read": {
+   "by": "Mixmag",
+   "url": "https://mixmag.net/feature/the-10-craziest-things-pressed-into-vinyl"
+  },
+  "kind": "odd"
+ },
+ {
+  "artist": "Kate Bush",
+  "title": "Eat the Music",
+  "year": 1993,
+  "rare": "About 17 survived",
+  "pressing": {
+   "name": "EMI single",
+   "type": "solid",
+   "colors": [
+    "#141414"
+   ],
+   "source": "https://www.techradar.com/news/do-you-have-any-of-these-rare-records-at-home-they-could-make-you-filthy-rich"
+  },
+  "why": "The label changed its mind and destroyed the rest.",
+  "match": "emi",
+  "read": {
+   "by": "TechRadar",
+   "url": "https://www.techradar.com/news/do-you-have-any-of-these-rare-records-at-home-they-could-make-you-filthy-rich"
+  },
+  "pressed": 1993,
+  "kind": "scarce",
+  "cover": "https://coverartarchive.org/release-group/ae5a1362-8a09-3587-9a00-0c154b68ddc6/front-500"
+ },
+ {
+  "artist": "King Gizzard & The Lizard Wizard",
+  "title": "Polygondwanaland",
+  "year": 2017,
+  "rare": "Scorpions inside",
+  "pressing": {
+   "name": "Scorpion edition",
+   "type": "inside",
+   "colors": [
+    "#e3e8e8",
+    "#cfd6d6",
+    "#4a2412"
+   ],
+   "source": "https://afterglowatx.com/blog/2022/12/23/hologram-liquid-filled-amp-x-ray-records-oh-my"
+  },
+  "why": "One of many versions, since the band lets anyone press it.",
+  "match": "scorpion",
+  "read": {
+   "by": "Afterglow",
+   "url": "https://afterglowatx.com/blog/2022/12/23/hologram-liquid-filled-amp-x-ray-records-oh-my"
+  },
+  "kind": "odd",
+  "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/c0/3a/d0/c03ad0de-7e4b-8398-adc8-7aa396a15ca5/116.jpg/600x600bb.jpg"
+ },
+ {
+  "artist": "Kraftwerk",
+  "title": "Neon Lights",
+  "year": 1978,
+  "rare": "Glows in the dark",
+  "pressing": {
+   "name": "Luminous 12-inch",
+   "type": "solid",
+   "colors": [
+    "#d9f7b5"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Unusual_types_of_gramophone_records"
+  },
+  "why": "A record about neon that lights up.",
+  "match": "glow|luminous",
+  "read": {
+   "by": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Unusual_types_of_gramophone_records"
+  },
+  "pressed": 1978,
+  "kind": "odd",
+  "spotify": "3eyz60xEK5dGEeZF1JJSi9",
+  "cover": "https://coverartarchive.org/release/50003ae3-37cf-4451-9b61-eee42c83d694/21309378881-500.jpg"
  },
  {
   "artist": "Led Zeppelin",
@@ -149,114 +1371,905 @@
    "colors": [
     "#141414"
    ],
-   "source": "https://www.yahoo.com/lifestyle/articles/most-valuable-vinyl-records-collectors-160000746.html"
+   "source": "https://www.thehouseofmarley.com/blog/7-unique-and-rare-vinyl-records"
   },
   "why": "The first print had turquoise type before it changed to orange.",
   "match": "turquoise",
   "read": {
-   "by": "Yahoo",
-   "url": "https://www.yahoo.com/lifestyle/articles/most-valuable-vinyl-records-collectors-160000746.html"
+   "by": "House of Marley",
+   "url": "https://www.thehouseofmarley.com/blog/7-unique-and-rare-vinyl-records"
   },
   "spotify": "3ycjBixZf7S3WpC5WZhhUK",
-  "cover": "https://i.scdn.co/image/ab67616d0000b2736f2f499c1df1f210c9b34b32"
+  "cover": "https://i.scdn.co/image/ab67616d0000b2736f2f499c1df1f210c9b34b32",
+  "rare": "First sleeve only",
+  "kind": "scarce"
  },
  {
-  "artist": "Led Zeppelin",
-  "title": "Led Zeppelin IV",
-  "year": 1971,
+  "artist": "Left for Dead / Acrid",
+  "title": "Left for Dead / Acrid",
+  "year": 1997,
+  "rare": "Shaped like a saw blade",
   "pressing": {
-   "name": "Crystal clear",
-   "type": "clear",
+   "name": "Saw-blade split",
+   "type": "solid",
    "colors": [
-    "#e6eef0"
+    "#c3c7cc"
    ],
-   "source": "https://uk.rarevinyl.com/products/led-zeppelin-led-zeppelin-iv-180gm-crystal-clear-vinyl-uk-vinyl-lp-album-record-rcv17208-844214"
+   "source": "https://en.wikipedia.org/wiki/Unusual_types_of_gramophone_records"
   },
-  "why": "See-through, with nothing on the cover to explain it.",
-  "match": "clear",
+  "why": "Cut with teeth around the edge.",
+  "match": "saw|shape",
   "read": {
-   "by": "RareVinyl",
-   "url": "https://uk.rarevinyl.com/products/led-zeppelin-led-zeppelin-iv-180gm-crystal-clear-vinyl-uk-vinyl-lp-album-record-rcv17208-844214"
-  }
+   "by": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Unusual_types_of_gramophone_records"
+  },
+  "alias": {
+   "artists": [
+    "Left For Dead",
+    "Acrid"
+   ],
+   "titles": [
+    "Split"
+   ]
+  },
+  "kind": "odd"
  },
  {
-  "artist": "Madvillain",
-  "title": "Madvillainy",
-  "year": 2004,
+  "artist": "Lemon Demon",
+  "title": "Nature Tapes",
+  "year": 2023,
+  "rare": "Filled with green ooze",
   "pressing": {
-   "name": "NY to LA, 20 Years of HHV",
-   "type": "marble",
+   "name": "Ooze-filled",
+   "type": "liquid",
    "colors": [
-    "#22994f",
-    "#141414"
+    "#e3e8e8",
+    "#4fae1a",
+    "#a6e04d"
    ],
-   "source": "https://www.stonesthrow.com/store/madvillainy-20-years-of-hhv-ny-to-la-colored-gatefold-vinyl/"
+   "source": "https://en.wikipedia.org/wiki/Unusual_types_of_gramophone_records"
   },
-  "why": "A marbled edition that sold out.",
-  "match": "hhv|ny to la|garden|marble",
+  "why": "Slime sealed inside the record.",
+  "match": "ooze|filled|liquid",
   "read": {
-   "by": "Stones Throw",
-   "url": "https://www.stonesthrow.com/store/madvillainy-20-years-of-hhv-ny-to-la-colored-gatefold-vinyl/"
-  }
+   "by": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Unusual_types_of_gramophone_records"
+  },
+  "kind": "odd",
+  "cover": "https://coverartarchive.org/release-group/ecb3edc4-5abd-45c0-b734-a9723c62aacb/front-500"
  },
  {
-  "artist": "Marvin Gaye",
-  "title": "What's Going On",
-  "year": 1971,
+  "artist": "Lemon Jelly",
+  "title": "Soft/Rock",
+  "year": 2001,
+  "rare": "1,000 made",
   "pressing": {
-   "name": "MoFi UltraDisc One-Step",
+   "name": "Denim sleeve",
+   "type": "solid",
+   "colors": [
+    "#2463c9"
+   ],
+   "source": "https://www.hmv.com/music/10-of-the-weirdest-vinyl-records-ever-made"
+  },
+  "why": "Each one came in a hand-stitched denim sleeve.",
+  "match": ".",
+  "read": {
+   "by": "HMV",
+   "url": "https://www.hmv.com/music/10-of-the-weirdest-vinyl-records-ever-made"
+  },
+  "alias": {
+   "titles": [
+    "Soft / Rock",
+    "Soft Rock"
+   ]
+  },
+  "kind": "scarce",
+  "cover": "https://coverartarchive.org/release/2d9e1595-fcb7-46fb-b256-551e5640369f/43673924500-500.jpg"
+ },
+ {
+  "artist": "Leonid Kogan",
+  "title": "Tchaikovsky: Violin Concerto",
+  "year": 1962,
+  "rare": "Under 1,000 thought to exist",
+  "pressing": {
+   "name": "Columbia SAX 2323, stereo",
    "type": "solid",
    "colors": [
     "#141414"
    ],
-   "source": "https://vinylreviews.com/mofi-announces-new-ultradisk-one-step-limited-release-of-marvin-gayes-whats-going-on/"
+   "source": "https://www.cheapism.com/vinyl-records-that-can-be-worth-a-lot-today/"
   },
-  "why": "A limited box set for listening closely.",
-  "match": "one-?step|ultradisc",
+  "why": "A grail for classical collectors.",
+  "match": "sax ?2323",
   "read": {
-   "by": "Vinyl Reviews",
-   "url": "https://vinylreviews.com/mofi-announces-new-ultradisk-one-step-limited-release-of-marvin-gayes-whats-going-on/"
-  }
+   "by": "Cheapism",
+   "url": "https://www.cheapism.com/vinyl-records-that-can-be-worth-a-lot-today/"
+  },
+  "kind": "scarce"
  },
  {
-  "artist": "Michael Jackson",
-  "title": "Thriller",
-  "year": 1982,
+  "artist": "Liars",
+  "title": "Mess on a Mission",
+  "year": 2014,
+  "rare": "Colored string inside",
   "pressing": {
-   "name": "MoFi UltraDisc One-Step",
+   "name": "String vinyl, 1,000 made",
+   "type": "inside",
+   "colors": [
+    "#e3e8e8",
+    "#ff4fa3",
+    "#27c4f5"
+   ],
+   "source": "https://coloredvinylrecords.com/blog/25-unusual-and-creative-records"
+  },
+  "why": "Clear vinyl with loose string pressed through it.",
+  "match": ".",
+  "read": {
+   "by": "Colored Vinyl Records",
+   "url": "https://coloredvinylrecords.com/blog/25-unusual-and-creative-records"
+  },
+  "pressed": 2014,
+  "kind": "odd",
+  "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music/v4/86/95/28/8695281a-d8b4-0064-6aa3-13160d5aa048/724596541357.jpg/600x600bb.jpg"
+ },
+ {
+  "artist": "Lula Côrtes & Zé Ramalho",
+  "title": "Paêbirú",
+  "year": 1975,
+  "rare": "About 300 left",
+  "pressing": {
+   "name": "Original pressing",
    "type": "solid",
    "colors": [
     "#141414"
    ],
-   "source": "https://mofi.com/shop/music/vinyl/michael-jackson-thriller-limited-edition-ultradisc-one-step-33-3rpm-vinyl-lp-box-set/"
+   "source": "https://musicismysanctuary.com/forgotten-treasure-lula-cortes-e-ze-ramalho-paebiru-1975"
   },
-  "why": "A numbered box set, 40,000 made.",
-  "match": "one-?step|ultradisc",
+  "why": "The story goes that a flood took most of them.",
+  "match": ".",
   "read": {
-   "by": "Mobile Fidelity",
-   "url": "https://mofi.com/shop/music/vinyl/michael-jackson-thriller-limited-edition-ultradisc-one-step-33-3rpm-vinyl-lp-box-set/"
+   "by": "Music Is My Sanctuary",
+   "url": "https://musicismysanctuary.com/forgotten-treasure-lula-cortes-e-ze-ramalho-paebiru-1975"
   },
-  "cover": "https://i.scdn.co/image/ab67616d0000b27332a7d87248d1b75463483df5",
-  "spotify": "2ANVost0y2y52ema1E9xAZ"
+  "pressed": 1975,
+  "alias": {
+   "artists": [
+    "Lula Côrtes E Zé Ramalho",
+    "Lula Cortes"
+   ]
+  },
+  "kind": "scarce",
+  "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/e4/fa/f2/e4faf215-e5dd-12b9-2b38-9cfbfa80d97b/cover.jpg/600x600bb.jpg"
  },
  {
-  "artist": "Miles Davis",
-  "title": "Kind of Blue",
-  "year": 1959,
+  "artist": "Massive Attack vs. Burial",
+  "title": "Four Walls / Paradise Circus",
+  "year": 2011,
+  "rare": "1,000 made",
   "pressing": {
-   "name": "Analogue Productions UHQR",
+   "name": "Hand-numbered 12-inch",
+   "type": "solid",
+   "colors": [
+    "#141414"
+   ],
+   "source": "https://www.techradar.com/news/do-you-have-any-of-these-rare-records-at-home-they-could-make-you-filthy-rich"
+  },
+  "why": "Made by The Vinyl Factory, with a number on every one.",
+  "match": ".",
+  "read": {
+   "by": "TechRadar",
+   "url": "https://www.techradar.com/news/do-you-have-any-of-these-rare-records-at-home-they-could-make-you-filthy-rich"
+  },
+  "pressed": 2011,
+  "alias": {
+   "artists": [
+    "Massive Attack",
+    "Massive Attack vs Burial"
+   ],
+   "titles": [
+    "Four Walls"
+   ]
+  },
+  "kind": "scarce"
+ },
+ {
+  "artist": "Mastodon",
+  "title": "Lifesblood",
+  "year": 2001,
+  "rare": "100 made",
+  "pressing": {
+   "name": "Clear",
    "type": "clear",
    "colors": [
     "#e3e8e8"
    ],
-   "source": "https://www.analogplanet.com/content/analogue-productions-launches-25000-copy-uhqr-miles-davis-kind-blue-1"
+   "source": "https://www.impericon.com/sv/blogs/magazine/the-rarest-vinyl-records-in-metal-hardcore-and-metalcore"
   },
-  "why": "A 25,000-copy audiophile pressing on clear-formula vinyl.",
-  "match": "clarity|uhqr|200 ?g",
+  "why": "The first vinyl run of their first record.",
+  "match": "clear",
   "read": {
-   "by": "AnalogPlanet",
-   "url": "https://www.analogplanet.com/content/analogue-productions-launches-25000-copy-uhqr-miles-davis-kind-blue-1"
-  }
+   "by": "Impericon",
+   "url": "https://www.impericon.com/sv/blogs/magazine/the-rarest-vinyl-records-in-metal-hardcore-and-metalcore"
+  },
+  "pressed": 2004,
+  "kind": "scarce",
+  "cover": "https://coverartarchive.org/release/f6c57b84-e2dc-4b5a-97e8-49d1d6daa96d/11382127527-500.jpg"
+ },
+ {
+  "artist": "Maurice Ravel",
+  "title": "Boléro",
+  "year": 2013,
+  "rare": "Plays from the inside out",
+  "pressing": {
+   "name": "Inside-out pressing",
+   "type": "solid",
+   "colors": [
+    "#141414"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Unusual_types_of_gramophone_records"
+  },
+  "why": "It starts quiet by the label and gets loud at the edge, where records sound best.",
+  "match": "tacet",
+  "read": {
+   "by": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Unusual_types_of_gramophone_records"
+  },
+  "alias": {
+   "titles": [
+    "Bolero"
+   ]
+  },
+  "kind": "odd"
+ },
+ {
+  "artist": "Mayhem",
+  "title": "Deathcrush",
+  "year": 1987,
+  "rare": "1,000 made",
+  "pressing": {
+   "name": "Hand-numbered original",
+   "type": "solid",
+   "colors": [
+    "#141414"
+   ],
+   "source": "https://vinylom.com/blog/Some-of-the-most-expensive-Black-Metal-Vinyl-Records-ever-sold"
+  },
+  "why": "Numbered by hand by their guitarist.",
+  "match": ".",
+  "read": {
+   "by": "Vinylom",
+   "url": "https://vinylom.com/blog/Some-of-the-most-expensive-Black-Metal-Vinyl-Records-ever-sold"
+  },
+  "pressed": 1987,
+  "kind": "scarce",
+  "cover": "https://coverartarchive.org/release-group/05f535dd-d5cf-30ba-aa3d-647f8685f3a5/front-500"
+ },
+ {
+  "artist": "Megadeth",
+  "title": "Sweating Bullets",
+  "year": 1993,
+  "rare": "Plays from the inside out",
+  "pressing": {
+   "name": "Inside-out blue 12-inch",
+   "type": "solid",
+   "colors": [
+    "#2463c9"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Unusual_types_of_gramophone_records"
+  },
+  "why": "Blue vinyl that starts by the label.",
+  "match": "blue",
+  "read": {
+   "by": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Unusual_types_of_gramophone_records"
+  },
+  "pressed": 1993,
+  "kind": "odd",
+  "cover": "https://coverartarchive.org/release/fa5e3fcf-d88a-4a0f-bef1-d4982c274209/28863831743-500.jpg"
+ },
+ {
+  "artist": "Metallica",
+  "title": "Metallica",
+  "year": 1991,
+  "rare": "50 made",
+  "pressing": {
+   "name": "White",
+   "type": "solid",
+   "colors": [
+    "#f3f1ec"
+   ],
+   "source": "https://www.loudersound.com/features/rock-bands-most-expensive-rare-records"
+  },
+  "why": "The Black Album, in white.",
+  "match": "white",
+  "read": {
+   "by": "Louder",
+   "url": "https://www.loudersound.com/features/rock-bands-most-expensive-rare-records"
+  },
+  "spotify": "55fq75UfkYbGMq4CncCtOH",
+  "cover": "https://i.scdn.co/image/ab67616d0000b2731f9edf15e43f4c2f4938b869",
+  "pressed": 1991,
+  "kind": "scarce"
+ },
+ {
+  "artist": "Michael Scott Dawson",
+  "title": "Nowhere, Middle Of",
+  "year": 2020,
+  "rare": "Doritos inside",
+  "pressing": {
+   "name": "Doritos vinyl",
+   "type": "inside",
+   "colors": [
+    "#e3e8e8",
+    "#f0801c",
+    "#c4521a"
+   ],
+   "source": "https://themusic.com.au/features/from-blood-to-diarrhea-the-worlds-weirdest-vinyl-records/KR-XPTw_PiE/02-01-24"
+  },
+  "why": "Real chips pressed between clear vinyl.",
+  "match": "dorito|chip",
+  "read": {
+   "by": "The Music",
+   "url": "https://themusic.com.au/features/from-blood-to-diarrhea-the-worlds-weirdest-vinyl-records/KR-XPTw_PiE/02-01-24"
+  },
+  "kind": "odd",
+  "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/ca/1f/d3/ca1fd30a-2100-3f8e-6c7f-c4c04bb63ee7/634457025127.jpg/600x600bb.jpg"
+ },
+ {
+  "artist": "The Misfits",
+  "title": "Cough/Cool",
+  "year": 1977,
+  "rare": "500 made",
+  "pressing": {
+   "name": "Blank Records original",
+   "type": "solid",
+   "colors": [
+    "#141414"
+   ],
+   "source": "https://www.cheapism.com/vinyl-records-that-can-be-worth-a-lot-today/"
+  },
+  "why": "Their first record, paid for themselves.",
+  "match": ".",
+  "read": {
+   "by": "Cheapism",
+   "url": "https://www.cheapism.com/vinyl-records-that-can-be-worth-a-lot-today/"
+  },
+  "pressed": 1977,
+  "alias": {
+   "artists": [
+    "Misfits"
+   ],
+   "titles": [
+    "Cough / Cool"
+   ]
+  },
+  "kind": "scarce"
+ },
+ {
+  "artist": "Monty Python",
+  "title": "The Monty Python Matching Tie and Handkerchief",
+  "year": 1973,
+  "rare": "It has three sides",
+  "pressing": {
+   "name": "Three-sided original",
+   "type": "solid",
+   "colors": [
+    "#141414"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Unusual_types_of_gramophone_records"
+  },
+  "why": "Two grooves hide on one side, so a new sketch turns up at random.",
+  "match": ".",
+  "read": {
+   "by": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Unusual_types_of_gramophone_records"
+  },
+  "pressed": 1973,
+  "alias": {
+   "titles": [
+    "Matching Tie And Handkerchief",
+    "Matching Tie & Handkerchief"
+   ]
+  },
+  "kind": "odd",
+  "spotify": "66UPSIh0B6yxndfM7kAyGm",
+  "cover": "https://i.scdn.co/image/ab67616d0000b27311a16e4e1f426bd66750f413"
+ },
+ {
+  "artist": "Muse",
+  "title": "Will of the People",
+  "year": 2022,
+  "rare": "The art moves as it spins",
+  "pressing": {
+   "name": "Animated picture disc",
+   "type": "burst",
+   "colors": [
+    "#7a1524",
+    "#f3f1ec",
+    "#141414"
+   ],
+   "source": "https://afterglowatx.com/blog/2022/12/23/hologram-liquid-filled-amp-x-ray-records-oh-my"
+  },
+  "why": "Film it and the pictures come alive.",
+  "match": "zoetrope|picture",
+  "read": {
+   "by": "Afterglow",
+   "url": "https://afterglowatx.com/blog/2022/12/23/hologram-liquid-filled-amp-x-ray-records-oh-my"
+  },
+  "kind": "odd",
+  "cover": "https://coverartarchive.org/release-group/24a5c421-6a9e-45f3-a12d-3d5936cbef7a/front-500"
+ },
+ {
+  "artist": "Necros",
+  "title": "Sex Drive",
+  "year": 1981,
+  "rare": "100 made",
+  "pressing": {
+   "name": "First hundred, with insert",
+   "type": "solid",
+   "colors": [
+    "#141414"
+   ],
+   "source": "https://www.gigwise.com/top-most-valuable-vinyl-records-worth-your-money/"
+  },
+  "why": "The first hundred came with an insert.",
+  "match": ".",
+  "read": {
+   "by": "Gigwise",
+   "url": "https://www.gigwise.com/top-most-valuable-vinyl-records-worth-your-money/"
+  },
+  "pressed": 1981,
+  "kind": "scarce",
+  "cover": "https://coverartarchive.org/release/910f3367-4409-4162-a5a6-82e2e54a35b8/27069799221-500.jpg"
+ },
+ {
+  "artist": "Nine Inch Nails",
+  "title": "Quake",
+  "year": 2020,
+  "rare": "Computer code on one side",
+  "pressing": {
+   "name": "Etched fourth side",
+   "type": "solid",
+   "colors": [
+    "#141414"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Unusual_types_of_gramophone_records"
+  },
+  "why": "The last side has code from the game etched into it.",
+  "match": ".",
+  "read": {
+   "by": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Unusual_types_of_gramophone_records"
+  },
+  "kind": "odd",
+  "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/7b/6e/81/7b6e8155-969b-0b7c-9eb1-35f2f968f13c/20UMGIM96399.rgb.jpg/600x600bb.jpg"
+ },
+ {
+  "artist": "Nirvana",
+  "title": "Bleach",
+  "year": 1989,
+  "rare": "1,000 made",
+  "pressing": {
+   "name": "White first pressing",
+   "type": "solid",
+   "colors": [
+    "#f3f1ec"
+   ],
+   "source": "https://livenirvana.com/digitalnirvana/discography/owners/_limited1.html"
+  },
+  "why": "The first thousand copies Sub Pop made.",
+  "match": "white",
+  "read": {
+   "by": "LiveNIRVANA",
+   "url": "https://livenirvana.com/digitalnirvana/discography/owners/_limited1.html"
+  },
+  "spotify": "1KVGLuPtrMrLlyy4Je6df7",
+  "cover": "https://i.scdn.co/image/ab67616d0000b27397507fd22fb690cb9085a864",
+  "pressed": 1989,
+  "kind": "scarce"
+ },
+ {
+  "artist": "Nirvana",
+  "title": "Love Buzz",
+  "year": 1988,
+  "rare": "1,000 made",
+  "pressing": {
+   "name": "Numbered Sub Pop single",
+   "type": "solid",
+   "colors": [
+    "#141414"
+   ],
+   "source": "https://livenirvana.com/digitalnirvana/discography/owners/_limited1.html"
+  },
+  "why": "Their first single, with a number on every sleeve.",
+  "match": ".",
+  "read": {
+   "by": "LiveNIRVANA",
+   "url": "https://livenirvana.com/digitalnirvana/discography/owners/_limited1.html"
+  },
+  "cover": "https://coverartarchive.org/release-group/04f53329-d0d0-3b0d-856a-1e2cbcde0e69/front-500",
+  "pressed": 1988,
+  "alias": {
+   "titles": [
+    "Love Buzz / Big Cheese",
+    "Love Buzz/Big Cheese"
+   ]
+  },
+  "kind": "scarce"
+ },
+ {
+  "artist": "Paul McCartney",
+  "title": "Temporary Secretary",
+  "year": 1980,
+  "rare": "500 made",
+  "pressing": {
+   "name": "Promo 12-inch",
+   "type": "solid",
+   "colors": [
+    "#141414"
+   ],
+   "source": "https://mn2s.com/news/features/6-rarest-electronic-records/"
+  },
+  "why": "A promo that electronic DJs still hunt for.",
+  "match": ".",
+  "read": {
+   "by": "MN2S",
+   "url": "https://mn2s.com/news/features/6-rarest-electronic-records/"
+  },
+  "pressed": 1980,
+  "kind": "scarce",
+  "cover": "https://coverartarchive.org/release-group/e9669e88-5301-309f-bed3-318e14047bb1/front-500"
+ },
+ {
+  "artist": "Perfect Pussy",
+  "title": "Say Yes to Love",
+  "year": 2014,
+  "rare": "Blood in the vinyl",
+  "pressing": {
+   "name": "Blood vinyl, 180 made",
+   "type": "smoke",
+   "colors": [
+    "#eef0f0",
+    "#b3262b"
+   ],
+   "source": "https://www.euronews.com/culture/2023/05/03/fall-out-boy-have-sold-a-vinyl-with-actual-human-tears-heres-a-roundup-of-strange-pressing"
+  },
+  "why": "Clear vinyl with the singer's own blood in it.",
+  "match": "blood",
+  "read": {
+   "by": "Euronews",
+   "url": "https://www.euronews.com/culture/2023/05/03/fall-out-boy-have-sold-a-vinyl-with-actual-human-tears-heres-a-roundup-of-strange-pressing"
+  },
+  "spotify": "3eTSUoRt1NTT2v7X3Tj4jd",
+  "cover": "https://i.scdn.co/image/ab67616d0000b273da2f3d67daec9078daeb37e0",
+  "kind": "odd"
+ },
+ {
+  "artist": "Perry Leopold",
+  "title": "Experiment in Metaphysics",
+  "year": 1970,
+  "rare": "300 made",
+  "pressing": {
+   "name": "Private pressing",
+   "type": "solid",
+   "colors": [
+    "#141414"
+   ],
+   "source": "https://www.loudersound.com/features/20-of-the-most-obscure-prog-albums"
+  },
+  "why": "One run, then nothing more.",
+  "match": ".",
+  "read": {
+   "by": "Louder",
+   "url": "https://www.loudersound.com/features/20-of-the-most-obscure-prog-albums"
+  },
+  "pressed": 1970,
+  "kind": "scarce",
+  "cover": "https://coverartarchive.org/release/c6491280-0dd5-43cc-b9fa-198fe5b615ec/36209573853-500.jpg"
+ },
+ {
+  "artist": "Prince",
+  "title": "The Black Album",
+  "year": 1987,
+  "rare": "About 8 known",
+  "pressing": {
+   "name": "1987 original",
+   "type": "solid",
+   "colors": [
+    "#141414"
+   ],
+   "source": "https://www.rollingstone.com/music/news/rare-vinyl-copies-of-princes-black-album-surface-w513965"
+  },
+  "why": "Prince had around half a million copies destroyed.",
+  "match": ".",
+  "read": {
+   "by": "Rolling Stone",
+   "url": "https://www.rollingstone.com/music/news/rare-vinyl-copies-of-princes-black-album-surface-w513965"
+  },
+  "cover": "https://coverartarchive.org/release-group/97327d7f-f905-339c-8b04-73dadbffa829/front-500",
+  "pressed": 1987,
+  "kind": "scarce"
+ },
+ {
+  "artist": "Public Image Ltd",
+  "title": "Metal Box",
+  "year": 1979,
+  "rare": "Comes in a film can",
+  "pressing": {
+   "name": "Metal canister",
+   "type": "solid",
+   "colors": [
+    "#141414"
+   ],
+   "source": "https://www.loudersound.com/features/the-vinyl-issue-packaging"
+  },
+  "why": "Three records packed in a metal canister.",
+  "match": ".",
+  "read": {
+   "by": "Louder",
+   "url": "https://www.loudersound.com/features/the-vinyl-issue-packaging"
+  },
+  "pressed": 1979,
+  "alias": {
+   "artists": [
+    "Public Image Limited"
+   ]
+  },
+  "kind": "odd",
+  "cover": "https://coverartarchive.org/release/4b77b7c9-f6c7-4b5f-b07b-984786b24c00/1261411302-500.jpg"
+ },
+ {
+  "artist": "Queen",
+  "title": "Bohemian Rhapsody",
+  "year": 1978,
+  "rare": "200 made",
+  "pressing": {
+   "name": "Numbered blue single",
+   "type": "solid",
+   "colors": [
+    "#2463c9"
+   ],
+   "source": "https://www.loudersound.com/features/rock-bands-most-expensive-rare-records"
+  },
+  "why": "Handed to guests at a lunch in 1978.",
+  "match": "blue",
+  "read": {
+   "by": "Louder",
+   "url": "https://www.loudersound.com/features/rock-bands-most-expensive-rare-records"
+  },
+  "spotify": "1TkbyIkf6GSrO5e7gWS4AM",
+  "pressed": 1978,
+  "kind": "scarce",
+  "cover": "https://coverartarchive.org/release/3f8de1ad-8578-4378-8817-a192e974dfe3/40841526031-500.jpg"
+ },
+ {
+  "artist": "Ragnar Kjartansson & The National",
+  "title": "A Lot of Sorrow",
+  "year": 2015,
+  "rare": "One song, 99 times",
+  "pressing": {
+   "name": "Nine clear records in a box",
+   "type": "clear",
+   "colors": [
+    "#e3e8e8"
+   ],
+   "source": "https://thevinylfactory.com/features/the-10-most-collectable-records-of-2015/"
+  },
+  "why": "The band played \"Sorrow\" over and over. This is all of it.",
+  "match": ".",
+  "read": {
+   "by": "The Vinyl Factory",
+   "url": "https://thevinylfactory.com/features/the-10-most-collectable-records-of-2015/"
+  },
+  "alias": {
+   "artists": [
+    "The National",
+    "Ragnar Kjartansson"
+   ]
+  },
+  "kind": "odd",
+  "cover": "https://coverartarchive.org/release/4be7dfb6-d87c-4966-ba03-3350fe2881b5/11333002479-500.jpg"
+ },
+ {
+  "artist": "Rammellzee & K-Rob",
+  "title": "Beat Bop",
+  "year": 1983,
+  "rare": "About 500 made",
+  "pressing": {
+   "name": "Tartown original",
+   "type": "solid",
+   "colors": [
+    "#141414"
+   ],
+   "source": "https://www.headphonesty.com/2026/07/most-expensive-records-recalls-rejects-flaws/"
+  },
+  "why": "Basquiat drew the sleeve and put it out himself.",
+  "match": ".",
+  "read": {
+   "by": "Headphonesty",
+   "url": "https://www.headphonesty.com/2026/07/most-expensive-records-recalls-rejects-flaws/"
+  },
+  "spotify": "5jJDBTx50fgK7kLgrqFRGh",
+  "cover": "https://i.scdn.co/image/ab67616d0000b273e603954d57c8f2b0513f545e",
+  "pressed": 1983,
+  "alias": {
+   "artists": [
+    "Rammelzee vs. K-Rob",
+    "Rammellzee vs. K-Rob",
+    "Rammelzee",
+    "Rammellzee"
+   ]
+  },
+  "kind": "scarce"
+ },
+ {
+  "artist": "Ray Parker Jr. / Run-D.M.C.",
+  "title": "Ghostbusters",
+  "year": 2014,
+  "rare": "Smells like marshmallow",
+  "pressing": {
+   "name": "Stay Puft edition",
+   "type": "solid",
+   "colors": [
+    "#f3f1ec"
+   ],
+   "source": "https://www.hmv.com/music/10-of-the-weirdest-vinyl-records-ever-made"
+  },
+  "why": "White, puffy, scented.",
+  "match": "marshmallow|stay puft|scent",
+  "read": {
+   "by": "HMV",
+   "url": "https://www.hmv.com/music/10-of-the-weirdest-vinyl-records-ever-made"
+  },
+  "alias": {
+   "artists": [
+    "Ray Parker Jr.",
+    "Run DMC"
+   ]
+  },
+  "kind": "odd",
+  "cover": "https://coverartarchive.org/release/9bf5ffaa-7b2a-4c8f-96b3-3cd6fdcd8dc6/33112062771-500.jpg"
+ },
+ {
+  "artist": "Residence La Revolution",
+  "title": "I Am Paint",
+  "year": 2015,
+  "rare": "250 made",
+  "pressing": {
+   "name": "Hand-painted sleeve",
+   "type": "solid",
+   "colors": [
+    "#141414"
+   ],
+   "source": "https://thevinylfactory.com/features/the-10-most-collectable-records-of-2015/"
+  },
+  "why": "Lee \"Scratch\" Perry and Richard Russell painted the sleeves with their hands and feet. You had to barter for one.",
+  "match": ".",
+  "read": {
+   "by": "The Vinyl Factory",
+   "url": "https://thevinylfactory.com/features/the-10-most-collectable-records-of-2015/"
+  },
+  "alias": {
+   "artists": [
+    "Lee Perry",
+    "Lee 'Scratch' Perry"
+   ]
+  },
+  "kind": "scarce"
+ },
+ {
+  "artist": "The Rolling Stones",
+  "title": "Street Fighting Man",
+  "year": 1968,
+  "rare": "A few known",
+  "pressing": {
+   "name": "Withdrawn picture sleeve",
+   "type": "solid",
+   "colors": [
+    "#141414"
+   ],
+   "source": "https://www.cheapism.com/vinyl-records-that-can-be-worth-a-lot-today/"
+  },
+  "why": "The riot photo got the sleeve pulled.",
+  "match": "withdrawn|picture sleeve",
+  "read": {
+   "by": "Cheapism",
+   "url": "https://www.cheapism.com/vinyl-records-that-can-be-worth-a-lot-today/"
+  },
+  "spotify": "5Xw8WI9363TkwROhHlQGOq",
+  "pressed": 1968,
+  "kind": "scarce"
+ },
+ {
+  "artist": "The Rolling Stones",
+  "title": "Sticky Fingers",
+  "year": 1971,
+  "rare": "A real zipper on the front",
+  "pressing": {
+   "name": "Real zipper sleeve",
+   "type": "solid",
+   "colors": [
+    "#141414"
+   ],
+   "source": "https://www.grunge.com/2255348/wildest-album-packaging-gimmicks/"
+  },
+  "why": "The zipper works. It also dented the records, so it was changed.",
+  "match": "zip",
+  "read": {
+   "by": "Grunge",
+   "url": "https://www.grunge.com/2255348/wildest-album-packaging-gimmicks/"
+  },
+  "pressed": 1971,
+  "kind": "odd",
+  "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/7f/e0/b4/7fe0b4da-36cd-a1d0-0f19-ef3fec18e3cd/08UMGIM15742.rgb.jpg/600x600bb.jpg"
+ },
+ {
+  "artist": "The Rolling Stones",
+  "title": "Their Satanic Majesties Request",
+  "year": 1967,
+  "rare": "The cover moves",
+  "pressing": {
+   "name": "3D cover",
+   "type": "solid",
+   "colors": [
+    "#141414"
+   ],
+   "source": "https://www.loudersound.com/features/the-vinyl-issue-packaging"
+  },
+  "why": "A 3D photo that shifts as you tilt it.",
+  "match": "3-?d|lenticular|1967",
+  "read": {
+   "by": "Louder",
+   "url": "https://www.loudersound.com/features/the-vinyl-issue-packaging"
+  },
+  "pressed": 1967,
+  "kind": "odd",
+  "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/53/84/e1/5384e1f2-fb74-8ab8-f6d4-0fc52adaab51/00018771895428.rgb.jpg/600x600bb.jpg"
+ },
+ {
+  "artist": "Rupture",
+  "title": "Israel Suite / Dominante En Bleu",
+  "year": 2015,
+  "rare": "500 made",
+  "pressing": {
+   "name": "First release",
+   "type": "solid",
+   "colors": [
+    "#141414"
+   ],
+   "source": "https://thevinylfactory.com/features/the-10-most-collectable-records-of-2015/"
+  },
+  "why": "Recorded in 1973 and never sold until this.",
+  "match": ".",
+  "read": {
+   "by": "The Vinyl Factory",
+   "url": "https://thevinylfactory.com/features/the-10-most-collectable-records-of-2015/"
+  },
+  "pressed": 2015,
+  "kind": "scarce",
+  "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/49/59/98/4959986c-ca19-badf-5d9d-e8945d5e4edb/cover.jpg/600x600bb.jpg"
+ },
+ {
+  "artist": "Rush",
+  "title": "2112",
+  "year": 1976,
+  "rare": "A hologram floats over it",
+  "pressing": {
+   "name": "Hologram edition",
+   "type": "solid",
+   "colors": [
+    "#141414"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Unusual_types_of_gramophone_records"
+  },
+  "why": "Shine a light on it and look closely.",
+  "match": "hologram",
+  "read": {
+   "by": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Unusual_types_of_gramophone_records"
+  },
+  "kind": "odd",
+  "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/5d/66/f0/5d66f03d-6557-5ae4-e713-5bec5d7480f4/12UMGIM18954.rgb.jpg/600x600bb.jpg"
  },
  {
   "artist": "Sabrina Carpenter",
@@ -279,25 +2292,480 @@
    "url": "https://sprudge.com/sabrina-carpenter-releases-coffee-filled-vinyl-for-hit-song-espresso-318846.html"
   },
   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/3a/09/fa/3a09fabd-7a71-d0d7-3e6a-7f3c4c89014e/24UMGIM32304.rgb.jpg/600x600bb.jpg",
-  "spotify": ""
+  "spotify": "5quMTd5zeI9yW5UDua8wS4",
+  "rare": "Filled with coffee",
+  "kind": "odd"
  },
  {
-  "artist": "Simon & Garfunkel",
-  "title": "Bridge Over Troubled Water",
-  "year": 1970,
+  "artist": "Satyricon",
+  "title": "Dark Medieval Times",
+  "year": 1994,
+  "rare": "500 made",
   "pressing": {
-   "name": "MoFi UltraDisc One-Step",
+   "name": "Original vinyl",
    "type": "solid",
    "colors": [
     "#141414"
    ],
-   "source": "https://elusivedisc.com/simon-garfunkel-bridge-over-troubled-water-numbered-limited-edition-180g-45rpm-2lp-box-set/"
+   "source": "https://vinylom.com/blog/Some-of-the-most-expensive-Black-Metal-Vinyl-Records-ever-sold"
   },
-  "why": "A numbered 45 RPM box set.",
-  "match": "one-?step|ultradisc",
+  "why": "A hundred of them came with a poster.",
+  "match": ".",
   "read": {
-   "by": "Elusive Disc",
-   "url": "https://elusivedisc.com/simon-garfunkel-bridge-over-troubled-water-numbered-limited-edition-180g-45rpm-2lp-box-set/"
-  }
+   "by": "Vinylom",
+   "url": "https://vinylom.com/blog/Some-of-the-most-expensive-Black-Metal-Vinyl-Records-ever-sold"
+  },
+  "pressed": 1994,
+  "kind": "scarce",
+  "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/c6/d1/77/c6d17730-1e84-2bcb-72ab-39f7c472ff55/840588144549.jpg/600x600bb.jpg"
+ },
+ {
+  "artist": "Sex Pistols",
+  "title": "God Save the Queen",
+  "year": 1977,
+  "rare": "9 confirmed",
+  "pressing": {
+   "name": "A&M Records single",
+   "type": "solid",
+   "colors": [
+    "#141414"
+   ],
+   "source": "https://www.cheapism.com/vinyl-records-that-can-be-worth-a-lot-today/"
+  },
+  "why": "A&M dropped the band within days and destroyed nearly all 25,000.",
+  "match": "a ?& ?m|ams ?7284",
+  "read": {
+   "by": "Cheapism",
+   "url": "https://www.cheapism.com/vinyl-records-that-can-be-worth-a-lot-today/"
+  },
+  "spotify": "5fxYu3rqjCNTSPKN8mtEl2",
+  "pressed": 1977,
+  "kind": "scarce",
+  "cover": "https://coverartarchive.org/release/e7a0c70b-48ea-40b7-8701-37fe16ad6a34/41018718368-500.jpg"
+ },
+ {
+  "artist": "Shout Out Louds",
+  "title": "Blue Ice",
+  "year": 2013,
+  "rare": "Made of ice",
+  "pressing": {
+   "name": "Make-it-yourself kit, 10 made",
+   "type": "clear",
+   "colors": [
+    "#bfe3f2"
+   ],
+   "source": "https://www.hmv.com/music/10-of-the-weirdest-vinyl-records-ever-made"
+  },
+  "why": "You freeze the mold, then play it before it melts.",
+  "match": "ice",
+  "read": {
+   "by": "HMV",
+   "url": "https://www.hmv.com/music/10-of-the-weirdest-vinyl-records-ever-made"
+  },
+  "kind": "odd",
+  "cover": "https://coverartarchive.org/release/c2062389-dbe9-4b82-a687-65af26337c4a/44082295280-500.jpg"
+ },
+ {
+  "artist": "Skip James",
+  "title": "Devil Got My Woman",
+  "year": 1931,
+  "rare": "3 or 4 known",
+  "pressing": {
+   "name": "Paramount 78",
+   "type": "solid",
+   "colors": [
+    "#141414"
+   ],
+   "source": "https://collectorsweekly.com/articles/?p=56419"
+  },
+  "why": "One of the hardest blues records to find anywhere.",
+  "match": ".",
+  "read": {
+   "by": "Collectors Weekly",
+   "url": "https://collectorsweekly.com/articles/?p=56419"
+  },
+  "pressed": 1931,
+  "kind": "scarce"
+ },
+ {
+  "artist": "Skrillex",
+  "title": "Scary Monsters and Nice Sprites",
+  "year": 2010,
+  "rare": "500 made",
+  "pressing": {
+   "name": "Glow-in-the-dark 12-inch",
+   "type": "solid",
+   "colors": [
+    "#d9f7b5"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Unusual_types_of_gramophone_records"
+  },
+  "why": "It glows when the lights go out.",
+  "match": "glow",
+  "read": {
+   "by": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Unusual_types_of_gramophone_records"
+  },
+  "kind": "scarce",
+  "spotify": "35tQBmq1RblVUzAvfsw5uO",
+  "cover": "https://i.scdn.co/image/ab67616d0000b27381cfaf3b1359f7b579ea05e5"
+ },
+ {
+  "artist": "Small Faces",
+  "title": "Ogdens' Nut Gone Flake",
+  "year": 1968,
+  "rare": "Comes in a tobacco tin",
+  "pressing": {
+   "name": "Round tin",
+   "type": "solid",
+   "colors": [
+    "#141414"
+   ],
+   "source": "https://www.grunge.com/2255348/wildest-album-packaging-gimmicks/"
+  },
+  "why": "Round, like the real thing.",
+  "match": "tin|round",
+  "read": {
+   "by": "Grunge",
+   "url": "https://www.grunge.com/2255348/wildest-album-packaging-gimmicks/"
+  },
+  "pressed": 1968,
+  "kind": "odd",
+  "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music/4d/23/b2/mzi.cnddpbmr.tif/600x600bb.jpg"
+ },
+ {
+  "artist": "The Smiths",
+  "title": "Hand in Glove",
+  "year": 1983,
+  "rare": "About 25 survived",
+  "pressing": {
+   "name": "Negative sleeve",
+   "type": "solid",
+   "colors": [
+    "#141414"
+   ],
+   "source": "https://www.techradar.com/news/do-you-have-any-of-these-rare-records-at-home-they-could-make-you-filthy-rich"
+  },
+  "why": "The sleeve was printed as a negative, so the batch was destroyed.",
+  "match": "negative",
+  "read": {
+   "by": "TechRadar",
+   "url": "https://www.techradar.com/news/do-you-have-any-of-these-rare-records-at-home-they-could-make-you-filthy-rich"
+  },
+  "kind": "scarce",
+  "cover": "https://coverartarchive.org/release-group/90df90fa-365b-3215-93d3-b33245e7b8a3/front-500"
+ },
+ {
+  "artist": "Snow Patrol",
+  "title": "Signal Fire",
+  "year": 2007,
+  "rare": "Shaped like a spider web",
+  "pressing": {
+   "name": "Web-shaped single",
+   "type": "solid",
+   "colors": [
+    "#141414"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Unusual_types_of_gramophone_records"
+  },
+  "why": "For a song from Spider-Man 3.",
+  "match": "shape|web",
+  "read": {
+   "by": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Unusual_types_of_gramophone_records"
+  },
+  "kind": "odd",
+  "cover": "https://coverartarchive.org/release/7d183767-e492-4f54-b0dc-b570a8d07015/33971952241-500.jpg"
+ },
+ {
+  "artist": "Split Enz",
+  "title": "True Colours",
+  "year": 1980,
+  "rare": "Shapes light up in the grooves",
+  "pressing": {
+   "name": "Laser-etched",
+   "type": "burst",
+   "colors": [
+    "#141414",
+    "#27c4f5",
+    "#ff4fa3"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Unusual_types_of_gramophone_records"
+  },
+  "why": "Laser patterns throw color across the music side.",
+  "match": "laser|etched",
+  "read": {
+   "by": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Unusual_types_of_gramophone_records"
+  },
+  "pressed": 1980,
+  "kind": "odd",
+  "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/33/45/fc/3345fcf5-ba8c-f076-b13d-863d1efb76d1/18UMGIM40846.rgb.jpg/600x600bb.jpg"
+ },
+ {
+  "artist": "Squeeze",
+  "title": "If I Didn't Love You",
+  "year": 1980,
+  "rare": "Only five inches wide",
+  "pressing": {
+   "name": "5-inch single",
+   "type": "solid",
+   "colors": [
+    "#141414"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Unusual_types_of_gramophone_records"
+  },
+  "why": "Smaller than a CD case, and it still plays.",
+  "match": "5\"",
+  "read": {
+   "by": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Unusual_types_of_gramophone_records"
+  },
+  "pressed": 1980,
+  "kind": "odd",
+  "cover": "https://coverartarchive.org/release/18ee38bd-3647-421b-9905-ba998e953737/37908790255-500.jpg"
+ },
+ {
+  "artist": "Tame Impala",
+  "title": "Currents",
+  "year": 2015,
+  "rare": "500 made",
+  "pressing": {
+   "name": "Numbered, with moving prints",
+   "type": "solid",
+   "colors": [
+    "#141414"
+   ],
+   "source": "https://thevinylfactory.com/features/the-10-most-collectable-records-of-2015/"
+  },
+  "why": "Came with five numbered prints that shift as you tilt them.",
+  "match": "numbered|lenticular",
+  "read": {
+   "by": "The Vinyl Factory",
+   "url": "https://thevinylfactory.com/features/the-10-most-collectable-records-of-2015/"
+  },
+  "pressed": 2015,
+  "kind": "scarce",
+  "cover": "https://coverartarchive.org/release/8e7746ca-7832-41b2-a731-de5b0010f37d/13249592911-500.jpg"
+ },
+ {
+  "artist": "Tommy Johnson",
+  "title": "Alcohol and Jake Blues",
+  "year": 1930,
+  "rare": "2 known",
+  "pressing": {
+   "name": "Paramount 78",
+   "type": "solid",
+   "colors": [
+    "#141414"
+   ],
+   "source": "https://www.headphonesty.com/2026/07/most-expensive-records-recalls-rejects-flaws/"
+  },
+  "why": "Only two copies are known to have survived.",
+  "match": ".",
+  "read": {
+   "by": "Headphonesty",
+   "url": "https://www.headphonesty.com/2026/07/most-expensive-records-recalls-rejects-flaws/"
+  },
+  "pressed": 1930,
+  "kind": "scarce"
+ },
+ {
+  "artist": "Tool",
+  "title": "Opiate",
+  "year": 1992,
+  "rare": "A hidden second groove",
+  "pressing": {
+   "name": "Two-groove second side",
+   "type": "solid",
+   "colors": [
+    "#141414"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Unusual_types_of_gramophone_records"
+  },
+  "why": "Where the needle lands decides what you hear.",
+  "match": ".",
+  "read": {
+   "by": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Unusual_types_of_gramophone_records"
+  },
+  "pressed": 1992,
+  "kind": "odd",
+  "spotify": "6ZuGioRryrgXjmhdW14jel",
+  "cover": "https://i.scdn.co/image/ab67616d0000b273811c2a674018c41d1b9f0648"
+ },
+ {
+  "artist": "Toto",
+  "title": "Africa",
+  "year": 1983,
+  "rare": "Shaped like Africa",
+  "pressing": {
+   "name": "Africa-shaped picture disc",
+   "type": "solid",
+   "colors": [
+    "#cf9f2c"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Unusual_types_of_gramophone_records"
+  },
+  "why": "Cut to the outline of the continent.",
+  "match": "shape",
+  "read": {
+   "by": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Unusual_types_of_gramophone_records"
+  },
+  "alias": {
+   "titles": [
+    "Africa / Rosanna"
+   ]
+  },
+  "kind": "odd",
+  "spotify": "62U7xIHcID94o20Of5ea4D"
+ },
+ {
+  "artist": "U2",
+  "title": "Three",
+  "year": 1979,
+  "rare": "1,000 made",
+  "pressing": {
+   "name": "Numbered 12-inch",
+   "type": "solid",
+   "colors": [
+    "#141414"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Three_(U2_EP)"
+  },
+  "why": "Their first record. Each one was numbered by hand.",
+  "match": "numbered",
+  "read": {
+   "by": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Three_(U2_EP)"
+  },
+  "pressed": 1979,
+  "kind": "scarce",
+  "cover": "https://coverartarchive.org/release/078e6bfd-22da-4703-b8b1-b35442986788/1897207348-500.jpg"
+ },
+ {
+  "artist": "Various Artists",
+  "title": "The Great Gatsby",
+  "year": 2013,
+  "rare": "Plated in metal",
+  "pressing": {
+   "name": "Gold and platinum discs",
+   "type": "halves",
+   "colors": [
+    "#cf9f2c",
+    "#c3c7cc"
+   ],
+   "source": "https://exclaim.ca/music/article/10_must-have_vinyl_releases_from_jack_whites_third_man_records"
+  },
+  "why": "One gold record, one platinum, in a wooden sleeve.",
+  "match": "metal|platinum|gold",
+  "read": {
+   "by": "Exclaim!",
+   "url": "https://exclaim.ca/music/article/10_must-have_vinyl_releases_from_jack_whites_third_man_records"
+  },
+  "kind": "odd",
+  "cover": "https://coverartarchive.org/release/2e883027-8dbf-4b8d-835f-4c73ad26cff6/46179102475-500.jpg"
+ },
+ {
+  "artist": "The Velvet Underground & Nico",
+  "title": "The Velvet Underground & Nico",
+  "year": 1967,
+  "rare": "The banana peels",
+  "pressing": {
+   "name": "Peel-off banana",
+   "type": "solid",
+   "colors": [
+    "#141414"
+   ],
+   "source": "https://www.grunge.com/2255348/wildest-album-packaging-gimmicks/"
+  },
+  "why": "Peel the sticker and there is a pink one underneath.",
+  "match": ".",
+  "read": {
+   "by": "Grunge",
+   "url": "https://www.grunge.com/2255348/wildest-album-packaging-gimmicks/"
+  },
+  "pressed": 1967,
+  "alias": {
+   "artists": [
+    "The Velvet Underground"
+   ]
+  },
+  "kind": "odd",
+  "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/92/93/39/9293397f-a707-237e-ec7e-0ca613a67e3c/06UMGIM04143.rgb.jpg/600x600bb.jpg"
+ },
+ {
+  "artist": "Vio-lence",
+  "title": "Eternal Nightmare",
+  "year": 1988,
+  "rare": "Comes in a bag of slop",
+  "pressing": {
+   "name": "Vomit pack promo",
+   "type": "solid",
+   "colors": [
+    "#141414"
+   ],
+   "source": "https://www.loudersound.com/features/the-fine-art-of-ludicrous-album-packaging"
+  },
+  "why": "The promo was sealed in a bag of fake vomit.",
+  "match": "vomit",
+  "read": {
+   "by": "Louder",
+   "url": "https://www.loudersound.com/features/the-fine-art-of-ludicrous-album-packaging"
+  },
+  "kind": "odd",
+  "cover": "https://coverartarchive.org/release/bbf9c358-f594-4c18-9482-108b7ea0a10b/25208961745-500.jpg"
+ },
+ {
+  "artist": "The Wailers",
+  "title": "Catch a Fire",
+  "year": 1973,
+  "rare": "Opens like a lighter",
+  "pressing": {
+   "name": "Zippo lighter sleeve",
+   "type": "solid",
+   "colors": [
+    "#141414"
+   ],
+   "source": "https://www.gigwise.com/top-most-valuable-vinyl-records-worth-your-money/"
+  },
+  "why": "The cover opens on a hinge like a lighter.",
+  "match": "zippo|lighter",
+  "read": {
+   "by": "Gigwise",
+   "url": "https://www.gigwise.com/top-most-valuable-vinyl-records-worth-your-money/"
+  },
+  "spotify": "6waaOq4cZ1eoGYaa89PtCQ",
+  "cover": "https://i.scdn.co/image/ab67616d0000b27374dc45beb45b50ec54516c05",
+  "alias": {
+   "artists": [
+    "Bob Marley & The Wailers"
+   ]
+  },
+  "kind": "odd"
+ },
+ {
+  "artist": "The White Stripes",
+  "title": "Lafayette Blues",
+  "year": 1998,
+  "rare": "15 made",
+  "pressing": {
+   "name": "Rarest sleeve",
+   "type": "solid",
+   "colors": [
+    "#141414"
+   ],
+   "source": "https://www.nme.com/news/music/rarest-jack-white-vinyl-records-revealed-2274448"
+  },
+  "why": "One of the rarest records Jack White has a hand in.",
+  "match": "/ ?15\\b|of 15\\b",
+  "read": {
+   "by": "NME",
+   "url": "https://www.nme.com/news/music/rarest-jack-white-vinyl-records-revealed-2274448"
+  },
+  "spotify": "4jIUncSLmyr6N6ywGIdkRA",
+  "cover": "https://i.scdn.co/image/ab67616d0000b2739f1ec6a68155db652da1bf72",
+  "kind": "scarce"
  }
 ]
