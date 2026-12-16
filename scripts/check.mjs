@@ -1,0 +1,30 @@
+// Runs on every pull request, and locally with: node scripts/check.mjs
+// No dependencies and no secrets. It checks that the code parses, the legends are complete, and the workflows stay locked down.
+import {readFileSync as read,readdirSync,statSync,writeFileSync,mkdtempSync,rmSync} from 'node:fs';
+import {execFileSync} from 'node:child_process';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+const ROOT=new URL('..',import.meta.url).pathname,bad=[],say=(f,m)=>bad.push(`${f}: ${m}`),text=f=>read(join(ROOT,f),'utf8');
+const walk=d=>readdirSync(join(ROOT,d)).flatMap(n=>{const f=d+'/'+n;return n==='node_modules'?[]:statSync(join(ROOT,f)).isDirectory()?walk(f):[f]});
+const parses=(f,path)=>{try{execFileSync(process.execPath,['--check',path],{stdio:'pipe'})}catch(e){say(f,'does not parse\n'+String(e.stderr).split('\n').slice(0,6).join('\n'))}};
+
+const tmp=mkdtempSync(join(tmpdir(),'check-'));
+[...text('index.html').matchAll(/<script>([\s\S]*?)<\/script>/g)].forEach(([,js],i)=>{const p=join(tmp,`${i}.js`);writeFileSync(p,js);parses(`index.html, script ${i+1}`,p)});
+for(const f of [...walk('functions'),...walk('lib'),...walk('scripts')].filter(f=>/\.m?js$/.test(f))){const p=join(tmp,'x.mjs');writeFileSync(p,text(f));parses(f,p)}
+rmSync(tmp,{recursive:true});
+
+for(const f of ['config.json',...walk('data').filter(f=>f.endsWith('.json'))])try{JSON.parse(text(f))}catch(e){say(f,e.message)}
+const L='data/must-haves.json',G=JSON.parse(text(L)),SPOTS='crown,blueprint,gateway,cult,modern',ids=new Set();
+for(const g of G){if(g.albums.map(a=>a.category).join()!==SPOTS)say(L,`${g.name} needs one each of ${SPOTS}, in that order`);
+  for(const a of g.albums){const n=`${a.artist}, ${a.title}`;if(ids.has(a.id))say(L,`${a.id} is there twice`);ids.add(a.id);if(!a.year||!a.why)say(L,`${n} needs a year and a why`);if(!a.sources?.length||[...a.sources,a.read].some(s=>!s?.by||!/^https:\/\/\S+$/.test(s.url)))say(L,`${n} needs sources, each with a name and an https link`)}}
+
+for(const f of walk('.github/workflows')){const y=text(f);if(/pull_request_target|workflow_run/.test(y.replace(/^\s*#.*$/gm,'')))say(f,'pull_request_target and workflow_run can hand secrets to a stranger\'s code');
+  if(!/^permissions: (\{\}|\{contents: read\})$/m.test(y))say(f,'top-level permissions must be contents: read or less');
+  for(const[,u]of y.matchAll(/uses:\s*(\S+)/g))if(!/@[0-9a-f]{40}$/.test(u))say(f,`${u} must be pinned to a full commit`);
+  if(/^\s*pull_request:/m.test(y)&&/\$\{\{\s*secrets\./.test(y))say(f,'a pull request workflow must not use secrets');
+  let guarded=false;for(const line of y.split('\n')){if(/^ {2}[\w-]+:\s*$/.test(line))guarded=false;if(/install-safe-chain\.sh/.test(line))guarded=true;if(/\b(npm (ci|i|install|exec)|npx|yarn|pnpm)\b/.test(line.replace(/#.*/,''))&&!guarded)say(f,'package installs must come after safe-chain in the same job: '+line.trim())}}
+
+const KEYS=/gh[pousr]_\w{30,}|github_pat_\w{30,}|(?<![\w+/])AIza[\w-]{35}(?![\w+/])|AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY/;
+for(const f of execFileSync('git',['ls-files'],{cwd:ROOT,encoding:'utf8'}).trim().split('\n'))if(!/\.(png|ico)$/.test(f)&&f!=='scripts/check.mjs'){if(KEYS.test(text(f)))say(f,'looks like it holds a secret key');if(/(^|\/)\.(env|dev\.vars)/.test(f))say(f,'must not be committed')}
+
+if(bad.length){console.error(bad.join('\n'));process.exit(1)}console.log(`All good: ${G.length} genres, ${ids.size} legends.`);

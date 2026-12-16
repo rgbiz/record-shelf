@@ -1,21 +1,51 @@
-# Going Gold
+# Going Gold Vinyl
 
-**https://goinggoldvinyl.com**
+Own the legends. Go gold. A gamified-ish way to collect records: each genre has five Legends that guide what to get next, and owning one turns it gold.
 
-The old addresses, `rgbiz.github.io/record-shelf` and `goinggoldrecords.pages.dev`, send people there with their shelf, record or Jam link intact. The Cloudflare Pages project is still called `goinggoldrecords`.
+**[goinggoldvinyl.com](https://goinggoldvinyl.com)**
 
-A record shelf with three rooms: my crates, a record store, and the legends. The library and want list come from a public Discogs profile; `data/must-haves.json` holds five legends per genre. Own one and it gets its gold sticker.
+- **Works with Discogs.** Sign in and your records file themselves into crates by genre. Add to your collection or wantlist with one tap.
+- **Plays on a turntable.** Pick a record, drop the needle, and listen through Spotify's or YouTube's own player.
+- **Listen with friends.** Start a Spotify Jam and friends can pick songs from your crates.
+- **Radio is coming soon.**
 
-- `config.json`: the Discogs username
+This is a fun side project, shared as is, with no promised support.
+
+## Contributing
+
+Ideas, fixes and better-sourced legends are welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## How it works
+
+The site is one page, `index.html`, with no framework and no dependencies. It runs on Cloudflare Pages.
+
+- `config.json`: the Discogs username for the saved shelf
 - `data/must-haves.json`: the 27 genres and their five legends each, with the sources behind every pick. `hear` is the name streaming services use when it differs
-- `data/extras.json`: Spotify ID and pressing for records outside the must-haves (crates come from Discogs tags), keyed by `Artist|Title`
-- `data/pressings.json`: special pressings for anything in the store, keyed the same way
-- `data/spotify.json`: the Spotify app's public Client ID. Never put a client secret here. Empty means no Connect Spotify button
-- `scripts/sync.mjs`: runs every four hours in GitHub Actions and updates `data/library.json`. Needs a Discogs token in the `DISCOGS_TOKEN` repo secret
-- `functions/`, `schema.sql`: the record party, which runs on Cloudflare Pages with a small D1 database bound as `DB`. Party data is deleted when a party ends, or after 12 hours
-- `functions/auth/`, `functions/api/discogs/`, `lib/discogs.js`: Sign in with Discogs, live shelves and one-tap adds. Needs three secrets in Cloudflare: `DISCOGS_KEY`, `DISCOGS_SECRET` and `COOKIE_KEY` (any long random text)
-- `functions/api/listen.js`, `lib/spotify.js`: finds each album on Spotify and YouTube, and saves the answer. Needs `SPOTIFY_SECRET` and `YOUTUBE_KEY` in Cloudflare
-- Sign-in addresses: `https://goinggoldvinyl.com/auth/callback` in the Discogs app, `https://goinggoldvinyl.com/` in the Spotify app
-- `.github/deploy/`: the locked tool that sends the site to Cloudflare. Needs a `CLOUDFLARE_API_TOKEN` repo secret, and is skipped without one
+- `data/extras.json`, `data/pressings.json`: Spotify IDs and special pressings, keyed by `Artist|Title`
+- `data/spotify.json`: the Spotify app's public Client ID. Never put a client secret here
+- `functions/`, `lib/`: the server parts. Sign in with Discogs, Jam pages, and finding each album on Spotify and YouTube
+- `schema.sql`: the small D1 database, bound as `DB`. Jam pages are deleted when they close, or after 12 hours
+- `scripts/sync.mjs`: refreshes the saved shelf from Discogs every four hours. The result goes to the `shelf-data` branch, and each publish picks it up from there
+- `scripts/check.mjs`: the check that runs on every pull request
+- `.github/deploy/`: the locked tool that sends the site to Cloudflare
 
-Full playback and most covers come from Spotify. The record store, single-song previews and the remaining covers come from Apple's free iTunes Search API. Pressings are drawn, not photographed.
+### Running your own
+
+Fork it, connect your own Cloudflare account, and create your own Discogs and Spotify apps. Set `config.json` and `data/spotify.json` to yours, and change the address, project and account names in `index.html` and `.github/workflows/site.yml`.
+
+| Where | Name | For |
+| --- | --- | --- |
+| Cloudflare | `DISCOGS_KEY`, `DISCOGS_SECRET` | Sign in with Discogs |
+| Cloudflare | `COOKIE_KEY` | Encrypting sign-ins. Any long random text |
+| Cloudflare | `SPOTIFY_SECRET` | Finding albums on Spotify |
+| Cloudflare | `YOUTUBE_KEY` | Finding albums on YouTube |
+| GitHub | `DISCOGS_TOKEN` | The four-hourly shelf refresh |
+| GitHub | `CLOUDFLARE_API_TOKEN` | Publishing |
+
+Sign-in addresses: `https://your-domain/auth/callback` in the Discogs app, and `https://your-domain/` in the Spotify app.
+
+The old addresses, `rgbiz.github.io/record-shelf` and `goinggoldrecords.pages.dev`, send people to the new one with their link intact.
+
+## License
+
+The code is [MIT](LICENSE). That doesn't cover the music, album covers, or data from Discogs, Spotify, YouTube, Apple and others, which belong to their owners. Going Gold Vinyl isn't affiliated with or endorsed by any of them.

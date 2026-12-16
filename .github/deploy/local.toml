@@ -1,0 +1,7 @@
+# Only for running the Jam pages on your own computer. Publishing doesn't read this.
+name = "going-gold-local"
+compatibility_date = "2026-01-01"
+[[d1_databases]]
+binding = "DB"
+database_name = "DB"
+database_id = "DB"
