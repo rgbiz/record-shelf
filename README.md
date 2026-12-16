@@ -28,6 +28,8 @@ The site is one page, `index.html`, with no framework and no dependencies. It ru
 - `SOON` in `index.html`: Digital is built but hidden, because it isn't useful without connecting Spotify. The fuller version is on the `digital-later` branch. An older party that followed a Spotify Jam is on `parked/auto-jam`
 - `schema.sql`: the small D1 database, bound as `DB`. Spin Parties are deleted when they end, or after 12 hours. A host's crates go along with their party and are deleted with it. Nobody else's are ever saved.
 - `scripts/check.mjs`: the check that runs on every pull request
+- `tests/`: fuller tests, run by hand with `node tests/run.mjs`. They need Playwright on your machine and use made-up shelves and stand-in players
+- `docs/roadmap/`: what's planned. Start with `next.md`
 - `.github/deploy/`: the locked tool that sends the site to Cloudflare
 
 ### Running your own
