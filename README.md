@@ -7,7 +7,7 @@ The old addresses, `rgbiz.github.io/record-shelf` and `goinggoldrecords.pages.de
 A record shelf with three rooms: my crates, a record store, and the legends. The library and want list come from a public Discogs profile; `data/must-haves.json` holds five legends per genre. Own one and it gets its gold sticker.
 
 - `config.json`: the Discogs username
-- `data/must-haves.json`: genres, albums and pressings
+- `data/must-haves.json`: the 27 genres and their five legends each, with the sources behind every pick. `hear` is the name streaming services use when it differs
 - `data/extras.json`: Spotify ID and pressing for records outside the must-haves (crates come from Discogs tags), keyed by `Artist|Title`
 - `data/pressings.json`: special pressings for anything in the store, keyed the same way
 - `data/spotify.json`: the Spotify app's public Client ID. Never put a client secret here. Empty means no Connect Spotify button

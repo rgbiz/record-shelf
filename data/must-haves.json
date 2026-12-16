@@ -1,1661 +1,264 @@
 [
  {
-  "id": "post-hardcore",
-  "name": "Post-hardcore",
-  "bg": "#e8391f",
-  "ink": "#ffffff",
-  "albums": [
-   {
-    "id": "refused-the-shape-of-punk-to-come",
-    "artist": "Refused",
-    "title": "The Shape of Punk to Come",
-    "year": 1998,
-    "category": "crown",
-    "spotify": "2Us9qPHLvLoTl6HkYAPcz2",
-    "cover": "https://i.scdn.co/image/ab67616d0000b2735cc694ed1ca80fd696a0817e",
-    "why": "Jazz, techno and a manifesto. They broke up, then everyone caught up.",
-    "pressing": {
-     "name": "Red vinyl",
-     "type": "clear",
-     "colors": [
-      "#e02020"
-     ],
-     "source": "https://spindizzyrecords.com/products/refused-the-shape-of-punk-to-come-lp-red-vinyl-mar-11"
-    },
-    "read": {
-     "by": "Stereogum",
-     "url": "https://www.stereogum.com/2020358/refused-shape-of-punk-to-come-turns-20/franchises/reviews/the-anniversary/"
-    }
-   },
-   {
-    "id": "fugazi-13-songs",
-    "artist": "Fugazi",
-    "title": "13 Songs",
-    "year": 1989,
-    "category": "blueprint",
-    "spotify": "1FcRwT7uoNdO8L9wbYsfAY",
-    "cover": "https://i.scdn.co/image/ab67616d0000b273f18ce5dc5f6b0843d3acb3a1",
-    "why": "Hardcore learned to groove here. Everything on this shelf owes it rent.",
-    "pressing": {
-     "name": "Standard black",
-     "type": "solid",
-     "colors": [
-      "#141414"
-     ],
-     "source": ""
-    }
-   },
-   {
-    "id": "thursday-full-collapse",
-    "artist": "Thursday",
-    "title": "Full Collapse",
-    "year": 2001,
-    "category": "gateway",
-    "spotify": "5HMT2y9yUoPH7yYhnyIpQo",
-    "cover": "",
-    "why": "New Brunswick basements go national. Start here, then work backwards.",
-    "pressing": {
-     "name": "Standard black",
-     "type": "solid",
-     "colors": [
-      "#141414"
-     ],
-     "source": ""
-    }
-   },
-   {
-    "id": "drive-like-jehu-yank-crime",
-    "artist": "Drive Like Jehu",
-    "title": "Yank Crime",
-    "year": 1994,
-    "category": "cult",
-    "spotify": "7AHbaRIYnilUwe981nZpmi",
-    "cover": "https://i.scdn.co/image/ab67616d0000b273e601454f9f3c90a969e7260e",
-    "why": "Guitars that sound like an argument. Your favorite band's favorite band.",
-    "pressing": {
-     "name": "Standard black",
-     "type": "solid",
-     "colors": [
-      "#141414"
-     ],
-     "source": ""
-    }
-   },
-   {
-    "id": "touche-amore-stage-four",
-    "artist": "Touché Amoré",
-    "title": "Stage Four",
-    "year": 2016,
-    "category": "modern",
-    "spotify": "6KiS2t3EapTmHSt9xGUqe7",
-    "cover": "https://i.scdn.co/image/ab67616d0000b273b5c2e08199c1d30bce73bfbd",
-    "why": "A son grieving his mother, out loud. Nobody in the genre has hit harder since.",
-    "pressing": {
-     "name": "Standard black",
-     "type": "solid",
-     "colors": [
-      "#141414"
-     ],
-     "source": ""
-    }
-   }
-  ]
- },
- {
-  "id": "hardcore",
-  "name": "Hardcore",
-  "bg": "#ffd400",
+  "id": "african",
+  "name": "African",
+  "bg": "#d9480f",
   "ink": "#111111",
   "albums": [
    {
-    "id": "bad-brains-bad-brains",
-    "artist": "Bad Brains",
-    "title": "Bad Brains",
-    "year": 1982,
+    "id": "cesaria-evora-miss-perfumado",
+    "artist": "Cesária Évora",
+    "title": "Miss Perfumado",
+    "year": 1992,
     "category": "crown",
-    "spotify": "4NpepcKo9rQ8nkdCB6iWMP",
-    "cover": "https://i.scdn.co/image/ab67616d0000b273518d1a9d162cfce8a7db5c5e",
-    "why": "The fastest, tightest band alive, with reggae breaks to let you breathe.",
-    "pressing": {
-     "name": "Banana Peel, yellow and black",
-     "type": "marble",
-     "colors": [
-      "#ffd91a",
-      "#16130a"
-     ],
-     "source": "https://shop.rockhall.com/products/bad-brains-bad-brains-banana-peel-color-vinyl-lp"
+    "spotify": "5LE8mIQM8P56GWuJa2xQBP",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273d6dc0df89fb8efb0146f3783",
+    "why": "Cape Verde's morna ballads reach concert halls around the world.",
+    "hear": {
+     "artist": "Cesária Evora",
+     "title": "Miss Perfumado"
     },
+    "sources": [
+     {
+      "by": "Songlines",
+      "url": "https://www.muzieklijstjes.nl/Songlines50Africanalbums.htm"
+     },
+     {
+      "by": "OkayAfrica",
+      "url": "https://www.okayafrica.com/discover-africas-top-100-albums-ever/1408304"
+     }
+    ],
     "read": {
-     "by": "Decibel",
-     "url": "https://www.decibelmagazine.com/2007/08/01/bad-brains-bad-brains/"
+     "by": "Songlines",
+     "url": "https://www.muzieklijstjes.nl/Songlines50Africanalbums.htm"
     }
    },
    {
-    "id": "black-flag-damaged",
-    "artist": "Black Flag",
-    "title": "Damaged",
-    "year": 1981,
-    "category": "blueprint",
-    "spotify": "34aFnrFRBlErcbU6moRZR3",
-    "cover": "https://i.scdn.co/image/ab67616d0000b273ba9fff4147e9e1656a5c33e1",
-    "why": "The blueprint for being furious and funny at the same time.",
-    "pressing": {
-     "name": "Standard black",
-     "type": "solid",
-     "colors": [
-      "#141414"
-     ],
-     "source": ""
-    }
-   },
-   {
-    "id": "gorilla-biscuits-start-today",
-    "artist": "Gorilla Biscuits",
-    "title": "Start Today",
-    "year": 1989,
-    "category": "gateway",
-    "spotify": "1AAn8Qve9N7NET9v1dKceh",
-    "cover": "https://i.scdn.co/image/ab67616d0000b27313d1057efdab2a1e841592d4",
-    "why": "Youth crew with a trumpet and a smile. The friendliest way into a pit.",
-    "pressing": {
-     "name": "Green vinyl",
-     "type": "solid",
-     "colors": [
-      "#1f9d4d"
-     ],
-     "source": "https://us.rarevinyl.com/products/gorilla-biscuits-start-today-green-vinyl-us-vinyl-lp-album-record-rev012-884552"
-    }
-   },
-   {
-    "id": "american-nightmare-background-music",
-    "artist": "American Nightmare",
-    "title": "Background Music",
-    "year": 2001,
-    "category": "cult",
-    "spotify": "3Rn6bZbUpvkIVIlLgS64BE",
-    "cover": "https://i.scdn.co/image/ab67616d0000b2734095bd84da73f021a81619ae",
-    "why": "Boston heartbreak at 200 miles an hour. Diehards have the lyrics tattooed.",
-    "pressing": {
-     "name": "Clear green with gold and black splatter",
-     "type": "splatter",
-     "colors": [
-      "#7fd6a0",
-      "#d4a520",
-      "#111111"
-     ],
-     "source": "https://skyvalleyrecords.com/products/american-nightmare-background-music-clear-green-gold-black-splatter-lp"
-    },
-    "alias": {
-     "artists": [
-      "Give Up The Ghost"
-     ]
-    }
-   },
-   {
-    "id": "turnstile-glow-on",
-    "artist": "Turnstile",
-    "title": "GLOW ON",
-    "year": 2021,
-    "category": "modern",
-    "spotify": "2NrYPcMmQBlbBxopc2XlzS",
-    "cover": "https://i.scdn.co/image/ab67616d0000b273c11ba539d58741bbd1332c92",
-    "why": "Hardcore in full color. The one your non-hardcore friends already love.",
-    "pressing": {
-     "name": "Pink Storm, pink and black swirl",
-     "type": "swirl",
-     "colors": [
-      "#ff9ccb",
-      "#151515"
-     ],
-     "source": "https://fr.rarevinyl.com/nl/products/turnstile-glow-on-pink-and-black-swirl-pink-storm-vinyl-us-vinyl-lp-album-record-1-654153-869912"
-    }
-   }
-  ]
- },
- {
-  "id": "metalcore",
-  "name": "Metalcore",
-  "bg": "#1b1b1f",
-  "ink": "#ffffff",
-  "albums": [
-   {
-    "id": "converge-jane-doe",
-    "artist": "Converge",
-    "title": "Jane Doe",
-    "year": 2001,
-    "category": "crown",
-    "spotify": "2gtM4m6sglJDrX3toJWZO6",
-    "cover": "https://i.scdn.co/image/ab67616d0000b2738de9ae6244861b7a0001fa3d",
-    "why": "A breakup as a natural disaster. The genre has chased it ever since.",
-    "pressing": {
-     "name": "Clear with white smoke",
-     "type": "smoke",
-     "colors": [
-      "#dfe7ea",
-      "#ffffff"
-     ],
-     "source": "https://us.rarevinyl.com/products/converge-jane-doe-clear-w-white-smoke-us-2-lp-vinyl-record-double-dwi72-862740"
-    },
-    "read": {
-     "by": "Decibel",
-     "url": "https://decibelmagazine.com/2008/01/01/converge-jane-doe/"
-    }
-   },
-   {
-    "id": "earth-crisis-destroy-the-machines",
-    "artist": "Earth Crisis",
-    "title": "Destroy the Machines",
-    "year": 1995,
-    "category": "blueprint",
-    "spotify": "7gQJhLtNXbytCQol20D3qJ",
-    "cover": "",
-    "why": "Hardcore picks up metal riffs and a cause. Every breakdown starts here.",
-    "pressing": {
-     "name": "Red, black and gold starburst",
-     "type": "burst",
-     "colors": [
-      "#c91f1f",
-      "#131313",
-      "#d8a628"
-     ],
-     "source": "https://www.shugarecords.com/products/earthcrisisdestroythemachines1995-newlprecord2020victoryredblackgoldstarburstvinyl-hardcore"
-    }
-   },
-   {
-    "id": "killswitch-engage-alive-or-just-breathing",
-    "artist": "Killswitch Engage",
-    "title": "Alive or Just Breathing",
-    "year": 2002,
-    "category": "gateway",
-    "spotify": "7BFo7PKlK9oCPJVPEzNJy7",
-    "cover": "https://i.scdn.co/image/ab67616d0000b27380c249233002b810e3a53186",
-    "why": "Scream the verse, sing the chorus. This is where most people walked in.",
-    "pressing": {
-     "name": "Yellow Flame, limited to 500",
-     "type": "marble",
-     "colors": [
-      "#ffc21a",
-      "#e2571b"
-     ],
-     "source": "https://shop.veeps.com/products/killswitch-engage-alive-or-just-breathing-lp-limited-edition-only-500-made-yellow-flame-vinyl-band-cover-special-collectors-edition-deluxe-magazine"
-    }
-   },
-   {
-    "id": "botch-we-are-the-romans",
-    "artist": "Botch",
-    "title": "We Are the Romans",
-    "year": 1999,
-    "category": "cult",
-    "spotify": "7cE7j8qJDPBubZ5JpZNC0g",
-    "cover": "https://i.scdn.co/image/ab67616d0000b27365745985078e032c5bc7b550",
-    "why": "Math, menace and jokes. Barely noticed then, worshipped now.",
-    "pressing": {
-     "name": "Red and blue vinyl",
-     "type": "halves",
-     "colors": [
-      "#d3222c",
-      "#1c48b8"
-     ],
-     "source": "https://www.plaidroomrecords.com/products/botch-we-are-the-romans-red-blue-vinyl"
-    }
-   },
-   {
-    "id": "knocked-loose-you-won-t-go-before-you-re-supposed-to",
-    "artist": "Knocked Loose",
-    "title": "You Won't Go Before You're Supposed To",
-    "year": 2024,
-    "category": "modern",
-    "spotify": "2sLBMdUF5HYNB0voqWs4K3",
-    "cover": "https://i.scdn.co/image/ab67616d0000b273e5f143a6fbd201f53f38e86d",
-    "why": "The heaviest band to ever crash late-night TV.",
-    "pressing": {
-     "name": "Blood red with rainbow splatter",
-     "type": "splatter",
-     "colors": [
-      "#8f0f18",
-      "#ffd23b",
-      "#33b5e5",
-      "#4cc36a",
-      "#f58ac0"
-     ],
-     "source": "https://www.jbhifi.com.au/products/vinyl-knocked-loose-you-wont-go-before-youre-supposed-to-blood-red-w-rainbow-splatter-vinyl-reissue-lp-colour-may-vary"
-    }
-   }
-  ]
- },
- {
-  "id": "punk",
-  "name": "Punk",
-  "bg": "#ff6fae",
-  "ink": "#111111",
-  "albums": [
-   {
-    "id": "the-clash-london-calling",
-    "artist": "The Clash",
-    "title": "London Calling",
-    "year": 1979,
-    "category": "crown",
-    "spotify": "6FCzvataOZh68j8OKzOt9a",
-    "cover": "https://i.scdn.co/image/ab67616d0000b273628103d0e62602f00408345d",
-    "why": "Punk decides it can be anything it wants. Nineteen songs, no filler.",
-    "pressing": {
-     "name": "Standard black",
-     "type": "solid",
-     "colors": [
-      "#141414"
-     ],
-     "source": ""
-    },
-    "read": {
-     "by": "Louder",
-     "url": "https://loudersound.com/reviews/the-clash-london-calling-album-review"
-    }
-   },
-   {
-    "id": "ramones-ramones",
-    "artist": "Ramones",
-    "title": "Ramones",
-    "year": 1976,
-    "category": "blueprint",
-    "spotify": "5uYDAwW0SZgcfOFkxrST64",
-    "cover": "https://i.scdn.co/image/ab67616d0000b273db687db0afb257abdee10816",
-    "why": "Fourteen songs in under half an hour. The whole idea, finished on day one.",
-    "pressing": {
-     "name": "Standard black",
-     "type": "solid",
-     "colors": [
-      "#141414"
-     ],
-     "source": ""
-    }
-   },
-   {
-    "id": "rancid-and-out-come-the-wolves",
-    "artist": "Rancid",
-    "title": "...And Out Come the Wolves",
-    "year": 1995,
-    "category": "gateway",
-    "spotify": "5M490pS7xcqY9V3lgKkrRE",
-    "cover": "https://i.scdn.co/image/ab67616d0000b2736da70429470260bacdccb500",
-    "why": "Every song is a singalong. The best bass playing in punk is free with it.",
-    "pressing": {
-     "name": "Black with silver splatter",
-     "type": "splatter",
-     "colors": [
-      "#131313",
-      "#cfd3d6",
-      "#f2f4f5"
-     ],
-     "source": "https://ca.rarevinyl.com/products/rancid-and-out-come-the-wolves-black-with-silver-splatter-sealed-uk-vinyl-lp-album-record-87441-1-870169"
-    }
-   },
-   {
-    "id": "lifetime-hello-bastards",
-    "artist": "Lifetime",
-    "title": "Hello Bastards",
-    "year": 1995,
-    "category": "cult",
-    "spotify": "6j0KlXWL0eMVr1HimeWdM0",
-    "cover": "https://i.scdn.co/image/ab67616d0000b2739aa465a6201f18fa0d826c2b",
-    "why": "New Jersey's best-kept secret. Half of pop punk was taking notes.",
-    "pressing": {
-     "name": "Translucent clear with black",
-     "type": "smoke",
-     "colors": [
-      "#dfe6e8",
-      "#141414"
-     ],
-     "source": "https://southmetromusic.com/products/lifetime-hello-bastards-limited-edition-translucent-clear-w-black-lp"
-    }
-   },
-   {
-    "id": "pup-the-dream-is-over",
-    "artist": "PUP",
-    "title": "The Dream Is Over",
-    "year": 2016,
-    "category": "modern",
-    "spotify": "3M75nxbaITHZkbTy9ocikn",
-    "cover": "https://i.scdn.co/image/ab67616d0000b273849f7b2970ccf6a6d13a50d8",
-    "why": "Opens by threatening the whole band. Gets more lovable from there.",
-    "pressing": {
-     "name": "Clear green splatter, fourth pressing",
-     "type": "splatter",
-     "colors": [
-      "#d9eee0",
-      "#26a65b",
-      "#0f7a3c"
-     ],
-     "source": "https://us.rarevinyl.com/products/pup-the-dream-is-over-4th-clear-green-splatter-us-vinyl-lp-album-record-sd1615-1-779776"
-    }
-   }
-  ]
- },
- {
-  "id": "pop-punk",
-  "name": "Pop punk",
-  "bg": "#19b5e6",
-  "ink": "#0b0b0b",
-  "albums": [
-   {
-    "id": "green-day-dookie",
-    "artist": "Green Day",
-    "title": "Dookie",
-    "year": 1994,
-    "category": "crown",
-    "spotify": "4uG8q3GPuWHQlRbswMIRS6",
-    "cover": "https://i.scdn.co/image/ab67616d0000b273db89b08034de626ebee6823d",
-    "why": "Boredom and anxiety turned into perfect hooks. Still undefeated.",
-    "pressing": {
-     "name": "30th anniversary baby blue",
-     "type": "solid",
-     "colors": [
-      "#8fd0f0"
-     ],
-     "source": "https://shop.rockhall.com/products/green-day-dookie-30th-anniversary-edition-blue-color-vinyl-lp"
-    },
-    "read": {
-     "by": "Kerrang!",
-     "url": "https://www.kerrang.com/green-day-every-album-ranked-from-worst-to-best"
-    }
-   },
-   {
-    "id": "descendents-milo-goes-to-college",
-    "artist": "Descendents",
-    "title": "Milo Goes to College",
-    "year": 1982,
-    "category": "blueprint",
-    "spotify": "7ap2sARnQnkhfbUxYIEcu8",
-    "cover": "https://i.scdn.co/image/ab67616d0000b27308dfcb499de205accd3ef10a",
-    "why": "Nerdy, lovesick, caffeinated. Every band on this shelf is its grandkid.",
-    "pressing": {
-     "name": "Standard black",
-     "type": "solid",
-     "colors": [
-      "#141414"
-     ],
-     "source": ""
-    }
-   },
-   {
-    "id": "blink-182-enema-of-the-state",
-    "artist": "blink-182",
-    "title": "Enema of the State",
-    "year": 1999,
-    "category": "gateway",
-    "spotify": "652N05EcNH1a4bIlUixQE2",
-    "cover": "",
-    "why": "You already know every word. So does everyone you'd play it for.",
-    "pressing": {
-     "name": "Green glass splatter, limited to 3,000",
-     "type": "splatter",
-     "colors": [
-      "#bfe8c8",
-      "#1d8a46",
-      "#0d5d2d"
-     ],
-     "source": "https://www.shugarecords.com/products/blink-182-enema-of-the-state-1999-mint-lp-record-2025-geffen-urban-outfitters-exclusive-green-glass-splatter-vinyl-insert-pop-rock-pop-punk"
-    }
-   },
-   {
-    "id": "saves-the-day-through-being-cool",
-    "artist": "Saves the Day",
-    "title": "Through Being Cool",
-    "year": 1999,
-    "category": "cult",
-    "spotify": "3yRpyOundyELlkOO6O4YSo",
-    "cover": "https://i.scdn.co/image/ab67616d0000b2737cffd77287c5bc9f62906862",
-    "why": "Princeton kids at a house party, secretly inventing the next ten years.",
-    "pressing": {
-     "name": "Flame red",
-     "type": "solid",
-     "colors": [
-      "#e8361c"
-     ],
-     "source": "https://www.impericon.com/products/saves-the-day-through-being-cool-ltd-flame-red-colored-vinyl"
-    }
-   },
-   {
-    "id": "the-wonder-years-the-greatest-generation",
-    "artist": "The Wonder Years",
-    "title": "The Greatest Generation",
-    "year": 2013,
-    "category": "modern",
-    "spotify": "7q9crgUsEy4Clq2B77ijN9",
-    "cover": "https://i.scdn.co/image/ab67616d0000b27324a61576bc9cea523dac7896",
-    "why": "Pop punk grows up and stays loud. Proof the genre had more to say.",
-    "pressing": {
-     "name": "Green inside clear with black splatter",
-     "type": "inside",
-     "colors": [
-      "#dfe9e2",
-      "#1f9d4d",
-      "#121212"
-     ],
-     "source": "https://spindizzyrecords.com/products/the-wonder-years-the-greatest-generation-10th-anniversary-2lp-green-inside-clear-w-black-splatter-vinyl-sep-22"
-    }
-   }
-  ]
- },
- {
-  "id": "emo",
-  "name": "Emo",
-  "bg": "#6a2bd9",
-  "ink": "#ffffff",
-  "albums": [
-   {
-    "id": "sunny-day-real-estate-diary",
-    "artist": "Sunny Day Real Estate",
-    "title": "Diary",
-    "year": 1994,
-    "category": "crown",
-    "spotify": "3wdD2PQkm8N4ezZf732Oxv",
-    "cover": "https://i.scdn.co/image/ab67616d0000b2734713de3f8def31792e7e8954",
-    "why": "Quiet, loud, wrecked. Emo's second wave finds its voice here.",
-    "pressing": {
-     "name": "30th anniversary pearl",
-     "type": "marble",
-     "colors": [
-      "#f1ece6",
-      "#cfc7d6"
-     ],
-     "source": "https://nailcityrecord.com/products/sunny-day-real-estate-diary-30th-anniversary-edition-2lp-pearl-colored-vinyl"
-    },
-    "read": {
-     "by": "Louder",
-     "url": "https://www.loudersound.com/features/11-best-emo-albums-essential-guide-1985-2000"
-    }
-   },
-   {
-    "id": "rites-of-spring-rites-of-spring",
-    "artist": "Rites of Spring",
-    "title": "Rites of Spring",
-    "year": 1985,
-    "category": "blueprint",
-    "spotify": "0pU2blS70BzVWyC1tVyaLg",
-    "cover": "https://i.scdn.co/image/ab67616d0000b273a984083292be8361ff69932e",
-    "why": "DC hardcore kids admit they have feelings. A genre starts by accident.",
-    "pressing": {
-     "name": "Standard black",
-     "type": "solid",
-     "colors": [
-      "#141414"
-     ],
-     "source": ""
-    }
-   },
-   {
-    "id": "taking-back-sunday-tell-all-your-friends",
-    "artist": "Taking Back Sunday",
-    "title": "Tell All Your Friends",
-    "year": 2002,
-    "category": "gateway",
-    "spotify": "3V0GctkS3kbM50UY6W80hN",
-    "cover": "",
-    "why": "Two guys yelling over each other in the best possible way.",
-    "pressing": {
-     "name": "Orange Crush",
-     "type": "marble",
-     "colors": [
-      "#ff7a1a",
-      "#ffb061"
-     ],
-     "source": "https://www.brooklynvegan.com/taking-back-sundays-tell-all-your-friends-gets-20th-anniversary-reissue-exclusive-orange-crush-vinyl-here/"
-    }
-   },
-   {
-    "id": "mineral-the-power-of-failing",
-    "artist": "Mineral",
-    "title": "The Power of Failing",
-    "year": 1997,
-    "category": "cult",
-    "spotify": "525jvLJK4pTN1MqlFRFnPQ",
-    "cover": "https://i.scdn.co/image/ab67616d0000b273f7fbbce048a7720d73f19057",
-    "why": "Recorded rough, felt completely. The one people whisper about.",
-    "pressing": {
-     "name": "Standard black",
-     "type": "solid",
-     "colors": [
-      "#141414"
-     ],
-     "source": ""
-    }
-   },
-   {
-    "id": "the-hotelier-home-like-noplace-is-there",
-    "artist": "The Hotelier",
-    "title": "Home, Like Noplace Is There",
-    "year": 2014,
-    "category": "modern",
-    "spotify": "172GEyILIzsGA8PJqrsHmL",
-    "cover": "https://i.scdn.co/image/ab67616d0000b273197643c54a9d245746b7d10f",
-    "why": "The emo revival's peak. Bring a friend to call afterwards.",
-    "pressing": {
-     "name": "Gold vinyl",
-     "type": "solid",
-     "colors": [
-      "#d2a53a"
-     ],
-     "source": "https://apocalypsevinyl.com/products/home-like-noplace-is-there-indie-exclusive-gold-vinyl-vinyl"
-    }
-   }
-  ]
- },
- {
-  "id": "goth-post-punk",
-  "name": "Goth / post-punk",
-  "bg": "#0d3b3e",
-  "ink": "#ffffff",
-  "albums": [
-   {
-    "id": "the-cure-disintegration",
-    "artist": "The Cure",
-    "title": "Disintegration",
-    "year": 1989,
-    "category": "crown",
-    "spotify": "0A13JySVHzBoRZFk2o89Wl",
-    "cover": "https://i.scdn.co/image/ab67616d0000b273641c33269d4aad8c9e77eae5",
-    "why": "Seventy minutes of beautiful weather, all of it rain.",
-    "pressing": {
-     "name": "Standard black",
-     "type": "solid",
-     "colors": [
-      "#141414"
-     ],
-     "source": ""
-    },
-    "read": {
-     "by": "The Quietus",
-     "url": "https://thequietus.com/quietus-reviews/the-cure-disintegration-reissue-album-review/"
-    }
-   },
-   {
-    "id": "joy-division-unknown-pleasures",
-    "artist": "Joy Division",
-    "title": "Unknown Pleasures",
-    "year": 1979,
-    "category": "blueprint",
-    "spotify": "5Dgqy4bBg09Rdw7CQM545s",
-    "cover": "https://i.scdn.co/image/ab67616d0000b27327cc8b0ed297111f53009772",
-    "why": "The T-shirt is everywhere because the record is this good.",
-    "pressing": {
-     "name": "40th anniversary ruby red",
-     "type": "clear",
-     "colors": [
-      "#b5102a"
-     ],
-     "source": "https://us.rarevinyl.com/products/joy-division-unknown-pleasures-180gm-red-vinyl-uk-vinyl-lp-album-record-fact1040-788943"
-    }
-   },
-   {
-    "id": "depeche-mode-violator",
-    "artist": "Depeche Mode",
-    "title": "Violator",
-    "year": 1990,
-    "category": "gateway",
-    "spotify": "45YmvYK4hB4CgQgTMuNRm8",
-    "cover": "https://i.scdn.co/image/ab67616d0000b273e2b1de6eadee18a2022e1dd0",
-    "why": "Purists will argue it isn't goth. It's still how most people got here.",
-    "pressing": {
-     "name": "Standard black",
-     "type": "solid",
-     "colors": [
-      "#141414"
-     ],
-     "source": ""
-    }
-   },
-   {
-    "id": "the-chameleons-script-of-the-bridge",
-    "artist": "The Chameleons",
-    "title": "Script of the Bridge",
-    "year": 1983,
-    "category": "cult",
-    "spotify": "0b8KChWO3kRpVRZNdNxms3",
-    "cover": "https://i.scdn.co/image/ab67616d0000b2735afd1a9e9be964296fc9e9d6",
-    "why": "Should have been enormous. The diehards never forgave the world.",
-    "pressing": {
-     "name": "Standard black",
-     "type": "solid",
-     "colors": [
-      "#141414"
-     ],
-     "source": ""
-    }
-   },
-   {
-    "id": "molchat-doma-etazhi",
-    "artist": "Molchat Doma",
-    "title": "Etazhi",
-    "year": 2018,
-    "category": "modern",
-    "spotify": "1FHREwXgTQvqiG8q5KlRzc",
-    "cover": "https://i.scdn.co/image/ab67616d0000b273d4549c0e601fbe7e8622a2f5",
-    "why": "Minsk synths, concrete towers, instant gloom. You can dance to it.",
-    "pressing": {
-     "name": "Coke bottle green",
-     "type": "clear",
-     "colors": [
-      "#8fd3ba"
-     ],
-     "source": "https://towerrecords.com/products/molchat-doma-etazhi-coke-bottle-green-colored-vinyl"
-    },
-    "alias": {
-     "artists": [
-      "Молчат Дома"
-     ],
-     "titles": [
-      "Этажи",
-      "Этажи = Etazhi"
-     ]
-    }
-   }
-  ]
- },
- {
-  "id": "alt-nu-metal",
-  "name": "Alt / nu metal",
-  "bg": "#a7e01a",
-  "ink": "#0b0b0b",
-  "albums": [
-   {
-    "id": "deftones-white-pony",
-    "artist": "Deftones",
-    "title": "White Pony",
-    "year": 2000,
-    "category": "crown",
-    "spotify": "5LEXck3kfixFaA3CqVE7bC",
-    "cover": "https://i.scdn.co/image/ab67616d0000b2735c53799f473fa3e1a48c00ed",
-    "why": "The moment the genre got gorgeous. It outlived every trend around it.",
-    "pressing": {
-     "name": "Standard black",
-     "type": "solid",
-     "colors": [
-      "#141414"
-     ],
-     "source": ""
-    },
-    "read": {
-     "by": "The Ringer",
-     "url": "https://www.theringer.com/music/2020/6/17/21293057/oral-history-deftones-white-pony-20th-anniversary"
-    }
-   },
-   {
-    "id": "korn-korn",
-    "artist": "Korn",
-    "title": "Korn",
-    "year": 1994,
-    "category": "blueprint",
-    "spotify": "7D3XFJlfZIkmGWqZXm2X8z",
-    "cover": "https://i.scdn.co/image/ab67616d0000b2737153b1cf6ee990c2a9fa46cc",
-    "why": "Low strings, a clicking bass and real pain. Nu metal's ground zero.",
-    "pressing": {
-     "name": "Red and black marble, numbered",
-     "type": "marble",
-     "colors": [
-      "#c01820",
-      "#121212"
-     ],
-     "source": "https://www.shugarecords.com/products/korn-korn-mint-2-lp-record-2014-music-on-vinyl-180-gram-red-black-marbled-vinyl-numbered-rock-nu-metal"
-    }
-   },
-   {
-    "id": "linkin-park-hybrid-theory",
-    "artist": "Linkin Park",
-    "title": "Hybrid Theory",
-    "year": 2000,
-    "category": "gateway",
-    "spotify": "6PFPjumGRpZnBzqnDci6qJ",
-    "cover": "https://i.scdn.co/image/ab67616d0000b2732cd7568f8895a3c031c2e2fb",
-    "why": "No skips. The first heavy record for an entire generation.",
-    "pressing": {
-     "name": "Translucent yellow",
-     "type": "clear",
-     "colors": [
-      "#f6d51f"
-     ],
-     "source": "https://store.linkinpark.com/products/hybrid-theory-limited-edition-translucent-yellow-color-vinyl"
-    }
-   },
-   {
-    "id": "snot-get-some",
-    "artist": "Snot",
-    "title": "Get Some",
-    "year": 1997,
-    "category": "cult",
-    "spotify": "73HoiOlintxrZhZHV9zSda",
-    "cover": "",
-    "why": "Funk, hardcore and pure personality. The great what-if of the scene.",
-    "pressing": {
-     "name": "Standard black",
-     "type": "solid",
-     "colors": [
-      "#141414"
-     ],
-     "source": ""
-    }
-   },
-   {
-    "id": "loathe-i-let-it-in-and-it-took-everything",
-    "artist": "Loathe",
-    "title": "I Let It In and It Took Everything",
-    "year": 2020,
-    "category": "modern",
-    "spotify": "6nUUV3haj8ug8okTmOyIU2",
-    "cover": "https://i.scdn.co/image/ab67616d0000b273101232ffd5af0e3c37e2c528",
-    "why": "Crushing one minute, floating the next. Where the sound goes from here.",
-    "pressing": {
-     "name": "Clear with gold and black splatter",
-     "type": "splatter",
-     "colors": [
-      "#e3e6e4",
-      "#cf9f2c",
-      "#121212"
-     ],
-     "source": "https://towerrecords.com/products/loathe-i-let-it-in-and-it-took-everything-clear-gold-black-splatter"
-    }
-   }
-  ]
- },
- {
-  "id": "americana",
-  "name": "Americana",
-  "bg": "#1f4fd1",
-  "ink": "#ffffff",
-  "albums": [
-   {
-    "id": "lucinda-williams-car-wheels-on-a-gravel-road",
-    "artist": "Lucinda Williams",
-    "title": "Car Wheels on a Gravel Road",
-    "year": 1998,
-    "category": "crown",
-    "spotify": "3iC6dJobZulVXp0F4Bojig",
-    "cover": "",
-    "why": "Took years to finish and sounds like it just happened.",
-    "pressing": {
-     "name": "Standard black",
-     "type": "solid",
-     "colors": [
-      "#141414"
-     ],
-     "source": ""
-    },
-    "read": {
-     "by": "Saving Country Music",
-     "url": "https://savingcountrymusic.com/vintage-album-review-lucinda-williams-car-wheels-on-a-gravel-road/"
-    }
-   },
-   {
-    "id": "the-byrds-sweetheart-of-the-rodeo",
-    "artist": "The Byrds",
-    "title": "Sweetheart of the Rodeo",
-    "year": 1968,
-    "category": "blueprint",
-    "spotify": "02XyFDfvHfIwtqOC3o0PcK",
-    "cover": "https://i.scdn.co/image/ab67616d0000b2730412a1a5731436dcad75a770",
-    "why": "A rock band goes to Nashville. Alt-country begins right there.",
-    "pressing": {
-     "name": "Standard black",
-     "type": "solid",
-     "colors": [
-      "#141414"
-     ],
-     "source": ""
-    }
-   },
-   {
-    "id": "jason-isbell-southeastern",
-    "artist": "Jason Isbell",
-    "title": "Southeastern",
-    "year": 2013,
-    "category": "gateway",
-    "spotify": "1bg476ZQn7hmcXaU05SHV4",
-    "cover": "https://i.scdn.co/image/ab67616d0000b273cadba04ee5fa8612182151c6",
-    "why": "Newly sober, newly in love, writing like his life depends on it.",
-    "pressing": {
-     "name": "Clearwater Blue, 10th anniversary",
-     "type": "clear",
-     "colors": [
-      "#58b7e0"
-     ],
-     "source": "https://rockandsoul.com/products/jason-isbell-southeastern-indie-exclusive-clearwater-blue-colored-vinyl-anniversary-edition"
-    },
-    "alias": {
-     "artists": [
-      "Jason Isbell And The 400 Unit"
-     ]
-    }
-   },
-   {
-    "id": "townes-van-zandt-live-at-the-old-quarter-houston-texas",
-    "artist": "Townes Van Zandt",
-    "title": "Live at the Old Quarter, Houston, Texas",
-    "year": 1977,
-    "category": "cult",
-    "spotify": "1SXpC0UH36YNCRSQMVRsoC",
-    "cover": "https://i.scdn.co/image/ab67616d0000b27385c874aa90bf23c990a3c9c4",
-    "why": "One man, one guitar, a hot room. Songwriters study it like scripture.",
-    "pressing": {
-     "name": "Standard black",
-     "type": "solid",
-     "colors": [
-      "#141414"
-     ],
-     "source": ""
-    },
-    "alias": {
-     "titles": [
-      "Live At The Old Quarter"
-     ]
-    }
-   },
-   {
-    "id": "zach-bryan-zach-bryan",
-    "artist": "Zach Bryan",
-    "title": "Zach Bryan",
-    "year": 2023,
-    "category": "modern",
-    "spotify": "6PbnGueEO6LGodPfvNldYf",
-    "cover": "https://i.scdn.co/image/ab67616d0000b2733bd1de7368f5f1efd1d787b3",
-    "why": "Self-produced, unpolished, stadium-sized. The genre is doing fine.",
-    "pressing": {
-     "name": "Standard black",
-     "type": "solid",
-     "colors": [
-      "#141414"
-     ],
-     "source": ""
-    }
-   }
-  ]
- },
- {
-  "id": "classic-hard-rock",
-  "name": "Classic hard rock",
-  "bg": "#ff8a00",
-  "ink": "#111111",
-  "albums": [
-   {
-    "id": "led-zeppelin-led-zeppelin-iv",
-    "artist": "Led Zeppelin",
-    "title": "Led Zeppelin IV",
-    "year": 1971,
-    "category": "crown",
-    "spotify": "5EyIDBAqhnlkAHqvPRwdbX",
-    "cover": "https://i.scdn.co/image/ab67616d0000b2734509204d0860cc0cc67e83dc",
-    "why": "No name on the cover. It never needed one.",
-    "pressing": {
-     "name": "Crystal clear",
-     "type": "clear",
-     "colors": [
-      "#e6eef0"
-     ],
-     "source": "https://uk.rarevinyl.com/products/led-zeppelin-led-zeppelin-iv-180gm-crystal-clear-vinyl-uk-vinyl-lp-album-record-rcv17208-844214"
-    },
-    "alias": {
-     "titles": [
-      "Untitled",
-      "IV",
-      "Led Zeppelin IV (Untitled)",
-      "Four Symbols"
-     ]
-    },
-    "read": {
-     "by": "Classic Rock",
-     "url": "https://www.loudersound.com/reviews/led-zeppelin-iv-album-review"
-    }
-   },
-   {
-    "id": "black-sabbath-paranoid",
-    "artist": "Black Sabbath",
-    "title": "Paranoid",
-    "year": 1970,
-    "category": "blueprint",
-    "spotify": "6r7LZXAVueS5DqdrvXJJK7",
-    "cover": "https://i.scdn.co/image/ab67616d0000b273d5fccf9ce08b6a1e7d12a222",
-    "why": "Every heavy riff since is a footnote to side one.",
-    "pressing": {
-     "name": "Red and black splatter, Record Store Day 2024",
-     "type": "splatter",
-     "colors": [
-      "#c41a1f",
-      "#111111",
-      "#111111"
-     ],
-     "source": "https://towerrecords.com/products/black-sabbath-paranoid-limited-red-black-splatter-colored-vinyl"
-    }
-   },
-   {
-    "id": "ac-dc-back-in-black",
-    "artist": "AC/DC",
-    "title": "Back in Black",
-    "year": 1980,
-    "category": "gateway",
-    "spotify": "6mUdeDZCsExyJLMdAfDuwh",
-    "cover": "https://i.scdn.co/image/ab67616d0000b273ff191d7fbdb5a13eaf84132b",
-    "why": "The quickest way to make anyone a rock fan. Works on toddlers.",
-    "pressing": {
-     "name": "50th anniversary black and white swirl",
-     "type": "swirl",
-     "colors": [
-      "#f3f3f3",
-      "#121212"
-     ],
-     "source": "https://uk.rarevinyl.com/products/ac-dc-back-in-black-black-and-white-swirl-vinyl-50th-anniversary-edition-sealed-uk-vinyl-lp-album-record-196588462511-850445"
-    }
-   },
-   {
-    "id": "thin-lizzy-jailbreak",
-    "artist": "Thin Lizzy",
-    "title": "Jailbreak",
-    "year": 1976,
-    "category": "cult",
-    "spotify": "7LZsSMEraR5F9Me6njnIMB",
-    "cover": "",
-    "why": "Twin guitars and a poet up front. Far more than the one song you know.",
-    "pressing": {
-     "name": "Standard black",
-     "type": "solid",
-     "colors": [
-      "#141414"
-     ],
-     "source": ""
-    }
-   },
-   {
-    "id": "queens-of-the-stone-age-like-clockwork",
-    "artist": "Queens of the Stone Age",
-    "title": "...Like Clockwork",
-    "year": 2013,
-    "category": "modern",
-    "spotify": "5T5NM01392dvvd4EhGrCnj",
-    "cover": "https://i.scdn.co/image/ab67616d0000b273a705b56a83b703453d8ddd04",
-    "why": "Dark, sleek and a little dangerous. Big rock still had a pulse.",
-    "pressing": {
-     "name": "Opaque aqua",
-     "type": "solid",
-     "colors": [
-      "#35c1bf"
-     ],
-     "source": "https://fr.rarevinyl.com/products/queens-of-the-stone-age-like-clockwork-aqua-opaque-vinyl-sealed-us-2-lp-vinyl-record-double-ole-1040-1-860801"
-    }
-   }
-  ]
- },
- {
-  "id": "hip-hop",
-  "name": "Hip-hop",
-  "bg": "#c8102e",
-  "ink": "#ffffff",
-  "albums": [
-   {
-    "id": "nas-illmatic",
-    "artist": "Nas",
-    "title": "Illmatic",
-    "year": 1994,
-    "category": "crown",
-    "spotify": "3kEtdS2pH6hKcMU9Wioob1",
-    "cover": "https://i.scdn.co/image/ab67616d0000b27371d840defb002ed3b180f7cd",
-    "why": "Ten tracks, one borough, zero wasted words.",
-    "pressing": {
-     "name": "Standard black",
-     "type": "solid",
-     "colors": [
-      "#141414"
-     ],
-     "source": ""
-    },
-    "read": {
-     "by": "Complex",
-     "url": "https://www.complex.com/music/a/rob-marriott/10-ways-nas-illmatic-changed-hip-hop"
-    }
-   },
-   {
-    "id": "run-d-m-c-run-d-m-c",
-    "artist": "Run-D.M.C.",
-    "title": "Run-D.M.C.",
-    "year": 1984,
-    "category": "blueprint",
-    "spotify": "5nK0vU32lSmcGrglfcOfg8",
-    "cover": "https://i.scdn.co/image/ab67616d0000b2730c653d22500b21d83c6e2b82",
-    "why": "Drum machine, two voices, done. Hip-hop as an album starts here.",
-    "pressing": {
-     "name": "Standard black",
-     "type": "solid",
-     "colors": [
-      "#141414"
-     ],
-     "source": ""
-    },
-    "alias": {
-     "titles": [
-      "Run-DMC"
-     ]
-    }
-   },
-   {
-    "id": "dr-dre-2001",
-    "artist": "Dr. Dre",
-    "title": "2001",
-    "year": 1999,
-    "category": "gateway",
-    "spotify": "7q2B4M5EiBkqrlsNW8lB7N",
-    "cover": "",
-    "why": "The one that makes any speaker sound expensive.",
-    "pressing": {
-     "name": "Standard black",
-     "type": "solid",
-     "colors": [
-      "#141414"
-     ],
-     "source": ""
-    }
-   },
-   {
-    "id": "company-flow-funcrusher-plus",
-    "artist": "Company Flow",
-    "title": "Funcrusher Plus",
-    "year": 1997,
-    "category": "cult",
-    "spotify": "3010pCoYlw3arCbTroajyB",
-    "cover": "https://i.scdn.co/image/ab67616d0000b27306840a91328d84fbe9cbfea4",
-    "why": "Grimy, dense, fiercely independent. El-P before the rest of us caught on.",
-    "pressing": {
-     "name": "Standard black",
-     "type": "solid",
-     "colors": [
-      "#141414"
-     ],
-     "source": ""
-    }
-   },
-   {
-    "id": "kendrick-lamar-to-pimp-a-butterfly",
-    "artist": "Kendrick Lamar",
-    "title": "To Pimp a Butterfly",
-    "year": 2015,
-    "category": "modern",
-    "spotify": "7ycBtnsMtyVbbwTfJwRjSP",
-    "cover": "",
-    "why": "Jazz, funk and a country's nerves. A future textbook.",
-    "pressing": {
-     "name": "Standard black",
-     "type": "solid",
-     "colors": [
-      "#141414"
-     ],
-     "source": ""
-    }
-   }
-  ]
- },
- {
-  "id": "edm",
-  "name": "EDM",
-  "bg": "#00c2a8",
-  "ink": "#0b0b0b",
-  "albums": [
-   {
-    "id": "daft-punk-discovery",
-    "artist": "Daft Punk",
-    "title": "Discovery",
-    "year": 2001,
-    "category": "crown",
-    "spotify": "2noRn2Aes5aoNVsU6iWThc",
-    "cover": "https://i.scdn.co/image/ab67616d0000b2731e81bff9807a9e629fce5ade",
-    "why": "Two robots make the most human dance record ever.",
-    "pressing": {
-     "name": "Standard black",
-     "type": "solid",
-     "colors": [
-      "#141414"
-     ],
-     "source": ""
-    },
-    "read": {
-     "by": "Billboard Dance",
-     "url": "https://www.billboard.com/articles/news/dance/9539516/daft-punk-discovery-anniversary-changed-music"
-    }
-   },
-   {
-    "id": "kraftwerk-the-man-machine",
-    "artist": "Kraftwerk",
-    "title": "The Man-Machine",
-    "year": 1978,
-    "category": "blueprint",
-    "spotify": "3eyz60xEK5dGEeZF1JJSi9",
-    "cover": "https://i.scdn.co/image/ab67616d0000b273e4c3295cd6464ed5bc0f6c2c",
-    "why": "Every synth line you love has this in its family tree.",
-    "pressing": {
-     "name": "Standard black",
-     "type": "solid",
-     "colors": [
-      "#141414"
-     ],
-     "source": ""
-    }
-   },
-   {
-    "id": "avicii-true",
-    "artist": "Avicii",
-    "title": "True",
-    "year": 2013,
-    "category": "gateway",
-    "spotify": "2H6i2CrWgXE1HookLu8Au0",
-    "cover": "",
-    "why": "Banjos at a festival. Everyone laughed, then everyone sang.",
-    "pressing": {
-     "name": "Standard black",
-     "type": "solid",
-     "colors": [
-      "#141414"
-     ],
-     "source": ""
-    }
-   },
-   {
-    "id": "burial-untrue",
-    "artist": "Burial",
-    "title": "Untrue",
-    "year": 2007,
-    "category": "cult",
-    "spotify": "1iRPiEYHIX2zpF8lkW54SK",
-    "cover": "https://i.scdn.co/image/ab67616d0000b27355018696782c175bdbaa3b5d",
-    "why": "The bus ride home after the club, in the rain.",
-    "pressing": {
-     "name": "Standard black",
-     "type": "solid",
-     "colors": [
-      "#141414"
-     ],
-     "source": ""
-    }
-   },
-   {
-    "id": "fred-again-actual-life-3",
-    "artist": "Fred again..",
-    "title": "Actual Life 3",
-    "year": 2022,
-    "category": "modern",
-    "spotify": "5q2iMctlDvEMYVIawF6Vop",
-    "cover": "https://i.scdn.co/image/ab67616d0000b2737f8859341a395010424f106b",
-    "why": "Voice notes turned into dance floors. The diary of a generation's camera roll.",
-    "pressing": {
-     "name": "Standard black",
-     "type": "solid",
-     "colors": [
-      "#141414"
-     ],
-     "source": ""
-    },
-    "alias": {
-     "titles": [
-      "Actual Life 3 (January 1 - September 9 2022)"
-     ]
-    }
-   }
-  ]
- },
- {
-  "id": "reggae",
-  "name": "Reggae",
-  "bg": "#ffc400",
-  "ink": "#111111",
-  "albums": [
-   {
-    "id": "bob-marley-the-wailers-exodus",
-    "artist": "Bob Marley & The Wailers",
-    "title": "Exodus",
-    "year": 1977,
-    "category": "crown",
-    "spotify": "2mBbV0Ad6B4ydHMZlzAY7S",
-    "cover": "",
-    "why": "Side one is a prophecy. Side two is a party.",
-    "pressing": {
-     "name": "Standard black",
-     "type": "solid",
-     "colors": [
-      "#141414"
-     ],
-     "source": ""
-    },
-    "read": {
-     "by": "Jamaica Observer",
-     "url": "https://www.jamaicaobserver.com/2017/06/10/movement-of-jah-people"
-    }
-   },
-   {
-    "id": "toots-the-maytals-funky-kingston",
-    "artist": "Toots & The Maytals",
-    "title": "Funky Kingston",
-    "year": 1973,
-    "category": "blueprint",
-    "spotify": "029odeqOrzAcAxp4DQXmGe",
-    "cover": "",
-    "why": "Gospel lungs, island rhythm. Toots helped give the genre its name.",
-    "pressing": {
-     "name": "Standard black",
-     "type": "solid",
-     "colors": [
-      "#141414"
-     ],
-     "source": ""
-    },
-    "alias": {
-     "artists": [
-      "The Maytals"
-     ]
-    }
-   },
-   {
-    "id": "jimmy-cliff-the-harder-they-come",
-    "artist": "Jimmy Cliff",
-    "title": "The Harder They Come",
-    "year": 1972,
-    "category": "gateway",
-    "spotify": "4oxdKcC9epGo9viy1j8fN7",
-    "cover": "",
-    "why": "A soundtrack that doubles as the perfect first reggae record.",
-    "pressing": {
-     "name": "Standard black",
-     "type": "solid",
-     "colors": [
-      "#141414"
-     ],
-     "source": ""
-    },
-    "alias": {
-     "artists": [
-      "Various"
-     ],
-     "titles": [
-      "The Harder They Come (Original Soundtrack Recording)"
-     ]
-    }
-   },
-   {
-    "id": "the-congos-heart-of-the-congos",
-    "artist": "The Congos",
-    "title": "Heart of the Congos",
-    "year": 1977,
-    "category": "cult",
-    "spotify": "0FqUTYrs4FtPbav2Ry2I1M",
-    "cover": "https://i.scdn.co/image/ab67616d0000b273bc7b3a6b6c9d0a24ec7b73df",
-    "why": "Lee Perry's studio at its strangest and most beautiful.",
-    "pressing": {
-     "name": "Standard black",
-     "type": "solid",
-     "colors": [
-      "#141414"
-     ],
-     "source": ""
-    }
-   },
-   {
-    "id": "chronixx-chronology",
-    "artist": "Chronixx",
-    "title": "Chronology",
-    "year": 2017,
-    "category": "modern",
-    "spotify": "1w71axmi9UJfsKCdEqGdNm",
-    "cover": "https://i.scdn.co/image/ab67616d0000b273fb3d081418a02919fb1bb58f",
-    "why": "Roots reggae, freshly painted.",
-    "pressing": {
-     "name": "Standard black",
-     "type": "solid",
-     "colors": [
-      "#141414"
-     ],
-     "source": ""
-    }
-   }
-  ]
- },
- {
-  "id": "classical",
-  "name": "Classical",
-  "bg": "#5b1a2b",
-  "ink": "#ffffff",
-  "albums": [
-   {
-    "id": "glenn-gould-bach-the-goldberg-variations",
-    "artist": "Glenn Gould",
-    "title": "Bach: The Goldberg Variations",
-    "year": 1982,
-    "category": "crown",
-    "spotify": "1aCpHSQE5ghxibsQ5gkBe0",
-    "cover": "https://i.scdn.co/image/ab67616d0000b2736f1ac2c7342eee3f1609a3f5",
-    "why": "The 1981 recording: slower, stranger, wiser. He hums along.",
-    "pressing": {
-     "name": "Standard black",
-     "type": "solid",
-     "colors": [
-      "#141414"
-     ],
-     "source": ""
-    },
-    "alias": {
-     "artists": [
-      "Johann Sebastian Bach",
-      "Bach"
-     ],
-     "titles": [
-      "The Goldberg Variations",
-      "Goldberg Variations"
-     ]
-    },
-    "read": {
-     "by": "Gramophone",
-     "url": "https://gramophone.co.uk/articles/glenn-gould-essential-recordings"
-    }
-   },
-   {
-    "id": "carlos-kleiber-beethoven-symphonies-nos-5-7",
-    "artist": "Carlos Kleiber",
-    "title": "Beethoven: Symphonies Nos. 5 & 7",
+    "id": "fela-kuti-expensive-shit",
+    "artist": "Fela Kuti",
+    "title": "Expensive Shit",
     "year": 1975,
     "category": "blueprint",
-    "spotify": "6eOuqhCfrTPp1H0YbQ9PmL",
-    "cover": "",
-    "why": "The most famous four notes ever, played like they're brand new.",
-    "pressing": {
-     "name": "Standard black",
-     "type": "solid",
-     "colors": [
-      "#141414"
-     ],
-     "source": ""
-    },
-    "alias": {
-     "artists": [
-      "Ludwig van Beethoven"
-     ],
-     "titles": [
-      "Symphonie No. 5",
-      "Symphony No. 5"
-     ]
+    "spotify": "5QtXhQE2WvVLz60sYwafQH",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273bed0d0ae893ced38e9c008fe",
+    "why": "Two side-long Afrobeat workouts from Lagos, sung straight at the police.",
+    "sources": [
+     {
+      "by": "Rolling Stone 500",
+      "url": "https://www.rollingstone.com/music/music-lists/best-albums-of-all-time-1062063/"
+     }
+    ],
+    "read": {
+     "by": "Rolling Stone 500",
+     "url": "https://www.rollingstone.com/music/music-lists/best-albums-of-all-time-1062063/"
     }
    },
    {
-    "id": "yo-yo-ma-bach-the-cello-suites",
-    "artist": "Yo-Yo Ma",
-    "title": "Bach: The Cello Suites",
-    "year": 1983,
+    "id": "ali-farka-toure-ry-cooder-talking-timbuktu",
+    "artist": "Ali Farka Touré & Ry Cooder",
+    "title": "Talking Timbuktu",
+    "year": 1994,
     "category": "gateway",
-    "spotify": "2OpnKgmVYPEN2GldgBponI",
-    "cover": "https://i.scdn.co/image/ab67616d0000b273261feb89ee859b598bd34a97",
-    "why": "One cello. You know the first minute already.",
-    "pressing": {
-     "name": "Standard black",
-     "type": "solid",
-     "colors": [
-      "#141414"
-     ],
-     "source": ""
+    "spotify": "0pOL9eM3BPolgD5jjQInAk",
+    "cover": "https://i.scdn.co/image/ab67616d0000b27314c8d2b12838b342d1a69e57",
+    "why": "Malian guitar meets American slide. An easy first step in.",
+    "hear": {
+     "artist": "Ali Farka Touré",
+     "title": "Talking Timbuktu"
     },
     "alias": {
      "artists": [
-      "Johann Sebastian Bach"
-     ],
-     "titles": [
-      "The Cello Suites",
-      "The Unaccompanied Cello Suites",
-      "Six Suites For Unaccompanied Cello"
+      "Ali Farka Touré",
+      "Ali Farka Toure With Ry Cooder"
      ]
-    }
-   },
-   {
-    "id": "steve-reich-music-for-18-musicians",
-    "artist": "Steve Reich",
-    "title": "Music for 18 Musicians",
-    "year": 1978,
-    "category": "cult",
-    "spotify": "1w9O7mS9WEp5xlZUpYbDt9",
-    "cover": "https://i.scdn.co/image/ab67616d0000b273b006c8c2be37c63d9549aa00",
-    "why": "An hour of shimmer. Half of electronic music owes it money.",
-    "pressing": {
-     "name": "Standard black",
-     "type": "solid",
-     "colors": [
-      "#141414"
-     ],
-     "source": ""
-    }
-   },
-   {
-    "id": "max-richter-recomposed-vivaldi-the-four-seasons",
-    "artist": "Max Richter",
-    "title": "Recomposed: Vivaldi, The Four Seasons",
-    "year": 2012,
-    "category": "modern",
-    "spotify": "0JBT8Sw5eGWC86DCrobOfY",
-    "cover": "",
-    "why": "Throws out most of Vivaldi and keeps the goosebumps.",
-    "pressing": {
-     "name": "Standard black",
-     "type": "solid",
-     "colors": [
-      "#141414"
-     ],
-     "source": ""
     },
-    "alias": {
-     "titles": [
-      "Recomposed By Max Richter: Vivaldi · The Four Seasons",
-      "Recomposed By Max Richter: Vivaldi, The Four Seasons"
-     ]
+    "sources": [
+     {
+      "by": "Songlines",
+      "url": "https://www.muzieklijstjes.nl/Songlines50Africanalbums.htm"
+     }
+    ],
+    "read": {
+     "by": "Songlines",
+     "url": "https://www.muzieklijstjes.nl/Songlines50Africanalbums.htm"
+    }
+   },
+   {
+    "id": "orchestra-baobab-pirates-choice",
+    "artist": "Orchestra Baobab",
+    "title": "Pirates Choice",
+    "year": 1982,
+    "category": "cult",
+    "spotify": "27nezDSPxA1eUqwcsyBjOP",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273f5d3166a561157be377dfece",
+    "why": "One 1982 session in Dakar that took years to travel.",
+    "sources": [
+     {
+      "by": "OkayAfrica",
+      "url": "https://www.okayafrica.com/discover-africas-top-100-albums-ever/1408304"
+     }
+    ],
+    "read": {
+     "by": "OkayAfrica",
+     "url": "https://www.okayafrica.com/discover-africas-top-100-albums-ever/1408304"
+    }
+   },
+   {
+    "id": "burna-boy-african-giant",
+    "artist": "Burna Boy",
+    "title": "African Giant",
+    "year": 2019,
+    "category": "modern",
+    "spotify": "34vlTd4355ddD4q9pPsoqF",
+    "cover": "https://i.scdn.co/image/ab67616d0000b27367d03f6be4462873bb395f06",
+    "why": "Afrobeats at full stadium size.",
+    "sources": [
+     {
+      "by": "OkayAfrica",
+      "url": "https://www.okayafrica.com/discover-africas-top-100-albums-ever/1408304"
+     }
+    ],
+    "read": {
+     "by": "OkayAfrica",
+     "url": "https://www.okayafrica.com/discover-africas-top-100-albums-ever/1408304"
     }
    }
   ]
  },
  {
-  "id": "jazz",
-  "name": "Jazz",
-  "bg": "#0f52ba",
+  "id": "ambient",
+  "name": "Ambient & downtempo",
+  "bg": "#3b6ea5",
   "ink": "#ffffff",
   "albums": [
    {
-    "id": "miles-davis-kind-of-blue",
-    "artist": "Miles Davis",
-    "title": "Kind of Blue",
-    "year": 1959,
+    "id": "brian-eno-ambient-1-music-for-airports",
+    "artist": "Brian Eno",
+    "title": "Ambient 1: Music for Airports",
+    "year": 1978,
     "category": "crown",
-    "spotify": "1weenld61qoidwYuZ1GESA",
-    "cover": "https://i.scdn.co/image/ab67616d0000b273387a29c90de3b2398c29c34f",
-    "why": "Works at any hour, in any room, for any person.",
-    "pressing": {
-     "name": "Standard black",
-     "type": "solid",
-     "colors": [
-      "#141414"
-     ],
-     "source": ""
-    },
-    "read": {
-     "by": "All About Jazz",
-     "url": "https://www.allaboutjazz.com/kind-of-blue-2014-remaster-by-nenad-georgievski"
-    }
-   },
-   {
-    "id": "thelonious-monk-genius-of-modern-music-vol-1",
-    "artist": "Thelonious Monk",
-    "title": "Genius of Modern Music, Vol. 1",
-    "year": 1951,
-    "category": "blueprint",
-    "spotify": "3dw9k0UHKn25TfksiJuNGE",
-    "cover": "",
-    "why": "Wrong notes in all the right places. Modern jazz takes notes.",
-    "pressing": {
-     "name": "Standard black",
-     "type": "solid",
-     "colors": [
-      "#141414"
-     ],
-     "source": ""
-    },
+    "spotify": "063f8Ej8rLVTz9KkjQKEMa",
+    "cover": "https://i.scdn.co/image/ab67616d0000b27337a379ca6520eaf191de6ff2",
+    "why": "The record that gave the genre its name.",
     "alias": {
      "titles": [
-      "Genius Of Modern Music Volume 1",
-      "Genius Of Modern Music"
+      "Ambient 1 (Music For Airports)",
+      "Music For Airports"
      ]
-    }
-   },
-   {
-    "id": "the-dave-brubeck-quartet-time-out",
-    "artist": "The Dave Brubeck Quartet",
-    "title": "Time Out",
-    "year": 1959,
-    "category": "gateway",
-    "spotify": "0nTTEAhCZsbbeplyDMIFuA",
-    "cover": "https://i.scdn.co/image/ab67616d0000b273b6bd44cf06bf8f4d5ce1e080",
-    "why": "Odd time signatures you can snap along to.",
-    "pressing": {
-     "name": "Standard black",
-     "type": "solid",
-     "colors": [
-      "#141414"
-     ],
-     "source": ""
     },
-    "alias": {
-     "artists": [
-      "Dave Brubeck"
-     ]
+    "sources": [
+     {
+      "by": "Pitchfork ambient 50",
+      "url": "https://www.besteveralbums.com/thechart.php?c=67696"
+     },
+     {
+      "by": "FACT",
+      "url": "https://www.factmag.com/2011/07/19/20-best-ambient/2"
+     },
+     {
+      "by": "Mixmag",
+      "url": "https://mixmag.net/feature/the-50-most-influential-dance-music-albums-of-all-time"
+     }
+    ],
+    "read": {
+     "by": "Pitchfork ambient 50",
+     "url": "https://www.besteveralbums.com/thechart.php?c=67696"
     }
    },
    {
-    "id": "alice-coltrane-journey-in-satchidananda",
-    "artist": "Alice Coltrane",
-    "title": "Journey in Satchidananda",
-    "year": 1971,
+    "id": "aphex-twin-selected-ambient-works-volume-ii",
+    "artist": "Aphex Twin",
+    "title": "Selected Ambient Works Volume II",
+    "year": 1994,
+    "category": "blueprint",
+    "spotify": "2SZZihZiCsFo87NKxDfxlH",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2738155dc4dae262f31d39d8296",
+    "why": "Nearly beatless, mostly untitled, endlessly studied.",
+    "sources": [
+     {
+      "by": "Pitchfork ambient 50",
+      "url": "https://www.besteveralbums.com/thechart.php?c=67696"
+     },
+     {
+      "by": "FACT",
+      "url": "https://www.factmag.com/2011/07/19/20-best-ambient/2"
+     }
+    ],
+    "read": {
+     "by": "Pitchfork ambient 50",
+     "url": "https://www.besteveralbums.com/thechart.php?c=67696"
+    }
+   },
+   {
+    "id": "air-moon-safari",
+    "artist": "Air",
+    "title": "Moon Safari",
+    "year": 1998,
+    "category": "gateway",
+    "spotify": "206GTDefY2qRMQxYXmfb0a",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2737f4dc15877a3c43f611a2709",
+    "why": "Warm synths and slow grooves from Versailles.",
+    "sources": [
+     {
+      "by": "Mixmag",
+      "url": "https://mixmag.net/feature/the-50-most-influential-dance-music-albums-of-all-time"
+     },
+     {
+      "by": "Les Inrocks",
+      "url": "https://www.besteveralbums.com/thechart.php?c=55165"
+     }
+    ],
+    "read": {
+     "by": "Mixmag",
+     "url": "https://mixmag.net/feature/the-50-most-influential-dance-music-albums-of-all-time"
+    }
+   },
+   {
+    "id": "the-klf-chill-out",
+    "artist": "The KLF",
+    "title": "Chill Out",
+    "year": 1990,
     "category": "cult",
-    "spotify": "6zV55F6W8kh1qe8LHhqRbz",
-    "cover": "",
-    "why": "Harp, bass and incense. People get very quiet when it's on.",
-    "pressing": {
-     "name": "Standard black",
-     "type": "solid",
-     "colors": [
-      "#141414"
-     ],
-     "source": ""
+    "spotify": "",
+    "cover": "https://coverartarchive.org/release/c50ef95c-837c-4264-8e22-8d5a2f2767a7/10788176868-500.jpg",
+    "why": "One continuous imagined night drive up the Gulf Coast.",
+    "sources": [
+     {
+      "by": "Pitchfork ambient 50",
+      "url": "https://www.besteveralbums.com/thechart.php?c=67696"
+     },
+     {
+      "by": "FACT",
+      "url": "https://www.factmag.com/2011/07/19/20-best-ambient/2"
+     }
+    ],
+    "read": {
+     "by": "Pitchfork ambient 50",
+     "url": "https://www.besteveralbums.com/thechart.php?c=67696"
     }
    },
    {
-    "id": "kamasi-washington-the-epic",
-    "artist": "Kamasi Washington",
-    "title": "The Epic",
-    "year": 2015,
+    "id": "william-basinski-the-disintegration-loops",
+    "artist": "William Basinski",
+    "title": "The Disintegration Loops",
+    "year": 2002,
     "category": "modern",
-    "spotify": "2j2q2ySuVk43eHB8wI5XQj",
-    "cover": "https://i.scdn.co/image/ab67616d0000b273b89caebf56746ac0bae93ba9",
-    "why": "Three hours, a choir, a whole new audience for jazz.",
-    "pressing": {
-     "name": "Standard black",
-     "type": "solid",
-     "colors": [
-      "#141414"
-     ],
-     "source": ""
+    "spotify": "5fmPy3XmYD0BJKEr86a3Cu",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2730eaf5a436f066879ee27c1e4",
+    "why": "Old tapes falling apart as they play.",
+    "sources": [
+     {
+      "by": "Pitchfork ambient 50",
+      "url": "https://www.besteveralbums.com/thechart.php?c=67696"
+     },
+     {
+      "by": "FACT",
+      "url": "https://www.factmag.com/2011/07/19/20-best-ambient/2"
+     }
+    ],
+    "read": {
+     "by": "Pitchfork ambient 50",
+     "url": "https://www.besteveralbums.com/thechart.php?c=67696"
     }
    }
   ]
@@ -1674,7 +277,7 @@
     "category": "crown",
     "spotify": "7njGz7ZeDXL6cH3VnflcQ2",
     "cover": "",
-    "why": "The crowd is half the band. The best night out on record.",
+    "why": "Chicago, November 1964. The crowd is part of the band.",
     "pressing": {
      "name": "Standard black",
      "type": "solid",
@@ -1683,6 +286,20 @@
      ],
      "source": ""
     },
+    "sources": [
+     {
+      "by": "Jazzfuel",
+      "url": "https://jazzfuel.com/best-blues-albums/"
+     },
+     {
+      "by": "uDiscover Music blues",
+      "url": "https://www.udiscovermusic.com/stories/the-100-greatest-blues-albums/"
+     },
+     {
+      "by": "Rolling Stone 500",
+      "url": "https://www.rollingstone.com/music/music-lists/best-albums-of-all-time-1062063/"
+     }
+    ],
     "read": {
      "by": "The Blues Foundation",
      "url": "https://www.blues.org/award-search/the-quintessential-album-of-the-"
@@ -1696,7 +313,7 @@
     "category": "blueprint",
     "spotify": "2IWaNq5o4tG1w6yxve5BMU",
     "cover": "https://i.scdn.co/image/ab67616d0000b27312549da864353c084cf0faa6",
-    "why": "One man in a hotel room in the thirties. Rock starts listening in the sixties.",
+    "why": "1930s recordings that taught the 1960s how to play.",
     "pressing": {
      "name": "Standard black",
      "type": "solid",
@@ -1704,17 +321,31 @@
       "#141414"
      ],
      "source": ""
+    },
+    "sources": [
+     {
+      "by": "All About Blues Music",
+      "url": "https://www.allaboutbluesmusic.com/essential-albums/"
+     },
+     {
+      "by": "Rolling Stone 500",
+      "url": "https://www.rollingstone.com/music/music-lists/best-albums-of-all-time-1062063/"
+     }
+    ],
+    "read": {
+     "by": "All About Blues Music",
+     "url": "https://www.allaboutbluesmusic.com/essential-albums/"
     }
    },
    {
     "id": "stevie-ray-vaughan-texas-flood",
-    "artist": "Stevie Ray Vaughan",
+    "artist": "Stevie Ray Vaughan & Double Trouble",
     "title": "Texas Flood",
     "year": 1983,
     "category": "gateway",
     "spotify": "1xitKSOSvuCVA3Spxa6DG0",
     "cover": "https://i.scdn.co/image/ab67616d0000b273c72560c99cfd0e7470d994fc",
-    "why": "Cut in a few days. Guitar shops never recovered.",
+    "why": "Cut in three days. Brought the blues back to rock radio.",
     "pressing": {
      "name": "Standard black",
      "type": "solid",
@@ -1728,24 +359,48 @@
       "Stevie Ray Vaughan And Double Trouble",
       "Stevie Ray Vaughan & Double Trouble"
      ]
+    },
+    "sources": [
+     {
+      "by": "Jazzfuel",
+      "url": "https://jazzfuel.com/best-blues-albums/"
+     },
+     {
+      "by": "All About Blues Music",
+      "url": "https://www.allaboutbluesmusic.com/essential-albums/"
+     }
+    ],
+    "read": {
+     "by": "Jazzfuel",
+     "url": "https://jazzfuel.com/best-blues-albums/"
     }
    },
    {
-    "id": "junior-kimbrough-all-night-long",
-    "artist": "Junior Kimbrough",
-    "title": "All Night Long",
-    "year": 1992,
+    "id": "howlin-wolf-moanin-in-the-moonlight",
+    "artist": "Howlin' Wolf",
+    "title": "Moanin' in the Moonlight",
+    "year": 1959,
     "category": "cult",
-    "spotify": "60GRMhP6qPD3k7D1tab8wZ",
-    "cover": "https://i.scdn.co/image/ab67616d0000b273e7ccb863e574604ed345693e",
-    "why": "Hill country hypnosis, straight from the juke joint.",
-    "pressing": {
-     "name": "Standard black",
-     "type": "solid",
-     "colors": [
-      "#141414"
-     ],
-     "source": ""
+    "spotify": "76MT4lqzC1oSvSYnHHjMam",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2736181b1ed45a906d5b2c89af3",
+    "why": "His first singles for Chess, gathered on one record.",
+    "sources": [
+     {
+      "by": "Jazzfuel",
+      "url": "https://jazzfuel.com/best-blues-albums/"
+     },
+     {
+      "by": "All About Blues Music",
+      "url": "https://www.allaboutbluesmusic.com/essential-albums/"
+     },
+     {
+      "by": "Rolling Stone 500",
+      "url": "https://www.rollingstone.com/music/music-lists/best-albums-of-all-time-1062063/"
+     }
+    ],
+    "read": {
+     "by": "Jazzfuel",
+     "url": "https://jazzfuel.com/best-blues-albums/"
     }
    },
    {
@@ -1756,7 +411,7 @@
     "category": "modern",
     "spotify": "5f98S8jwcatn2VJzTX5yz1",
     "cover": "https://i.scdn.co/image/ab67616d0000b273db139505f3cd950bd40fc90c",
-    "why": "Clarksdale's own, carrying the whole thing forward.",
+    "why": "A Grammy winner named for a Mississippi area code.",
     "pressing": {
      "name": "Standard black",
      "type": "solid",
@@ -1764,6 +419,598 @@
       "#141414"
      ],
      "source": ""
+    },
+    "sources": [
+     {
+      "by": "Grammy.com",
+      "url": "https://www.grammy.com/awards/categories/best-contemporary-blues-album/2022/"
+     },
+     {
+      "by": "Alligator Records",
+      "url": "https://www.alligator.com/news/905/CHRISTONE-KINGFISH-INGRAMS-662-WINS-GRAMMY-AWARD-FOR-BEST-CONTEMPORARY-BLUES-ALBUM/"
+     }
+    ],
+    "read": {
+     "by": "Grammy.com",
+     "url": "https://www.grammy.com/awards/categories/best-contemporary-blues-album/2022/"
+    }
+   }
+  ]
+ },
+ {
+  "id": "brazilian",
+  "name": "Brazilian",
+  "bg": "#12a150",
+  "ink": "#111111",
+  "albums": [
+   {
+    "id": "novos-baianos-acabou-chorare",
+    "artist": "Novos Baianos",
+    "title": "Acabou Chorare",
+    "year": 1972,
+    "category": "crown",
+    "spotify": "76iTNsPU1yhKWcQrTc2qdA",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273ae71503590fe75efd1bba474",
+    "why": "Samba, bossa and electric guitar from one shared house.",
+    "sources": [
+     {
+      "by": "Rolling Stone Brasil 100",
+      "url": "https://en.wikipedia.org/wiki/List_of_Rolling_Stone_Brasil_100_Greatest_Brazilian_Music_Records"
+     }
+    ],
+    "read": {
+     "by": "Rolling Stone Brasil 100",
+     "url": "https://en.wikipedia.org/wiki/List_of_Rolling_Stone_Brasil_100_Greatest_Brazilian_Music_Records"
+    }
+   },
+   {
+    "id": "joao-gilberto-chega-de-saudade",
+    "artist": "João Gilberto",
+    "title": "Chega de Saudade",
+    "year": 1959,
+    "category": "blueprint",
+    "spotify": "7q2typZEjfh5OuT2NKnUeK",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273687e3e6d0c1420d980988680",
+    "why": "The first bossa nova album.",
+    "sources": [
+     {
+      "by": "Rolling Stone Brasil 100",
+      "url": "https://en.wikipedia.org/wiki/List_of_Rolling_Stone_Brasil_100_Greatest_Brazilian_Music_Records"
+     },
+     {
+      "by": "Los 600 de Latinoamérica",
+      "url": "https://beehy.pe/600-albums-from-latin-america-los-600-de-latinoamerica-1920-2022/"
+     }
+    ],
+    "read": {
+     "by": "Rolling Stone Brasil 100",
+     "url": "https://en.wikipedia.org/wiki/List_of_Rolling_Stone_Brasil_100_Greatest_Brazilian_Music_Records"
+    }
+   },
+   {
+    "id": "elis-regina-antonio-carlos-jobim-elis-tom",
+    "artist": "Elis Regina & Antônio Carlos Jobim",
+    "title": "Elis & Tom",
+    "year": 1974,
+    "category": "gateway",
+    "spotify": "3SE9n6EaVOJ81KA1KPLUWS",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273292018d60c3e04f17656657a",
+    "why": "A great singer and a great songwriter in one room.",
+    "hear": {
+     "artist": "Elis Regina",
+     "title": "Elis & Tom"
+    },
+    "alias": {
+     "artists": [
+      "Elis Regina",
+      "Elis Regina & Antonio Carlos Jobim"
+     ]
+    },
+    "sources": [
+     {
+      "by": "Rolling Stone Brasil 100",
+      "url": "https://en.wikipedia.org/wiki/List_of_Rolling_Stone_Brasil_100_Greatest_Brazilian_Music_Records"
+     }
+    ],
+    "read": {
+     "by": "Rolling Stone Brasil 100",
+     "url": "https://en.wikipedia.org/wiki/List_of_Rolling_Stone_Brasil_100_Greatest_Brazilian_Music_Records"
+    }
+   },
+   {
+    "id": "os-mutantes-os-mutantes",
+    "artist": "Os Mutantes",
+    "title": "Os Mutantes",
+    "year": 1968,
+    "category": "cult",
+    "spotify": "0RBkIFbQy91qv8Tqja20og",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273cf5f9eaa0d3a164305c35b49",
+    "why": "Tropicália's house band, with homemade effects.",
+    "sources": [
+     {
+      "by": "Rolling Stone Brasil 100",
+      "url": "https://en.wikipedia.org/wiki/List_of_Rolling_Stone_Brasil_100_Greatest_Brazilian_Music_Records"
+     }
+    ],
+    "read": {
+     "by": "Rolling Stone Brasil 100",
+     "url": "https://en.wikipedia.org/wiki/List_of_Rolling_Stone_Brasil_100_Greatest_Brazilian_Music_Records"
+    }
+   },
+   {
+    "id": "chico-science-nacao-zumbi-da-lama-ao-caos",
+    "artist": "Chico Science & Nação Zumbi",
+    "title": "Da Lama ao Caos",
+    "year": 1994,
+    "category": "modern",
+    "spotify": "0W6hOSkA2g1BAXvwHUw7ds",
+    "cover": "https://i.scdn.co/image/ab67616d0000b27361a87b6d667069c4af0bf19c",
+    "why": "Maracatu drums and heavy guitar. Manguebeat starts here.",
+    "sources": [
+     {
+      "by": "Rolling Stone Brasil 100",
+      "url": "https://en.wikipedia.org/wiki/List_of_Rolling_Stone_Brasil_100_Greatest_Brazilian_Music_Records"
+     }
+    ],
+    "read": {
+     "by": "Rolling Stone Brasil 100",
+     "url": "https://en.wikipedia.org/wiki/List_of_Rolling_Stone_Brasil_100_Greatest_Brazilian_Music_Records"
+    }
+   }
+  ]
+ },
+ {
+  "id": "chanson",
+  "name": "Chanson",
+  "bg": "#2436a8",
+  "ink": "#ffffff",
+  "albums": [
+   {
+    "id": "serge-gainsbourg-histoire-de-melody-nelson",
+    "artist": "Serge Gainsbourg",
+    "title": "Histoire de Melody Nelson",
+    "year": 1971,
+    "category": "crown",
+    "spotify": "66Y8VrfvHnwJSk2ahGOr32",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273b37678d22d4b0b157354412c",
+    "why": "A 28-minute story for bass, strings and a low voice.",
+    "sources": [
+     {
+      "by": "Les Inrocks",
+      "url": "https://www.besteveralbums.com/thechart.php?c=55165"
+     },
+     {
+      "by": "Fnac",
+      "url": "https://leclaireur.fnac.com/selection/cp52337-le-top-des-meilleurs-albums-de-chanson-francaise/"
+     },
+     {
+      "by": "Indie Hoy",
+      "url": "https://indiehoy.com/historias/10-mejores-discos-franceses-historia-segun-critica/"
+     }
+    ],
+    "read": {
+     "by": "Les Inrocks",
+     "url": "https://www.besteveralbums.com/thechart.php?c=55165"
+    }
+   },
+   {
+    "id": "jacques-brel-ces-gens-la",
+    "artist": "Jacques Brel",
+    "title": "Ces gens-là",
+    "year": 1966,
+    "category": "blueprint",
+    "spotify": "",
+    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/c3/94/74/c394747a-2f69-f178-e147-2f47264a3bb1/00602537510030.rgb.jpg/600x600bb.jpg",
+    "why": "Songs performed like short plays.",
+    "sources": [
+     {
+      "by": "Fnac",
+      "url": "https://leclaireur.fnac.com/selection/cp52337-le-top-des-meilleurs-albums-de-chanson-francaise/"
+     },
+     {
+      "by": "Indie Hoy",
+      "url": "https://indiehoy.com/historias/10-mejores-discos-franceses-historia-segun-critica/"
+     }
+    ],
+    "read": {
+     "by": "Fnac",
+     "url": "https://leclaireur.fnac.com/selection/cp52337-le-top-des-meilleurs-albums-de-chanson-francaise/"
+    }
+   },
+   {
+    "id": "francoise-hardy-message-personnel",
+    "artist": "Françoise Hardy",
+    "title": "Message personnel",
+    "year": 1973,
+    "category": "gateway",
+    "spotify": "6tU1iGwcfWjFasYGnoVj6k",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273b868792ada6539653d347728",
+    "why": "Quiet, close and half spoken.",
+    "sources": [
+     {
+      "by": "Fnac",
+      "url": "https://leclaireur.fnac.com/selection/cp52337-le-top-des-meilleurs-albums-de-chanson-francaise/"
+     }
+    ],
+    "read": {
+     "by": "Fnac",
+     "url": "https://leclaireur.fnac.com/selection/cp52337-le-top-des-meilleurs-albums-de-chanson-francaise/"
+    }
+   },
+   {
+    "id": "alain-bashung-fantaisie-militaire",
+    "artist": "Alain Bashung",
+    "title": "Fantaisie militaire",
+    "year": 1998,
+    "category": "cult",
+    "spotify": "7giqzAVDOPXlU9lnP4wxzW",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273ceca77198d896b2c50d8e1d1",
+    "why": "Widely ranked among the best French albums of its decade.",
+    "sources": [
+     {
+      "by": "Les Inrocks",
+      "url": "https://www.besteveralbums.com/thechart.php?c=55165"
+     },
+     {
+      "by": "Fnac",
+      "url": "https://leclaireur.fnac.com/selection/cp52337-le-top-des-meilleurs-albums-de-chanson-francaise/"
+     },
+     {
+      "by": "Indie Hoy",
+      "url": "https://indiehoy.com/historias/10-mejores-discos-franceses-historia-segun-critica/"
+     }
+    ],
+    "read": {
+     "by": "Les Inrocks",
+     "url": "https://www.besteveralbums.com/thechart.php?c=55165"
+    }
+   },
+   {
+    "id": "stromae-racine-carree",
+    "artist": "Stromae",
+    "title": "Racine carrée",
+    "year": 2013,
+    "category": "modern",
+    "spotify": "22yd3bcffqUO7Pn5nsDaoj",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273e742841accccf949d7af1b75",
+    "why": "Dance beats and chanson storytelling from Brussels.",
+    "sources": [
+     {
+      "by": "Fnac",
+      "url": "https://leclaireur.fnac.com/selection/cp52337-le-top-des-meilleurs-albums-de-chanson-francaise/"
+     }
+    ],
+    "read": {
+     "by": "Fnac",
+     "url": "https://leclaireur.fnac.com/selection/cp52337-le-top-des-meilleurs-albums-de-chanson-francaise/"
+    }
+   }
+  ]
+ },
+ {
+  "id": "classic-rock",
+  "name": "Classic rock",
+  "bg": "#f2b01e",
+  "ink": "#111111",
+  "albums": [
+   {
+    "id": "fleetwood-mac-rumours",
+    "artist": "Fleetwood Mac",
+    "title": "Rumours",
+    "year": 1977,
+    "category": "crown",
+    "spotify": "1bt6q2SruMsBtcerNVtpZB",
+    "cover": "https://i.scdn.co/image/ab67616d0000b27357df7ce0eac715cf70e519a7",
+    "why": "Two breakups in one band, and a hit on nearly every track.",
+    "pressing": {
+     "name": "Standard black",
+     "type": "solid",
+     "colors": [
+      "#141414"
+     ],
+     "source": ""
+    },
+    "sources": [
+     {
+      "by": "Rolling Stone 500",
+      "url": "https://www.rollingstone.com/music/music-lists/best-albums-of-all-time-1062063/"
+     },
+     {
+      "by": "uDiscover Music",
+      "url": "https://www.udiscovermusic.com/stories/the-greatest-rock-albums/"
+     },
+     {
+      "by": "Slant",
+      "url": "https://www.slantmagazine.com/music/features/vitalpop.asp"
+     }
+    ],
+    "read": {
+     "by": "Rolling Stone 500",
+     "url": "https://www.rollingstone.com/music/music-lists/best-albums-of-all-time-1062063/"
+    }
+   },
+   {
+    "id": "bob-dylan-highway-61-revisited",
+    "artist": "Bob Dylan",
+    "title": "Highway 61 Revisited",
+    "year": 1965,
+    "category": "blueprint",
+    "spotify": "6YabPKtZAjxwyWbuO9p4ZD",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2730cb0884829c5503b2e242541",
+    "why": "A folk singer goes electric, and rock lyrics change.",
+    "sources": [
+     {
+      "by": "Rolling Stone 500",
+      "url": "https://www.rollingstone.com/music/music-lists/best-albums-of-all-time-1062063/"
+     },
+     {
+      "by": "uDiscover Music",
+      "url": "https://www.udiscovermusic.com/stories/the-greatest-rock-albums/"
+     }
+    ],
+    "read": {
+     "by": "Rolling Stone 500",
+     "url": "https://www.rollingstone.com/music/music-lists/best-albums-of-all-time-1062063/"
+    }
+   },
+   {
+    "id": "led-zeppelin-led-zeppelin-iv",
+    "artist": "Led Zeppelin",
+    "title": "Led Zeppelin IV",
+    "year": 1971,
+    "category": "gateway",
+    "spotify": "5EyIDBAqhnlkAHqvPRwdbX",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2734509204d0860cc0cc67e83dc",
+    "why": "No title, no band name, and Stairway to Heaven.",
+    "pressing": {
+     "name": "Crystal clear",
+     "type": "clear",
+     "colors": [
+      "#e6eef0"
+     ],
+     "source": "https://uk.rarevinyl.com/products/led-zeppelin-led-zeppelin-iv-180gm-crystal-clear-vinyl-uk-vinyl-lp-album-record-rcv17208-844214"
+    },
+    "alias": {
+     "titles": [
+      "Untitled",
+      "IV",
+      "Led Zeppelin IV (Untitled)",
+      "Four Symbols"
+     ]
+    },
+    "sources": [
+     {
+      "by": "uDiscover Music",
+      "url": "https://www.udiscovermusic.com/stories/the-greatest-rock-albums/"
+     },
+     {
+      "by": "Rolling Stone 500",
+      "url": "https://www.rollingstone.com/music/music-lists/best-albums-of-all-time-1062063/"
+     }
+    ],
+    "read": {
+     "by": "Classic Rock",
+     "url": "https://www.loudersound.com/reviews/led-zeppelin-iv-album-review"
+    }
+   },
+   {
+    "id": "the-rolling-stones-exile-on-main-st",
+    "artist": "The Rolling Stones",
+    "title": "Exile on Main St.",
+    "year": 1972,
+    "category": "cult",
+    "spotify": "1D0PTM0bg7skufClSUOxTP",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273ad5b5ed2169d072a44e98a31",
+    "why": "A sprawling double album, much of it cut in a French basement.",
+    "hear": {
+     "artist": "The Rolling Stones",
+     "title": "Exile On Main Street"
+    },
+    "alias": {
+     "titles": [
+      "Exile On Main Street"
+     ]
+    },
+    "sources": [
+     {
+      "by": "Rolling Stone 500",
+      "url": "https://www.rollingstone.com/music/music-lists/best-albums-of-all-time-1062063/"
+     },
+     {
+      "by": "uDiscover Music",
+      "url": "https://www.udiscovermusic.com/stories/the-greatest-rock-albums/"
+     }
+    ],
+    "read": {
+     "by": "Rolling Stone 500",
+     "url": "https://www.rollingstone.com/music/music-lists/best-albums-of-all-time-1062063/"
+    }
+   },
+   {
+    "id": "the-war-on-drugs-lost-in-the-dream",
+    "artist": "The War on Drugs",
+    "title": "Lost in the Dream",
+    "year": 2014,
+    "category": "modern",
+    "spotify": "51VxHZphGLsI7aUPqIkJaz",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273f34338e9270f9c0561cf4c7e",
+    "why": "Topped year-end lists with highway rock for a new century.",
+    "pressing": {
+     "name": "Standard black",
+     "type": "solid",
+     "colors": [
+      "#141414"
+     ],
+     "source": ""
+    },
+    "sources": [
+     {
+      "by": "Paste",
+      "url": "https://www.pastemagazine.com/articles/2014/12/the-war-on-drugs-the-album-of-the-year-1.html"
+     },
+     {
+      "by": "The Week",
+      "url": "https://theweek.com/uk/articles/441401/2014-albums-year-best-bestof-lists"
+     }
+    ],
+    "read": {
+     "by": "Paste",
+     "url": "https://www.pastemagazine.com/articles/2014/12/the-war-on-drugs-the-album-of-the-year-1.html"
+    }
+   }
+  ]
+ },
+ {
+  "id": "classical",
+  "name": "Classical",
+  "bg": "#5b1a2b",
+  "ink": "#ffffff",
+  "albums": [
+   {
+    "id": "carlos-kleiber-beethoven-symphonies-nos-5-7",
+    "artist": "Carlos Kleiber",
+    "title": "Beethoven: Symphonies Nos. 5 & 7",
+    "year": 1975,
+    "category": "crown",
+    "spotify": "6eOuqhCfrTPp1H0YbQ9PmL",
+    "cover": "",
+    "why": "A benchmark recording of the best-known symphony there is.",
+    "pressing": {
+     "name": "Standard black",
+     "type": "solid",
+     "colors": [
+      "#141414"
+     ],
+     "source": ""
+    },
+    "alias": {
+     "artists": [
+      "Ludwig van Beethoven"
+     ],
+     "titles": [
+      "Symphonie No. 5",
+      "Symphony No. 5"
+     ]
+    },
+    "sources": [
+     {
+      "by": "BBC Music Magazine",
+      "url": "https://www.classical-music.com/features/recordings/best-albums"
+     },
+     {
+      "by": "The Classical Guy",
+      "url": "https://classicalguy.substack.com/p/the-complete-list-of-the-top-50-classical"
+     }
+    ],
+    "read": {
+     "by": "BBC Music Magazine",
+     "url": "https://www.classical-music.com/features/recordings/best-albums"
+    }
+   },
+   {
+    "id": "pablo-casals-bach-cello-suites",
+    "artist": "Pablo Casals",
+    "title": "Bach: Cello Suites",
+    "year": 1939,
+    "category": "blueprint",
+    "spotify": "",
+    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/18/57/77/1857777f-b1fc-f2fd-9cc6-9e81f973055f/5099955960755_1417x1417_300dpi.jpg/600x600bb.jpg",
+    "why": "The first complete recording, from the cellist who revived them.",
+    "sources": [
+     {
+      "by": "BBC Music Magazine",
+      "url": "https://www.classical-music.com/features/recordings/best-albums"
+     }
+    ],
+    "read": {
+     "by": "BBC Music Magazine",
+     "url": "https://www.classical-music.com/features/recordings/best-albums"
+    }
+   },
+   {
+    "id": "glenn-gould-bach-the-goldberg-variations",
+    "artist": "Glenn Gould",
+    "title": "Bach: The Goldberg Variations",
+    "year": 1956,
+    "category": "gateway",
+    "spotify": "1aCpHSQE5ghxibsQ5gkBe0",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2736f1ac2c7342eee3f1609a3f5",
+    "why": "A fast, bright debut that made Bach a bestseller.",
+    "pressing": {
+     "name": "Standard black",
+     "type": "solid",
+     "colors": [
+      "#141414"
+     ],
+     "source": ""
+    },
+    "alias": {
+     "artists": [
+      "Johann Sebastian Bach",
+      "Bach"
+     ],
+     "titles": [
+      "The Goldberg Variations",
+      "Goldberg Variations"
+     ]
+    },
+    "sources": [
+     {
+      "by": "BBC Music Magazine",
+      "url": "https://www.classical-music.com/features/recordings/best-albums"
+     },
+     {
+      "by": "The Classical Guy",
+      "url": "https://classicalguy.substack.com/p/the-complete-list-of-the-top-50-classical"
+     }
+    ],
+    "read": {
+     "by": "Gramophone",
+     "url": "https://gramophone.co.uk/articles/glenn-gould-essential-recordings"
+    }
+   },
+   {
+    "id": "maria-callas-puccini-tosca",
+    "artist": "Maria Callas",
+    "title": "Puccini: Tosca",
+    "year": 1953,
+    "category": "cult",
+    "spotify": "14ULf3KkU9Id7c32GUoJ3n",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2735eaf4c91042f73b28d8b8f49",
+    "why": "Still the opera recording others are measured against.",
+    "sources": [
+     {
+      "by": "BBC Music Magazine",
+      "url": "https://www.classical-music.com/features/recordings/best-albums"
+     },
+     {
+      "by": "The Classical Guy",
+      "url": "https://classicalguy.substack.com/p/the-complete-list-of-the-top-50-classical"
+     }
+    ],
+    "read": {
+     "by": "BBC Music Magazine",
+     "url": "https://www.classical-music.com/features/recordings/best-albums"
+    }
+   },
+   {
+    "id": "vikingur-olafsson-johann-sebastian-bach",
+    "artist": "Víkingur Ólafsson",
+    "title": "Johann Sebastian Bach",
+    "year": 2018,
+    "category": "modern",
+    "spotify": "55XdhiY6nd3iij8msqiagR",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273369f6761d1cccba9a34f05cf",
+    "why": "Short Bach pieces arranged like a good playlist.",
+    "sources": [
+     {
+      "by": "BBC Music Magazine",
+      "url": "https://www.classical-music.com/features/recordings/best-albums"
+     }
+    ],
+    "read": {
+     "by": "BBC Music Magazine",
+     "url": "https://www.classical-music.com/features/recordings/best-albums"
     }
    }
   ]
@@ -1775,25 +1022,31 @@
   "ink": "#ffffff",
   "albums": [
    {
-    "id": "willie-nelson-red-headed-stranger",
-    "artist": "Willie Nelson",
-    "title": "Red Headed Stranger",
-    "year": 1975,
+    "id": "dolly-parton-coat-of-many-colors",
+    "artist": "Dolly Parton",
+    "title": "Coat of Many Colors",
+    "year": 1971,
     "category": "crown",
-    "spotify": "5aEtg4dxdBk4pj6SJ3hNsM",
-    "cover": "https://i.scdn.co/image/ab67616d0000b273bd6c73967aa419618f87fb5c",
-    "why": "The label thought it was a demo. It was a masterpiece.",
-    "pressing": {
-     "name": "Standard black",
-     "type": "solid",
-     "colors": [
-      "#141414"
-     ],
-     "source": ""
-    },
+    "spotify": "17CT6ru3CyDXAi6xVaSUzg",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2737fad1327fda63bea0e059072",
+    "why": "Childhood stories, told plainly. The title song is her own.",
+    "sources": [
+     {
+      "by": "Rolling Stone country 100",
+      "url": "https://www.rollingstone.com/music/music-lists/best-country-albums-1234581876/dolly-parton-14-1234582293"
+     },
+     {
+      "by": "BBC Music Magazine",
+      "url": "https://www.classical-music.com/rock/country-music-albums"
+     },
+     {
+      "by": "Rolling Stone 500",
+      "url": "https://www.rollingstone.com/music/music-lists/best-albums-of-all-time-1062063/"
+     }
+    ],
     "read": {
-     "by": "Saving Country Music",
-     "url": "https://savingcountrymusic.com/50-years-ago-willie-nelson-drops-the-greatest-country-album-of-all-time/"
+     "by": "Rolling Stone country 100",
+     "url": "https://www.rollingstone.com/music/music-lists/best-country-albums-1234581876/dolly-parton-14-1234582293"
     }
    },
    {
@@ -1804,7 +1057,7 @@
     "category": "blueprint",
     "spotify": "6zIYEv6soMoaZiypsHB5dd",
     "cover": "",
-    "why": "The source code. Country is still borrowing from it.",
+    "why": "The songs country music is built on.",
     "pressing": {
      "name": "Standard black",
      "type": "solid",
@@ -1812,6 +1065,16 @@
       "#141414"
      ],
      "source": ""
+    },
+    "sources": [
+     {
+      "by": "BBC Music Magazine",
+      "url": "https://www.classical-music.com/rock/country-music-albums"
+     }
+    ],
+    "read": {
+     "by": "BBC Music Magazine",
+     "url": "https://www.classical-music.com/rock/country-music-albums"
     }
    },
    {
@@ -1822,7 +1085,7 @@
     "category": "gateway",
     "spotify": "4TJIdlY9hGSSTO1kUs1neh",
     "cover": "https://i.scdn.co/image/ab67616d0000b273b7e5f0fd9df7a811984a96d6",
-    "why": "You don't have to like country to like this.",
+    "why": "Recorded live, for an audience of inmates.",
     "pressing": {
      "name": "Standard black",
      "type": "solid",
@@ -1835,17 +1098,35 @@
      "titles": [
       "Johnny Cash At Folsom Prison"
      ]
+    },
+    "sources": [
+     {
+      "by": "BBC Music Magazine",
+      "url": "https://www.classical-music.com/rock/country-music-albums"
+     },
+     {
+      "by": "Rolling Stone country 100",
+      "url": "https://www.rollingstone.com/music/music-lists/best-country-albums-1234581876/dolly-parton-14-1234582293"
+     },
+     {
+      "by": "Rolling Stone 500",
+      "url": "https://www.rollingstone.com/music/music-lists/best-albums-of-all-time-1062063/"
+     }
+    ],
+    "read": {
+     "by": "BBC Music Magazine",
+     "url": "https://www.classical-music.com/rock/country-music-albums"
     }
    },
    {
-    "id": "terry-allen-lubbock-on-everything",
-    "artist": "Terry Allen",
-    "title": "Lubbock (On Everything)",
-    "year": 1979,
+    "id": "willie-nelson-red-headed-stranger",
+    "artist": "Willie Nelson",
+    "title": "Red Headed Stranger",
+    "year": 1975,
     "category": "cult",
-    "spotify": "31gOu9Ke5o3wgx1GyIDNYU",
-    "cover": "https://i.scdn.co/image/ab67616d0000b27367a97e60fa4e6179ddcef7db",
-    "why": "Funny, sharp West Texas stories. A secret handshake of a record.",
+    "spotify": "5aEtg4dxdBk4pj6SJ3hNsM",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273bd6c73967aa419618f87fb5c",
+    "why": "So bare his label thought it was a demo.",
     "pressing": {
      "name": "Standard black",
      "type": "solid",
@@ -1853,24 +1134,312 @@
       "#141414"
      ],
      "source": ""
+    },
+    "sources": [
+     {
+      "by": "BBC Music Magazine",
+      "url": "https://www.classical-music.com/rock/country-music-albums"
+     },
+     {
+      "by": "Rolling Stone country 100",
+      "url": "https://www.rollingstone.com/music/music-lists/best-country-albums-1234581876/dolly-parton-14-1234582293"
+     },
+     {
+      "by": "Rolling Stone 500",
+      "url": "https://www.rollingstone.com/music/music-lists/best-albums-of-all-time-1062063/"
+     }
+    ],
+    "read": {
+     "by": "Saving Country Music",
+     "url": "https://savingcountrymusic.com/50-years-ago-willie-nelson-drops-the-greatest-country-album-of-all-time/"
     }
    },
    {
-    "id": "chris-stapleton-traveller",
-    "artist": "Chris Stapleton",
-    "title": "Traveller",
-    "year": 2015,
+    "id": "kacey-musgraves-golden-hour",
+    "artist": "Kacey Musgraves",
+    "title": "Golden Hour",
+    "year": 2018,
     "category": "modern",
-    "spotify": "7lxHnls3yQNl8B9bILmHj7",
-    "cover": "",
-    "why": "That voice walked in and changed the radio.",
-    "pressing": {
-     "name": "Standard black",
-     "type": "solid",
-     "colors": [
-      "#141414"
+    "spotify": "7f6xPqyaolTiziKf5R5Z0c",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2732e35d25eb7288830d5540484",
+    "why": "Won the Grammy for Album of the Year.",
+    "sources": [
+     {
+      "by": "Rolling Stone country 100",
+      "url": "https://www.rollingstone.com/music/music-lists/best-country-albums-1234581876/dolly-parton-14-1234582293"
+     },
+     {
+      "by": "Rolling Stone 500",
+      "url": "https://www.rollingstone.com/music/music-lists/best-albums-of-all-time-1062063/"
+     }
+    ],
+    "read": {
+     "by": "Rolling Stone country 100",
+     "url": "https://www.rollingstone.com/music/music-lists/best-country-albums-1234581876/dolly-parton-14-1234582293"
+    }
+   }
+  ]
+ },
+ {
+  "id": "disco",
+  "name": "Disco",
+  "bg": "#e0218a",
+  "ink": "#ffffff",
+  "albums": [
+   {
+    "id": "donna-summer-bad-girls",
+    "artist": "Donna Summer",
+    "title": "Bad Girls",
+    "year": 1979,
+    "category": "crown",
+    "spotify": "7jPxUYCpfMdqzwW4qGLFBD",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273a1331447bd02b5c91c3ae726",
+    "why": "A double album that mixes disco, rock and soul.",
+    "sources": [
+     {
+      "by": "Vice",
+      "url": "https://www.vice.com/en/article/the-99-greatest-dance-albums-of-all-time/"
+     },
+     {
+      "by": "Rolling Stone 500",
+      "url": "https://www.rollingstone.com/music/music-lists/best-albums-of-all-time-1062063/"
+     }
+    ],
+    "read": {
+     "by": "Vice",
+     "url": "https://www.vice.com/en/article/the-99-greatest-dance-albums-of-all-time/"
+    }
+   },
+   {
+    "id": "chic-risque",
+    "artist": "Chic",
+    "title": "Risqué",
+    "year": 1979,
+    "category": "blueprint",
+    "spotify": "7rAk4WPpYlYr0fElVfXTOF",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273dbb735f620859d5be2073920",
+    "why": "Has Good Times, one of the most borrowed basslines ever.",
+    "sources": [
+     {
+      "by": "Rolling Stone 500",
+      "url": "https://www.rollingstone.com/music/music-lists/best-albums-of-all-time-1062063/"
+     }
+    ],
+    "read": {
+     "by": "Rolling Stone 500",
+     "url": "https://www.rollingstone.com/music/music-lists/best-albums-of-all-time-1062063/"
+    }
+   },
+   {
+    "id": "bee-gees-various-artists-saturday-night-fever",
+    "artist": "Bee Gees & Various Artists",
+    "title": "Saturday Night Fever",
+    "year": 1977,
+    "category": "gateway",
+    "spotify": "6kFmH2VMMFaUrK4QhY4hLi",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273605128d275ca60ccc9cd3b6d",
+    "why": "The soundtrack that took disco everywhere.",
+    "hear": {
+     "artist": "Various Artists",
+     "title": "Saturday Night Fever"
+    },
+    "alias": {
+     "titles": [
+      "Saturday Night Fever (The Original Movie Sound Track)",
+      "Saturday Night Fever (The Original Movie Soundtrack)"
      ],
-     "source": ""
+     "artists": [
+      "Various",
+      "Bee Gees"
+     ]
+    },
+    "sources": [
+     {
+      "by": "Paste",
+      "url": "https://www.pastemagazine.com/music/the-50-greatest-movie-soundtracks-of-all-time"
+     },
+     {
+      "by": "Uproxx",
+      "url": "https://uproxx.com/music/best-movie-soundtracks-all-time-list-ranked/"
+     },
+     {
+      "by": "Rolling Stone 500",
+      "url": "https://www.rollingstone.com/music/music-lists/best-albums-of-all-time-1062063/"
+     }
+    ],
+    "read": {
+     "by": "Paste",
+     "url": "https://www.pastemagazine.com/music/the-50-greatest-movie-soundtracks-of-all-time"
+    }
+   },
+   {
+    "id": "sylvester-step-ii",
+    "artist": "Sylvester",
+    "title": "Step II",
+    "year": 1978,
+    "category": "cult",
+    "spotify": "6y64gP67AegGu2rspM2GHo",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273c6619148196a323b2e41d6d4",
+    "why": "San Francisco's disco star, with You Make Me Feel (Mighty Real).",
+    "sources": [
+     {
+      "by": "Vinyl Me, Please",
+      "url": "https://www.vinylmeplease.com/blogs/magazine/the-10-best-disco-albums-to-own-on-vinyl"
+     }
+    ],
+    "read": {
+     "by": "Vinyl Me, Please",
+     "url": "https://www.vinylmeplease.com/blogs/magazine/the-10-best-disco-albums-to-own-on-vinyl"
+    }
+   },
+   {
+    "id": "jessie-ware-whats-your-pleasure",
+    "artist": "Jessie Ware",
+    "title": "What's Your Pleasure?",
+    "year": 2020,
+    "category": "modern",
+    "spotify": "1CTm3ARqDETSm7GfvNYNJp",
+    "cover": "https://i.scdn.co/image/ab67616d0000b27315a8ce875e83f1134d225aab",
+    "why": "A modern album built for the dance floor.",
+    "hear": {
+     "artist": "Jessie Ware",
+     "title": "What’s Your Pleasure? (The Platinum Pleasure Edition)"
+    },
+    "sources": [
+     {
+      "by": "Albumism",
+      "url": "https://albumism.com/lists1/best-albums-of-2020-jessie-ware-whats-your-pleasure"
+     },
+     {
+      "by": "The Irish Times",
+      "url": "https://www.irishtimes.com/culture/music/jessie-ware-what-s-your-pleasure-review-one-of-the-best-albums-of-2020-so-far-1.4279468"
+     }
+    ],
+    "read": {
+     "by": "Albumism",
+     "url": "https://albumism.com/lists1/best-albums-of-2020-jessie-ware-whats-your-pleasure"
+    }
+   }
+  ]
+ },
+ {
+  "id": "drum-and-bass",
+  "name": "Drum & bass and breaks",
+  "bg": "#a7e01a",
+  "ink": "#111111",
+  "albums": [
+   {
+    "id": "goldie-timeless",
+    "artist": "Goldie",
+    "title": "Timeless",
+    "year": 1995,
+    "category": "crown",
+    "spotify": "67HPieOqDZ6G7WOM09Egbk",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2730f01599fdaf6fbc0a3d1e11c",
+    "why": "Strings, soul vocals and a 21-minute title track.",
+    "sources": [
+     {
+      "by": "Vice",
+      "url": "https://www.vice.com/en/article/the-99-greatest-dance-albums-of-all-time/"
+     }
+    ],
+    "read": {
+     "by": "Vice",
+     "url": "https://www.vice.com/en/article/the-99-greatest-dance-albums-of-all-time/"
+    }
+   },
+   {
+    "id": "4hero-parallel-universe",
+    "artist": "4hero",
+    "title": "Parallel Universe",
+    "year": 1994,
+    "category": "blueprint",
+    "spotify": "",
+    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music/f6/4d/48/mzi.rkziufbe.jpg/600x600bb.jpg",
+    "why": "Jungle aimed at deep space.",
+    "sources": [
+     {
+      "by": "Mixmag",
+      "url": "https://mixmag.net/feature/the-50-most-influential-dance-music-albums-of-all-time"
+     }
+    ],
+    "read": {
+     "by": "Mixmag",
+     "url": "https://mixmag.net/feature/the-50-most-influential-dance-music-albums-of-all-time"
+    }
+   },
+   {
+    "id": "roni-size-reprazent-new-forms",
+    "artist": "Roni Size & Reprazent",
+    "title": "New Forms",
+    "year": 1997,
+    "category": "gateway",
+    "spotify": "3e38PrPtIRDGbtbpc6jHrM",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273df852094b0c8ff2775fd15ec",
+    "why": "Won the Mercury Prize with a live double bass.",
+    "hear": {
+     "artist": "Roni Size",
+     "title": "New Forms"
+    },
+    "alias": {
+     "artists": [
+      "Roni Size / Reprazent",
+      "Roni Size"
+     ]
+    },
+    "sources": [
+     {
+      "by": "Mercury Prize 1997",
+      "url": "https://en.wikipedia.org/wiki/New_Forms"
+     }
+    ],
+    "read": {
+     "by": "Mercury Prize 1997",
+     "url": "https://en.wikipedia.org/wiki/New_Forms"
+    }
+   },
+   {
+    "id": "photek-modus-operandi",
+    "artist": "Photek",
+    "title": "Modus Operandi",
+    "year": 1997,
+    "category": "cult",
+    "spotify": "20SMwxVrMXrevEy2qexGmm",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273195a5eabdd6058eb7b39eaca",
+    "why": "Precise, dark and sparse.",
+    "sources": [
+     {
+      "by": "Mixmag",
+      "url": "https://mixmag.net/feature/the-50-most-influential-dance-music-albums-of-all-time"
+     }
+    ],
+    "read": {
+     "by": "Mixmag",
+     "url": "https://mixmag.net/feature/the-50-most-influential-dance-music-albums-of-all-time"
+    }
+   },
+   {
+    "id": "nia-archives-silence-is-loud",
+    "artist": "Nia Archives",
+    "title": "Silence Is Loud",
+    "year": 2024,
+    "category": "modern",
+    "spotify": "7aIsJRcf04ZeFiU1Fa70Cq",
+    "cover": "https://i.scdn.co/image/ab67616d0000b27316132328227419b223f68121",
+    "why": "Jungle with songwriting up front. Mercury Prize shortlisted.",
+    "sources": [
+     {
+      "by": "Mixmag",
+      "url": "https://mixmag.net/read/nia-archives-makes-history-mercury-prize-nomination-silence-is-loud-news"
+     },
+     {
+      "by": "Mercury Prize 2024",
+      "url": "https://mercuryprize.com/2024-shortlist"
+     }
+    ],
+    "read": {
+     "by": "Mixmag",
+     "url": "https://mixmag.net/read/nia-archives-makes-history-mercury-prize-nomination-silence-is-loud-news"
     }
    }
   ]
@@ -1889,7 +1458,7 @@
     "category": "crown",
     "spotify": "1vz94WpXDVYIEGja8cjFNa",
     "cover": "https://i.scdn.co/image/ab67616d0000b273e79dc1438d650f426b5e99a7",
-    "why": "Songwriting with no skin on.",
+    "why": "Ten songs with nowhere to hide.",
     "pressing": {
      "name": "Standard black",
      "type": "solid",
@@ -1898,6 +1467,20 @@
      ],
      "source": ""
     },
+    "sources": [
+     {
+      "by": "BBC Music Magazine",
+      "url": "https://www.classical-music.com/rock/best-folk-albums"
+     },
+     {
+      "by": "Rough Trade",
+      "url": "https://blog.roughtrade.com/rough-trade-essential-folk/"
+     },
+     {
+      "by": "Rolling Stone 500",
+      "url": "https://www.rollingstone.com/music/music-lists/best-albums-of-all-time-1062063/"
+     }
+    ],
     "read": {
      "by": "NPR",
      "url": "https://www.npr.org/2021/06/20/1008271419/joni-mitchell-masterpiece-at-50-her-kind-of-blue"
@@ -1911,7 +1494,7 @@
     "category": "blueprint",
     "spotify": "0o1uFxZ1VTviqvNaYkTJek",
     "cover": "https://i.scdn.co/image/ab67616d0000b273c7f7596cd80cbd6436086f80",
-    "why": "He was barely in his twenties. Unfair, really.",
+    "why": "Blowin' in the Wind and A Hard Rain, on one record.",
     "pressing": {
      "name": "Standard black",
      "type": "solid",
@@ -1919,6 +1502,16 @@
       "#141414"
      ],
      "source": ""
+    },
+    "sources": [
+     {
+      "by": "BBC Music Magazine",
+      "url": "https://www.classical-music.com/rock/best-folk-albums"
+     }
+    ],
+    "read": {
+     "by": "BBC Music Magazine",
+     "url": "https://www.classical-music.com/rock/best-folk-albums"
     }
    },
    {
@@ -1929,7 +1522,7 @@
     "category": "gateway",
     "spotify": "0JwHz5SSvpYWuuCNbtYZoV",
     "cover": "https://i.scdn.co/image/ab67616d0000b2738453b853c2cc9c077828eefb",
-    "why": "Two voices your parents, you and everyone agree on.",
+    "why": "Their last studio album, and their biggest.",
     "pressing": {
      "name": "Standard black",
      "type": "solid",
@@ -1937,35 +1530,333 @@
       "#141414"
      ],
      "source": ""
+    },
+    "sources": [
+     {
+      "by": "BBC Music Magazine",
+      "url": "https://www.classical-music.com/rock/best-folk-albums"
+     }
+    ],
+    "read": {
+     "by": "BBC Music Magazine",
+     "url": "https://www.classical-music.com/rock/best-folk-albums"
     }
    },
    {
-    "id": "nick-drake-pink-moon",
-    "artist": "Nick Drake",
-    "title": "Pink Moon",
-    "year": 1972,
+    "id": "vashti-bunyan-just-another-diamond-day",
+    "artist": "Vashti Bunyan",
+    "title": "Just Another Diamond Day",
+    "year": 1970,
     "category": "cult",
-    "spotify": "5mwOo1zikswhmfHvtqVSXg",
-    "cover": "",
-    "why": "Under half an hour, just him and a guitar. It took decades to be heard.",
-    "pressing": {
-     "name": "Standard black",
-     "type": "solid",
-     "colors": [
-      "#141414"
-     ],
-     "source": ""
+    "spotify": "6BjFznpsyrxCFMpp3hzlD2",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273aa75bc2cbc0003e7ef6add7a",
+    "why": "Barely sold in 1970. Rediscovered thirty years later.",
+    "sources": [
+     {
+      "by": "BBC Music Magazine",
+      "url": "https://www.classical-music.com/rock/best-folk-albums"
+     },
+     {
+      "by": "Rough Trade",
+      "url": "https://blog.roughtrade.com/rough-trade-essential-folk/"
+     }
+    ],
+    "read": {
+     "by": "BBC Music Magazine",
+     "url": "https://www.classical-music.com/rock/best-folk-albums"
     }
    },
    {
-    "id": "fleet-foxes-fleet-foxes",
-    "artist": "Fleet Foxes",
-    "title": "Fleet Foxes",
-    "year": 2008,
+    "id": "bon-iver-for-emma-forever-ago",
+    "artist": "Bon Iver",
+    "title": "For Emma, Forever Ago",
+    "year": 2007,
     "category": "modern",
-    "spotify": "5GRnydamKvIeG46dycID6v",
-    "cover": "https://i.scdn.co/image/ab67616d0000b2733818b4c636e2a7fdea3bf965",
-    "why": "Harmonies like weather. Made folk feel huge again.",
+    "spotify": "7EJ0OT5ZqybXxcYRa6mccM",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273bf7c317a63c4f128b8823406",
+    "why": "Made alone in a Wisconsin cabin over one winter.",
+    "sources": [
+     {
+      "by": "BBC Music Magazine",
+      "url": "https://www.classical-music.com/rock/best-folk-albums"
+     },
+     {
+      "by": "Rolling Stone 500",
+      "url": "https://www.rollingstone.com/music/music-lists/best-albums-of-all-time-1062063/"
+     }
+    ],
+    "read": {
+     "by": "BBC Music Magazine",
+     "url": "https://www.classical-music.com/rock/best-folk-albums"
+    }
+   }
+  ]
+ },
+ {
+  "id": "funk",
+  "name": "Funk",
+  "bg": "#7a1fa2",
+  "ink": "#ffffff",
+  "albums": [
+   {
+    "id": "sly-the-family-stone-theres-a-riot-goin-on",
+    "artist": "Sly & The Family Stone",
+    "title": "There's a Riot Goin' On",
+    "year": 1971,
+    "category": "crown",
+    "spotify": "29f2cOueckYE8Nc1pkJjrU",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273de27ae35f785ac370120ab14",
+    "why": "Murky, slow and early to the drum machine.",
+    "sources": [
+     {
+      "by": "uDiscover Music",
+      "url": "https://www.udiscovermusic.com/stories/best-funk-albums/"
+     },
+     {
+      "by": "Piero Scaruffi",
+      "url": "https://www.scaruffi.com/music/funk.html"
+     },
+     {
+      "by": "Rolling Stone 500",
+      "url": "https://www.rollingstone.com/music/music-lists/best-albums-of-all-time-1062063/"
+     }
+    ],
+    "read": {
+     "by": "uDiscover Music",
+     "url": "https://www.udiscovermusic.com/stories/best-funk-albums/"
+    }
+   },
+   {
+    "id": "james-brown-the-payback",
+    "artist": "James Brown",
+    "title": "The Payback",
+    "year": 1973,
+    "category": "blueprint",
+    "spotify": "49vpRrUcAr2bj6aYQr0Cfl",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273ba7e1a0f706985f9747904fa",
+    "why": "Long grooves that hip-hop kept coming back to.",
+    "sources": [
+     {
+      "by": "uDiscover Music",
+      "url": "https://www.udiscovermusic.com/stories/best-funk-albums/"
+     },
+     {
+      "by": "Yamaha Music",
+      "url": "https://hub.yamaha.com/audio/vinyl/10-best-funk-albums-to-own-on-vinyl/"
+     },
+     {
+      "by": "Piero Scaruffi",
+      "url": "https://www.scaruffi.com/music/funk.html"
+     }
+    ],
+    "read": {
+     "by": "uDiscover Music",
+     "url": "https://www.udiscovermusic.com/stories/best-funk-albums/"
+    }
+   },
+   {
+    "id": "herbie-hancock-head-hunters",
+    "artist": "Herbie Hancock",
+    "title": "Head Hunters",
+    "year": 1973,
+    "category": "gateway",
+    "spotify": "5fmIolILp5NAtNYiRPjhzA",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273b170840d6fdbc754ba304058",
+    "why": "A jazz pianist finds the groove. Starts with Chameleon.",
+    "sources": [
+     {
+      "by": "Yamaha Music",
+      "url": "https://hub.yamaha.com/audio/vinyl/10-best-funk-albums-to-own-on-vinyl/"
+     },
+     {
+      "by": "Piero Scaruffi",
+      "url": "https://www.scaruffi.com/music/funk.html"
+     },
+     {
+      "by": "uDiscover Music",
+      "url": "https://www.udiscovermusic.com/stories/best-funk-albums/"
+     },
+     {
+      "by": "Jazzwise",
+      "url": "https://www.jazzwise.com/articles/the-100-jazz-albums-that-shook-the-world"
+     }
+    ],
+    "read": {
+     "by": "Yamaha Music",
+     "url": "https://hub.yamaha.com/audio/vinyl/10-best-funk-albums-to-own-on-vinyl/"
+    }
+   },
+   {
+    "id": "funkadelic-maggot-brain",
+    "artist": "Funkadelic",
+    "title": "Maggot Brain",
+    "year": 1971,
+    "category": "cult",
+    "spotify": "3ywVzrwMQ3Kq43N9zBdBQm",
+    "cover": "https://i.scdn.co/image/ab67616d0000b27352573463beeda67fe242cab5",
+    "why": "Opens with a ten-minute guitar solo.",
+    "sources": [
+     {
+      "by": "uDiscover Music",
+      "url": "https://www.udiscovermusic.com/stories/best-funk-albums/"
+     },
+     {
+      "by": "Treble",
+      "url": "https://www.treblezine.com/trebles-top-50-best-psychedelic-albums/5/"
+     },
+     {
+      "by": "Rolling Stone 500",
+      "url": "https://www.rollingstone.com/music/music-lists/best-albums-of-all-time-1062063/"
+     }
+    ],
+    "read": {
+     "by": "uDiscover Music",
+     "url": "https://www.udiscovermusic.com/stories/best-funk-albums/"
+    }
+   },
+   {
+    "id": "silk-sonic-an-evening-with-silk-sonic",
+    "artist": "Silk Sonic",
+    "title": "An Evening with Silk Sonic",
+    "year": 2021,
+    "category": "modern",
+    "spotify": "1YgekJJTEueWDaMr7BYqPk",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2731756c2022529aacfa98d2eb8",
+    "why": "Bruno Mars and Anderson .Paak go back to the 1970s.",
+    "alias": {
+     "artists": [
+      "Bruno Mars, Anderson .Paak, Silk Sonic"
+     ]
+    },
+    "sources": [
+     {
+      "by": "Yamaha Music",
+      "url": "https://hub.yamaha.com/audio/vinyl/10-best-funk-albums-to-own-on-vinyl/"
+     }
+    ],
+    "read": {
+     "by": "Yamaha Music",
+     "url": "https://hub.yamaha.com/audio/vinyl/10-best-funk-albums-to-own-on-vinyl/"
+    }
+   }
+  ]
+ },
+ {
+  "id": "hip-hop",
+  "name": "Hip-hop",
+  "bg": "#c8102e",
+  "ink": "#ffffff",
+  "albums": [
+   {
+    "id": "public-enemy-it-takes-a-nation-of-millions-to-hold-us-back",
+    "artist": "Public Enemy",
+    "title": "It Takes a Nation of Millions to Hold Us Back",
+    "year": 1988,
+    "category": "crown",
+    "spotify": "1Rj1daFzMlYzLv7lJl14hz",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273c713ac7a7e884bed1b068d95",
+    "why": "Dense samples, loud politics.",
+    "sources": [
+     {
+      "by": "Consequence",
+      "url": "https://www.yahoo.com/entertainment/50-best-hip-hop-albums-150027213.html"
+     },
+     {
+      "by": "Rolling Stone 500",
+      "url": "https://www.rollingstone.com/music/music-lists/best-albums-of-all-time-1062063/"
+     }
+    ],
+    "read": {
+     "by": "Consequence",
+     "url": "https://www.yahoo.com/entertainment/50-best-hip-hop-albums-150027213.html"
+    }
+   },
+   {
+    "id": "eric-b-rakim-paid-in-full",
+    "artist": "Eric B. & Rakim",
+    "title": "Paid in Full",
+    "year": 1987,
+    "category": "blueprint",
+    "spotify": "3miZDfDnP7SmOXAJXWdFmz",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273d9a71c225d94b8cb6638bb91",
+    "why": "The flow that changed how people rap.",
+    "sources": [
+     {
+      "by": "Consequence",
+      "url": "https://www.yahoo.com/entertainment/50-best-hip-hop-albums-150027213.html"
+     },
+     {
+      "by": "Rolling Stone 500",
+      "url": "https://www.rollingstone.com/music/music-lists/best-albums-of-all-time-1062063/"
+     }
+    ],
+    "read": {
+     "by": "Consequence",
+     "url": "https://www.yahoo.com/entertainment/50-best-hip-hop-albums-150027213.html"
+    }
+   },
+   {
+    "id": "lauryn-hill-the-miseducation-of-lauryn-hill",
+    "artist": "Lauryn Hill",
+    "title": "The Miseducation of Lauryn Hill",
+    "year": 1998,
+    "category": "gateway",
+    "spotify": "1BZoqf8Zje5nGdwZhOjAtD",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273e08b1250db5f75643f1508c9",
+    "why": "Rap and soul with equal weight. Album of the Year winner.",
+    "hear": {
+     "artist": "Ms. Lauryn Hill",
+     "title": "The Miseducation of Lauryn Hill"
+    },
+    "alias": {
+     "artists": [
+      "Ms. Lauryn Hill"
+     ]
+    },
+    "sources": [
+     {
+      "by": "Consequence",
+      "url": "https://www.yahoo.com/entertainment/50-best-hip-hop-albums-150027213.html"
+     },
+     {
+      "by": "Rolling Stone 500",
+      "url": "https://www.rollingstone.com/music/music-lists/best-albums-of-all-time-1062063/"
+     }
+    ],
+    "read": {
+     "by": "Consequence",
+     "url": "https://www.yahoo.com/entertainment/50-best-hip-hop-albums-150027213.html"
+    }
+   },
+   {
+    "id": "madvillain-madvillainy",
+    "artist": "Madvillain",
+    "title": "Madvillainy",
+    "year": 2004,
+    "category": "cult",
+    "spotify": "19bQiwEKhXUBJWY6oV3KZk",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2733e3bb917af94bd82074c5d47",
+    "why": "MF DOOM and Madlib. 22 tracks, almost no choruses.",
+    "sources": [
+     {
+      "by": "Consequence",
+      "url": "https://www.yahoo.com/entertainment/50-best-hip-hop-albums-150027213.html"
+     }
+    ],
+    "read": {
+     "by": "Consequence",
+     "url": "https://www.yahoo.com/entertainment/50-best-hip-hop-albums-150027213.html"
+    }
+   },
+   {
+    "id": "kendrick-lamar-to-pimp-a-butterfly",
+    "artist": "Kendrick Lamar",
+    "title": "To Pimp a Butterfly",
+    "year": 2015,
+    "category": "modern",
+    "spotify": "7ycBtnsMtyVbbwTfJwRjSP",
+    "cover": "",
+    "why": "Jazz, funk and a running poem.",
     "pressing": {
      "name": "Standard black",
      "type": "solid",
@@ -1973,250 +1864,211 @@
       "#141414"
      ],
      "source": ""
+    },
+    "sources": [
+     {
+      "by": "Consequence",
+      "url": "https://www.yahoo.com/entertainment/50-best-hip-hop-albums-150027213.html"
+     },
+     {
+      "by": "Rolling Stone 500",
+      "url": "https://www.rollingstone.com/music/music-lists/best-albums-of-all-time-1062063/"
+     }
+    ],
+    "read": {
+     "by": "Consequence",
+     "url": "https://www.yahoo.com/entertainment/50-best-hip-hop-albums-150027213.html"
+    }
+   }
+  ]
+ },
+ {
+  "id": "house",
+  "name": "House",
+  "bg": "#00c2a8",
+  "ink": "#111111",
+  "albums": [
+   {
+    "id": "daft-punk-homework",
+    "artist": "Daft Punk",
+    "title": "Homework",
+    "year": 1997,
+    "category": "crown",
+    "spotify": "5uRdvUR7xCnHmUW8n64n9y",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2738ac778cc7d88779f74d33311",
+    "why": "Made in a bedroom in Paris. Around the World and Da Funk.",
+    "sources": [
+     {
+      "by": "Mixmag",
+      "url": "https://mixmag.net/feature/the-50-most-influential-dance-music-albums-of-all-time"
+     },
+     {
+      "by": "Vice",
+      "url": "https://www.vice.com/en/article/the-99-greatest-dance-albums-of-all-time/"
+     },
+     {
+      "by": "Les Inrocks",
+      "url": "https://www.besteveralbums.com/thechart.php?c=55165"
+     }
+    ],
+    "read": {
+     "by": "Mixmag",
+     "url": "https://mixmag.net/feature/the-50-most-influential-dance-music-albums-of-all-time"
+    }
+   },
+   {
+    "id": "mr-fingers-amnesia",
+    "artist": "Mr. Fingers",
+    "title": "Amnesia",
+    "year": 1989,
+    "category": "blueprint",
+    "spotify": "201nAW1V2QI2jDbGci7K3g",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2739568c6b3c059127cca642b4b",
+    "why": "Early Chicago deep house from Larry Heard.",
+    "sources": [
+     {
+      "by": "Mixmag",
+      "url": "https://mixmag.net/feature/the-50-most-influential-dance-music-albums-of-all-time"
+     }
+    ],
+    "read": {
+     "by": "Mixmag",
+     "url": "https://mixmag.net/feature/the-50-most-influential-dance-music-albums-of-all-time"
+    }
+   },
+   {
+    "id": "basement-jaxx-remedy",
+    "artist": "Basement Jaxx",
+    "title": "Remedy",
+    "year": 1999,
+    "category": "gateway",
+    "spotify": "5l7GOQvdeovtIAFmaHXshb",
+    "cover": "https://i.scdn.co/image/ab67616d0000b27301f3ee8546b72949817bd523",
+    "why": "Brixton house with room for flamenco and funk.",
+    "sources": [
+     {
+      "by": "Mixmag",
+      "url": "https://mixmag.net/feature/the-50-most-influential-dance-music-albums-of-all-time"
+     }
+    ],
+    "read": {
+     "by": "Mixmag",
+     "url": "https://mixmag.net/feature/the-50-most-influential-dance-music-albums-of-all-time"
+    }
+   },
+   {
+    "id": "moodymann-silentintroduction",
+    "artist": "Moodymann",
+    "title": "Silentintroduction",
+    "year": 1997,
+    "category": "cult",
+    "spotify": "1WuyO8qwthV94n8A4crVss",
+    "cover": "https://i.scdn.co/image/ab67616d0000b27372d1e831b30315d08b1f426b",
+    "why": "Detroit house built from soul records and crowd noise.",
+    "sources": [
+     {
+      "by": "Mixmag deep house",
+      "url": "https://mixmag.net/feature/the-15-best-pre-00s-deep-house-albums"
+     },
+     {
+      "by": "Mixmag",
+      "url": "https://mixmag.net/feature/the-50-most-influential-dance-music-albums-of-all-time"
+     }
+    ],
+    "read": {
+     "by": "Mixmag deep house",
+     "url": "https://mixmag.net/feature/the-15-best-pre-00s-deep-house-albums"
+    }
+   },
+   {
+    "id": "disclosure-settle",
+    "artist": "Disclosure",
+    "title": "Settle",
+    "year": 2013,
+    "category": "modern",
+    "spotify": "1lM5IfaqcIsXd6UCV3aDSs",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2737d9cf15a27f29ffc8ef01e8d",
+    "why": "Two brothers bring UK garage and house to the charts.",
+    "sources": [
+     {
+      "by": "Vice",
+      "url": "https://www.vice.com/en/article/the-99-greatest-dance-albums-of-all-time/"
+     }
+    ],
+    "read": {
+     "by": "Vice",
+     "url": "https://www.vice.com/en/article/the-99-greatest-dance-albums-of-all-time/"
     }
    }
   ]
  },
  {
   "id": "indie",
-  "name": "Indie",
+  "name": "Indie & alternative",
   "bg": "#f25f9c",
   "ink": "#111111",
   "albums": [
    {
-    "id": "the-strokes-is-this-it",
-    "artist": "The Strokes",
-    "title": "Is This It",
-    "year": 2001,
+    "id": "pavement-slanted-and-enchanted",
+    "artist": "Pavement",
+    "title": "Slanted and Enchanted",
+    "year": 1992,
     "category": "crown",
-    "spotify": "2k8KgmDp9oHrmu0MIj4XDE",
-    "cover": "https://i.scdn.co/image/ab67616d0000b27313f2466b83507515291acce4",
-    "why": "Cool without trying, or very good at hiding the trying.",
-    "pressing": {
-     "name": "Standard black",
-     "type": "solid",
-     "colors": [
-      "#141414"
-     ],
-     "source": ""
-    },
+    "spotify": "7o14zVcXSRk7clV6QCEdOD",
+    "cover": "https://i.scdn.co/image/ab67616d0000b27390f9b2a0016f80531e1c087c",
+    "why": "Noisy, loose and hugely influential.",
+    "sources": [
+     {
+      "by": "Blender",
+      "url": "https://shepherdexpress.com/music/on-music/100-best-indie-rock-albums-ever/"
+     },
+     {
+      "by": "BBC Music Magazine",
+      "url": "https://www.classical-music.com/rock/1990s-alt-rock-albums-ranked"
+     },
+     {
+      "by": "Rolling Stone 500",
+      "url": "https://www.rollingstone.com/music/music-lists/best-albums-of-all-time-1062063/"
+     }
+    ],
     "read": {
-     "by": "Stereogum",
-     "url": "https://www.stereogum.com/2154832/the-strokes-is-this-it-turns-20/reviews/the-anniversary/"
+     "by": "Blender",
+     "url": "https://shepherdexpress.com/music/on-music/100-best-indie-rock-albums-ever/"
     }
    },
    {
-    "id": "the-smiths-the-queen-is-dead",
-    "artist": "The Smiths",
-    "title": "The Queen Is Dead",
-    "year": 1986,
+    "id": "sonic-youth-daydream-nation",
+    "artist": "Sonic Youth",
+    "title": "Daydream Nation",
+    "year": 1988,
     "category": "blueprint",
-    "spotify": "5Y0p2XCgRRIjna91aQE8q7",
-    "cover": "https://i.scdn.co/image/ab67616d0000b2736236778a208a15eb71079601",
-    "why": "Jangle plus misery. Every indie band has tried on this jacket.",
-    "pressing": {
-     "name": "Standard black",
-     "type": "solid",
-     "colors": [
-      "#141414"
-     ],
-     "source": ""
-    }
-   },
-   {
-    "id": "death-cab-for-cutie-transatlanticism",
-    "artist": "Death Cab for Cutie",
-    "title": "Transatlanticism",
-    "year": 2003,
-    "category": "gateway",
-    "spotify": "7jwLAtPHF7TW7dtELtayOd",
-    "cover": "https://i.scdn.co/image/ab67616d0000b273ac5899ddc449d1e54a1b8880",
-    "why": "Long distance, in album form.",
-    "pressing": {
-     "name": "Standard black",
-     "type": "solid",
-     "colors": [
-      "#141414"
-     ],
-     "source": ""
-    }
-   },
-   {
-    "id": "neutral-milk-hotel-in-the-aeroplane-over-the-sea",
-    "artist": "Neutral Milk Hotel",
-    "title": "In the Aeroplane Over the Sea",
-    "year": 1998,
-    "category": "cult",
-    "spotify": "17q5eeNk3HAjX1gzQnkTX7",
-    "cover": "https://i.scdn.co/image/ab67616d0000b273bc1e41eed3ddbdfff6f2d74b",
-    "why": "You either don't know it or it's your whole personality.",
-    "pressing": {
-     "name": "Standard black",
-     "type": "solid",
-     "colors": [
-      "#141414"
-     ],
-     "source": ""
-    }
-   },
-   {
-    "id": "phoebe-bridgers-punisher",
-    "artist": "Phoebe Bridgers",
-    "title": "Punisher",
-    "year": 2020,
-    "category": "modern",
-    "spotify": "6Pp6qGEywDdofgFC1oFbSH",
-    "cover": "https://i.scdn.co/image/ab67616d0000b273a91b75c9ef65ed8d760ff600",
-    "why": "Whispered jokes about the end of the world, then a scream.",
-    "pressing": {
-     "name": "Standard black",
-     "type": "solid",
-     "colors": [
-      "#141414"
-     ],
-     "source": ""
-    }
-   }
-  ]
- },
- {
-  "id": "bluegrass",
-  "name": "Bluegrass",
-  "bg": "#8bc53f",
-  "ink": "#0b0b0b",
-  "albums": [
-   {
-    "id": "tony-rice-manzanita",
-    "artist": "Tony Rice",
-    "title": "Manzanita",
-    "year": 1979,
-    "category": "crown",
-    "spotify": "2FqSDnZY2QhG0ETP4qPf7I",
-    "cover": "",
-    "why": "No banjo, no problem. The flatpicking summit.",
-    "pressing": {
-     "name": "Standard black",
-     "type": "solid",
-     "colors": [
-      "#141414"
-     ],
-     "source": ""
-    },
-    "alias": {
-     "artists": [
-      "The Tony Rice Unit"
-     ]
-    },
+    "spotify": "23O4F21GDWiGd33tFN3ZgI",
+    "cover": "https://i.scdn.co/image/ab67616d0000b27320f51363b9e2cbd207f158ba",
+    "why": "Guitars in tunings of their own. In the National Recording Registry.",
+    "sources": [
+     {
+      "by": "Blender",
+      "url": "https://shepherdexpress.com/music/on-music/100-best-indie-rock-albums-ever/"
+     },
+     {
+      "by": "Rolling Stone 500",
+      "url": "https://www.rollingstone.com/music/music-lists/best-albums-of-all-time-1062063/"
+     }
+    ],
     "read": {
-     "by": "Bluegrass Today",
-     "url": "https://bluegrasstoday.com/?p=244016"
+     "by": "Blender",
+     "url": "https://shepherdexpress.com/music/on-music/100-best-indie-rock-albums-ever/"
     }
    },
-   {
-    "id": "flatt-scruggs-foggy-mountain-jamboree",
-    "artist": "Flatt & Scruggs",
-    "title": "Foggy Mountain Jamboree",
-    "year": 1957,
-    "category": "blueprint",
-    "spotify": "17ZwH4iaxFOvVun0hW5Zkc",
-    "cover": "https://i.scdn.co/image/ab67616d0000b2734585b5c09aa25848a9db690d",
-    "why": "The three-finger roll that every banjo player has to learn.",
-    "pressing": {
-     "name": "Standard black",
-     "type": "solid",
-     "colors": [
-      "#141414"
-     ],
-     "source": ""
-    },
-    "alias": {
-     "artists": [
-      "Lester Flatt & Earl Scruggs",
-      "Lester Flatt And Earl Scruggs"
-     ]
-    }
-   },
-   {
-    "id": "old-in-the-way-old-in-the-way",
-    "artist": "Old & In the Way",
-    "title": "Old & In the Way",
-    "year": 1975,
-    "category": "gateway",
-    "spotify": "4fjRvvkSAyUCUvNsRYr8jY",
-    "cover": "https://i.scdn.co/image/ab67616d0000b27355de058223dcabbd5ff39d5c",
-    "why": "Jerry Garcia on banjo. How a lot of Deadheads found bluegrass.",
-    "pressing": {
-     "name": "Standard black",
-     "type": "solid",
-     "colors": [
-      "#141414"
-     ],
-     "source": ""
-    },
-    "alias": {
-     "titles": [
-      "Old And In The Way"
-     ]
-    }
-   },
-   {
-    "id": "j-d-crowe-the-new-south-j-d-crowe-the-new-south",
-    "artist": "J.D. Crowe & The New South",
-    "title": "J.D. Crowe & The New South",
-    "year": 1975,
-    "category": "cult",
-    "spotify": "2Gwk8QtsKsto8fPCoIDeVo",
-    "cover": "",
-    "why": "Pickers just call it by its catalog number, 0044.",
-    "pressing": {
-     "name": "Standard black",
-     "type": "solid",
-     "colors": [
-      "#141414"
-     ],
-     "source": ""
-    },
-    "alias": {
-     "titles": [
-      "The New South"
-     ]
-    }
-   },
-   {
-    "id": "billy-strings-home",
-    "artist": "Billy Strings",
-    "title": "Home",
-    "year": 2019,
-    "category": "modern",
-    "spotify": "6Wpawdx7fSuBAKY0t793fx",
-    "cover": "",
-    "why": "Bluegrass speed, metalhead energy, jam band legs.",
-    "pressing": {
-     "name": "Standard black",
-     "type": "solid",
-     "colors": [
-      "#141414"
-     ],
-     "source": ""
-    }
-   }
-  ]
- },
- {
-  "id": "alternative",
-  "name": "Alternative",
-  "bg": "#1e1e24",
-  "ink": "#ffffff",
-  "albums": [
    {
     "id": "nirvana-nevermind",
     "artist": "Nirvana",
     "title": "Nevermind",
     "year": 1991,
-    "category": "crown",
+    "category": "gateway",
     "spotify": "2guirTSEqLizK7j9i1MTTZ",
     "cover": "",
-    "why": "It ended one decade and started the next.",
+    "why": "The record that moved alternative to the top of the charts.",
     "pressing": {
      "name": "Standard black",
      "type": "solid",
@@ -2225,20 +2077,90 @@
      ],
      "source": ""
     },
+    "sources": [
+     {
+      "by": "uDiscover Music",
+      "url": "https://www.udiscovermusic.com/stories/the-greatest-rock-albums/"
+     },
+     {
+      "by": "Rolling Stone 500",
+      "url": "https://www.rollingstone.com/music/music-lists/best-albums-of-all-time-1062063/"
+     }
+    ],
     "read": {
      "by": "Louder",
      "url": "https://www.loudersound.com/reviews/nirvanas-nevermind-still-incendiary-after-all-these-years"
     }
    },
    {
-    "id": "pixies-doolittle",
-    "artist": "Pixies",
-    "title": "Doolittle",
-    "year": 1989,
-    "category": "blueprint",
-    "spotify": "0DQyTVcDhK9wm0f6RaErWO",
-    "cover": "https://i.scdn.co/image/ab67616d0000b273e1b208a8d3229b61263899d1",
-    "why": "Quiet verse, loud chorus. You've heard the results.",
+    "id": "my-bloody-valentine-loveless",
+    "artist": "My Bloody Valentine",
+    "title": "Loveless",
+    "year": 1991,
+    "category": "cult",
+    "spotify": "3USQKOw0se5pBNEndu82Rb",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273c3e9c9fed4906712461a35ac",
+    "why": "Guitars that stop sounding like guitars.",
+    "sources": [
+     {
+      "by": "Blender",
+      "url": "https://shepherdexpress.com/music/on-music/100-best-indie-rock-albums-ever/"
+     },
+     {
+      "by": "BBC Music Magazine",
+      "url": "https://www.classical-music.com/rock/1990s-alt-rock-albums-ranked"
+     },
+     {
+      "by": "Rolling Stone 500",
+      "url": "https://www.rollingstone.com/music/music-lists/best-albums-of-all-time-1062063/"
+     }
+    ],
+    "read": {
+     "by": "Blender",
+     "url": "https://shepherdexpress.com/music/on-music/100-best-indie-rock-albums-ever/"
+    }
+   },
+   {
+    "id": "arcade-fire-funeral",
+    "artist": "Arcade Fire",
+    "title": "Funeral",
+    "year": 2004,
+    "category": "modern",
+    "spotify": "6ZB8qaR9JNuS0Q0bG1nbcH",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2737870762a58313ad6f981d664",
+    "why": "Big choruses about loss, from Montreal.",
+    "sources": [
+     {
+      "by": "Blender",
+      "url": "https://shepherdexpress.com/music/on-music/100-best-indie-rock-albums-ever/"
+     },
+     {
+      "by": "Rolling Stone 500",
+      "url": "https://www.rollingstone.com/music/music-lists/best-albums-of-all-time-1062063/"
+     }
+    ],
+    "read": {
+     "by": "Blender",
+     "url": "https://shepherdexpress.com/music/on-music/100-best-indie-rock-albums-ever/"
+    }
+   }
+  ]
+ },
+ {
+  "id": "jazz",
+  "name": "Jazz",
+  "bg": "#0f52ba",
+  "ink": "#ffffff",
+  "albums": [
+   {
+    "id": "miles-davis-kind-of-blue",
+    "artist": "Miles Davis",
+    "title": "Kind of Blue",
+    "year": 1959,
+    "category": "crown",
+    "spotify": "1weenld61qoidwYuZ1GESA",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273387a29c90de3b2398c29c34f",
+    "why": "Two sessions, mostly first full takes.",
     "pressing": {
      "name": "Standard black",
      "type": "solid",
@@ -2246,17 +2168,55 @@
       "#141414"
      ],
      "source": ""
+    },
+    "sources": [
+     {
+      "by": "Jazzwise",
+      "url": "https://www.jazzwise.com/articles/the-100-jazz-albums-that-shook-the-world"
+     },
+     {
+      "by": "Rolling Stone 500",
+      "url": "https://www.rollingstone.com/music/music-lists/best-albums-of-all-time-1062063/"
+     }
+    ],
+    "read": {
+     "by": "All About Jazz",
+     "url": "https://www.allaboutjazz.com/kind-of-blue-2014-remaster-by-nenad-georgievski"
     }
    },
    {
-    "id": "weezer-weezer-blue-album",
-    "artist": "Weezer",
-    "title": "Weezer (Blue Album)",
-    "year": 1994,
+    "id": "john-coltrane-a-love-supreme",
+    "artist": "John Coltrane",
+    "title": "A Love Supreme",
+    "year": 1965,
+    "category": "blueprint",
+    "spotify": "7Eoz7hJvaX1eFkbpQxC5PA",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273ea42191f549dce4d9c8ecd1a",
+    "why": "A four-part suite recorded in one day.",
+    "sources": [
+     {
+      "by": "Jazzwise",
+      "url": "https://www.jazzwise.com/articles/the-100-jazz-albums-that-shook-the-world"
+     },
+     {
+      "by": "Rolling Stone 500",
+      "url": "https://www.rollingstone.com/music/music-lists/best-albums-of-all-time-1062063/"
+     }
+    ],
+    "read": {
+     "by": "Jazzwise",
+     "url": "https://www.jazzwise.com/articles/the-100-jazz-albums-that-shook-the-world"
+    }
+   },
+   {
+    "id": "the-dave-brubeck-quartet-time-out",
+    "artist": "The Dave Brubeck Quartet",
+    "title": "Time Out",
+    "year": 1959,
     "category": "gateway",
-    "spotify": "1xpGyKyV26uPstk1Elgp9Q",
-    "cover": "",
-    "why": "Ten songs, ten singalongs, one very blue cover.",
+    "spotify": "0nTTEAhCZsbbeplyDMIFuA",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273b6bd44cf06bf8f4d5ce1e080",
+    "why": "Odd time signatures you can hum. Has Take Five.",
     "pressing": {
      "name": "Standard black",
      "type": "solid",
@@ -2266,38 +2226,50 @@
      "source": ""
     },
     "alias": {
-     "titles": [
-      "Weezer"
+     "artists": [
+      "Dave Brubeck"
      ]
+    },
+    "sources": [
+     {
+      "by": "Jazzwise",
+      "url": "https://www.jazzwise.com/articles/the-100-jazz-albums-that-shook-the-world"
+     }
+    ],
+    "read": {
+     "by": "Jazzwise",
+     "url": "https://www.jazzwise.com/articles/the-100-jazz-albums-that-shook-the-world"
     }
    },
    {
-    "id": "failure-fantastic-planet",
-    "artist": "Failure",
-    "title": "Fantastic Planet",
-    "year": 1996,
+    "id": "eric-dolphy-out-to-lunch",
+    "artist": "Eric Dolphy",
+    "title": "Out to Lunch!",
+    "year": 1964,
     "category": "cult",
-    "spotify": "5hbxMCegyQPhpycfjtlW6I",
-    "cover": "https://i.scdn.co/image/ab67616d0000b273dcbdc2e3683a54b5a8132a86",
-    "why": "Space rock that musicians keep trying to hand you.",
-    "pressing": {
-     "name": "Standard black",
-     "type": "solid",
-     "colors": [
-      "#141414"
-     ],
-     "source": ""
+    "spotify": "3PIVqZzL1PnrxFZDzuT1aX",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273897c908969917eb7d620e0d1",
+    "why": "Angular, playful, and his last studio album for Blue Note.",
+    "sources": [
+     {
+      "by": "Jazzwise",
+      "url": "https://www.jazzwise.com/articles/the-100-jazz-albums-that-shook-the-world"
+     }
+    ],
+    "read": {
+     "by": "Jazzwise",
+     "url": "https://www.jazzwise.com/articles/the-100-jazz-albums-that-shook-the-world"
     }
    },
    {
-    "id": "fontaines-d-c-romance",
-    "artist": "Fontaines D.C.",
-    "title": "Romance",
-    "year": 2024,
+    "id": "kamasi-washington-the-epic",
+    "artist": "Kamasi Washington",
+    "title": "The Epic",
+    "year": 2015,
     "category": "modern",
-    "spotify": "287QQ922OsJYh8aFNGdJG5",
-    "cover": "https://i.scdn.co/image/ab67616d0000b273f69e28716be1331924f25f2e",
-    "why": "Dublin poets go widescreen. Guitar bands are fine.",
+    "spotify": "2j2q2ySuVk43eHB8wI5XQj",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273b89caebf56746ac0bae93ba9",
+    "why": "Three hours that brought new listeners to jazz.",
     "pressing": {
      "name": "Standard black",
      "type": "solid",
@@ -2305,15 +2277,571 @@
       "#141414"
      ],
      "source": ""
+    },
+    "sources": [
+     {
+      "by": "Stereogum",
+      "url": "https://stereogum.com/2068942/best-jazz-albums-2010s/lists"
+     },
+     {
+      "by": "Rolling Stone",
+      "url": "https://www.rollingstone.com/music/music-album-reviews/the-epic-205878/"
+     }
+    ],
+    "read": {
+     "by": "Stereogum",
+     "url": "https://stereogum.com/2068942/best-jazz-albums-2010s/lists"
     }
    }
   ]
  },
  {
-  "id": "classic-rock",
-  "name": "Classic rock",
-  "bg": "#f2b01e",
+  "id": "latin",
+  "name": "Latin",
+  "bg": "#ff5a1f",
   "ink": "#111111",
+  "albums": [
+   {
+    "id": "willie-colon-ruben-blades-siembra",
+    "artist": "Willie Colón & Rubén Blades",
+    "title": "Siembra",
+    "year": 1978,
+    "category": "crown",
+    "spotify": "7wOJ9RTQr05ytqROWtTPzy",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273e646fcd49b6dfc91d1dba2ae",
+    "why": "Salsa with street stories, starring Pedro Navaja.",
+    "hear": {
+     "artist": "Willie Colón",
+     "title": "Siembra"
+    },
+    "alias": {
+     "artists": [
+      "Willie Colón",
+      "Willie Colon & Ruben Blades"
+     ]
+    },
+    "sources": [
+     {
+      "by": "Rolling Stone salsa 50",
+      "url": "https://www.rollingstone.com/music/music-lists/best-salsa-albums-1235139298/la-33-la-33-2004-1235139611/"
+     },
+     {
+      "by": "Los 600 de Latinoamérica",
+      "url": "https://beehy.pe/600-albums-from-latin-america-los-600-de-latinoamerica-1920-2022/"
+     }
+    ],
+    "read": {
+     "by": "Rolling Stone salsa 50",
+     "url": "https://www.rollingstone.com/music/music-lists/best-salsa-albums-1235139298/la-33-la-33-2004-1235139611/"
+    }
+   },
+   {
+    "id": "celia-cruz-johnny-pacheco-celia-johnny",
+    "artist": "Celia Cruz & Johnny Pacheco",
+    "title": "Celia & Johnny",
+    "year": 1974,
+    "category": "blueprint",
+    "spotify": "2Fim0ltdhy5696Nuo2yjY0",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2731802eec9307d7804e73fb394",
+    "why": "The Queen of Salsa meets the co-founder of Fania.",
+    "hear": {
+     "artist": "Celia Cruz",
+     "title": "Celia & Johnny"
+    },
+    "alias": {
+     "artists": [
+      "Celia Cruz",
+      "Celia Cruz / Johnny Pacheco"
+     ]
+    },
+    "sources": [
+     {
+      "by": "Rolling Stone salsa 50",
+      "url": "https://www.rollingstone.com/music/music-lists/best-salsa-albums-1235139298/la-33-la-33-2004-1235139611/"
+     }
+    ],
+    "read": {
+     "by": "Rolling Stone salsa 50",
+     "url": "https://www.rollingstone.com/music/music-lists/best-salsa-albums-1235139298/la-33-la-33-2004-1235139611/"
+    }
+   },
+   {
+    "id": "buena-vista-social-club-buena-vista-social-club",
+    "artist": "Buena Vista Social Club",
+    "title": "Buena Vista Social Club",
+    "year": 1997,
+    "category": "gateway",
+    "spotify": "5qcOy8sMqROZ0VEfK8LJZt",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273dc784c3f0767e576a0848b81",
+    "why": "Havana veterans, recorded in a week. A Library of Congress pick.",
+    "sources": [
+     {
+      "by": "National Recording Registry",
+      "url": "https://newsroom.loc.gov/news/national-recording-registry-inducts-music-from-alicia-keys--ricky-martin--journey-and-more-in-2022/s/fee30140-0454-401c-a2a2-205298e32fb1"
+     }
+    ],
+    "read": {
+     "by": "National Recording Registry",
+     "url": "https://newsroom.loc.gov/news/national-recording-registry-inducts-music-from-alicia-keys--ricky-martin--journey-and-more-in-2022/s/fee30140-0454-401c-a2a2-205298e32fb1"
+    }
+   },
+   {
+    "id": "cafe-tacvba-re",
+    "artist": "Café Tacvba",
+    "title": "Re",
+    "year": 1994,
+    "category": "cult",
+    "spotify": "7EJ5pXrSqqfybKyfbvlz84",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2733b9211139eb247b12f6ba6c5",
+    "why": "Twenty songs, nearly as many styles, from Mexico.",
+    "sources": [
+     {
+      "by": "Los 600 de Latinoamérica",
+      "url": "https://beehy.pe/600-albums-from-latin-america-los-600-de-latinoamerica-1920-2022/"
+     }
+    ],
+    "read": {
+     "by": "Los 600 de Latinoamérica",
+     "url": "https://beehy.pe/600-albums-from-latin-america-los-600-de-latinoamerica-1920-2022/"
+    }
+   },
+   {
+    "id": "bad-bunny-x-100pre",
+    "artist": "Bad Bunny",
+    "title": "X 100pre",
+    "year": 2018,
+    "category": "modern",
+    "spotify": "7CjJb2mikwAWA1V6kewFBF",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273519266cd05491a5b5bc22d1e",
+    "why": "The debut that took Latin trap worldwide.",
+    "sources": [
+     {
+      "by": "Rolling Stone 500",
+      "url": "https://www.rollingstone.com/music/music-lists/best-albums-of-all-time-1062063/"
+     }
+    ],
+    "read": {
+     "by": "Rolling Stone 500",
+     "url": "https://www.rollingstone.com/music/music-lists/best-albums-of-all-time-1062063/"
+    }
+   }
+  ]
+ },
+ {
+  "id": "metal",
+  "name": "Metal",
+  "bg": "#1b1b1f",
+  "ink": "#ffffff",
+  "albums": [
+   {
+    "id": "metallica-master-of-puppets",
+    "artist": "Metallica",
+    "title": "Master of Puppets",
+    "year": 1986,
+    "category": "crown",
+    "spotify": "5gzLOflH95LkKYE6XSXE9k",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2732127e0afac383fb73d533a7d",
+    "why": "Eight tracks. The first metal album in the National Recording Registry.",
+    "sources": [
+     {
+      "by": "Rolling Stone metal 100",
+      "url": "https://www.rollingstone.com/music/music-lists/the-100-greatest-metal-albums-of-all-time-11383/"
+     },
+     {
+      "by": "Rolling Stone 500",
+      "url": "https://www.rollingstone.com/music/music-lists/best-albums-of-all-time-1062063/"
+     }
+    ],
+    "read": {
+     "by": "Rolling Stone metal 100",
+     "url": "https://www.rollingstone.com/music/music-lists/the-100-greatest-metal-albums-of-all-time-11383/"
+    }
+   },
+   {
+    "id": "black-sabbath-paranoid",
+    "artist": "Black Sabbath",
+    "title": "Paranoid",
+    "year": 1970,
+    "category": "blueprint",
+    "spotify": "6r7LZXAVueS5DqdrvXJJK7",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273d5fccf9ce08b6a1e7d12a222",
+    "why": "War Pigs, Iron Man and the title track, all here.",
+    "pressing": {
+     "name": "Red and black splatter, Record Store Day 2024",
+     "type": "splatter",
+     "colors": [
+      "#c41a1f",
+      "#111111",
+      "#111111"
+     ],
+     "source": "https://towerrecords.com/products/black-sabbath-paranoid-limited-red-black-splatter-colored-vinyl"
+    },
+    "sources": [
+     {
+      "by": "Rolling Stone metal 100",
+      "url": "https://www.rollingstone.com/music/music-lists/the-100-greatest-metal-albums-of-all-time-11383/"
+     },
+     {
+      "by": "Rolling Stone 500",
+      "url": "https://www.rollingstone.com/music/music-lists/best-albums-of-all-time-1062063/"
+     }
+    ],
+    "read": {
+     "by": "Rolling Stone metal 100",
+     "url": "https://www.rollingstone.com/music/music-lists/the-100-greatest-metal-albums-of-all-time-11383/"
+    }
+   },
+   {
+    "id": "iron-maiden-the-number-of-the-beast",
+    "artist": "Iron Maiden",
+    "title": "The Number of the Beast",
+    "year": 1982,
+    "category": "gateway",
+    "spotify": "1GmhZDrn15PUncSANUoteo",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2730910e39b1092e8ec44626aa3",
+    "why": "Bruce Dickinson's first album as their singer.",
+    "sources": [
+     {
+      "by": "Rolling Stone metal 100",
+      "url": "https://www.rollingstone.com/music/music-lists/the-100-greatest-metal-albums-of-all-time-11383/"
+     }
+    ],
+    "read": {
+     "by": "Rolling Stone metal 100",
+     "url": "https://www.rollingstone.com/music/music-lists/the-100-greatest-metal-albums-of-all-time-11383/"
+    }
+   },
+   {
+    "id": "slayer-reign-in-blood",
+    "artist": "Slayer",
+    "title": "Reign in Blood",
+    "year": 1986,
+    "category": "cult",
+    "spotify": "3V3XXF9jna4BvTVAumDbYK",
+    "cover": "https://i.scdn.co/image/ab67616d0000b27380a99dcf52a34999e87571dd",
+    "why": "Ten songs in 29 minutes.",
+    "sources": [
+     {
+      "by": "Rolling Stone metal 100",
+      "url": "https://www.rollingstone.com/music/music-lists/the-100-greatest-metal-albums-of-all-time-11383/"
+     }
+    ],
+    "read": {
+     "by": "Rolling Stone metal 100",
+     "url": "https://www.rollingstone.com/music/music-lists/the-100-greatest-metal-albums-of-all-time-11383/"
+    }
+   },
+   {
+    "id": "system-of-a-down-toxicity",
+    "artist": "System of a Down",
+    "title": "Toxicity",
+    "year": 2001,
+    "category": "modern",
+    "spotify": "6jWde94ln40epKIQCd8XUh",
+    "cover": "https://i.scdn.co/image/ab67616d0000b27307bc7d2a745636c356b4d0aa",
+    "why": "Number one in America, and unlike anything else there.",
+    "sources": [
+     {
+      "by": "Rolling Stone metal 100",
+      "url": "https://www.rollingstone.com/music/music-lists/the-100-greatest-metal-albums-of-all-time-11383/"
+     }
+    ],
+    "read": {
+     "by": "Rolling Stone metal 100",
+     "url": "https://www.rollingstone.com/music/music-lists/the-100-greatest-metal-albums-of-all-time-11383/"
+    }
+   }
+  ]
+ },
+ {
+  "id": "new-wave",
+  "name": "New wave & post-punk",
+  "bg": "#0d3b3e",
+  "ink": "#ffffff",
+  "albums": [
+   {
+    "id": "television-marquee-moon",
+    "artist": "Television",
+    "title": "Marquee Moon",
+    "year": 1977,
+    "category": "crown",
+    "spotify": "630o1rKTDsLeIPreOY1jqP",
+    "cover": "https://i.scdn.co/image/ab67616d0000b27318b36d985b0ae01163ca9cf6",
+    "why": "Two guitars in conversation, for ten minutes at a time.",
+    "sources": [
+     {
+      "by": "Paste",
+      "url": "https://www.pastemagazine.com/music/the-50-best-post-punk-albums/"
+     },
+     {
+      "by": "Treble",
+      "url": "https://www.treblezine.com/top-100-best-post-punk-albums/"
+     },
+     {
+      "by": "Rolling Stone 500",
+      "url": "https://www.rollingstone.com/music/music-lists/best-albums-of-all-time-1062063/"
+     }
+    ],
+    "read": {
+     "by": "Paste",
+     "url": "https://www.pastemagazine.com/music/the-50-best-post-punk-albums/"
+    }
+   },
+   {
+    "id": "joy-division-unknown-pleasures",
+    "artist": "Joy Division",
+    "title": "Unknown Pleasures",
+    "year": 1979,
+    "category": "blueprint",
+    "spotify": "5Dgqy4bBg09Rdw7CQM545s",
+    "cover": "https://i.scdn.co/image/ab67616d0000b27327cc8b0ed297111f53009772",
+    "why": "Cold rooms, big drums, famous sleeve.",
+    "pressing": {
+     "name": "40th anniversary ruby red",
+     "type": "clear",
+     "colors": [
+      "#b5102a"
+     ],
+     "source": "https://us.rarevinyl.com/products/joy-division-unknown-pleasures-180gm-red-vinyl-uk-vinyl-lp-album-record-fact1040-788943"
+    },
+    "sources": [
+     {
+      "by": "Paste",
+      "url": "https://www.pastemagazine.com/music/the-50-best-post-punk-albums/"
+     },
+     {
+      "by": "Rolling Stone punk 40",
+      "url": "https://www.brooklynvegan.com/rolling-stone-lists-the-40-greatest-punk-albums-of-all-time/"
+     },
+     {
+      "by": "Rolling Stone 500",
+      "url": "https://www.rollingstone.com/music/music-lists/best-albums-of-all-time-1062063/"
+     }
+    ],
+    "read": {
+     "by": "Paste",
+     "url": "https://www.pastemagazine.com/music/the-50-best-post-punk-albums/"
+    }
+   },
+   {
+    "id": "talking-heads-remain-in-light",
+    "artist": "Talking Heads",
+    "title": "Remain in Light",
+    "year": 1980,
+    "category": "gateway",
+    "spotify": "1JvXxLsm0PxlGH4LXzqMGq",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273e49a405217bda217816f7bf5",
+    "why": "New York art rock built on looped, layered grooves.",
+    "sources": [
+     {
+      "by": "Paste",
+      "url": "https://www.pastemagazine.com/music/the-50-best-post-punk-albums/"
+     },
+     {
+      "by": "Slant",
+      "url": "https://www.slantmagazine.com/music/features/vitalpop.asp"
+     },
+     {
+      "by": "Rolling Stone 500",
+      "url": "https://www.rollingstone.com/music/music-lists/best-albums-of-all-time-1062063/"
+     }
+    ],
+    "read": {
+     "by": "Paste",
+     "url": "https://www.pastemagazine.com/music/the-50-best-post-punk-albums/"
+    }
+   },
+   {
+    "id": "the-slits-cut",
+    "artist": "The Slits",
+    "title": "Cut",
+    "year": 1979,
+    "category": "cult",
+    "spotify": "0TfUvdJAj5ggwaLihQQ5qs",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273be5221c8d3d3cbbf67d0c666",
+    "why": "Punk with a dub low end.",
+    "sources": [
+     {
+      "by": "Paste",
+      "url": "https://www.pastemagazine.com/music/the-50-best-post-punk-albums/"
+     },
+     {
+      "by": "Treble",
+      "url": "https://www.treblezine.com/top-100-best-post-punk-albums/"
+     },
+     {
+      "by": "Rolling Stone punk 40",
+      "url": "https://www.brooklynvegan.com/rolling-stone-lists-the-40-greatest-punk-albums-of-all-time/"
+     }
+    ],
+    "read": {
+     "by": "Paste",
+     "url": "https://www.pastemagazine.com/music/the-50-best-post-punk-albums/"
+    }
+   },
+   {
+    "id": "interpol-turn-on-the-bright-lights",
+    "artist": "Interpol",
+    "title": "Turn on the Bright Lights",
+    "year": 2002,
+    "category": "modern",
+    "spotify": "4sW8Eql2e2kdRP1A1R1clG",
+    "cover": "https://i.scdn.co/image/ab67616d0000b27314f8df9fb9c2d3056a994390",
+    "why": "A New York debut that brought the sound back.",
+    "sources": [
+     {
+      "by": "Treble",
+      "url": "https://www.treblezine.com/best-21st-century-post-punk-albums/"
+     }
+    ],
+    "read": {
+     "by": "Treble",
+     "url": "https://www.treblezine.com/best-21st-century-post-punk-albums/"
+    }
+   }
+  ]
+ },
+ {
+  "id": "pop",
+  "name": "Pop",
+  "bg": "#ff7ab8",
+  "ink": "#111111",
+  "albums": [
+   {
+    "id": "michael-jackson-thriller",
+    "artist": "Michael Jackson",
+    "title": "Thriller",
+    "year": 1982,
+    "category": "crown",
+    "spotify": "2ANVost0y2y52ema1E9xAZ",
+    "cover": "https://i.scdn.co/image/ab67616d0000b27332a7d87248d1b75463483df5",
+    "why": "Seven of its nine songs were top ten singles.",
+    "sources": [
+     {
+      "by": "Rolling Stone 500",
+      "url": "https://www.rollingstone.com/music/music-lists/best-albums-of-all-time-1062063/"
+     },
+     {
+      "by": "Slant",
+      "url": "https://www.slantmagazine.com/music/features/vitalpop.asp"
+     }
+    ],
+    "read": {
+     "by": "Rolling Stone 500",
+     "url": "https://www.rollingstone.com/music/music-lists/best-albums-of-all-time-1062063/"
+    }
+   },
+   {
+    "id": "the-beach-boys-pet-sounds",
+    "artist": "The Beach Boys",
+    "title": "Pet Sounds",
+    "year": 1966,
+    "category": "blueprint",
+    "spotify": "2CNEkSE8TADXRT2AzcEt1b",
+    "cover": "https://i.scdn.co/image/ab67616d0000b27350eb0c521d2d3b2f599bff04",
+    "why": "Studio pop as an art form.",
+    "sources": [
+     {
+      "by": "Rolling Stone 500",
+      "url": "https://www.rollingstone.com/music/music-lists/best-albums-of-all-time-1062063/"
+     },
+     {
+      "by": "Slant",
+      "url": "https://www.slantmagazine.com/music/features/vitalpop.asp"
+     },
+     {
+      "by": "uDiscover Music",
+      "url": "https://www.udiscovermusic.com/stories/the-greatest-rock-albums/"
+     }
+    ],
+    "read": {
+     "by": "Rolling Stone 500",
+     "url": "https://www.rollingstone.com/music/music-lists/best-albums-of-all-time-1062063/"
+    }
+   },
+   {
+    "id": "taylor-swift-1989",
+    "artist": "Taylor Swift",
+    "title": "1989",
+    "year": 2014,
+    "category": "gateway",
+    "spotify": "2QJmrSgbdM35R67eoGQo4j",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2739abdf14e6058bd3903686148",
+    "why": "Country star makes a full synth-pop album.",
+    "sources": [
+     {
+      "by": "Paste",
+      "url": "https://www.pastemagazine.com/music/best-albums/best-pop-albums-2010s/"
+     },
+     {
+      "by": "Rolling Stone 500",
+      "url": "https://www.rollingstone.com/music/music-lists/best-albums-of-all-time-1062063/"
+     },
+     {
+      "by": "National Recording Registry",
+      "url": "https://www.pbs.org/newshour/arts/beyonce-taylor-swift-chaka-khan-among-25-artists-added-to-national-recording-registry"
+     }
+    ],
+    "read": {
+     "by": "Paste",
+     "url": "https://www.pastemagazine.com/music/best-albums/best-pop-albums-2010s/"
+    }
+   },
+   {
+    "id": "robyn-body-talk",
+    "artist": "Robyn",
+    "title": "Body Talk",
+    "year": 2010,
+    "category": "cult",
+    "spotify": "0Rzg7fqyWE39G6wKipxrns",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273b4375effb23372cc8cff5045",
+    "why": "Dance-floor heartbreak, starting with Dancing On My Own.",
+    "sources": [
+     {
+      "by": "Paste",
+      "url": "https://www.pastemagazine.com/music/best-albums/best-pop-albums-2010s/"
+     },
+     {
+      "by": "Rolling Stone 500",
+      "url": "https://www.rollingstone.com/music/music-lists/best-albums-of-all-time-1062063/"
+     }
+    ],
+    "read": {
+     "by": "Paste",
+     "url": "https://www.pastemagazine.com/music/best-albums/best-pop-albums-2010s/"
+    }
+   },
+   {
+    "id": "lorde-melodrama",
+    "artist": "Lorde",
+    "title": "Melodrama",
+    "year": 2017,
+    "category": "modern",
+    "spotify": "2B87zXm9bOWvAJdkJBTpzF",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273f8553e18a11209d4becd0336",
+    "why": "One house party, start to finish.",
+    "sources": [
+     {
+      "by": "Paste",
+      "url": "https://www.pastemagazine.com/music/best-albums/best-pop-albums-2010s/"
+     },
+     {
+      "by": "Rolling Stone 500",
+      "url": "https://www.rollingstone.com/music/music-lists/best-albums-of-all-time-1062063/"
+     }
+    ],
+    "read": {
+     "by": "Paste",
+     "url": "https://www.pastemagazine.com/music/best-albums/best-pop-albums-2010s/"
+    }
+   }
+  ]
+ },
+ {
+  "id": "psych-prog",
+  "name": "Psych & prog",
+  "bg": "#5f3dc4",
+  "ink": "#ffffff",
   "albums": [
    {
     "id": "pink-floyd-the-dark-side-of-the-moon",
@@ -2323,7 +2851,7 @@
     "category": "crown",
     "spotify": "4LH4d3cOWNNsVw41Gqt2kv",
     "cover": "https://i.scdn.co/image/ab67616d0000b273db216ca805faf5fe35df4ee6",
-    "why": "The reason people buy good headphones.",
+    "why": "One continuous piece about time, money and madness.",
     "pressing": {
      "name": "Standard black",
      "type": "solid",
@@ -2332,202 +2860,146 @@
      ],
      "source": ""
     },
+    "sources": [
+     {
+      "by": "Prog",
+      "url": "https://www.loudersound.com/features/the-100-greatest-prog-albums-of-all-time-20-1"
+     },
+     {
+      "by": "Rolling Stone 500",
+      "url": "https://www.rollingstone.com/music/music-lists/best-albums-of-all-time-1062063/"
+     },
+     {
+      "by": "uDiscover Music",
+      "url": "https://www.udiscovermusic.com/stories/the-greatest-rock-albums/"
+     }
+    ],
     "read": {
      "by": "Far Out",
      "url": "https://faroutmagazine.co.uk/pink-floyd-dark-side-of-the-moon-album-review/"
     }
    },
    {
-    "id": "the-beatles-revolver",
-    "artist": "The Beatles",
-    "title": "Revolver",
-    "year": 1966,
+    "id": "king-crimson-in-the-court-of-the-crimson-king",
+    "artist": "King Crimson",
+    "title": "In the Court of the Crimson King",
+    "year": 1969,
     "category": "blueprint",
-    "spotify": "3PRoXYsngSwjEQWR5PsHWR",
-    "cover": "",
-    "why": "The studio becomes an instrument. Everyone else starts over.",
-    "pressing": {
-     "name": "Standard black",
-     "type": "solid",
-     "colors": [
-      "#141414"
-     ],
-     "source": ""
-    }
-   },
-   {
-    "id": "fleetwood-mac-rumours",
-    "artist": "Fleetwood Mac",
-    "title": "Rumours",
-    "year": 1977,
-    "category": "gateway",
-    "spotify": "1bt6q2SruMsBtcerNVtpZB",
-    "cover": "https://i.scdn.co/image/ab67616d0000b27357df7ce0eac715cf70e519a7",
-    "why": "Five people breaking up, perfectly in tune.",
-    "pressing": {
-     "name": "Standard black",
-     "type": "solid",
-     "colors": [
-      "#141414"
-     ],
-     "source": ""
-    }
-   },
-   {
-    "id": "big-star-1-record",
-    "artist": "Big Star",
-    "title": "#1 Record",
-    "year": 1972,
-    "category": "cult",
-    "spotify": "1BumwwIEw1EC3xAHyf1ive",
-    "cover": "",
-    "why": "It wasn't one. It should have been.",
-    "pressing": {
-     "name": "Standard black",
-     "type": "solid",
-     "colors": [
-      "#141414"
-     ],
-     "source": ""
-    }
-   },
-   {
-    "id": "the-war-on-drugs-lost-in-the-dream",
-    "artist": "The War on Drugs",
-    "title": "Lost in the Dream",
-    "year": 2014,
-    "category": "modern",
-    "spotify": "51VxHZphGLsI7aUPqIkJaz",
-    "cover": "https://i.scdn.co/image/ab67616d0000b273f34338e9270f9c0561cf4c7e",
-    "why": "Highway music for people who never stopped loving the eighties.",
-    "pressing": {
-     "name": "Standard black",
-     "type": "solid",
-     "colors": [
-      "#141414"
-     ],
-     "source": ""
-    }
-   }
-  ]
- },
- {
-  "id": "jam-bands",
-  "name": "Jam bands",
-  "bg": "#7a1fa2",
-  "ink": "#ffffff",
-  "albums": [
-   {
-    "id": "grateful-dead-europe-72",
-    "artist": "Grateful Dead",
-    "title": "Europe '72",
-    "year": 1972,
-    "category": "crown",
-    "spotify": "09fKoRSQnIP9SAWKSZkWa9",
-    "cover": "https://i.scdn.co/image/ab67616d0000b2733fe2dcad32d5fce830e836b3",
-    "why": "The band at full glow, on the road and loving it.",
-    "pressing": {
-     "name": "Standard black",
-     "type": "solid",
-     "colors": [
-      "#141414"
-     ],
-     "source": ""
-    },
+    "spotify": "75ol9OP8bJaRqzGimpFHDm",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273da7b326bd7ffa7b6b95b0660",
+    "why": "The debut that set the pattern for prog.",
+    "sources": [
+     {
+      "by": "Prog",
+      "url": "https://www.loudersound.com/features/the-100-greatest-prog-albums-of-all-time-20-1"
+     }
+    ],
     "read": {
-     "by": "Best Classic Bands",
-     "url": "https://bestclassicbands.com/grateful-dead-europe-72-review-4-16-26/"
+     "by": "Prog",
+     "url": "https://www.loudersound.com/features/the-100-greatest-prog-albums-of-all-time-20-1"
     }
    },
    {
-    "id": "the-allman-brothers-band-at-fillmore-east",
-    "artist": "The Allman Brothers Band",
-    "title": "At Fillmore East",
-    "year": 1971,
-    "category": "blueprint",
-    "spotify": "5Fk98C255zupZ17srJxary",
-    "cover": "",
-    "why": "The live album other live albums are scared of.",
-    "pressing": {
-     "name": "Standard black",
-     "type": "solid",
-     "colors": [
-      "#141414"
-     ],
-     "source": ""
-    }
-   },
-   {
-    "id": "dave-matthews-band-under-the-table-and-dreaming",
-    "artist": "Dave Matthews Band",
-    "title": "Under the Table and Dreaming",
-    "year": 1994,
+    "id": "the-jimi-hendrix-experience-are-you-experienced",
+    "artist": "The Jimi Hendrix Experience",
+    "title": "Are You Experienced",
+    "year": 1967,
     "category": "gateway",
-    "spotify": "0SeRWS3scHWplJhMppd6rJ",
-    "cover": "https://i.scdn.co/image/ab67616d0000b2738691f3580a9747e8c5c1093e",
-    "why": "The gateway jam, hiding in your cousin's car since 1994.",
-    "pressing": {
-     "name": "Standard black",
-     "type": "solid",
-     "colors": [
-      "#141414"
+    "spotify": "7rSZXXHHvIhF4yUFdaOCy9",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273c9adfbd773852e286faed040",
+    "why": "Rewrote what an electric guitar could do.",
+    "hear": {
+     "artist": "Jimi Hendrix",
+     "title": "Are You Experienced"
+    },
+    "alias": {
+     "titles": [
+      "Are You Experienced?"
      ],
-     "source": ""
+     "artists": [
+      "Jimi Hendrix"
+     ]
+    },
+    "sources": [
+     {
+      "by": "BBC Music Magazine",
+      "url": "https://www.classical-music.com/rock/best-psychedelic-albums"
+     },
+     {
+      "by": "Rolling Stone 500",
+      "url": "https://www.rollingstone.com/music/music-lists/best-albums-of-all-time-1062063/"
+     }
+    ],
+    "read": {
+     "by": "BBC Music Magazine",
+     "url": "https://www.classical-music.com/rock/best-psychedelic-albums"
     }
    },
    {
-    "id": "widespread-panic-space-wrangler",
-    "artist": "Widespread Panic",
-    "title": "Space Wrangler",
-    "year": 1988,
+    "id": "love-forever-changes",
+    "artist": "Love",
+    "title": "Forever Changes",
+    "year": 1967,
     "category": "cult",
-    "spotify": "5J44eT4AJ527QfHZbxHFAY",
-    "cover": "https://i.scdn.co/image/ab67616d0000b273c7549cb4cddaa59e3ea891a7",
-    "why": "Athens, Georgia, before the arenas. Diehards start here.",
-    "pressing": {
-     "name": "Standard black",
-     "type": "solid",
-     "colors": [
-      "#141414"
-     ],
-     "source": ""
+    "spotify": "2amHBpP8C0EUy6yBNy6nN6",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273d97781dd24c1d9bbff9df244",
+    "why": "Acoustic guitars, strings and unease.",
+    "sources": [
+     {
+      "by": "Treble",
+      "url": "https://www.treblezine.com/trebles-top-50-best-psychedelic-albums/5/"
+     },
+     {
+      "by": "BBC Music Magazine",
+      "url": "https://www.classical-music.com/rock/best-psychedelic-albums"
+     },
+     {
+      "by": "Rolling Stone 500",
+      "url": "https://www.rollingstone.com/music/music-lists/best-albums-of-all-time-1062063/"
+     }
+    ],
+    "read": {
+     "by": "Treble",
+     "url": "https://www.treblezine.com/trebles-top-50-best-psychedelic-albums/5/"
     }
    },
    {
-    "id": "goose-dripfield",
-    "artist": "Goose",
-    "title": "Dripfield",
-    "year": 2022,
+    "id": "tame-impala-lonerism",
+    "artist": "Tame Impala",
+    "title": "Lonerism",
+    "year": 2012,
     "category": "modern",
-    "spotify": "3NwJRNY5uYjQP62rkQEXyV",
-    "cover": "https://i.scdn.co/image/ab67616d0000b273733e03cc9ba4c360e64a0ab6",
-    "why": "The scene's next headliner, with actual songs.",
-    "pressing": {
-     "name": "Standard black",
-     "type": "solid",
-     "colors": [
-      "#141414"
-     ],
-     "source": ""
+    "spotify": "3C2MFZ2iHotUQOSBzdSvM7",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273370c12f82872c9cfaee80193",
+    "why": "One person in Perth, sounding like a full band.",
+    "sources": [
+     {
+      "by": "BBC Music Magazine",
+      "url": "https://www.classical-music.com/rock/best-psychedelic-albums"
+     }
+    ],
+    "read": {
+     "by": "BBC Music Magazine",
+     "url": "https://www.classical-music.com/rock/best-psychedelic-albums"
     }
    }
   ]
  },
  {
-  "id": "reggaeton",
-  "name": "Reggaeton",
-  "bg": "#ff3d00",
+  "id": "punk",
+  "name": "Punk & hardcore",
+  "bg": "#ffd400",
   "ink": "#111111",
   "albums": [
    {
-    "id": "daddy-yankee-barrio-fino",
-    "artist": "Daddy Yankee",
-    "title": "Barrio Fino",
-    "year": 2004,
+    "id": "ramones-ramones",
+    "artist": "Ramones",
+    "title": "Ramones",
+    "year": 1976,
     "category": "crown",
-    "spotify": "4pLuE50wL9T26lSv42X0J2",
-    "cover": "",
-    "why": "The one that took it worldwide. You can hear the gas pedal.",
+    "spotify": "5uYDAwW0SZgcfOFkxrST64",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273db687db0afb257abdee10816",
+    "why": "Fourteen songs in 29 minutes.",
     "pressing": {
      "name": "Standard black",
      "type": "solid",
@@ -2536,74 +3008,169 @@
      ],
      "source": ""
     },
+    "sources": [
+     {
+      "by": "Rolling Stone punk 40",
+      "url": "https://www.brooklynvegan.com/rolling-stone-lists-the-40-greatest-punk-albums-of-all-time/"
+     },
+     {
+      "by": "LA Weekly",
+      "url": "https://www.punknews.org/article/52229"
+     },
+     {
+      "by": "Rolling Stone 500",
+      "url": "https://www.rollingstone.com/music/music-lists/best-albums-of-all-time-1062063/"
+     }
+    ],
     "read": {
-     "by": "Complex",
-     "url": "https://www.complex.com/music/a/jesus-trivino-alarcon/best-reggaeton-albums-all-time"
+     "by": "Rolling Stone punk 40",
+     "url": "https://www.brooklynvegan.com/rolling-stone-lists-the-40-greatest-punk-albums-of-all-time/"
     }
    },
    {
-    "id": "tego-calderon-el-abayarde",
-    "artist": "Tego Calderón",
-    "title": "El Abayarde",
-    "year": 2002,
+    "id": "sex-pistols-never-mind-the-bollocks",
+    "artist": "Sex Pistols",
+    "title": "Never Mind the Bollocks",
+    "year": 1977,
     "category": "blueprint",
-    "spotify": "6Q1kiSijkaHwoCwZUHW6IY",
-    "cover": "https://i.scdn.co/image/ab67616d0000b27372b621a4c23f797307d35f11",
-    "why": "Salsa, rap and swagger. The genre's first great album artist.",
-    "pressing": {
-     "name": "Standard black",
-     "type": "solid",
-     "colors": [
-      "#141414"
-     ],
-     "source": ""
+    "spotify": "5fxYu3rqjCNTSPKN8mtEl2",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273d0f19de33459c832e50d6ecd",
+    "why": "Their only studio album. Number one in the UK.",
+    "hear": {
+     "artist": "Sex Pistols",
+     "title": "Never Mind The Bollocks, Here's The Sex Pistols"
+    },
+    "alias": {
+     "titles": [
+      "Never Mind The Bollocks Here's The Sex Pistols",
+      "Never Mind The Bollocks, Here's The Sex Pistols"
+     ]
+    },
+    "sources": [
+     {
+      "by": "Rolling Stone punk 40",
+      "url": "https://www.brooklynvegan.com/rolling-stone-lists-the-40-greatest-punk-albums-of-all-time/"
+     },
+     {
+      "by": "LA Weekly",
+      "url": "https://www.punknews.org/article/52229"
+     },
+     {
+      "by": "Rolling Stone 500",
+      "url": "https://www.rollingstone.com/music/music-lists/best-albums-of-all-time-1062063/"
+     }
+    ],
+    "read": {
+     "by": "Rolling Stone punk 40",
+     "url": "https://www.brooklynvegan.com/rolling-stone-lists-the-40-greatest-punk-albums-of-all-time/"
     }
    },
    {
-    "id": "bad-bunny-un-verano-sin-ti",
-    "artist": "Bad Bunny",
-    "title": "Un Verano Sin Ti",
-    "year": 2022,
+    "id": "green-day-dookie",
+    "artist": "Green Day",
+    "title": "Dookie",
+    "year": 1994,
     "category": "gateway",
-    "spotify": "3RQQmkQEvNCY4prGKE6oc5",
-    "cover": "https://i.scdn.co/image/ab67616d0000b27349d694203245f241a1bcaa72",
-    "why": "A whole summer in one record. Start anywhere.",
+    "spotify": "4uG8q3GPuWHQlRbswMIRS6",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273db89b08034de626ebee6823d",
+    "why": "Took punk to radio and MTV.",
     "pressing": {
-     "name": "Standard black",
+     "name": "30th anniversary baby blue",
      "type": "solid",
      "colors": [
-      "#141414"
+      "#8fd0f0"
      ],
-     "source": ""
+     "source": "https://shop.rockhall.com/products/green-day-dookie-30th-anniversary-edition-blue-color-vinyl-lp"
+    },
+    "sources": [
+     {
+      "by": "LA Weekly",
+      "url": "https://www.punknews.org/article/52229"
+     },
+     {
+      "by": "Rolling Stone punk 40",
+      "url": "https://www.brooklynvegan.com/rolling-stone-lists-the-40-greatest-punk-albums-of-all-time/"
+     },
+     {
+      "by": "Rolling Stone 500",
+      "url": "https://www.rollingstone.com/music/music-lists/best-albums-of-all-time-1062063/"
+     }
+    ],
+    "read": {
+     "by": "Kerrang!",
+     "url": "https://www.kerrang.com/green-day-every-album-ranked-from-worst-to-best"
     }
    },
    {
-    "id": "ivy-queen-diva",
-    "artist": "Ivy Queen",
-    "title": "Diva",
-    "year": 2003,
+    "id": "bad-brains-bad-brains",
+    "artist": "Bad Brains",
+    "title": "Bad Brains",
+    "year": 1982,
     "category": "cult",
-    "spotify": "7jNZ2EORtJFXTD73lz73Gl",
-    "cover": "https://i.scdn.co/image/ab67616d0000b2731389c904b350ba39ed931c18",
-    "why": "The queen, outrapping a room full of men.",
+    "spotify": "4NpepcKo9rQ8nkdCB6iWMP",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273518d1a9d162cfce8a7db5c5e",
+    "why": "First sold only on cassette. Hardcore with reggae breaks.",
     "pressing": {
-     "name": "Standard black",
-     "type": "solid",
+     "name": "Banana Peel, yellow and black",
+     "type": "marble",
      "colors": [
-      "#141414"
+      "#ffd91a",
+      "#16130a"
      ],
-     "source": ""
+     "source": "https://shop.rockhall.com/products/bad-brains-bad-brains-banana-peel-color-vinyl-lp"
+    },
+    "sources": [
+     {
+      "by": "LA Weekly",
+      "url": "https://www.punknews.org/article/52229"
+     },
+     {
+      "by": "Rolling Stone punk 40",
+      "url": "https://www.brooklynvegan.com/rolling-stone-lists-the-40-greatest-punk-albums-of-all-time/"
+     }
+    ],
+    "read": {
+     "by": "Decibel",
+     "url": "https://www.decibelmagazine.com/2007/08/01/bad-brains-bad-brains/"
     }
    },
    {
-    "id": "karol-g-manana-sera-bonito",
-    "artist": "KAROL G",
-    "title": "Mañana Será Bonito",
-    "year": 2023,
+    "id": "white-lung-deep-fantasy",
+    "artist": "White Lung",
+    "title": "Deep Fantasy",
+    "year": 2014,
     "category": "modern",
-    "spotify": "4kS7bSuU0Jm9LYMosFU2x5",
+    "spotify": "20ZLZhtmAf75W9FpG6o7N9",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2731e4d242e125d511e52a88dca",
+    "why": "Ten songs in 22 minutes, from Vancouver.",
+    "sources": [
+     {
+      "by": "Rolling Stone punk 40",
+      "url": "https://www.brooklynvegan.com/rolling-stone-lists-the-40-greatest-punk-albums-of-all-time/"
+     }
+    ],
+    "read": {
+     "by": "Rolling Stone punk 40",
+     "url": "https://www.brooklynvegan.com/rolling-stone-lists-the-40-greatest-punk-albums-of-all-time/"
+    }
+   }
+  ]
+ },
+ {
+  "id": "reggae",
+  "name": "Reggae & dub",
+  "bg": "#ffc400",
+  "ink": "#111111",
+  "albums": [
+   {
+    "id": "bob-marley-the-wailers-exodus",
+    "artist": "Bob Marley & The Wailers",
+    "title": "Exodus",
+    "year": 1977,
+    "category": "crown",
+    "spotify": "2mBbV0Ad6B4ydHMZlzAY7S",
     "cover": "",
-    "why": "Heartbreak with sunshine on it. Stadium-sized.",
+    "why": "Made in London after an attempt on his life.",
     "pressing": {
      "name": "Standard black",
      "type": "solid",
@@ -2611,6 +3178,744 @@
       "#141414"
      ],
      "source": ""
+    },
+    "sources": [
+     {
+      "by": "Dave's Music Database",
+      "url": "https://davesmusicdatabase.blogspot.com/2024/08/reggae-top-25-albums.html"
+     },
+     {
+      "by": "Rolling Stone 500",
+      "url": "https://www.rollingstone.com/music/music-lists/best-albums-of-all-time-1062063/"
+     }
+    ],
+    "read": {
+     "by": "Jamaica Observer",
+     "url": "https://www.jamaicaobserver.com/2017/06/10/movement-of-jah-people"
+    }
+   },
+   {
+    "id": "jimmy-cliff-the-harder-they-come",
+    "artist": "Jimmy Cliff & Various Artists",
+    "title": "The Harder They Come",
+    "year": 1972,
+    "category": "blueprint",
+    "spotify": "4oxdKcC9epGo9viy1j8fN7",
+    "cover": "",
+    "why": "The film soundtrack that introduced reggae to much of the world.",
+    "pressing": {
+     "name": "Standard black",
+     "type": "solid",
+     "colors": [
+      "#141414"
+     ],
+     "source": ""
+    },
+    "alias": {
+     "titles": [
+      "The Harder They Come (Original Soundtrack Recording)"
+     ],
+     "artists": [
+      "Various",
+      "Jimmy Cliff"
+     ]
+    },
+    "sources": [
+     {
+      "by": "Dave's Music Database",
+      "url": "https://davesmusicdatabase.blogspot.com/2024/08/reggae-top-25-albums.html"
+     },
+     {
+      "by": "Paste",
+      "url": "https://www.pastemagazine.com/music/the-50-greatest-movie-soundtracks-of-all-time"
+     },
+     {
+      "by": "Rolling Stone 500",
+      "url": "https://www.rollingstone.com/music/music-lists/best-albums-of-all-time-1062063/"
+     }
+    ],
+    "read": {
+     "by": "Dave's Music Database",
+     "url": "https://davesmusicdatabase.blogspot.com/2024/08/reggae-top-25-albums.html"
+    }
+   },
+   {
+    "id": "toots-the-maytals-funky-kingston",
+    "artist": "Toots & The Maytals",
+    "title": "Funky Kingston",
+    "year": 1973,
+    "category": "gateway",
+    "spotify": "029odeqOrzAcAxp4DQXmGe",
+    "cover": "",
+    "why": "Reggae with a soul singer out front.",
+    "pressing": {
+     "name": "Standard black",
+     "type": "solid",
+     "colors": [
+      "#141414"
+     ],
+     "source": ""
+    },
+    "alias": {
+     "artists": [
+      "The Maytals"
+     ]
+    },
+    "sources": [
+     {
+      "by": "Dave's Music Database",
+      "url": "https://davesmusicdatabase.blogspot.com/2024/08/reggae-top-25-albums.html"
+     },
+     {
+      "by": "Mojo",
+      "url": "https://www.muzieklijstjes.nl/Mojo50ReggaeAlbums.htm"
+     },
+     {
+      "by": "Rolling Stone 500",
+      "url": "https://www.rollingstone.com/music/music-lists/best-albums-of-all-time-1062063/"
+     }
+    ],
+    "read": {
+     "by": "Dave's Music Database",
+     "url": "https://davesmusicdatabase.blogspot.com/2024/08/reggae-top-25-albums.html"
+    }
+   },
+   {
+    "id": "augustus-pablo-king-tubbys-meets-rockers-uptown",
+    "artist": "Augustus Pablo",
+    "title": "King Tubbys Meets Rockers Uptown",
+    "year": 1976,
+    "category": "cult",
+    "spotify": "3W2vBxtqk6gORb4sWWMen6",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273720b3e82fadb2036fdd58fe0",
+    "why": "Melodica over a landmark dub mix.",
+    "sources": [
+     {
+      "by": "Dave's Music Database",
+      "url": "https://davesmusicdatabase.blogspot.com/2024/08/reggae-top-25-albums.html"
+     },
+     {
+      "by": "Mojo",
+      "url": "https://www.muzieklijstjes.nl/Mojo50ReggaeAlbums.htm"
+     }
+    ],
+    "read": {
+     "by": "Dave's Music Database",
+     "url": "https://davesmusicdatabase.blogspot.com/2024/08/reggae-top-25-albums.html"
+    }
+   },
+   {
+    "id": "buju-banton-til-shiloh",
+    "artist": "Buju Banton",
+    "title": "'Til Shiloh",
+    "year": 1995,
+    "category": "modern",
+    "spotify": "44TzM9HNKi898wWhkH8FNu",
+    "cover": "https://i.scdn.co/image/ab67616d0000b27335239296ff09688889c68390",
+    "why": "Dancehall turns toward roots.",
+    "sources": [
+     {
+      "by": "Dave's Music Database",
+      "url": "https://davesmusicdatabase.blogspot.com/2024/08/reggae-top-25-albums.html"
+     },
+     {
+      "by": "Mojo",
+      "url": "https://www.muzieklijstjes.nl/Mojo50ReggaeAlbums.htm"
+     }
+    ],
+    "read": {
+     "by": "Dave's Music Database",
+     "url": "https://davesmusicdatabase.blogspot.com/2024/08/reggae-top-25-albums.html"
+    }
+   }
+  ]
+ },
+ {
+  "id": "rock-and-roll",
+  "name": "Rock & roll",
+  "bg": "#19b5e6",
+  "ink": "#111111",
+  "albums": [
+   {
+    "id": "elvis-presley-elvis-presley",
+    "artist": "Elvis Presley",
+    "title": "Elvis Presley",
+    "year": 1956,
+    "category": "crown",
+    "spotify": "7GXP5OhYyPVLmcVfO9Iqin",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273e93d2246d92c8dd3e3edef7f",
+    "why": "The first rock & roll album to top the Billboard chart.",
+    "sources": [
+     {
+      "by": "Vintage Rock",
+      "url": "https://vintagerockmag.com/2026/02/the-50-greatest-albums-of-the-1950s/"
+     },
+     {
+      "by": "Rolling Stone 500",
+      "url": "https://www.rollingstone.com/music/music-lists/best-albums-of-all-time-1062063/"
+     }
+    ],
+    "read": {
+     "by": "Vintage Rock",
+     "url": "https://vintagerockmag.com/2026/02/the-50-greatest-albums-of-the-1950s/"
+    }
+   },
+   {
+    "id": "chuck-berry-the-great-twenty-eight",
+    "artist": "Chuck Berry",
+    "title": "The Great Twenty-Eight",
+    "year": 1982,
+    "category": "blueprint",
+    "spotify": "",
+    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/20/0c/da/200cdaef-faf4-aaca-96d6-b3d394751321/24UMGIM34828.rgb.jpg/600x600bb.jpg",
+    "why": "The singles that wrote the guitar rulebook.",
+    "sources": [
+     {
+      "by": "Rolling Stone 500",
+      "url": "https://www.rollingstone.com/music/music-lists/best-albums-of-all-time-1062063/"
+     },
+     {
+      "by": "uDiscover Music",
+      "url": "https://www.udiscovermusic.com/stories/the-greatest-rock-albums/"
+     }
+    ],
+    "read": {
+     "by": "Rolling Stone 500",
+     "url": "https://www.rollingstone.com/music/music-lists/best-albums-of-all-time-1062063/"
+    }
+   },
+   {
+    "id": "little-richard-heres-little-richard",
+    "artist": "Little Richard",
+    "title": "Here's Little Richard",
+    "year": 1957,
+    "category": "gateway",
+    "spotify": "18tV6PLXYvVjsdOVk0S7M8",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2738a22827b01e5d68d3736d58b",
+    "why": "Opens with Tutti Frutti and never slows down.",
+    "sources": [
+     {
+      "by": "Vintage Rock",
+      "url": "https://vintagerockmag.com/2026/02/the-50-greatest-albums-of-the-1950s/"
+     },
+     {
+      "by": "Rolling Stone 500",
+      "url": "https://www.rollingstone.com/music/music-lists/best-albums-of-all-time-1062063/"
+     }
+    ],
+    "read": {
+     "by": "Vintage Rock",
+     "url": "https://vintagerockmag.com/2026/02/the-50-greatest-albums-of-the-1950s/"
+    }
+   },
+   {
+    "id": "johnny-burnette-the-rock-n-roll-trio-johnny-burnette-and-the-rock-n-roll-trio",
+    "artist": "Johnny Burnette & The Rock 'n Roll Trio",
+    "title": "Johnny Burnette and the Rock 'n Roll Trio",
+    "year": 1956,
+    "category": "cult",
+    "spotify": "0WDDlUimET7qIVjs0Sm3mM",
+    "cover": "https://i.scdn.co/image/ab67616d0000b27361e69eeb1668fcf994f2a139",
+    "why": "Early fuzz guitar from three Memphis players.",
+    "hear": {
+     "artist": "Johnny Burnette",
+     "title": "Johnny Burnette and the Rock 'n Roll Trio"
+    },
+    "sources": [
+     {
+      "by": "Vintage Rock",
+      "url": "https://vintagerockmag.com/2026/02/the-50-greatest-albums-of-the-1950s/"
+     }
+    ],
+    "read": {
+     "by": "Vintage Rock",
+     "url": "https://vintagerockmag.com/2026/02/the-50-greatest-albums-of-the-1950s/"
+    }
+   },
+   {
+    "id": "jd-mcpherson-signs-signifiers",
+    "artist": "JD McPherson",
+    "title": "Signs & Signifiers",
+    "year": 2010,
+    "category": "modern",
+    "spotify": "5Cofu9I4Dbjojj0XzQtczu",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2732dc7dd97c66751b934127577",
+    "why": "Recorded in Chicago on vintage analog gear.",
+    "sources": [
+     {
+      "by": "Rolling Stone",
+      "url": "https://www.rollingstone.com/music/music-album-reviews/signs-signifiers-119104/"
+     },
+     {
+      "by": "The Current",
+      "url": "https://www.thecurrent.org/feature/2012/06/22/cd-of-the-week-jd-mcpherson--signs-and-signifiers"
+     }
+    ],
+    "read": {
+     "by": "Rolling Stone",
+     "url": "https://www.rollingstone.com/music/music-album-reviews/signs-signifiers-119104/"
+    }
+   }
+  ]
+ },
+ {
+  "id": "soul",
+  "name": "Soul & R&B",
+  "bg": "#8c2f5a",
+  "ink": "#ffffff",
+  "albums": [
+   {
+    "id": "marvin-gaye-whats-going-on",
+    "artist": "Marvin Gaye",
+    "title": "What's Going On",
+    "year": 1971,
+    "category": "crown",
+    "spotify": "2v6ANhWhZBUKkg6pJJBs3B",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273b36949bee43217351961ffbc",
+    "why": "Nine songs that flow as one.",
+    "sources": [
+     {
+      "by": "BBC Music Magazine",
+      "url": "https://www.classical-music.com/rock/best-soul-albums"
+     },
+     {
+      "by": "Rolling Stone 500",
+      "url": "https://www.rollingstone.com/music/music-lists/best-albums-of-all-time-1062063/"
+     },
+     {
+      "by": "Slant",
+      "url": "https://www.slantmagazine.com/music/features/vitalpop.asp"
+     }
+    ],
+    "read": {
+     "by": "BBC Music Magazine",
+     "url": "https://www.classical-music.com/rock/best-soul-albums"
+    }
+   },
+   {
+    "id": "otis-redding-otis-blue",
+    "artist": "Otis Redding",
+    "title": "Otis Blue",
+    "year": 1965,
+    "category": "blueprint",
+    "spotify": "2P0TLZSGxpDmYdp16bI4hv",
+    "cover": "https://i.scdn.co/image/ab67616d0000b27324f0c2f7b98deaf178f769f5",
+    "why": "Recorded at Stax in about a day.",
+    "alias": {
+     "titles": [
+      "Otis Blue / Otis Redding Sings Soul"
+     ]
+    },
+    "sources": [
+     {
+      "by": "BBC Music Magazine",
+      "url": "https://www.classical-music.com/rock/best-soul-albums"
+     }
+    ],
+    "read": {
+     "by": "BBC Music Magazine",
+     "url": "https://www.classical-music.com/rock/best-soul-albums"
+    }
+   },
+   {
+    "id": "aretha-franklin-i-never-loved-a-man-the-way-i-love-you",
+    "artist": "Aretha Franklin",
+    "title": "I Never Loved a Man the Way I Love You",
+    "year": 1967,
+    "category": "gateway",
+    "spotify": "5WndWfzGwCkHzAbQXVkg2V",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2736aa9314b7ddfbd8f036ba3ac",
+    "why": "Her Atlantic debut, and it opens with Respect.",
+    "sources": [
+     {
+      "by": "BBC Music Magazine",
+      "url": "https://www.classical-music.com/rock/best-soul-albums"
+     },
+     {
+      "by": "Rolling Stone 500",
+      "url": "https://www.rollingstone.com/music/music-lists/best-albums-of-all-time-1062063/"
+     }
+    ],
+    "read": {
+     "by": "BBC Music Magazine",
+     "url": "https://www.classical-music.com/rock/best-soul-albums"
+    }
+   },
+   {
+    "id": "donny-hathaway-live",
+    "artist": "Donny Hathaway",
+    "title": "Live",
+    "year": 1972,
+    "category": "cult",
+    "spotify": "0csi6eQolki4PIS60tBCW5",
+    "cover": "https://i.scdn.co/image/ab67616d0000b27396c789610904d8c2e737e02a",
+    "why": "Two clubs, and a crowd that sings every word.",
+    "sources": [
+     {
+      "by": "BBC Music Magazine",
+      "url": "https://www.classical-music.com/rock/best-soul-albums"
+     }
+    ],
+    "read": {
+     "by": "BBC Music Magazine",
+     "url": "https://www.classical-music.com/rock/best-soul-albums"
+    }
+   },
+   {
+    "id": "solange-a-seat-at-the-table",
+    "artist": "Solange",
+    "title": "A Seat at the Table",
+    "year": 2016,
+    "category": "modern",
+    "spotify": "3Yko2SxDk4hc6fncIBQlcM",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2735fbf6306df238e6b7356ac03",
+    "why": "Quiet, direct and carefully built.",
+    "sources": [
+     {
+      "by": "Rolling Stone 500",
+      "url": "https://www.rollingstone.com/music/music-lists/best-albums-of-all-time-1062063/"
+     }
+    ],
+    "read": {
+     "by": "Rolling Stone 500",
+     "url": "https://www.rollingstone.com/music/music-lists/best-albums-of-all-time-1062063/"
+    }
+   }
+  ]
+ },
+ {
+  "id": "stage-screen",
+  "name": "Stage & screen",
+  "bg": "#26736b",
+  "ink": "#ffffff",
+  "albums": [
+   {
+    "id": "prince-and-the-revolution-purple-rain",
+    "artist": "Prince and the Revolution",
+    "title": "Purple Rain",
+    "year": 1984,
+    "category": "crown",
+    "spotify": "2umoqwMrmjBBPeaqgYu6J9",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2738a2ce3f148f57584269c3782",
+    "why": "The film was good. The soundtrack went to number one for months.",
+    "hear": {
+     "artist": "Prince",
+     "title": "Purple Rain"
+    },
+    "alias": {
+     "artists": [
+      "Prince And The Revolution",
+      "Prince"
+     ]
+    },
+    "sources": [
+     {
+      "by": "Paste",
+      "url": "https://www.pastemagazine.com/music/the-50-greatest-movie-soundtracks-of-all-time"
+     },
+     {
+      "by": "Uproxx",
+      "url": "https://uproxx.com/music/best-movie-soundtracks-all-time-list-ranked/"
+     },
+     {
+      "by": "Rolling Stone 500",
+      "url": "https://www.rollingstone.com/music/music-lists/best-albums-of-all-time-1062063/"
+     }
+    ],
+    "read": {
+     "by": "Paste",
+     "url": "https://www.pastemagazine.com/music/the-50-greatest-movie-soundtracks-of-all-time"
+    }
+   },
+   {
+    "id": "curtis-mayfield-super-fly",
+    "artist": "Curtis Mayfield",
+    "title": "Super Fly",
+    "year": 1972,
+    "category": "blueprint",
+    "spotify": "295ykF5lEp4sZseuob1qTu",
+    "cover": "https://i.scdn.co/image/ab67616d0000b27312cf02516dc5de81b4815b24",
+    "why": "The songs argue with the movie they're in.",
+    "hear": {
+     "artist": "Curtis Mayfield",
+     "title": "Superfly"
+    },
+    "alias": {
+     "titles": [
+      "Superfly",
+      "Super Fly (The Original Motion Picture Soundtrack)"
+     ]
+    },
+    "sources": [
+     {
+      "by": "Paste",
+      "url": "https://www.pastemagazine.com/music/the-50-greatest-movie-soundtracks-of-all-time"
+     },
+     {
+      "by": "Rolling Stone 500",
+      "url": "https://www.rollingstone.com/music/music-lists/best-albums-of-all-time-1062063/"
+     }
+    ],
+    "read": {
+     "by": "Paste",
+     "url": "https://www.pastemagazine.com/music/the-50-greatest-movie-soundtracks-of-all-time"
+    }
+   },
+   {
+    "id": "various-artists-pulp-fiction",
+    "artist": "Various Artists",
+    "title": "Pulp Fiction",
+    "year": 1994,
+    "category": "gateway",
+    "spotify": "2Rosrqy5gnHaKLrh2ctnVq",
+    "cover": "https://i.scdn.co/image/ab67616d0000b273e49c89a7fc51a391fdbda374",
+    "why": "Surf, soul and dialogue. It made old songs new again.",
+    "hear": {
+     "artist": "Various Artists",
+     "title": "Pulp Fiction (Music From The Motion Picture)"
+    },
+    "alias": {
+     "titles": [
+      "Pulp Fiction (Music From The Motion Picture)",
+      "Music From The Motion Picture Pulp Fiction"
+     ],
+     "artists": [
+      "Various"
+     ]
+    },
+    "sources": [
+     {
+      "by": "Paste",
+      "url": "https://www.pastemagazine.com/music/the-50-greatest-movie-soundtracks-of-all-time"
+     },
+     {
+      "by": "Uproxx",
+      "url": "https://uproxx.com/music/best-movie-soundtracks-all-time-list-ranked/"
+     }
+    ],
+    "read": {
+     "by": "Paste",
+     "url": "https://www.pastemagazine.com/music/the-50-greatest-movie-soundtracks-of-all-time"
+    }
+   },
+   {
+    "id": "various-artists-trainspotting",
+    "artist": "Various Artists",
+    "title": "Trainspotting",
+    "year": 1996,
+    "category": "cult",
+    "spotify": "",
+    "cover": "https://coverartarchive.org/release/165de88c-8af7-34f2-8bcf-94b4eb839692/12889340560-500.jpg",
+    "why": "Britpop, techno and Iggy Pop.",
+    "alias": {
+     "titles": [
+      "Trainspotting (Music From The Motion Picture)",
+      "Trainspotting (Original Motion Picture Soundtrack)"
+     ],
+     "artists": [
+      "Various"
+     ]
+    },
+    "sources": [
+     {
+      "by": "Paste",
+      "url": "https://www.pastemagazine.com/music/the-50-greatest-movie-soundtracks-of-all-time"
+     },
+     {
+      "by": "Uproxx",
+      "url": "https://uproxx.com/music/best-movie-soundtracks-all-time-list-ranked/"
+     }
+    ],
+    "read": {
+     "by": "Paste",
+     "url": "https://www.pastemagazine.com/music/the-50-greatest-movie-soundtracks-of-all-time"
+    }
+   },
+   {
+    "id": "kendrick-lamar-various-artists-black-panther-the-album",
+    "artist": "Kendrick Lamar & Various Artists",
+    "title": "Black Panther: The Album",
+    "year": 2018,
+    "category": "modern",
+    "spotify": "",
+    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/4d/16/55/4d165549-3d11-86dc-fcbf-be7fe0bcadfb/18UMGIM00002.rgb.jpg/600x600bb.jpg",
+    "why": "A superhero soundtrack that works as its own record.",
+    "hear": {
+     "artist": "Kendrick Lamar",
+     "title": "Black Panther: The Album"
+    },
+    "alias": {
+     "titles": [
+      "Black Panther The Album Music From And Inspired By",
+      "Black Panther: The Album - Music From And Inspired By"
+     ],
+     "artists": [
+      "Kendrick Lamar",
+      "Various"
+     ]
+    },
+    "sources": [
+     {
+      "by": "Uproxx",
+      "url": "https://uproxx.com/music/best-movie-soundtracks-all-time-list-ranked/"
+     }
+    ],
+    "read": {
+     "by": "Uproxx",
+     "url": "https://uproxx.com/music/best-movie-soundtracks-all-time-list-ranked/"
+    }
+   }
+  ]
+ },
+ {
+  "id": "techno",
+  "name": "Techno",
+  "bg": "#ff8a00",
+  "ink": "#111111",
+  "albums": [
+   {
+    "id": "aphex-twin-selected-ambient-works-85-92",
+    "artist": "Aphex Twin",
+    "title": "Selected Ambient Works 85-92",
+    "year": 1992,
+    "category": "crown",
+    "spotify": "7aNclGRxTysfh6z0d8671k",
+    "cover": "https://i.scdn.co/image/ab67616d0000b27338906032688bb13b135ce19a",
+    "why": "Homemade tracks that became a template.",
+    "hear": {
+     "artist": "Aphex Twin",
+     "title": "Selected Ambient Works 85–92"
+    },
+    "sources": [
+     {
+      "by": "Mixmag",
+      "url": "https://mixmag.net/feature/the-50-most-influential-dance-music-albums-of-all-time"
+     },
+     {
+      "by": "Mixmag 90s techno",
+      "url": "https://mixmag.net/feature/the-10-best-90s-techno-albums"
+     }
+    ],
+    "read": {
+     "by": "Mixmag",
+     "url": "https://mixmag.net/feature/the-50-most-influential-dance-music-albums-of-all-time"
+    }
+   },
+   {
+    "id": "kraftwerk-trans-europe-express",
+    "artist": "Kraftwerk",
+    "title": "Trans-Europe Express",
+    "year": 1977,
+    "category": "blueprint",
+    "spotify": "0HHRIVjvBcnTepfeRVgS2f",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2737cf7be893131178035b2a3cb",
+    "why": "A train ride that reached hip-hop and Detroit.",
+    "hear": {
+     "artist": "Kraftwerk",
+     "title": "Trans-Europe Express (2009 Remaster)"
+    },
+    "alias": {
+     "titles": [
+      "Trans Europa Express"
+     ]
+    },
+    "sources": [
+     {
+      "by": "Mixmag",
+      "url": "https://mixmag.net/feature/the-50-most-influential-dance-music-albums-of-all-time"
+     },
+     {
+      "by": "Vice",
+      "url": "https://www.vice.com/en/article/the-99-greatest-dance-albums-of-all-time/"
+     },
+     {
+      "by": "Rolling Stone 500",
+      "url": "https://www.rollingstone.com/music/music-lists/best-albums-of-all-time-1062063/"
+     }
+    ],
+    "read": {
+     "by": "Mixmag",
+     "url": "https://mixmag.net/feature/the-50-most-influential-dance-music-albums-of-all-time"
+    }
+   },
+   {
+    "id": "underworld-dubnobasswithmyheadman",
+    "artist": "Underworld",
+    "title": "dubnobasswithmyheadman",
+    "year": 1994,
+    "category": "gateway",
+    "spotify": "3WQpmFc7GonmzN40EjbbKY",
+    "cover": "https://i.scdn.co/image/ab67616d0000b27364f0ae6040dc56a925cb67a9",
+    "why": "Techno with a singer and a city at night.",
+    "hear": {
+     "artist": "Underworld",
+     "title": "Dubnobasswithmyheadman (Remastered)"
+    },
+    "sources": [
+     {
+      "by": "Vice",
+      "url": "https://www.vice.com/en/article/the-99-greatest-dance-albums-of-all-time/"
+     },
+     {
+      "by": "Mixmag 90s techno",
+      "url": "https://mixmag.net/feature/the-10-best-90s-techno-albums"
+     }
+    ],
+    "read": {
+     "by": "Vice",
+     "url": "https://www.vice.com/en/article/the-99-greatest-dance-albums-of-all-time/"
+    }
+   },
+   {
+    "id": "plastikman-sheet-one",
+    "artist": "Plastikman",
+    "title": "Sheet One",
+    "year": 1993,
+    "category": "cult",
+    "spotify": "31wRVrTfonpur6rpM8wZ84",
+    "cover": "https://i.scdn.co/image/ab67616d0000b2738587acc2d6fd651b31b385ba",
+    "why": "Minimal acid from Richie Hawtin.",
+    "sources": [
+     {
+      "by": "Mixmag",
+      "url": "https://mixmag.net/feature/the-50-most-influential-dance-music-albums-of-all-time"
+     },
+     {
+      "by": "Vice",
+      "url": "https://www.vice.com/en/article/the-99-greatest-dance-albums-of-all-time/"
+     },
+     {
+      "by": "Mixmag 90s techno",
+      "url": "https://mixmag.net/feature/the-10-best-90s-techno-albums"
+     }
+    ],
+    "read": {
+     "by": "Mixmag",
+     "url": "https://mixmag.net/feature/the-50-most-influential-dance-music-albums-of-all-time"
+    }
+   },
+   {
+    "id": "ricardo-villalobos-alcachofa",
+    "artist": "Ricardo Villalobos",
+    "title": "Alcachofa",
+    "year": 2003,
+    "category": "modern",
+    "spotify": "",
+    "cover": "",
+    "why": "Minimal techno that keeps shifting underfoot.",
+    "sources": [
+     {
+      "by": "Mixmag",
+      "url": "https://mixmag.net/feature/the-50-most-influential-dance-music-albums-of-all-time"
+     },
+     {
+      "by": "Vice",
+      "url": "https://www.vice.com/en/article/the-99-greatest-dance-albums-of-all-time/"
+     }
+    ],
+    "read": {
+     "by": "Mixmag",
+     "url": "https://mixmag.net/feature/the-50-most-influential-dance-music-albums-of-all-time"
     }
    }
   ]
