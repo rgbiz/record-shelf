@@ -1350,8 +1350,8 @@ const openRun=x=>{if(ONE){const c=x.king?crates.find(g=>g.id===x.king&&g.five):n
 const RP={discover:'flip',store:'store',legends:'cl-legends',platinum:'cl-plat',runs:'cl-runs',library:'crates',digital:'digital',wishlist:'wish',certified:'badges',hunting:'hunting',party:'party',radio:'radio',hauls:'hauls',unbox:'unbox',search:'search',settings:'settings',pile:'pile'},PR=Object.fromEntries(Object.entries(RP).map(([k,v])=>[v,k]));PR.haul='hauls';
 let routing=true,rq=0;
 const albumPath=a=>linkOf(a).slice(location.origin.length),crateSlug=c=>(String(c.key||c.id).startsWith('dig-')?'digital-':'')+slug(c.name);
-function hereNow(){const r=$('#recv'),v=document.body.dataset.view;if(r&&!r.hidden&&r._a)return albumPath(r._a);if(v==='now'&&all.get(cur))return albumPath(all.get(cur));if(v==='crate'&&bin?.c)return'/crates/'+crateSlug(bin.c);if(room==='crates'&&(location.pathname==='/'||!drawer.open))return'/';return'/'+(PR[room]||'')}
-function routeOut(){rq=0;if(!ONE||PARTY||location.protocol==='file:')return;const p=hereNow();if(p===location.pathname)return;history[routing?'replaceState':'pushState'](null,'',p+location.search)}
+function hereNow(){const r=$('#recv'),v=document.body.dataset.view;if(r&&r._a&&document.body.classList.contains('rvon'))return albumPath(r._a);if(v==='now'&&all.get(cur))return albumPath(all.get(cur));if(v==='crate'&&bin?.c)return'/crates/'+crateSlug(bin.c);if(room==='crates'&&(location.pathname==='/'||!drawer.open))return'/';return'/'+(PR[room]||'')}
+function routeOut(){rq=0;if(!ONE||PARTY||location.protocol==='file:')return;const p=hereNow();{const r=$('#recv'),a=r&&document.body.classList.contains('rvon')&&r._a,v=document.body.dataset.view,t=a?a.title+' by '+a.artist:v==='now'&&all.get(cur)?all.get(cur).title+' by '+all.get(cur).artist:v==='crate'&&bin?.c?bin.c.name:p==='/'?'':pageTitle();document.title=(t?t+' | ':'')+'Going Gold Vinyl'}if(p===location.pathname)return;history[routing?'replaceState':'pushState'](null,'',p+location.search)}
 const routeSoon=()=>{if(!rq)rq=requestAnimationFrame(routeOut)};
 function crateAt(k){for(const c of crates.filter(c=>c.five)){const d=oneLeg(c);if(slug(d.name)===k)return()=>oneCrate(d,cur)}for(const r of RUNS)if(slug(crName(r))===k)return()=>oneCrate(oneRun(r),cur);for(const t of['scarce','odd']){const d=onePlat(t);if(d.l.length&&slug(d.name)===k)return()=>oneCrate(d,cur)}
   for(const c of crates)if(c.have?.length&&slug(c.name)===k)return()=>{enter('crates');openCrate(c.id);oneView('crate')};for(const d of dgCrates())if('digital-'+slug(d.name)===k)return()=>oneCrate(d,cur);return null}
@@ -1362,7 +1362,7 @@ function routeIn(){const p=location.pathname.replace(/\/+$/,'')||'/',[,a,b]=p.sp
   if(r&&!r.hidden)recClose();if(document.body.dataset.view==='now')oneView('browse');
   if(a==='crates'&&b){const go=crateAt(b);if(go)return go()}
   const k=RP[a];if(k==='pile')return openPile();if(box.open)box.close();enter(k||'crates');oneView('browse')}
-if(ONE&&!PARTY){for(const f of['enter','oneView','oneCrate','recOpen','recClose','openPile']){const g=self[f];if(typeof g==='function')self[f]=function(...x){const v=g.apply(this,x);routeSoon();return v}}
+if(ONE&&!PARTY){const wrapR=g=>function(...x){const v=g.apply(this,x);routeSoon();return v};enter=wrapR(enter);oneView=wrapR(oneView);oneCrate=wrapR(oneCrate);recOpen=wrapR(recOpen);recClose=wrapR(recClose);openPile=wrapR(openPile);
   addEventListener('popstate',()=>{routing=true;try{routeIn()}finally{requestAnimationFrame(()=>{routeOut();routing=false})}})}
 // Remembers what's already on the wall, in this browser, so only a new plaque sets it off. The first visit just takes note.
 const WALL='going-gold.wall';function wall2(){if(!me||!editable())return;const won=every1().filter(earned),had=SAFE.get(WALL),ids=won.map(x=>x.id);SAFE.set(WALL,{of:me,ids});if(had?.of===me)won.filter(x=>!had.ids.includes(x.id)).slice(0,3).forEach(certify)}
