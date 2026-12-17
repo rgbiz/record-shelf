@@ -952,7 +952,7 @@ const rooms={
     body(`<h2 class="sr">My wall</h2><section id="b-won" class="bsec"><h3>On the wall</h3>${won.length?`<div class="medals">${won.map(medal).join('')}</div>`:"<p class='bnote'>Nothing certified yet. Hunting shows what you're closest to.</p>"}${P.length?`<h4>Platinum on my shelf</h4>${shelf1(P)}`:''}${K.length?`<h4>Legends on my shelf</h4>${shelf1(K)}`:''}</section>${ONE?'':`<section id="b-hunt" class="bsec"><h3>In the hunt</h3>${near.length?`<p class="bnote">You already own at least two of each. Fill all five spots and it goes gold.</p><div class="runs">${near.map(x=>runCard({...x,rule:FIVE-got5(x).length===1?'One more record to go!':x.rule})).join('')}</div>`:'<p class="bnote">Nothing close yet. Own two legends from one genre, or two records from a run, and it shows up here.</p>'}</section>`}`);
     if(!ONE)follow2([['won','On the wall','#b-won'],['hunt','In the hunt','#b-hunt']])},
   wish(){tone();const w=[...all.values()].filter(a=>a.want&&!a.owned),edit='href="https://www.discogs.com/mywantlist" target="_blank" rel="noopener"';set=w.map(a=>a.id);bin=null;
-    body(`<h2 class="sr">Wish list</h2>${w.length?`<div class="aisles"><a class="btn lk2" ${edit}>Edit on Discogs ↗</a></div><div class="grid">${w.map(a=>card(a)).join('')}</div>${credit}`:ONE?wishNone(edit):me?web('Find something worth hunting for. Tap Want it on any record and it lands here.',`<a class="btn o lk2" ${edit}>Open my Discogs wantlist ↗</a>`):doorway('Sign in with Discogs to bring in your wantlist and add to it with one tap.')}`)},
+    body(`<h2 class="sr">Wish list</h2>${ONE&&!PARTY?`<div class="startb ub1">${DSB}</div>`:''}${w.length?`<div class="aisles"><a class="btn lk2" ${edit}>Edit on Discogs ↗</a></div><div class="grid">${w.map(a=>card(a)).join('')}</div>${credit}`:ONE?wishNone(edit):me?web('Find something worth hunting for. Tap Want it on any record and it lands here.',`<a class="btn o lk2" ${edit}>Open my Discogs wantlist ↗</a>`):doorway('Sign in with Discogs to bring in your wantlist and add to it with one tap.')}`)},
   digital(){tone();set=[];bin=null;digital()},
   search(){tone();set=[];bin=null;body('<p class="note">Search your crates, or any record.</p>')},
   radio(){tone();set=[];bin=null;body(`<div class="hits" id="pty"><h2>Radio</h2><p><b>Coming soon.</b> Stations you tune in to and leave on. Nobody picks the next song: everyone hears the same record at about the same time, and the turntable spins along.</p><section><h3>Good to know</h3><ul class="how"><li>Radio plays from YouTube, so you don't need Spotify.</li><li>You may hear ads, and an ad can put you a few seconds behind. We'll catch you back up after.</li><li>Voting a song up or down changes how often it comes around.</li></ul></section></div>`)},
@@ -997,7 +997,7 @@ const oneRow=(k,l)=>`<section class="colr"><header><h3>${esc(k)}</h3></header><d
 const colSync=r=>{const w=r.parentElement,e=r.scrollWidth-r.clientWidth;w.querySelector('.p').disabled=r.scrollLeft<4;w.querySelector('.n').disabled=r.scrollLeft>e-4},colAll=()=>requestAnimationFrame(()=>drawer.querySelectorAll('.colrow').forEach(colSync));
 rooms['cl-runs']=()=>{tone();set=[];bin=null;oneDefs=new Map();const rs=oneRows().filter(r=>r[0]!=='Legends'&&r[0]!=='Platinum');rs.forEach(([,l])=>l.forEach(c=>oneDefs.set(c.id,c)));body(`<h2 class="sr">Runs</h2><p class="note">Own any five records in a run and it goes gold: five on a label, five a producer made, or five award winners.</p>${rs.map(([k,l])=>oneRow(k,l)).join('')}`)};
 // Hunting: the plaques you're close to, on a tab of their own instead of under My wall.
-const wishNone=edit=>{const l=dgl();return`<section class="got wishe"><h3>Nothing on your wish list yet</h3>${l.length?`<p class="note">Discover is already reading ${esc(l.map(x=>x.name||'a playlist').join(', '))}. Flip through For you and tap Want it on anything worth owning.</p><button class="btn" data-r="flip">Get suggestions in Discover</button>`:`<p class="note">Paste a Spotify playlist you made and Discover deals you records that fit it. Tap Want it on the ones worth owning and they land here.</p>${plForm()}`}<p class="gotx">${me?`Already have a Discogs wantlist? <a ${edit}>Open it ↗</a>`:`Have a Discogs wantlist? <a href="${esc(signin())}">Sign in with Discogs</a> to bring it in.`}</p></section>`};
+const wishNone=edit=>{const l=dgl();return`<section class="got wishe"><h3>Nothing on your wish list yet</h3>${l.length?`<p class="note">Discover is already reading ${esc(l.map(x=>x.name||'a playlist').join(', '))}. Open Discover up top, flip through For you and tap Want it on anything worth owning.</p>`:`<p class="note">Paste a Spotify playlist you made and Discover deals you records that fit it. Tap Want it on the ones worth owning and they land here.</p>${plForm()}`}<p class="gotx">${me?`Already have a Discogs wantlist? <a ${edit}>Open it ↗</a>`:`Have a Discogs wantlist? <a href="${esc(signin())}">Sign in with Discogs</a> to bring it in.`}</p></section>`};
 rooms.hunting=()=>{if(!mine.length)return cobwebs('Hunting');tone();bin=null;set=[];const near=every1().filter(x=>!earned(x)&&got5(x).length>1).sort((a,b)=>got5(b).length-got5(a).length||a.name.localeCompare(b.name));body(`<h2 class="sr">Hunting</h2>${near.length?`<p class="note">You already own at least two of each. Fill all five spots and it goes gold.</p><div class="runs">${near.map(x=>runCard({...x,rule:FIVE-got5(x).length===1?'One more record to go!':x.rule})).join('')}</div>`:'<p class="note">Nothing close yet. Own two legends from one genre, or two records from a run, and it shows up here.</p>'}`)};
 // ---------- New to Going Gold: My crates shows how it works, ways in, and Legends crates to start from. ----------
 const HOWK='going-gold.how.hid',TASTE='going-gold.taste',DG2='going-gold.digicrates',dg2=()=>SAFE.get(DG2)||[],DGL='going-gold.digilinks',dgl=()=>SAFE.get(DGL)||[],GENK='going-gold.genres',gens=()=>(SAFE.get(GENK)||[]).filter(id=>crates.some(c=>c.id===id&&c.five)),setGens=l=>{SAFE.set(GENK,[...new Set(l)]);digiSync()},genNames=()=>gens().map(id=>crates.find(c=>c.id===id)?.name).filter(Boolean),taste=()=>SAFE.get(TASTE)||[];
@@ -1019,40 +1019,38 @@ drawer.addEventListener('submit',e=>{const f=e.target.closest('[data-plf]');if(!
 // Unboxing: your own AI reads photos of your records into a CSV, and you flip through what it found to confirm what's yours. Nothing goes on Discogs until you tap Add.
 const UNB='<button class="sb" data-r="unbox"><b>Unbox records</b><small>Snap a shelf or a new haul and confirm what you own</small></button>',DSB='<button class="sb" data-r="flip"><b>Discover</b><small>Flip through crates and find records worth owning</small></button>',TOPB=()=>PARTY?'':`<div class="startb ub1">${UNB}${DSB}</div>`;
 const UPRESS="Each record goes on as the most standard pressing of the album unless you tap its pressing button and pick yours. You can change it later on the record page or on Discogs.";
-const UPROMPT=`You're helping me catalog my vinyl records for Going Gold Vinyl. Work in these steps and wait for me between them.
+const UPROMPT=`You're helping me catalog my vinyl for Going Gold Vinyl. There are only 2 steps. Start every reply with "Step 1 of 2" or "Step 2 of 2". Never go through records with me one at a time, and never give me a menu of commands. Write plain characters like & and ', never HTML codes like &amp;.
 
-STEP 1 – Read the spines
-I've attached photo(s) of my record spines. Read every spine you can. For each one, find the artist, album title, year, label and catalog number (catalog numbers are often printed on the spine). Use web search and Discogs to confirm each match. Don't guess: if you aren't confident, mark it unmatched.
+STEP 1 OF 2 – Spines
+I've attached photo(s) of my record spines. Read every spine you can, and use web search and Discogs to confirm the artist, album, year, label and catalog number. If you aren't confident, don't guess: put it on the pull list.
 
-Then show me two short lists:
-- Matched: artist – album (confidence high/medium), each with its full Discogs master link including the title part, like https://www.discogs.com/master/19951-Eminem-Curtain-Call-The-Hits, so I can tap it to confirm. Never give the bare number without the title part, because those links don't open on phones. If you couldn't confirm the master, say so instead of giving a link.
-- Not matched: a plain numbered list of the records to pull, each described by position and color so I can find it on my shelf (e.g. "3. Shelf 2, 7th from the left, red spine with white text"). No checkboxes or tables.
+Reply in this order:
+1. Right under "Step 1 of 2", this one line: "Lay the pulled records out face-up together and send 1–3 photos, or type skip to get your list now and send the photos later. To fix a match, add its number and the right album in the same message."
+2. Matched: a numbered list of "artist – album (year)", each with its full Discogs master link including the title part, like https://www.discogs.com/master/19951-Eminem-Curtain-Call-The-Hits. Never give a bare /master/<number> link, because those don't open on phones. If you couldn't confirm the master, write "no link".
+3. Pull these: one plain numbered list of every record you're unsure of or couldn't read, described by shelf, position and spine color, like "Shelf 2, 7th from left, red spine with white text". No checkboxes or tables.
+Nothing after the pull list: no notes about how you checked.
 
-STEP 2 – Pull the rest
-Ask me to pull ALL the unmatched records at once, lay them out face-up together, and send one or a few photos of the whole group. Match those from their covers. If any are still unclear, tell me which ones and ask for a photo of the back or the label.
+STEP 2 OF 2 – Covers and the list
+Match what you can from the cover photos and apply any fixes I typed. If I typed skip, go straight to the list. Don't ask me anything else: anything still unclear goes in the list as unidentified.
+If I come back later with cover photos of the pulled records, give me a new code block in the same format with only those records.
 
-STEP 3 – Pick pressings
-For each record, ask whether I want to choose the exact pressing. If I do, show me up to 3 likely Discogs pressings (year, country, label, catalog number, notable details like color vinyl), each with its Discogs release link (https://www.discogs.com/release/<id>), and let me pick by number. If I say "basic" or skip, don't pick a pressing. Offer a "basic for all the rest" shortcut so I don't have to answer every one.
-
-STEP 4 – Give me the list
-Output the list in ONE code block so I can copy it in one tap. First line is the header, then one record per line. Separate fields with | (pipe), never commas. Use exactly these fields:
+Give me the list in ONE code block. First line is this header, exactly:
 artist|album|year|label|catalog_number|discogs_master_id|discogs_release_id|pressing_choice|confidence|notes
+Then one record per line, fields split by | (pipe), never commas.
+- Matched records: pressing_choice is basic, discogs_master_id is the number from its master link, discogs_release_id stays blank, confidence is high or medium.
+- Records you still can't identify go in too: pressing_choice is unidentified, confidence is low, both IDs blank. Fill in artist or album only if you have a real guess. In notes, say where it sits and what you saw (colors, label text, partial words).
+- Leave unknown fields empty but keep every pipe. If a value contains a |, use / instead.
 
-- discogs_master_id: the number from the album's Discogs master page (discogs.com/master/<id>). Leave blank if you can't confirm it.
-- discogs_release_id: ONLY if I picked a pressing, the number from discogs.com/release/<id>. Otherwise blank.
-- pressing_choice: "picked" or "basic"
-- confidence: high, medium or low
-- notes: anything I should double-check
-- If a value contains a |, replace it with a slash. Leave unknown fields empty but keep the pipes.
+After the code block, write only: Copy this and paste it into Going Gold Vinyl > Unbox records.
 
-Only include records I actually own from these photos. Don't invent IDs.`;
+Only include records I own from these photos. Don't invent IDs.`;
 rooms.unbox=function(){tone();if(fl?.haul)return unboxHaul();body(`<h2 class="sr">Unbox records</h2><div class="unb"><button class="lk fbk" data-r="crates">‹ My crates</button><h3>Unbox records</h3><p class="note">A whole shelf, or what you just brought home from the store. Your own AI reads the photos, then you see the whole haul and confirm what's yours.</p>
 <ol class="ust"><li><b>1. Snap your spines</b>A few photos of the shelf is enough. Your AI tells you which records it couldn't read, so you lay those out together for one more photo.</li>
 <li><b>2. Copy this prompt into your AI</b><pre id="upr">${esc(UPROMPT)}</pre><button class="btn o" data-ux="copy">Copy prompt</button><span class="fine"> Works with ChatGPT, Claude, Gemini or any AI that reads photos. You pick exact pressings in your haul, if you want to.</span></li>
 <li><b>3. Paste the list it gives you</b>Copy its code block in one tap and paste it here.<textarea id="utext" rows="5" placeholder="artist|album|year|label|…" aria-label="Paste the list from your AI"></textarea><button class="btn" data-ux="go">Unbox them</button></li></ol>
 <p role="status" id="usay"></p><p class="fine">${esc(UPRESS)} Nothing goes on your Discogs until you tap Add at the end.</p></div>`,'unbox')};
 function csvRows(t){const out=[];let row=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else if(c==='"')q=true;else if(c===','){row.push(f);f=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;row.push(f);f='';if(row.some(x=>x.trim()))out.push(row);row=[]}else f+=c}row.push(f);if(row.some(x=>x.trim()))out.push(row);return out}
-function unboxRows(t){t=String(t).replace(/```[\w-]*/g,'').replace(/&amp;/g,'&').replace(/&#0?39;|&apos;/g,"'").replace(/&quot;/g,'"').trim();const lines=t.split(/\r?\n/).filter(x=>x.trim()),pipe=lines.some(x=>x.includes('|')),l=(pipe?lines.map(x=>x.split('|')):csvRows(t)).map(r=>r.map(x=>x.trim()));if(!l.length)return[];
+function unboxRows(t){t=String(t).replace(/```[\w-]*/g,'').replace(/&(amp;)+/g,'&').replace(/&#0?39;|&apos;/g,"'").replace(/&quot;/g,'"').trim();const lines=t.split(/\r?\n/).filter(x=>x.trim()),pipe=lines.some(x=>x.includes('|')),l=(pipe?lines.map(x=>x.split('|')):csvRows(t)).map(r=>r.map(x=>x.trim()));if(!l.length)return[];
   const h=l[0].map(x=>x.toLowerCase()),head=h.some(x=>/artist/.test(x)),col=(re,d)=>{if(!head)return d;const i=h.findIndex(x=>re.test(x));return i<0?-1:i},O=pipe||head?[0,1,2,3,4,5,6,7,8,9]:[0,1,2,3,4,-1,5,-1,6,-1],
     A=col(/artist/,0),T=col(/album|title|record/,1),Y=col(/year/,2),L=col(/^label|label$/,3),C=col(/cat/,4),M=col(/master/,O[5]),D=col(/release.?id|discogs_release|^discogs$/,O[6]),P=col(/pressing|choice/,O[7]),F=col(/conf/,O[8]),N=col(/note/,O[9]),g=(r,i)=>i<0?'':r[i]||'';
   return(head?l.slice(1):l).slice(0,300).map(r=>{const why=[],num=(v,w)=>{if(!v)return 0;const n=/^\d{1,10}$/.test(v)?+v:0;if(!n)why.push(w);return n},yr=g(r,Y),ys=(yr.match(/\d{4}/)||[])[0],pk=g(r,P).toLowerCase(),cf=g(r,F).toLowerCase(),note=g(r,N).slice(0,200);
