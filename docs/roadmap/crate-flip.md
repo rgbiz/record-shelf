@@ -21,7 +21,7 @@ Nobody should see every record ever made, so it narrows down like Twenty Questio
 2. **Deal the likely ones first.** The best-known records in those genres, from the site's own lists, then the typed artists' albums.
 3. **Follow every "Got it".** Show that artist's other albums together, to tap all at once. Then the same label, producer and genre.
 4. **Back off.** Pass twice on an artist and they're gone. A few passes in a row in one genre and it moves to another.
-5. **Stop on a high.** Short rounds, each ending on what got filled in and which plaque is closest.
+5. **Stop on a high.** Short rounds, each ending on what got filled in and which crate is closest to certified.
 
 No AI needed. It's lookups and a running score for each artist, label and genre.
 
