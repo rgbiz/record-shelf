@@ -56,7 +56,7 @@ export async function onRequestGet({request:q,env}){const u=new URL(q.url),artis
   const out={spotify:null,videos:[]},tube=u.searchParams.get('on')==='youtube',ap=/^\d{1,12}$/.test(u.searchParams.get('apple')||'')?u.searchParams.get('apple'):'';
   // A Spin Party's YouTube lookups only need the song list, so Apple's is enough and Spotify isn't asked at all.
   const apple=tube&&ap?await onApple(env,ap,artist):null;if(apple)out.songs=apple.tracks;
-  if(env.SPOTIFY_SECRET&&!apple)try{out.spotify=await onSpotify(env,artist,title,/^[A-Za-z0-9]{22}$/.test(u.searchParams.get('id')||'')?u.searchParams.get('id'):'')}catch(e){console.error(e.message);out.busy=true}
+  if(env.SPOTIFY_SECRET&&!apple)try{out.spotify=await onSpotify(env,artist,title,/^[A-Za-z0-9]{22}$/.test(u.searchParams.get('id')||'')?u.searchParams.get('id'):'')}catch(e){console.error(e.message);out.busy=true}else if(!apple)out.nokey=true
   if(!tube||!env.YOUTUBE_KEY||!env.DB)return say(out);const key=plain(artist)+'|'+plain(title),now=Date.now();
   // Saved answers are {list,full,v}. The playlist is only ever searched for once: after a month its songs are read again by ID, as YouTube asks.
   try{const had=await env.DB.prepare('SELECT vids,at FROM tubes WHERE album=?').bind(key).first(),kept=had?JSON.parse(had.vids):null,old=Array.isArray(kept)?null:kept,give=x=>{out.videos=x.v;if(x.list)out.list=x.list;if(x.full&&x.v.length)out.full=true};
