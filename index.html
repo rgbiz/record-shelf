@@ -185,7 +185,7 @@ footer{font-size:14px;max-width:1500px;margin:0 auto;padding:0 28px 24px}
 .dpl{font:inherit;font-weight:700;font-size:14px;padding:8px 13px;border-radius:99px;background:#ffffff1f;color:inherit;cursor:pointer}
 .dks{position:relative;width:100%}
 .dc{position:absolute;left:50%;top:6px;width:var(--cw,300px);margin-left:calc(var(--cw,300px)/-2);background:#26262b;border-radius:16px;padding:10px 10px 14px;box-sizing:border-box;box-shadow:0 12px 30px #0009;transform-origin:50% 100%;transform:translateY(calc(var(--d)*-12px)) scale(calc(1 - var(--d)*.05));opacity:calc(1 - var(--d)*.3);transition:transform .22s ease,opacity .22s;touch-action:none;cursor:grab;color:#fff}
-.dc.top{cursor:pointer}.dc.held{transition:none;cursor:grabbing}.dc.go{transition:transform .23s ease-in,opacity .23s ease-in}
+.dc.dtop{cursor:pointer}.dc.held{transition:none;cursor:grabbing}.dc.go{transition:transform .23s ease-in,opacity .23s ease-in}
 .dc.out-l,.dc.out-n{transform:translateX(-150%) rotate(-20deg)!important;opacity:0}.dc.out-r{transform:translateX(150%) rotate(20deg)!important;opacity:0}.dc.out-u{transform:translateY(-140%)!important;opacity:0}
 .dc.out-r .dst.own,.dc.out-l .dst.no,.dc.out-u .dst.wt{opacity:1}
 .dc.in-r{animation:dkin .26s ease-out}@keyframes dkin{from{transform:translateX(140%) rotate(16deg);opacity:0}}
@@ -902,7 +902,7 @@ const badges=a=>{const l=partsOf(a);return l.length?`<div class="dcp">${l.slice(
 const inPile=a=>flipMem().pile.find(p=>p.id===a.id)?.kind||'';
 function pileTog(a,kind){const m=flipMem(),had=m.pile.find(p=>p.id===a.id);m.pile=m.pile.filter(p=>p.id!==a.id);if(!had||had.kind!==kind)m.pile.push(keep1(a,kind));flipKeep(m)}
 const isFlip=()=>!!(fl&&bin&&set===bin.set&&bin.c.flip);
-const dkCard=(a,j,why)=>{if(!a.cover)setTimeout(()=>fill([a]));return`<article class="dc${j?'':' top'}" data-dc="${esc(a.id)}" style="--d:${j}" ${j?'aria-hidden="true"':''}><div class="dcv">${cover(a,'wrap')}</div><div class="dcm"><h3>${esc(a.title)}</h3><p>${esc(a.artist)}${a.year?' · '+esc(a.year):''}</p>${badges(a)}${why?`<p class="dcw">${esc(why)}</p>`:''}</div>${j?'':'<b class="dst own">I own it</b><b class="dst no">Not mine</b><b class="dst wt">Want it</b>'}</article>`};
+const dkCard=(a,j,why)=>{if(!a.cover)setTimeout(()=>fill([a]));return`<article class="dc${j?'':' dtop'}" data-dc="${esc(a.id)}" style="--d:${j}" ${j?'aria-hidden="true"':''}><div class="dcv">${cover(a,'wrap')}</div><div class="dcm"><h3>${esc(a.title)}</h3><p>${esc(a.artist)}${a.year?' · '+esc(a.year):''}</p>${badges(a)}${why?`<p class="dcw">${esc(why)}</p>`:''}</div>${j?'':'<b class="dst own">I own it</b><b class="dst no">Not mine</b><b class="dst wt">Want it</b>'}</article>`};
 function dkActs(a){const fc=isFlip(),k=fc&&fl.mark?.get(a.id),p=inPile(a),ib=(d,ic,t,on,cls='')=>`<button class="dib ${cls}" data-dk="${d}" aria-label="${t}" title="${t}"${on!=null?` aria-pressed="${!!on}"`:''}>${ICO[ic]}</button>`;
   if(fc)return`${ib('undo','undo','Go back a record',null,'sm')}${ib('pass','pass','Not mine',k==='pass','big no')}${fl.src==='want'||a.want?'':ib('want','want','Want it',k==='want','big wt')}${ib('got','have','I own it',k==='got','big own')}${ib('view','view','See the record',null,'sm')}`;
   return`${ib('prev','prev','Last record',null,'sm nav')}${a.owned?`<span class="dib on own" role="img" aria-label="On your shelf" title="On your shelf">${ICO.have}</span>`:`${ib('want','want',a.want?'On your wish list':p==='want'?'In your pile: you want it':'Want it',a.want||p==='want','wt')}${ib('have','have',p==='have'?'In your pile: you own it':'I have it',p==='have','own')}`}${ib('view','view','See the record',null)}${ib('spin','spin','Spin it',null,'spin')}${ib('next','next','Next record',null,'sm nav')}`}
@@ -912,7 +912,7 @@ function deckShow(id,soft){const a=all.get(id);if(!a)return;quiet();cur=id;up=fa
   box.querySelector('.dkh').innerHTML=`<span class="dkn">${i+1} of ${set.length}</span>${fc||n?`<button class="dpl" data-dk="pile">Your pile${n?` <b>${n}</b>`:''}</button>`:''}<button class="dib sm" data-dk="help" aria-label="How it works" title="How it works">${ICO.info}</button>`;
   box.querySelector('.dks').innerHTML=[2,1,0].map(j=>{const b=all.get(set[i+j]);return b?dkCard(b,j,fc&&!j?fl.why?.get(b.id):''):''}).join('')+(set.length-i>1?'':fc?'':'<p class="dend">End of the crate</p>');
   box.querySelector('.dka').innerHTML=dkActs(a);
-  const t=box.querySelector('.dc.top');if(t&&box._in){t.classList.add(box._in);box._in=''}
+  const t=box.querySelector('.dc.dtop');if(t&&box._in){t.classList.add(box._in);box._in=''}
   const first=!box.open;if(first){box.showModal();box.scrollTop=0}dkFit();
   if(first||box._set!==set){box._set=set;if(fc&&!SAFE.get(DEMO))dkDemo();else if(!fc&&set.length>1)dkNudge()}
   clearTimeout(late);late=setTimeout(()=>{if(cur===id)sign2(a)},soft?250:0)}
@@ -923,13 +923,13 @@ function dkFit(){const s=box.querySelector('.dks');if(!s)return;const r=box.getB
 addEventListener('resize',()=>{if(ONE&&box.open)dkFit()});
 // A card leaves the way it's swiped, then the next one comes up.
 const DEMO='going-gold.flipdemo';
-function dkGo(k,from){const a=all.get(cur);if(!a)return;const t=box.querySelector('.dc.top'),i=set.indexOf(a.id),fc=isFlip();
+function dkGo(k,from){const a=all.get(cur);if(!a)return;const t=box.querySelector('.dc.dtop'),i=set.indexOf(a.id),fc=isFlip();
   const out={pass:'out-l',got:'out-r',want:'out-u',next:'out-n'}[k];
   const act=()=>{if(k==='next'){if(set[i+1])show(set[i+1]);return}if(k==='prev'){if(set[i-1]){box._in='in-r';show(set[i-1])}return}
     if(fc){flipMark(a,k);flipMore(i);if(set[i+1])show(set[i+1]);else show(a.id,true)}};
   if(k==='prev'||!t||still||!out||k==='next'&&!set[i+1]){if(t&&from)t.style.transform='';return act()}
   t.classList.add('go');t.style.transform='';t.classList.add(out);setTimeout(act,230)}
-box.addEventListener('click',e=>{if(!ONE)return;const b=e.target.closest('[data-dk]'),c=e.target.closest('.dc.top');if(!b&&!c)return;e.stopPropagation();if(dkDrag?.m)return;const a=all.get(cur);if(!a)return;
+box.addEventListener('click',e=>{if(!ONE)return;const b=e.target.closest('[data-dk]'),c=e.target.closest('.dc.dtop');if(!b&&!c)return;e.stopPropagation();if(dkDrag?.m)return;const a=all.get(cur);if(!a)return;
   if(c&&!b)return recOpen(a);const k=b.dataset.dk;
   if(k==='view')return recOpen(a);if(k==='spin')return spinIt(a);if(k==='help')return isFlip()?dkDemo(1):dkNudge(1);
   if(k==='pile'){if(!fl)flipRoom();fl.view='pile';fl.note='';box.close();enter('flip');oneView('browse');return oneTop()}
@@ -939,7 +939,7 @@ box.addEventListener('click',e=>{if(!ONE)return;const b=e.target.closest('[data-
   dkGo(k)},true);
 // Swiping: the card follows your finger, and stamps show what letting go will do.
 let dkDrag=null;
-box.addEventListener('pointerdown',e=>{if(!ONE||e.button)return;const c=e.target.closest('.dc.top');if(!c||e.target.closest('[data-dk]'))return;dkDrag={x:e.clientX,y:e.clientY,c,m:false,dx:0,dy:0}});
+box.addEventListener('pointerdown',e=>{if(!ONE||e.button)return;const c=e.target.closest('.dc.dtop');if(!c||e.target.closest('[data-dk]'))return;dkDrag={x:e.clientX,y:e.clientY,c,m:false,dx:0,dy:0}});
 box.addEventListener('pointermove',e=>{const g=dkDrag;if(!g)return;const dx=e.clientX-g.x,dy=e.clientY-g.y;if(!g.m&&Math.hypot(dx,dy)<8)return;if(!g.m){g.m=true;g.c.classList.add('held');try{g.c.setPointerCapture(e.pointerId)}catch{}box.querySelector('#dkhint')?.remove()}
   g.dx=dx;g.dy=dy;e.preventDefault();g.c.style.transform=`translate(${dx}px,${Math.min(dy,40)}px) rotate(${dx/16}deg)`;if(isFlip()){const u=-dy>Math.abs(dx)?Math.min(1,-dy/110):0;g.c.style.setProperty('--own',u?0:Math.max(0,Math.min(1,dx/110)));g.c.style.setProperty('--no',u?0:Math.max(0,Math.min(1,-dx/110)));g.c.style.setProperty('--wt',u)}});
 const dkUp=e=>{const g=dkDrag;if(!g)return;if(!g.m){dkDrag=null;return}g.c.classList.remove('held');const{dx,dy}=g,fc=isFlip();let k='';
