@@ -8,7 +8,7 @@ on:
     inputs:
       job: {description: 'preview, or sides to rebuild data/sides.json', default: preview}
 permissions: {contents: read}
-concurrency: {group: site, cancel-in-progress: false}
+concurrency: {group: "${{ inputs.job == 'sides' && 'sides' || 'site' }}", cancel-in-progress: false}
 jobs:
   # The home that can host parties. Skips itself until the Cloudflare token is added as a repo secret.
   cloudflare:
