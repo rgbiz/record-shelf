@@ -1,4 +1,4 @@
-// Your Digital library: albums from Spotify playlists you pasted, the playlist links themselves, and records you saved to Digital.
+// Your Digital library: albums from Spotify playlists you pasted, the playlist links themselves, records you saved to Digital, and the genres you picked for the Legends mix.
 // Kept under your Discogs name so it follows you to any device. It's only album names and covers Spotify shows anyone, never Discogs data.
 // Signed-out visitors keep theirs in the browser, and it joins the account the first time they sign in.
 import {open,IN,ready,say,no} from '../../lib/discogs.js';
@@ -10,7 +10,7 @@ export async function onRequest({request:q,env}){const db=env.DB,u=new URL(q.url
   const me=(await open(env,q,IN))?.u?.toLowerCase();if(!me)return no('login',401);
   if(q.method==='GET'){const r=await db.prepare('SELECT data FROM digital WHERE name=?').bind(me).first();return say(r?JSON.parse(r.data):{albums:null})}
   if(q.method==='PUT'){const x=await q.text();if(x.length>MAX*2)return no('big',413);let b;try{b=JSON.parse(x)}catch{return no('json')}
-    const data=JSON.stringify({albums:alb(b?.albums),crates:alb(b?.crates),links:lnk(b?.links)});if(data.length>MAX)return no('big',413);
+    const data=JSON.stringify({albums:alb(b?.albums),crates:alb(b?.crates),links:lnk(b?.links),genres:(Array.isArray(b?.genres)?b.genres:[]).slice(0,40).map(g=>t(g,40)).filter(g=>/^[\w-]+$/.test(g))});if(data.length>MAX)return no('big',413);
     await db.prepare('INSERT INTO digital(name,data,at) VALUES(?,?,?) ON CONFLICT(name) DO UPDATE SET data=excluded.data,at=excluded.at').bind(me,data,Date.now()).run();return say({ok:true})}
   if(q.method==='DELETE'){await db.prepare('DELETE FROM digital WHERE name=?').bind(me).run();return say({ok:true})}
   return no('method',405)}
