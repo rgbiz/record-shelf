@@ -190,7 +190,7 @@ footer{font-size:14px;max-width:1500px;margin:0 auto;padding:0 28px 24px}
 .dc.out-r .dst.own,.dc.out-l .dst.no,.dc.out-u .dst.wt{opacity:1}
 .dc.in-r{animation:dkin .26s ease-out}@keyframes dkin{from{transform:translateX(140%) rotate(16deg);opacity:0}}
 .dcv .cov{display:block;width:100%;aspect-ratio:1;border-radius:10px;overflow:hidden}
-.dc .dcv .cov{width:100%!important;max-width:none!important;margin:0!important;scale:1!important;translate:none!important}.dc .dcv .cov .tx{display:flex}.one[data-view=crate] #tmode,body.rvon #tmode{display:none}
+.dc .dcv .cov{width:100%!important;max-width:none!important;margin:0!important;scale:1!important;translate:none!important}.dc .dcv .cov .tx{display:flex}.one:is([data-view=crate],[data-view=now]) #tmode,body.rvon #tmode{display:none}
 .dcm h3{margin:12px 2px 2px;font-size:21px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dcm p{margin:0 2px;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dcp{display:flex;gap:7px;margin:10px 2px 0;min-height:28px}
@@ -914,7 +914,7 @@ function deckShow(id,soft){const a=all.get(id);if(!a)return;quiet();cur=id;up=fa
   box.querySelector('.dka').innerHTML=dkActs(a);
   const t=box.querySelector('.dc.dtop');if(t&&box._in){t.classList.add(box._in);box._in=''}
   const first=!box.open;if(first){box.showModal();box.scrollTop=0}dkFit();
-  if(first||box._set!==set){box._set=set;if(fc&&!SAFE.get(DEMO))dkDemo();else if(!fc&&set.length>1)dkNudge()}
+  if(first||box._set!==set){box._set=set;if(fc&&!SAFE.get(DEMO))dkDemo();else if(!fc&&set.length>1&&box._nudged!==set){box._nudged=set;dkNudge()}}
   clearTimeout(late);late=setTimeout(()=>{if(cur===id)sign2(a)},soft?250:0)}
 // The card always fits the screen: no scrolling to reach the buttons.
 function dkFit(){const s=box.querySelector('.dks');if(!s)return;const r=box.getBoundingClientRect(),ph=innerWidth<=860,bot=(ph?62:0)+(+getComputedStyle(document.body).getPropertyValue('--mini').replace('px','')||0)+14,
@@ -982,8 +982,8 @@ function oneGreet(){if(on)return true;const day=Math.floor(Date.now()/864e5),l=R
   const h=$('#ready');h.hidden=false;h.innerHTML=`${cover(a,'wrap')}<div><small class="rodk">Record of the day</small><b>${esc(a.title)}</b><span class="a">${esc(a.artist)}</span><span class="rodf">From the crate of the day: ${esc(crName(x))}</span><span class="rodh">${esc(runSub(x))}</span><button class="btn">Drop the needle</button><button class="btn o" data-rod>Flip through the crate</button></div>`;
   h.querySelector('.btn').onclick=()=>load(a);h.querySelector('[data-rod]').onclick=()=>oneCrate(oneRod.c,a.id);label();return true}
 // Scrolled past the record space, the turntable shrinks to a bar at the top. Tapping it glides back up.
-const oneMini=()=>{miniT=0;const m=$('#mini'),a=on||rack,v=document.body.dataset.view,up=!!a&&v!=='now';if(a&&a.id!==oneInfoFor&&v==='now')oneInfo();oneTop2(a,v);m.toggleAttribute('data-on',up);if(!up)return document.body.style.removeProperty('--mini');
-  if(m.dataset.a!==a.id){m.dataset.a=a.id;m.querySelector('.md').innerHTML=disc(a.pressing,lab(a),'mini-'+a.id,'',inked(a));m.querySelector('b').textContent=a.title;m.querySelector('small').textContent=a.artist}{const q=m.querySelector('.mpl'),pl=!!playing&&!!on;q.setAttribute('aria-label',pl?'Pause':'Play');q.innerHTML=pl?'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>'}m.classList.toggle('spin',!!playing&&!still);document.body.style.setProperty('--mini',m.offsetHeight+'px')};
+const oneMini=()=>{miniT=0;const m=$('#mini'),a=on||rack,v=document.body.dataset.view,up=!!a&&v!=='now';if(a&&a.id!==oneInfoFor&&v==='now')oneInfo();oneTop2(a,v);m.toggleAttribute('data-on',up);if(!up){document.body.style.removeProperty('--mini');if(box.open&&box.querySelector('.dk'))dkFit();return};
+  if(m.dataset.a!==a.id){m.dataset.a=a.id;m.querySelector('.md').innerHTML=disc(a.pressing,lab(a),'mini-'+a.id,'',inked(a));m.querySelector('b').textContent=a.title;m.querySelector('small').textContent=a.artist}{const q=m.querySelector('.mpl'),pl=!!playing&&!!on;q.setAttribute('aria-label',pl?'Pause':'Play');q.innerHTML=pl?'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>'}m.classList.toggle('spin',!!playing&&!still);document.body.style.setProperty('--mini',m.offsetHeight+'px');if(box.open&&box.querySelector('.dk'))dkFit()};
 // In the player view, once the Spotify player scrolls away, a bar at the top keeps play and a way back to the crates.
 const oneTop2=(a,v)=>{const t=$('#tmini'),d=$('#dock');if(!t)return;const s=!!a&&v==='now'&&!!d&&d.getBoundingClientRect().bottom<0;t.toggleAttribute('data-on',s);if(!s)return;
   if(t.dataset.a!==a.id){t.dataset.a=a.id;t.querySelector('.md').innerHTML=disc(a.pressing,lab(a),'tmini-'+a.id,'',inked(a));t.querySelector('b').textContent=a.title;t.querySelector('small').textContent=a.artist}
