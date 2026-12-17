@@ -3,7 +3,7 @@
 // Both are asked with the site's own keys. Nobody signs in. Answers are kept at the edge for a day so a busy minute doesn't cost twice.
 import {ask,plain} from '../../lib/spotify.js';
 import {call,ready} from '../../lib/discogs.js';
-const say=(d,s=200,age=0)=>new Response(JSON.stringify(d),{status:s,headers:{'content-type':'application/json','cache-control':age?`public, max-age=${age}`:'no-store','x-content-type-options':'nosniff'}});
+const say=(d,s=200,age=0)=>new Response(JSON.stringify(d),{status:s,headers:{'content-type':'application/json','cache-control':age?`public, max-age=600, s-maxage=${age}`:'no-store','x-content-type-options':'nosniff'}});
 const yr=s=>+String(s||'').slice(0,4)||null;
 export async function onRequestGet({request:q,env,waitUntil}){const u=new URL(q.url),from=q.headers.get('sec-fetch-site');if(from&&from!=='same-origin')return say({error:'origin'},403);
   const raw=(u.searchParams.get('q')||'').replace(/\s+/g,' ').trim().slice(0,120);if(raw.length<2)return say({error:'short'},400);
