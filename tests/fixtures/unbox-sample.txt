@@ -1,0 +1,29 @@
+```
+artist|album|year|label|catalog_number|discogs_master_id|discogs_release_id|pressing_choice|confidence|notes
+Eminem|Curtain Call: The Hits|2005|Aftermath Entertainment||19951||basic|high|
+Elton John|Friends (Original Soundtrack Recording)|1971|Paramount Records|PAS-6004|86132||basic|high|Cover verified
+Elton John|Captain Fantastic and the Brown Dirt Cowboy|1975|MCA Records|MCA-2142|30569||basic|high|
+The Doors|Greatest Hits|1980|Elektra||141750||basic|high|
+The Doors|Strange Days|1967|Elektra||45326||basic|high|
+Cream|Disraeli Gears|1967|||35685||basic|high|
+The Byrds|Fifth Dimension|1966|Columbia||29926||basic|high|
+The Byrds|Turn! Turn! Turn!|1965|Columbia||29978||basic|high|
+The Byrds|Mr. Tambourine Man|1965|Columbia||29939||basic|high|
+Bruce Springsteen & The E Street Band|Live/1975–85|1986|Columbia|C5X 40558|27684||basic|high|5-LP box set
+Bruce Springsteen|The Wild, the Innocent &amp; the E Street Shuffle|1973|Columbia||27629||basic|high|
+Brand New|Deja Entendu|2003|Triple Crown Records||135124||basic|high|
+The Blues Brothers|Briefcase Full of Blues|1978|Atlantic||107122||basic|medium|Verify cover
+Bob Dylan|Highway 61 Revisited|1965|Columbia||3986||basic|medium|Verify cover
+Bob Dylan|Hard Rain|1976|Columbia|PC 34349|27855||basic|high|
+Bob Dylan|The Freewheelin' Bob Dylan|1963|Columbia||4455||basic|medium|Verify cover
+Bob's Burgers|The Bob's Burgers Music Album|2017|Sub Pop|SP1180|||basic|high|Master ID unverified
+Blink-182|The Mark, Tom, and Travis Show (The Enema Strikes Back!)|2000|||232982||basic|high|
+The Beatles|1967–1970|1973||SKBO 3404|24155||basic|medium|Verify catalog number
+Beach House|Devotion|2008|Vinyl Me, Please|VMP-027|43954||basic|high|Spine suggests 2018 anniversary edition; verify
+The Beach Boys|Summer Days (and Summer Nights!!)|1965|Capitol Records||78365||basic|high|
+The Band|The Band|1969|Capitol Records||14499||basic|medium|Verify brown album cover
+The Animals|The Best of The Animals|1966|||||basic|medium|Verify cover and compilation edition
+Kraftwerk|Trans-Europe Express|1977|Capitol|ST-11603|11118|1018316|picked|high|
+Portishead|Dummy|19x4|Go! Beat||abc||basic|low|spine faded
+blue spine, shelf 2, maybe jazz
+```
