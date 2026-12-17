@@ -18,6 +18,7 @@ ck('you see that you follow them',(await c('GET','u/sam',undefined,'Rob')).follo
 ck('only Discogs or Gravatar pictures',avatar('https://secure.gravatar.com/avatar/1')&&avatar('https://i.discogs.com/x/y.jpg')&&!avatar('https://evil.test/a.jpg')&&!avatar('javascript:alert(1)')&&!avatar('https://i.discogs.com.evil.test/a'));
 ck('hauls are capped',cleanHauls(Array(50).fill({ps:[{id:'a'}]})).length===30&&cleanHauls('x').length===0);
 await c('PUT','me',{private:true},'Sam');p=await c('GET','u/sam',undefined,'Rob');ck('a private profile shows only a name and picture',p.private===true&&!p.hauls&&!p.digital&&p.followers===undefined&&p.avatar,p);
+ck('you still see that you follow a private profile',p.following===true&&(await c('GET','u/sam')).following===false);
 p=await c('GET','u/sam',undefined,'Sam');ck('you always see your own',p.self&&p.hauls.length===1,p);
 ck('a picture change keeps private and hauls',(await c('PUT','me',{avatar:'https://i.discogs.com/b.jpg'},'Sam')).ok&&(await c('GET','u/sam',undefined,'Sam')).private&&(await c('GET','u/sam',undefined,'Sam')).hauls.length===1);
 ck('someone who never came by still has a profile',(await c('GET','u/newbie')).s===200);

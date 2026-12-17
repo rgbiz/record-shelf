@@ -1261,7 +1261,7 @@ function fxApi(m,p,b){const st=SAFE.get(FXK)||{following:Object.keys(FX),private
   if(k==='me'){if(m==='PUT'){if(b&&'private'in b)st.private=!!b.private;keep();return{ok:true}}return{name:me,avatar:'',private:st.private,following:st.following.map(one)}}
   if(k==='follow'){st.following=st.following.filter(x=>x!==n);if(m==='POST')st.following.unshift(n);keep();return{ok:true}}
   if(n===me)return{name:n,avatar:'',private:st.private,self:true,followers:2,hauls:'fx',digital:'fx'};const f=FX[n]||{};
-  return f.private?{name:n,avatar:'',private:true}:{name:n,avatar:'',private:false,followers:f.followers||0,following:st.following.includes(n),hauls:'fx',digital:'fx'}}
+  return f.private?{name:n,avatar:'',private:true,following:st.following.includes(n)}:{name:n,avatar:'',private:false,followers:f.followers||0,following:st.following.includes(n),hauls:'fx',digital:'fx'}}
 async function fapi(m,p,b){if(TEST)return fxApi(m,p,b);let r;try{r=await fetch('/api/friends/'+p,{method:m,...b&&{headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}})}catch{throw oops('net')}const d=await r.json().catch(()=>({}));if(!r.ok)throw oops(d.error||'friends');return d}
 // Before the crates load: whose profile this is and whether you may see it, and who you follow.
 async function frBoot(){if(!ONE||PARTY||!API&&!TEST)return;await Promise.all([PROF&&fapi('GET','u/'+encodeURIComponent(guest)).then(p=>FR.prof=p).catch(()=>FR.prof={name:guest}),me&&fapi('GET','me').then(p=>FR.me=p).catch(()=>{})])}

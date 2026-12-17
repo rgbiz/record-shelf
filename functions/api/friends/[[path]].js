@@ -14,9 +14,10 @@ export async function onRequest({request:q,env}){const db=env.DB,u=new URL(q.url
   const from=q.headers.get('sec-fetch-site');if(q.method==='GET'?from&&from!=='same-origin':q.headers.get('origin')!==u.origin&&from!=='same-origin')return no('origin',403);
   const me=(await open(env,q,IN))?.u?.toLowerCase()||'';
   // Someone's profile. Anyone can look, signed in or not, unless it's private.
-  if(what==='u'&&q.method==='GET'){if(!NAME.test(who))return no('name');const p=await row(db,who),self=me===who,priv=!!p?.private;
-    if(priv&&!self)return say({name:who,avatar:p.avatar||'',private:true});
-    const n=(await db.prepare('SELECT COUNT(*) AS n FROM follows WHERE whom=?').bind(who).first())?.n||0,f=me&&!self?!!(await db.prepare('SELECT 1 AS y FROM follows WHERE who=? AND whom=?').bind(me,who).first()):false;
+  if(what==='u'&&q.method==='GET'){if(!NAME.test(who))return no('name');const p=await row(db,who),self=me===who,priv=!!p?.private,f=me&&!self?!!(await db.prepare('SELECT 1 AS y FROM follows WHERE who=? AND whom=?').bind(me,who).first()):false;
+    // A private profile shows only its name and picture, and whether you already follow it (that part is about you, not them).
+    if(priv&&!self)return say({name:who,avatar:p.avatar||'',private:true,following:f});
+    const n=(await db.prepare('SELECT COUNT(*) AS n FROM follows WHERE whom=?').bind(who).first())?.n||0;
     let hauls=[];try{hauls=p?.hauls?JSON.parse(p.hauls):[]}catch{}
     return say({name:who,avatar:p?.avatar||'',private:priv,self,following:f,followers:n,hauls,digital:await digi(db,who)})}
   if(!me)return no('login',401);
