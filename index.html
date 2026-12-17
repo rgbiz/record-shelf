@@ -124,34 +124,19 @@ footer{font-size:14px;max-width:1500px;margin:0 auto;padding:0 28px 24px}
 .fclose{font-weight:700;padding:12px 14px;border-radius:6px;box-shadow:inset 0 0 0 2px currentColor}.fask{padding:16px;border-radius:8px;box-shadow:inset 0 0 0 2px currentColor;display:grid;gap:12px;justify-items:start;margin-bottom:12px}.fask p{margin:0;line-height:1.4}.fbar2{height:10px;border-radius:99px;background:#ffffff2b;overflow:hidden;margin-bottom:8px}.fbar2 i{display:block;height:100%;background:#fff;transition:width .4s}
 .flp,.flp>*,.fcard>*,.fgo .btn{min-width:0}.fcard{grid-template-columns:minmax(0,1fr)}.fgo .btn{padding-left:8px;padding-right:8px}@media(max-width:699px){.fart{width:min(100%,44vh);justify-self:center}}@media(min-width:700px){.fcard{grid-template-columns:250px minmax(0,1fr);align-items:end}}@media(max-width:620px){.fsheet .fgrid{grid-template-columns:repeat(3,minmax(0,1fr))}.fbot small{display:none}}@media(prefers-reduced-motion:reduce){.fcard{transition:none}}
 /* One-page home (?home=one): the record space on top turns between Crate, Spinning and Liner notes. Below it, one switch between My crates, Collect, Store and Listen. */
-#vtog,#mini,#liner,#lowtabs{display:none}
+#vtog,#mini,#lowtabs{display:none}
 .one main{min-height:0;grid-template-rows:none;padding-bottom:28px}
 .one .top .rooms .btn:not(.find),.one #strip,.one .dh>div:has(>.rooms),.one #sleeve .bar [data-x]{display:none!important}
 .one #vtog{display:flex;justify-self:center;gap:4px;padding:4px;border-radius:99px;background:#00000024}
 .one #vtog button{font-weight:700;font-size:16px;padding:11px 20px;border-radius:99px;color:inherit;background:none;cursor:pointer}
 .one #vtog button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .one #space{position:relative}
-.one[data-view=crate] .room,.one[data-view=liner] .room{position:absolute;inset:0 0 auto;height:0;overflow:hidden;visibility:hidden;pointer-events:none}
+.one[data-view=crate] .room{position:absolute;inset:0 0 auto;height:0;overflow:hidden;visibility:hidden;pointer-events:none}
 .one #sleeve{position:relative;inset:auto;width:auto;height:auto;margin:0;overflow:visible;border-radius:8px;display:none}
 .one #sleeve[open]{display:block}
 .one #sleeve .open{padding-bottom:26px}
-.one[data-view=liner] #liner{display:block}
-#liner{border-radius:8px;padding:clamp(18px,3vw,40px);transition:background .4s,color .4s}
-.ln{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);max-width:1160px;margin:0 auto;align-items:start}
-.ln .cov{margin:0}
-.ln small{font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:13px}
-.ln h2{font:400 clamp(28px,3.4vw,48px)/1.05 "Dela Gothic One","Arial Black",sans-serif;margin:8px 0}
-.ln .who{font-weight:700;margin:0 0 10px}
-.pg{perspective:1400px}
-.pg ol{margin:14px 0 0;padding:18px 22px 18px 50px;background:#fffffff0;color:#111;border-radius:4px;transform-origin:0 50%;min-height:300px;line-height:1.3;box-shadow:0 10px 30px #0003}
-.pg li{padding:8px 0;border-bottom:1px solid #0000001a}
-.pg li i{float:right;font-style:normal;opacity:.55;padding-left:12px}
-.pg ol.turn{animation:pgturn .5s cubic-bezier(.2,.8,.2,1)}
-@keyframes pgturn{from{transform:rotateY(-80deg);opacity:.2}}
-.pgn{display:flex;align-items:center;gap:12px;margin-top:14px;flex-wrap:wrap}
-.pgn span{font-weight:700}
 .one #ready .rodk{display:block;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;opacity:.8}
-.one #ready .rodf{display:block;font-weight:700;margin:4px 0 10px}
+.one #ready .rodf{display:block;font-weight:700;margin:4px 0 2px}.one #ready .rodh{display:block;margin:0 0 10px;opacity:.85}.one[data-view=player] #rig{display:none}.one[data-view=player] .room{grid-template-columns:minmax(0,1fr);max-width:760px;margin:0 auto;width:100%}.one[data-view=player] #dock{margin-top:12px}.one main{padding-bottom:6px}.one #low{padding-bottom:28px}.one #drawer .note{margin-top:4px}
 .one #ready .btn+.btn{margin-left:8px}
 .one #low{max-width:1500px;margin:0 auto;padding:0 28px 60px}
 .one #drawer{position:relative;inset:auto;width:auto;height:auto;overflow:visible;animation:none;display:none;border-radius:10px;margin:0}
@@ -179,7 +164,7 @@ footer{font-size:14px;max-width:1500px;margin:0 auto;padding:0 28px 24px}
 #mini b,#mini small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #mini small{opacity:.75}
 #mini .up{font-weight:700;padding:9px 14px;border-radius:99px;border:2px solid currentColor;flex:none}
-@media(max-width:860px){.colr header button{display:none}.colrow{grid-auto-columns:40vw;padding:0 16px 8px;scroll-padding-inline:16px}.colr header{padding:0 16px 10px}.one #low{padding:0 0 40px}.one #drawer,.one .dh{border-radius:0}.one #vtog{justify-self:stretch}.one #vtog button{flex:1;padding:11px 4px;font-size:15px;text-align:center}.one .top{flex-wrap:nowrap}.one .top .rooms{flex:none;order:1;margin-left:auto}.one #who2{order:2}.one #now h1,.one #sub{display:none}.one #ready{margin-top:0}.ln{grid-template-columns:minmax(0,1fr)}.ln>div:first-child{max-width:260px}#mini .up{display:none}}
+@media(max-width:860px){.colr header button{display:none}.colrow{grid-auto-columns:40vw;padding:0 16px 8px;scroll-padding-inline:16px}.colr header{padding:0 16px 10px}.one #low{padding:0 0 40px}.one #drawer,.one .dh{border-radius:0}.one #vtog{justify-self:stretch}.one #vtog button{flex:1;padding:11px 4px;font-size:15px;text-align:center}.one .top{flex-wrap:nowrap}.one .top .rooms{flex:none;order:1;margin-left:auto}.one #who2{order:2}.one #now h1,.one #sub{display:none}.one #ready{margin-top:0}#mini .up{display:none}.one[data-view=spin] #dock{position:absolute;left:-300vw;top:0;width:90vw}.one #rig{max-width:min(100%,52vh);margin:0 auto}.one .room{gap:12px}.one #lowtabs{position:fixed;left:0;right:0;bottom:0;z-index:55;background:#111;justify-content:space-around;padding:8px 8px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -4px 16px #0005}.one #lowtabs button{padding:10px 12px;font-size:16px}.one{padding-bottom:72px}}
 #tmode{position:fixed;left:12px;bottom:12px;z-index:60;display:flex;gap:2px;padding:3px;border-radius:99px;background:#111;color:#fff;box-shadow:0 4px 18px #0006;font:700 13px/1 system-ui,sans-serif}#tmode span{padding:9px 6px 9px 10px;opacity:.6;white-space:nowrap}#tmode button{padding:9px 10px;white-space:nowrap;border-radius:99px;color:#fff;background:none;cursor:pointer;font:inherit}#tmode button[aria-pressed=true]{background:#fff;color:#111}@media(max-width:699px){#tmode{bottom:76px}}
 </style></head><body>
 <main><div class="top"><span class="logo">Going Gold Vinyl</span><nav class="rooms" aria-label="Rooms"><button class="btn o" data-r="crates">Crates</button><button class="btn o" data-r="store">Store</button><button class="btn o" data-r="legends">Legends</button><button class="btn o lis" data-r="listen">Listen</button><button class="btn o find" data-r="search" aria-label="Search"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500" fill="none" stroke="currentColor" stroke-width="2.600"/><path d="M15.500 15.500L21 21" stroke="currentColor" stroke-width="2.600" stroke-linecap="round"/></svg></button></nav><button id="who2" aria-haspopup="true" aria-expanded="false" popovertarget="menu"></button></div><div id="menu" popover></div>
@@ -335,7 +320,7 @@ function stop(){deck.classList.remove('down');lift();setTimeout(()=>{if(!playing
 const paint=(bg,ink)=>{document.documentElement.style.setProperty('--bg',bg);document.documentElement.style.setProperty('--ink',ink);$('meta[name=theme-color]').content=bg};
 let rack=null;const label=()=>{$('#k').hidden=!on&&!!rack;$('#k').textContent=!on?'Nothing on yet':playing?'Now playing':'On the turntable';$('#lamp').setAttribute('fill',playing?'#e8391f':'#b9b09d')};
 function heard(d){if(!on||d.duration===0)return;if(d.frac!=null)along=d.frac;const now=Date.now();if(!d.isPaused&&last)spun+=Math.min(now-last,2000);if(!d.isPaused&&!spun)spun=1;last=d.isPaused?0:now;
-  if(playing===d.isPaused){playing=!d.isPaused;if(playing){uncue();deck.classList.add('on','down');spin(1,500)}else if(ducked)deck.classList.remove('down');else stop();label()}
+  if(playing===d.isPaused){playing=!d.isPaused;if(playing){uncue();deck.classList.add('on','down');spin(1,500);if(oneAuto){oneAuto=0;oneView('spin')}}else if(ducked)deck.classList.remove('down');else stop();label()}
   if(playing)track()}
 // Changes the record without touching the music, for when Spotify itself has moved on.
 // What to say when a mode can't play the whole album. The other mode is one tap away, and only a tap switches.
@@ -576,8 +561,8 @@ async function load(a,as){if(inParty())return;just=as||null;
   // Some browsers, iPhones above all, won't let a page start the music. Then it has to be plain that the play button is theirs to press.
   for(let t=0,up=0;t<60&&me===run&&!playing&&!spun;t++){await wait(500);if(me!==run||playing||spun)return;if(none){if(t<9)continue;stop();$('#k').textContent='On the turntable';return}if(player&&++up>=(ios?2:7))return cue()}}
 // Points at the player from just above it, never on top of it.
-function uncue(){$('#cue')?.remove()}
-function cue(){uncue();const at=$('#tube')?$('.face'):$('#dock'),c=document.createElement('p');c.id='cue';c.setAttribute('role','status');c.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.500v15l12.500-7.500z"/></svg><span>${matchMedia('(pointer:coarse)').matches?'Tap':'Press'} play below to start the music</span><i aria-hidden="true">↓</i>`;at.before(c);$('#k').textContent='Ready to play';if(!box.open&&!drawer.open){const b=c.getBoundingClientRect();if(b.bottom+200>innerHeight||b.top<0)c.scrollIntoView({block:'center',behavior:still?'auto':'smooth'})}}
+let oneAuto=0;function uncue(){$('#cue')?.remove()}
+function cue(){uncue();if(ONE&&document.body.dataset.view==='spin'&&matchMedia('(max-width:860px)').matches){oneView('player');oneAuto=1}const at=$('#tube')?$('.face'):$('#dock'),c=document.createElement('p');c.id='cue';c.setAttribute('role','status');c.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.500v15l12.500-7.500z"/></svg><span>${matchMedia('(pointer:coarse)').matches?'Tap':'Press'} play below to start the music</span><i aria-hidden="true">↓</i>`;at.before(c);$('#k').textContent='Ready to play';if(!box.open&&!drawer.open){const b=c.getBoundingClientRect();if(b.bottom+200>innerHeight||b.top<0)c.scrollIntoView({block:'center',behavior:still?'auto':'smooth'})}}
 async function away(){if(PARTY)return;just=null;uncue();if(!box.open)sign2(null);const me=++run,was=playing;playing=false;ducked=false;music?.kill();music=null;on=null;rack=null;$('#ready').hidden=true;sourceUI();if(was||deck.classList.contains('down')){stop();$('#k').textContent='Putting it away';await wait(1900);if(me!==run)return}document.body.classList.remove('has');deck.classList.remove('on','down');spin(0,300);arm(REST);$('#rec').classList.remove('in');aura();short();$('#dock').textContent='';$('#ctl').hidden=true;$('#ny').hidden=true;$('#cv').textContent='';$('#t').innerHTML='<span>Own the legends.</span> <span>Go gold.</span>';$('#w').textContent='';paint('#e8391f','#ffffff');label()}
 $('#off').onclick=away;
 // The crate is one continuous motion: pos is which record faces you, and can sit between two. Records tip toward you about
@@ -786,44 +771,38 @@ const rooms={
   store(){tone();body(`<h2 class="sr">Record store</h2><p class="note">Dig through a crate, or search for any album.</p><div class="crates">${crates.filter(c=>c.five).sort((a,b)=>a.name.localeCompare(b.name)).map(c=>crateTile({...c,five:null,full:false},c.five.filter(a=>!a.owned).concat(c.five.filter(a=>a.owned)),'')).join('')}</div>`)},
   legends(){tone();const l=crates.filter(c=>c.five);set=l.flatMap(c=>c.five.map(a=>a.id));body(`<h2 class="sr">Legends</h2><p class="note">Five records per genre. Own the vinyl, earn the sticker.</p><nav class="aisles" id="jump" aria-label="Genres">${l.map(c=>`<button data-jump="${c.id}" style="background:${c.bg};color:${c.ink}">${esc(c.name)}</button>`).join('')}</nav>`+l.map(c=>`<section class="page ${c.full?'gold':''}" data-g="${c.id}" style="background:${c.bg};color:${c.ink}"><header><h3>${esc(c.name)}</h3>${c.full?`<span class="plaque" role="img" aria-label="Gold record">${disc({type:'solid',colors:['#ffcf3f']},'#fff0b8',c.id,'')}</span>`:''}${c.full?'':'<button class="up" data-jump="">All genres ↑</button>'}</header>${slots(c)}</section>`).join(''));follow2(l.map(c=>[c.id,c.name,`[data-g="${c.id}"]`,c]),$('#jump'))}};
 function enter(r){if(/^(listen|party)$/.test(r)&&inParty())return seeQueue();if(r==='listen')r=lastTab.listen||'party';room=r;runOn='';$('#q').value='';lit();rooms[r]();if(!drawer.open)drawer.showModal();if(r==='search')$('#q').focus()}
-// ---------- One-page home (?home=one). The record space on top turns between the crate the record came from, the turntable and the liner notes. ----------
+// ---------- One-page home. The record space on top turns between the crate the record came from, the turntable and the Spotify player. ----------
 // Below it, one switch between My crates, Collect, Store and Listen, on the same page. Tapping a crate glides back up and opens it on top. ?home=classic goes back.
 let oneLast=null,oneFor=null,oneRod=null,oneDefs=new Map(),miniT=0;
-const ONE_TABS={crates:'My crates',collect:'Collect',store:'Store',listen:'Listen'},oneHome=r=>({legends:'collect',runs:'collect',platinum:'collect'})[r]||homeOf(r);
+const ONE_TABS={crates:'My crates',collect:'Collect',listen:'Together'},oneHome=r=>({legends:'collect',runs:'collect',platinum:'collect'})[r]||homeOf(r),oneGo=k=>k==='crates'?lastTab.crates||'crates':k==='collect'?lastTab.collect||'store':k;
 function oneMark(){$('#lowtabs')?.querySelectorAll('button').forEach(b=>b.setAttribute('aria-current',b.dataset.one===oneHome(room)))}
 const oneTop=()=>{if(scrollY>4)scrollTo({top:0,behavior:still?'auto':'smooth'})};
 function oneView(v){document.body.dataset.view=v;$('#vtog').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
   if(v!=='crate'&&box.open)box.close();
   if(v==='crate'&&!box.open){if(oneLast&&all.get(oneLast.id)){bin=oneLast.bin;set=oneLast.set;show(oneLast.id)}else if(oneRod)oneCrate(oneRod.c,oneRod.a.id);else{const c=crates.find(c=>c.five);if(c)oneCrate(oneLeg(c))}}
-  if(v==='liner')oneLiner()}
+}
 const oneLeg=c=>({id:'leg-'+c.id,gid:c.id,name:c.name+' Legends',bg:c.bg,ink:c.ink,five:c.five,full:c.full,l:c.five});
 const oneRun=x=>({id:'run-'+x.id,name:x.name,bg:x.bg,ink:'#fff',full:earned(x),l:x.albums,say:`${Math.min(got5(x).length,FIVE)} of ${FIVE}`});
 const onePlat=k=>{const l=FINDS.filter(a=>kindOf(a)===k);return{id:'plat-'+k,name:k==='scarce'?'Scarce pressings':'One of a kind',bg:k==='scarce'?'#2e2347':'#0f3d3b',ink:'#fff',l,say:`${l.filter(a=>a.platinum).length} of ${l.length}`}};
 function oneRows(){const R=t=>RUNS.filter(x=>x.type===t).map(oneRun);return[['Legends',crates.filter(c=>c.five).map(oneLeg)],['Record labels',R('label')],['Producers',R('producer')],['Lists and Platinum',[...R('list'),onePlat('scarce'),onePlat('odd')].filter(c=>c.l.length)]].filter(r=>r[1].length)}
-rooms.collect=()=>{tone();set=[];bin=null;oneDefs=new Map();const rows=oneRows();rows.forEach(([,l])=>l.forEach(c=>oneDefs.set(c.id,c)));
-  body(`<h2 class="sr">Collect</h2><p class="note">Every crate is a set to fill. Own them all and it goes gold.</p>${rows.map(([t,l])=>`<section class="colr"><header><h3>${esc(t)}</h3><span><button data-sc="-1" aria-label="Scroll left">‹</button><button data-sc="1" aria-label="Scroll right">›</button></span></header><div class="colrow">${l.map(c=>crateTile(c,c.l,c.say||'').replace('data-c="','data-col="')).join('')}</div></section>`).join('')}`)};
-TABS.collect=[['collect','Collect']];
+const oneGrid=(k,say)=>{tone();set=[];bin=null;oneDefs=new Map();oneRows().forEach(([,l])=>l.forEach(c=>oneDefs.set(c.id,c)));const r=oneRows().find(x=>x[0]===k),l=r?r[1]:[];body(`<h2 class="sr">${esc(k)}</h2><p class="note">${say}</p><div class="crates">${l.map(c=>crateTile(c,c.l,c.say||'').replace('data-c="','data-col="')).join('')}</div>`)};
+rooms['cl-legends']=()=>oneGrid('Legends','Five legends per genre. Own all five and the crate goes gold.');rooms['cl-labels']=()=>oneGrid('Record labels','Own any five on a label and it goes gold.');rooms['cl-producers']=()=>oneGrid('Producers','Own five albums a producer made and it goes gold.');rooms['cl-lists']=()=>oneGrid('Lists and Platinum','Award winners, and the rarest pressings.');
+rooms.collect=()=>{room=lastTab.collect||'store';lit();rooms[room]()};
+TABS.collect=[['store','Store'],['cl-legends','Genre Legends'],['cl-labels','Record labels'],['cl-producers','Producers'],['cl-lists','Lists & Platinum']];if(ONE)delete TABS.store;
 function oneCrate(c,id){const l=alpha(c.l);set=l.map(a=>a.id);bin={c:{id:c.gid||c.id,name:c.name,bg:c.bg,ink:c.ink,five:c.five,full:c.full},set};show(id&&set.includes(id)?id:set[0]);oneView('crate');oneTop()}
 // Record of the day: one record from one of the collections, the same for everyone that day.
 function oneGreet(){if(on)return true;const day=Math.floor(Date.now()/864e5),l=RUNS.filter(x=>x.albums.some(a=>a.spotify));if(!l.length)return false;const x=l[day%l.length],p=x.albums.filter(a=>a.spotify),a=p[(day*7+3)%p.length];
   oneRod={c:oneRun(x),a};rack=a;aura(a);$('#rec').innerHTML=disc(a.pressing,lab(a),a.id,'',inked(a));$('#rec').classList.add('in');
-  const h=$('#ready');h.hidden=false;h.innerHTML=`${cover(a,'wrap')}<div><small class="rodk">Record of the day</small><b>${esc(a.title)}</b><span class="a">${esc(a.artist)}</span><span class="rodf">From the ${esc(x.name)} crate</span><button class="btn">Drop the needle</button><button class="btn o" data-rod>Open the crate</button></div>`;
+  const h=$('#ready');h.hidden=false;h.innerHTML=`${cover(a,'wrap')}<div><small class="rodk">Record of the day</small><b>${esc(a.title)}</b><span class="a">${esc(a.artist)}</span><span class="rodf">From the ${esc(x.type==='label'?x.name+' label':x.type==='producer'?x.name+' producer':x.name)} crate</span><span class="rodh">Tap Crate up top to flip through the rest of it.</span><button class="btn">Drop the needle</button><button class="btn o" data-rod>Flip through the crate</button></div>`;
   h.querySelector('.btn').onclick=()=>load(a);h.querySelector('[data-rod]').onclick=()=>oneCrate(oneRod.c,a.id);label();return true}
-// Liner notes: the song list, a page at a time, like turning the inside of a gatefold.
-async function oneLiner(){const n=$('#liner'),a=on||rack||all.get(cur)||oneRod?.a;if(!a){n.innerHTML='<p>Put a record on first.</p>';return}if(oneFor===a&&n.firstChild)return;oneFor=a;n.style.background=a.bg;n.style.color=a.ink;
-  n.innerHTML=`<div class="ln"><div>${cover(a,'wrap')}</div><div><small>Liner notes</small><h2>${esc(a.title)}</h2><p class="who">${esc(a.artist)}${a.year?', '+esc(a.year):''}</p>${a.why?`<p class="why">${esc(a.why)}</p>`:''}<div class="pg" id="pg"><p class="fine">Finding its songs</p></div></div></div>`;
-  let l=[];try{l=await songs(a)}catch{}if(oneFor!==a)return;const g=$('#pg');if(!l.length){g.innerHTML='<p class="fine">No song list for this one yet.</p>';return}
-  const per=7,pages=Math.ceil(l.length/per),ms=t=>{if(!t)return'';const s=Math.round(t/1e3);return`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`};let p=0;
-  const draw=turn=>{g.innerHTML=`<ol start="${p*per+1}" class="${turn&&!still?'turn':''}">${l.slice(p*per,p*per+per).map(r=>`<li>${esc(r.trackName)}<i>${ms(r.trackTimeMillis)}</i></li>`).join('')}</ol>${pages>1?`<div class="pgn"><button class="btn o" data-pg="-1" ${p?'':'disabled'}>‹ Back</button><span>Page ${p+1} of ${pages}</span><button class="btn o" data-pg="1" ${p<pages-1?'':'disabled'}>Turn the page ›</button></div>`:''}`};
-  g.onclick=e=>{const b=e.target.closest('[data-pg]');if(!b)return;p=Math.max(0,Math.min(pages-1,p+ +b.dataset.pg));draw(1)};draw()}
 // Scrolled past the record space, the turntable shrinks to a bar at the top. Tapping it glides back up.
-const oneMini=()=>{miniT=0;const m=$('#mini'),a=on||rack,up=!!a&&$('#space').getBoundingClientRect().bottom<90;m.toggleAttribute('data-on',up);if(!up)return document.body.style.removeProperty('--mini');
+const oneMini=()=>{miniT=0;const m=$('#mini'),a=on||rack,up=!!a&&($('#space').getBoundingClientRect().bottom<90||document.body.dataset.view==='crate'&&!!on);m.toggleAttribute('data-on',up);if(!up)return document.body.style.removeProperty('--mini');
   if(m.dataset.a!==a.id){m.dataset.a=a.id;m.querySelector('.md').innerHTML=disc(a.pressing,lab(a),'mini-'+a.id,'',inked(a));m.querySelector('b').textContent=a.title;m.querySelector('small').textContent=a.artist}m.classList.toggle('spin',!!playing&&!still);document.body.style.setProperty('--mini',m.offsetHeight+'px')};
-function oneBoot(){const order=mine.length?['crates','collect','store','listen']:['collect','store','listen','crates'],q=new URLSearchParams(location.search).get('tab');
-  $('#lowtabs').innerHTML=order.map(k=>`<button data-one="${k}">${ONE_TABS[k]}</button>`).join('');if(!drawer.open)enter(order.includes(q)?q:order[0]);oneMark()}
+function oneBoot(){const order=mine.length?['crates','collect','listen']:['collect','listen','crates'],q=new URLSearchParams(location.search).get('tab');
+  $('#lowtabs').innerHTML=order.map(k=>`<button data-one="${k}">${ONE_TABS[k]}</button>`).join('');if(!drawer.open)enter(oneGo(order.includes(q)?q:order[0]));oneMark()}
 if(ONE){const B=document.body,room0=$('.room');B.classList.add('one');B.dataset.view='spin';
-  room0.insertAdjacentHTML('beforebegin','<div id="vtog" role="group" aria-label="Record space"><button data-v="crate">Crate</button><button data-v="spin" aria-pressed="true">Spinning</button><button data-v="liner">Liner notes</button></div><div id="space"></div>');
-  const sp=$('#space');sp.append(room0,box);sp.insertAdjacentHTML('beforeend','<section id="liner" aria-live="polite"></section>');
+  room0.insertAdjacentHTML('beforebegin','<div id="vtog" role="group" aria-label="Record space"><button data-v="crate">Crate</button><button data-v="spin" aria-pressed="true">Spinning</button><button data-v="player">Player</button></div><div id="space"></div>');
+  const sp=$('#space');sp.append(room0,box);
   $('main').insertAdjacentHTML('afterend','<section id="low" aria-label="Browse"></section>');$('#low').append(drawer);drawer.querySelector('.dh').insertAdjacentHTML('afterbegin','<nav id="lowtabs" aria-label="Browse"></nav>');
   B.insertAdjacentHTML('afterbegin','<div id="mini" role="button" tabindex="0" aria-label="Back up to the turntable"><span class="mdw" style="display:flex;align-items:center;gap:12px;flex:1;min-width:0"><span class="md"></span><span style="min-width:0"><b></b><small></small></span></span><span class="up" aria-hidden="true">↑ Turntable</span></div>');
   // Both stay on the page: opening one never pops a window, and closing the browse area is never needed.
@@ -831,7 +810,7 @@ if(ONE){const B=document.body,room0=$('.room');B.classList.add('one');B.dataset.
   const shut=box.close.bind(box);box.showModal=()=>{box.setAttribute('open','');oneView('crate');oneTop()};box.close=()=>{if(cur)oneLast={id:cur,set,bin};shut()};
   box.addEventListener('close',()=>{if(B.dataset.view==='crate')oneView('spin')});
   $('#vtog').onclick=e=>{const b=e.target.closest('[data-v]');if(b)oneView(b.dataset.v)};
-  $('#lowtabs').onclick=e=>{const b=e.target.closest('[data-one]');if(!b)return;e.stopPropagation();enter(b.dataset.one==='crates'?lastTab.crates||'crates':b.dataset.one);const t=$('#low').getBoundingClientRect().top;if(t<0)scrollTo({top:scrollY+t,behavior:'auto'})};
+  $('#lowtabs').onclick=e=>{const b=e.target.closest('[data-one]');if(!b)return;e.stopPropagation();enter(oneGo(b.dataset.one));const t=$('#low').getBoundingClientRect().top;if(t<0||t>innerHeight*.45)scrollTo({top:scrollY+t-($('#mini').offsetHeight||0),behavior:still?'auto':'smooth'})};
   drawer.addEventListener('click',e=>{const b=e.target.closest('[data-col],[data-sc]');if(!b)return;if(b.dataset.sc){const r=b.closest('.colr').querySelector('.colrow');r.scrollBy({left:+b.dataset.sc*r.clientWidth*.8,behavior:still?'auto':'smooth'});return}const c=oneDefs.get(b.dataset.col);if(c)oneCrate(c)});
   $('.top .find')?.addEventListener('click',()=>setTimeout(()=>$('#low').scrollIntoView({behavior:still?'auto':'smooth'}),0));
   const mini=$('#mini');mini.onclick=oneTop;mini.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();oneTop()}};
