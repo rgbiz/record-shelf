@@ -231,6 +231,8 @@ footer{font-size:14px;max-width:1500px;margin:0 auto;padding:0 28px 24px}
 .one #sleeve .bar .dpl,.one #sleeve .bar .cab{background:color-mix(in srgb,currentColor 12%,transparent)}
 .one #sleeve .open{display:flex;flex-direction:column;align-items:stretch;gap:6px;padding:4px 14px 18px}
 .one #flip{touch-action:none;max-width:min(330px,42dvh,78vw);margin:14px auto 0}
+/* The crate's name shrinks with the crate so it stays on one line under the handle. */
+.one #flip{container-type:inline-size}.one #flip .front b{display:block;font-size:clamp(13px,8.5cqi,32px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .one #sleeve .turn2,.one #sleeve .az{display:none}
 .one #flip .fl.top{transition:translate .2s,rotate .2s}
 .one #flip[data-say]:not([data-say=""])::after{position:absolute;top:18%;left:50%;translate:-50% 0;z-index:99;padding:8px 16px;border:3px solid;border-radius:10px;font-weight:800;font-size:22px;letter-spacing:.04em;background:#141416d9;pointer-events:none}
