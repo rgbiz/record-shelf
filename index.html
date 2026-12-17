@@ -1541,7 +1541,7 @@ function crateAt(k){for(const c of crates.filter(c=>c.five)){const d=oneLeg(c);i
   for(const c of crates)if(c.have?.length&&slug(c.name)===k)return()=>{enter('crates');openCrate(c.id);oneView('crate')};for(const d of dgCrates())if('digital-'+slug(d.name)===k)return()=>oneCrate(d,cur);return null}
 const albumAt=k=>{try{k=decodeURIComponent(k)}catch{}return all.get(k)||[...all.values()].find(a=>slug(a.artist+' '+a.title)===k||albumPath(a)==='/album/'+k)};
 function routeIn(){const p=location.pathname.replace(/\/+$/,'')||'/',[,a,b]=p.split('/'),r=$('#recv'),hash=decodeURIComponent(location.hash.slice(1));
-  if((a==='album'||a==='a')&&b){const x=albumAt(b);if(x){if(box.open)box.close();if(document.body.dataset.view==='now')oneView('browse');return recOpen(x)}}
+  if((a==='album'||a==='a')&&b){const x=albumAt(b);if(x){if(box.open||document.body.dataset.view!=='browse')oneView('browse');return recOpen(x)}}
   else if(!b&&hash&&all.has(hash))return recOpen(all.get(hash));
   if(r&&!r.hidden)recClose();if(document.body.dataset.view==='now')oneView('browse');
   if(a==='crates'&&b){const go=crateAt(b);if(go)return go()}
