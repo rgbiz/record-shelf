@@ -9,7 +9,7 @@ Records come up one at a time, like flipping through a crate. Swipe, and your sh
 | An empty Discogs, or none yet | Helps you find what you already own |
 | Records on your shelf | Deals you things to hunt for |
 
-Two settings: **Up my alley** (near what you own, and it says which record of yours led there) and **Surprise me**. "Up my alley" is a working name, replacing "Like my crates".
+Changed December 17, 2026: Discover has two crates. **For you** deals albums from your Spotify playlists, minus anything you own or want: no taste guessing, since that would need AI, which is on hold. The **Legends mix** works for anyone. **Borrowed Tastes** replaces Surprise me: albums from friends' crates with songs on your playlists that you don't own or want. It comes back with the friends feature (hidden for now, see [next.md](next.md)).
 
 ## Finding what you own
 
@@ -21,7 +21,7 @@ Nobody should see every record ever made, so it narrows down like Twenty Questio
 2. **Deal the likely ones first.** The best-known records in those genres, from the site's own lists, then the typed artists' albums.
 3. **Follow every "Got it".** Show that artist's other albums together, to tap all at once. Then the same label, producer and genre.
 4. **Back off.** Pass twice on an artist and they're gone. A few passes in a row in one genre and it moves to another.
-5. **Stop on a high.** Short rounds, each ending on what got filled in and which plaque is closest.
+5. **Stop on a high.** Short rounds, each ending on what got filled in and which crate is closest to certified.
 
 No AI needed. It's lookups and a running score for each artist, label and genre.
 

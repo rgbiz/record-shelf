@@ -7,6 +7,7 @@ function plan(b,me){const u=me&&encodeURIComponent(me.u),id=num(b.id),pg=Math.ma
     case'records':return NAME.test(b.user)&&['GET',`/users/${b.user}/collection/folders/0/releases?`+q({sort:'added',sort_order:'desc',per_page:'100',page:pg})];
     case'wants':return NAME.test(b.user)&&['GET',`/users/${b.user}/wants?`+q({per_page:'100',page:pg})];
     case'find':return txt(b.artist)&&txt(b.title)&&['GET','/database/search?'+q(b.wide?{type:'master',q:txt(b.artist)+' '+txt(b.title),per_page:'10'}:{type:b.release?'release':'master',...b.release&&{format:'Vinyl'},artist:txt(b.artist),release_title:txt(b.title),per_page:'10'})];
+    case'catno':return txt(b.catno)&&['GET','/database/search?'+q({type:'release',catno:txt(b.catno).slice(0,40),...txt(b.artist)?{artist:txt(b.artist)}:{},per_page:'10'})];
     case'master':return id&&['GET','/masters/'+id];
     case'versions':return id&&['GET',`/masters/${id}/versions?`+q({format:'Vinyl',per_page:'100',sort:'released',sort_order:'asc'})];
     case'release':return id&&['GET','/releases/'+id];

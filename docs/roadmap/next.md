@@ -34,6 +34,7 @@ Still worth a second look: Garbage's two albums (the band is credited, and Butch
 - **Spin Party.** Built and hidden. Open `/?try=party` to try it. It needs one real test first: a laptop, a friend's phone and three songs. Check that each song starts by itself and that full songs play, not previews.
 - **Radio.** Stations that play from YouTube, with everyone hearing about the same thing at once.
 - **Community runs, then a Hauls feed, then following friends.**
+- **Borrowed Tastes, a friends crate in Discover.** Replaces Surprise me (Rob, December 17, 2026). It pulls albums from your friends' crates when songs from them are on your Spotify playlists and the album isn't in your own crate or wants. It's built and hidden behind `SOON.friends` in `index.html`; turn it on and write the matching when following friends ships. Until then Discover has two crates: For you and the Legends mix.
 - **Google sign-in.** Low priority.
 - **A paid Backstage tier.** Much later, just an idea for now.
 - **Covers.** 16 Platinum records only have a photo on Discogs, which shows it to signed-in visitors only.
