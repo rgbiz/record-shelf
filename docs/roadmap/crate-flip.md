@@ -9,7 +9,7 @@ Records come up one at a time, like flipping through a crate. Swipe, and your sh
 | An empty Discogs, or none yet | Helps you find what you already own |
 | Records on your shelf | Deals you things to hunt for |
 
-Changed December 17, 2026: Discover has two crates. **For you** deals albums from your Spotify playlists, minus anything you own or want: no taste guessing, since that would need AI, which is on hold. The **Legends mix** works for anyone. A friends crate (name to come) replaces Surprise me: albums from friends' crates with songs on your playlists that you don't own or want. It comes back with the friends feature (hidden for now, see [next.md](next.md)).
+Changed December 17, 2026: Discover has two crates. **For you** deals albums from your Spotify playlists, minus anything you own or want: no taste guessing, since that would need AI, which is on hold. The **Legends mix** works for anyone. **Borrowed Tastes** replaces Surprise me: albums from friends' crates with songs on your playlists that you don't own or want. It comes back with the friends feature (hidden for now, see [next.md](next.md)).
 
 ## Finding what you own
 
