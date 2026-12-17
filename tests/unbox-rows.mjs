@@ -19,3 +19,6 @@ t(by('The Bob\'s Burgers Music Album').why.includes('Master ID unverified'),'"un
 const k=by('Trans-Europe Express');t(k.pick&&k.rel===1018316&&k.master===11118,'a picked pressing keeps its release number');
 t(by('Devotion').rel===0,'a basic row never keeps a release number');
 const p=by('Dummy');t(p.low&&p.why[0]==='Not sure about this one'&&p.why.includes('Check the year')&&p.why.includes('Check the master number')&&p.info==='Spine faded','low confidence, a bad year and a bad master number are all flagged');
+const u=unboxRows('artist|album|year|label|catalog_number|discogs_master_id|discogs_release_id|pressing_choice|confidence|notes\n|||||||unidentified|low|Orange spine, maybe a Stax soul comp\nOtis Redding|Otis Blue?||||123|456|unidentified|medium|Spine says Otis, title unclear');
+t(u.length===2&&u.every(r=>r.unid&&!r.pick&&!r.rel&&!r.master&&!r.why.length),'"unidentified" rows are kept as needing a match, with no numbers and no flags');
+t(u[0].info==='Orange spine, maybe a Stax soul comp'&&u[1].artist==='Otis Redding','an unidentified row keeps the AI\'s guess');
