@@ -5,7 +5,7 @@ import {ask} from '../../lib/spotify.js';
 const say=(d,s=200)=>new Response(JSON.stringify(d),{status:s,headers:{'content-type':'application/json','cache-control':'no-store','x-content-type-options':'nosniff'}});
 const PAGES=3;
 export async function onRequestGet({request:q,env}){const u=new URL(q.url),from=q.headers.get('sec-fetch-site');if(from&&from!=='same-origin')return say({error:'origin'},403);
-  const id=(/playlist[/:]([A-Za-z0-9]{22})/.exec(u.searchParams.get('u')||'')||/^([A-Za-z0-9]{22})$/.exec(u.searchParams.get('u')||''))?.[1];if(!id)return say({error:'link'},400);if(!env.SPOTIFY_SECRET)return say({error:'busy'},503);
+  const id=(/playlist[/:]([A-Za-z0-9]{22})/.exec(u.searchParams.get('u')||'')||/^([A-Za-z0-9]{22})$/.exec(u.searchParams.get('u')||''))?.[1];if(!id)return say({error:'link'},400);if(!env.SPOTIFY_SECRET)return say({error:'nokey'},503);
   let name='',items=[];
   try{const p=await ask(env,`/playlists/${id}?fields=name`);name=p.name||'';
     for(let i=0;i<PAGES;i++){const d=await ask(env,`/playlists/${id}/tracks?limit=100&offset=${i*100}&fields=next,items(track(album(id,name,album_type,release_date,images,artists(id,name))))`);items.push(...(d.items||[]));if(!d.next)break}}
