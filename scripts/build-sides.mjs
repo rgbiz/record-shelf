@@ -34,6 +34,8 @@ for(const a of todo){const k=a.artist+'|'+a.title;if(seen.has(k))continue;seen.a
   try{if(a.release){got=await fromDiscogs(a.release);if(got)src='discogs'}
     if(!got)for(const[ar,ti]of[[a.artist,a.title],a.also&&[a.also.artist,a.also.title]].filter(Boolean)){const g=await groupOf(ar,ti);if(!g)continue;got=await fromMB(g.id);if(got){src='musicbrainz';break}}}
   catch(e){log('  error',e.message)}
-  if(got)out[k]={src,...got};else miss.push(k);log(`${i}. ${got?'ok '+got.sides.map(x=>x.s+x.t.length).join(' '):'none'}  ${k}`)}
+  if(got)out[k]={src,...got};else miss.push(k);log(`${i}. ${got?'ok '+got.sides.map(x=>x.s+x.t.length).join(' '):'none'}  ${k}`)
+  // Every 25 albums the run so far goes into the log too, so a run that stops early still leaves what it found.
+  if(i%25===0)log('SIDESPART '+Buffer.from(JSON.stringify(out)).toString('base64'))}
 log(`\n${Object.keys(out).length} with sides, ${miss.length} without:\n`+miss.join('\n'));
 process.stdout.write(JSON.stringify(out)+'\n');
