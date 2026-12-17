@@ -9,7 +9,7 @@ Records come up one at a time, like flipping through a crate. Swipe, and your sh
 | An empty Discogs, or none yet | Helps you find what you already own |
 | Records on your shelf | Deals you things to hunt for |
 
-Two settings: **Up my alley** (near what you own, and it says which record of yours led there) and **Surprise me**. "Up my alley" is a working name, replacing "Like my crates".
+Changed December 17, 2026: Discover has two crates. **For you** deals albums from your Spotify playlists, minus anything you own or want: no taste guessing, since that would need AI, which is on hold. The **Legends mix** works for anyone. **Friends' crates** replaces Surprise me and comes back with the friends feature (hidden for now, see [next.md](next.md)).
 
 ## Finding what you own
 
