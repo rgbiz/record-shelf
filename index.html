@@ -783,7 +783,7 @@ const lit=()=>{spy=null;$('#parts').hidden=true;$('#parts').innerHTML='';const h
 const FLIP='going-gold.flip',ROUND=10,WORD=['No','One','Two','Three','Four','Five'],FROMS=[['you','For you'],['runs','Runs'],['want','Wish list'],['friend',"A friend's crate"]];let fl=null;
 const flipMem=()=>({a:{},g:{},r:{},no:{},seen:[],pile:[],mode:'alley',...SAFE.get(FLIP)}),flipKeep=m=>{m.seen=m.seen.slice(-800);SAFE.set(FLIP,m)};
 // A pile outlives a sign-in, so it keeps what's needed to show each record again.
-const piled=p=>{let a=all.get(p.id);if(!a){const c=PAL[[...p.id].reduce((n,z)=>(n*31+z.charCodeAt(0))>>>0,7)%PAL.length];a={id:p.id,artist:p.artist,title:p.title,year:p.year||null,cover:p.cover||'',appleId:p.appleId,bg:c[0],ink:c[1],owned:false,spotify:'',pressing:BLACK,shop:true};all.set(a.id,a)}if(p.ucat)a.ucat??=p.ucat;return a};
+const piled=p=>{let a=all.get(p.id);if(!a){const c=PAL[[...p.id].reduce((n,z)=>(n*31+z.charCodeAt(0))>>>0,7)%PAL.length];a={id:p.id,artist:p.artist,title:p.title,year:p.year||null,cover:p.cover||'',appleId:p.appleId,bg:c[0],ink:c[1],owned:false,spotify:'',pressing:BLACK,shop:true};all.set(a.id,a)}if(p.ucat)a.ucat??=p.ucat;if(p.urel)a.urel??=p.urel;return a};
 const runsOf=a=>RUNS.filter(x=>x.albums.includes(a)),runName=x=>x.type==='producer'?`${x.name}'s run`:x.type==='label'?`the ${x.name} run`:x.name;
 function flipGenres(){const m=new Map(),by=new Map();for(const c of crates)if(c.five)for(const a of c.five)m.set(a.id,c.id);for(const a of all.values()){const g=a.crate&&a.crate!=='odds'?a.crate:m.get(a.id);if(g&&!by.has(norm(a.artist)))by.set(norm(a.artist),g)}
   return a=>m.get(a.id)||(a.crate&&a.crate!=='odds'?a.crate:'')||by.get(norm(a.artist))||(a.genre?'apple:'+norm(a.genre):'')}
@@ -826,7 +826,7 @@ function flipTap(k,picks){const m=flipMem(),c=fl.card;if(!c)return;if(c.sheet){c
   if(k==='pass'){m.no[A]=(m.no[A]||0)+1;m.a[A]=(m.a[A]||0)-1;fl.passes.push(g);if(fl.passes.length>=3&&fl.passes.slice(-3).every(x=>x===g)){m.g[g]=(m.g[g]||0)-2;fl.passes=[]}}
   else{fl.passes=[];const w=k==='got'?1:.5;m.pile.push(keep1(a,k==='got'?'have':'want'));m.a[A]=(m.a[A]||0)+3*w;m.g[g]=(m.g[g]||0)+w;for(const x of rs)m.r[x.id]=(m.r[x.id]||0)+2*w;if(k==='got')follow3(a)}
   flipKeep(m);flipOn()}
-const keep1=(a,kind)=>({id:a.id,kind,artist:a.artist,title:a.title,year:a.year||null,cover:a.cover||'',appleId:a.appleId,...a.ucat?{ucat:a.ucat}:{}});
+const keep1=(a,kind)=>({id:a.id,kind,artist:a.artist,title:a.title,year:a.year||null,cover:a.cover||'',appleId:a.appleId,...a.ucat?{ucat:a.ucat}:{},...a.urel?{urel:a.urel}:{}});
 // After a Got it, that artist's other albums come up together, to tap all at once.
 async function follow3(a){const A=norm(a.artist);if(fl.followed.has(A)||/various/i.test(a.artist))return;fl.followed.add(A);const src=fl.src,m=flipMem(),seen=new Set([...m.seen,...m.pile.map(p=>p.id)]);
   const l=[...new Set([...[...all.values()].filter(x=>x.listed&&same(x.artist,a.artist)),...await albumsBy(a.artist)])].filter(x=>x!==a&&!x.owned&&!seen.has(x.id)).slice(0,8);
@@ -863,7 +863,7 @@ function grab(c){let x0=0,y0=0,dx=0,dy=0,on1=false;c.addEventListener('pointerdo
 // One tap adds the whole pile, slowly, because Discogs allows a site about a request a second and each record takes several.
 async function flipAdd(){const m=flipMem(),l=m.pile.slice(),kept=[];fl.adding=true;fl.note='';fl.pct=0;let i=0;
   for(const p of l){const a=piled(p);fl.say=`Adding ${a.title}`;flipDraw();const done=()=>p.kind==='have'?a.owned:a.want;
-    if(!done())for(let t=0;t<2&&!done();t++){try{a.vers??=a.ucat?await byCat(a):await pressings(a)}catch(e){a.dg={err:e.code}}if(a.vers){const rel=a.vers.find(v=>/vinyl|\blp\b/i.test(v.format))||a.vers[0];await add(a,p.kind,rel)}if(a.dg?.err==='busy'){fl.say='Discogs asked for a breather. Waiting a minute';flipDraw();await wait(6e4)}else break}
+    if(!done())for(let t=0;t<2&&!done();t++){try{a.vers??=a.urel?[{id:a.urel,year:'',country:'',label:'',cat:a.ucat||'',format:'Vinyl'}]:a.ucat?await byCat(a):await pressings(a)}catch(e){a.dg={err:e.code}}if(a.vers){const rel=a.vers.find(v=>/vinyl|\blp\b/i.test(v.format))||a.vers[0];await add(a,p.kind,rel)}if(a.dg?.err==='busy'){fl.say='Discogs asked for a breather. Waiting a minute';flipDraw();await wait(6e4)}else break}
     if(!done()){kept.push(p);if(a.dg?.err==='login'){kept.push(...l.slice(i+1));break}}fl.pct=++i/l.length*100;await wait(4500)}
   const left=flipMem();left.pile=kept;flipKeep(left);fl.adding=false;fl.say='';const n=l.length-kept.length;fl.note=n?kept.length?`Added ${n}. The rest are still in the pile: Discogs couldn't find them on vinyl, or said no.`:"All in. They're on your shelf and wish list now.":"That didn't go through. Try again in a minute.";flipDraw()}
 drawer.addEventListener('click',e=>{if(room!=='flip'||!fl)return;const b=e.target.closest('[data-fx],[data-fs],[data-fp]');if(!b)return;const d=b.dataset,m=flipMem();
@@ -961,28 +961,34 @@ async function plAdd(f){const s=f.nextElementSibling,u=f.u.value.trim();s.textCo
 drawer.addEventListener('submit',e=>{const f=e.target.closest('[data-plf]');if(!f)return;e.preventDefault();plAdd(f)});
 // Unboxing: your own AI reads photos of your records into a CSV, and you flip through what it found to confirm what's yours. Nothing goes on Discogs until you tap Add.
 const UNB='<button class="sb" data-r="unbox"><b>Unbox records</b><small>Snap a shelf or a new haul and confirm what you own</small></button>';
-const UPRESS="Each record is matched by its catalog number when there is one, otherwise the most common pressing, so a pressing may not be exact. You can fix it on the record page or on Discogs.";
-const UPROMPT=`I'm photographing my vinyl records. Read every record you can see in the photos (spines or covers) and reply with one CSV and nothing else.
+const UPRESS="Records use the pressing you picked with your AI. The rest are matched by catalog number when there is one, otherwise the most basic pressing, so a pressing may not be exact. You can fix it on the record page or on Discogs.";
+const UPROMPT=`I'm adding my vinyl records to my collection. Help me identify each one, then give me a CSV.
 
-Columns, in this order: artist,album,year,label,catalog_number,confidence
+Step 1. I'll send photos of my record spines. Identify every record you can.
 
-- catalog_number: the label's catalog number printed on the spine or sleeve, like "SD 19129" or "PCS 7088". Copy it exactly. Leave it blank if you can't read it.
-- year: the year on the record if it's printed, otherwise the album's release year.
-- confidence: high, medium or low, for how sure you are about that row.
-- One row per record. Put any field that has a comma in double quotes.
-- Skip records you can't read at all. Don't make any up.`;
+Step 2. For any spine you can't read, tell me which records to pull out, by spine color and where they sit on the shelf (like "the 4th from the left on the top shelf, red spine"). List them all at once. I'll pull them all out, lay them out together, and send one or a few photos of the whole group so you can identify them from the covers.
+
+Step 3. Once you know the albums, ask me if I want to pick the exact pressings. If I do, show me a short list of Discogs vinyl pressings for each one (year, country, label, catalog number) and let me choose. If I don't, use the most basic vinyl pressing: the original or main release.
+
+Step 4. Reply with one CSV and nothing else, with these columns in this order:
+artist,album,year,label,catalog_number,discogs_release_id,confidence
+
+- catalog_number: copied exactly from the spine or sleeve, blank if unknown.
+- discogs_release_id: the number in the Discogs release link (discogs.com/release/12345 is 12345), blank if you're not sure.
+- confidence: high, medium or low, for how sure you are that the row is right.
+- One row per record. Put any field that has a comma in double quotes. Don't make up records you couldn't identify.`;
 rooms.unbox=function(){tone();body(`<h2 class="sr">Unbox records</h2><div class="unb"><button class="lk fbk" data-r="crates">‹ My crates</button><h3>Unbox records</h3><p class="note">A whole shelf, or what you just brought home from the store. Your own AI reads the photos, then you flip through what it found and confirm what's yours.</p>
-<ol class="ust"><li><b>1. Snap your records</b>Photos of the spines work best. A few records per photo is fine.</li>
-<li><b>2. Copy this prompt into your AI</b><pre id="upr">${esc(UPROMPT)}</pre><button class="btn o" data-ux="copy">Copy prompt</button><span class="fine"> Works with ChatGPT, Claude, Gemini or any AI that reads photos.</span></li>
+<ol class="ust"><li><b>1. Snap your spines</b>A few photos of the shelf is enough. Your AI tells you which records it couldn't read, so you lay those out together for one more photo.</li>
+<li><b>2. Copy this prompt into your AI</b><pre id="upr">${esc(UPROMPT)}</pre><button class="btn o" data-ux="copy">Copy prompt</button><span class="fine"> Works with ChatGPT, Claude, Gemini or any AI that reads photos. It can help you pick the exact pressings too.</span></li>
 <li><b>3. Bring back the CSV it gives you</b><div class="ubr"><label class="btn o">Upload the CSV<input type="file" id="ufile" accept=".csv,text/csv,text/plain" hidden></label></div><textarea id="utext" rows="4" placeholder="Or paste the CSV here" aria-label="Paste the CSV"></textarea><button class="btn" data-ux="go">Unbox them</button></li></ol>
 <p role="status" id="usay"></p><p class="fine">${esc(UPRESS)} Nothing goes on your Discogs until you tap Add at the end.</p></div>`,'unbox')};
 function csvRows(t){const out=[];let row=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else if(c==='"')q=true;else if(c===','){row.push(f);f=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;row.push(f);f='';if(row.some(x=>x.trim()))out.push(row);row=[]}else f+=c}row.push(f);if(row.some(x=>x.trim()))out.push(row);return out}
-function unboxRows(t){const l=csvRows(String(t).replace(/```[\w-]*/g,'').trim()).map(r=>r.map(x=>x.trim()));if(!l.length)return[];const h=l[0].map(x=>x.toLowerCase()),col=(re,d)=>{const i=h.findIndex(x=>re.test(x));return i<0?d:i},head=h.some(x=>/artist/.test(x)),A=head?col(/artist/,0):0,T=head?col(/album|title|release|record/,1):1,Y=head?col(/year/,2):2,L=head?col(/^label|label$/,3):3,C=head?col(/cat/,4):4,F=head?col(/conf/,5):5;
-  return(head?l.slice(1):l).map(r=>({artist:(r[A]||'').slice(0,120),title:(r[T]||'').slice(0,160),year:+(String(r[Y]||'').match(/\d{4}/)||[])[0]||null,label:(r[L]||'').slice(0,80),cat:(r[C]||'').replace(/^(none|n\/a|unknown|-)$/i,'').slice(0,40),low:/low|^0?\.[0-5]|^[0-5]\d?%?$/i.test(r[F]||'')})).filter(r=>r.artist&&r.title).slice(0,200)}
+function unboxRows(t){const l=csvRows(String(t).replace(/```[\w-]*/g,'').trim()).map(r=>r.map(x=>x.trim()));if(!l.length)return[];const h=l[0].map(x=>x.toLowerCase()),col=(re,d)=>{const i=h.findIndex(x=>re.test(x));return i<0?d:i},head=h.some(x=>/artist/.test(x)),A=head?col(/artist/,0):0,T=head?col(/album|title|release|record/,1):1,Y=head?col(/year/,2):2,L=head?col(/^label|label$/,3):3,C=head?col(/cat/,4):4,D=head?col(/discogs|release.?id/,-1):-1,F=head?col(/conf/,5):5;
+  return(head?l.slice(1):l).map(r=>({artist:(r[A]||'').slice(0,120),title:(r[T]||'').slice(0,160),year:+(String(r[Y]||'').match(/\d{4}/)||[])[0]||null,label:(r[L]||'').slice(0,80),cat:(r[C]||'').replace(/^(none|n\/a|unknown|-)$/i,'').slice(0,40),rel:D<0?0:+(String(r[D]||'').match(/\d{1,10}/)||[])[0]||0,low:/low|^0?\.[0-5]|^[0-5]\d?%?$/i.test(r[F]||'')})).filter(r=>r.artist&&r.title).slice(0,200)}
 function unboxGo(text){const say=$('#usay'),l=unboxRows(text);if(!l.length){if(say)say.textContent="That doesn't look like the CSV. It needs at least an artist and an album on each line.";return}
   if(!fl)fl={src:'you',q:[],done:new Set(),n:0,view:'',extra:new Map(),followed:new Set(),passes:[],friend:null,cards:[]};fl.G=flipGenres();fl.from='unbox';fl.why=new Map();fl.mark=new Map();fl.view='';fl.note='';fl.back=0;
   const have=new Map([...all.values()].map(a=>[norm(a.artist)+'|'+bare(a.title),a])),deck=[];let had=0;
-  for(const r of l){const k=norm(r.artist)+'|'+bare(r.title);let a=have.get(k);if(!a){a=piled({id:'u'+[...k].reduce((n,z)=>(n*31+z.charCodeAt(0))>>>0,7).toString(36),artist:r.artist,title:r.title,year:r.year});have.set(k,a)}if(deck.includes(a))continue;if(gotIt(a)){had++;continue}if(r.cat)a.ucat=r.cat;fl.why.set(a.id,r.low?"Not sure about this one. Check it's yours.":r.cat?`Read from your photo · ${r.cat}`:'Read from your photo');deck.push(a)}
+  for(const r of l){const k=norm(r.artist)+'|'+bare(r.title);let a=have.get(k);if(!a){a=piled({id:'u'+[...k].reduce((n,z)=>(n*31+z.charCodeAt(0))>>>0,7).toString(36),artist:r.artist,title:r.title,year:r.year});have.set(k,a)}if(deck.includes(a))continue;if(gotIt(a)){had++;continue}if(r.cat)a.ucat=r.cat;if(r.rel)a.urel=r.rel;fl.why.set(a.id,r.low?"Not sure about this one. Check it's yours.":r.rel?'Pressing picked with your AI':r.cat?`Read from your photo · ${r.cat}`:'Read from your photo');deck.push(a)}
   fl.uhad=had;if(!deck.length){if(say)say.textContent=had?`All ${plural(had,'record')} are already on your shelf.`:'Nothing new to unbox.';return}fill(deck);fl.deck={k:'u',l:deck};flipOpen()}
 function unboxDone(){const n=flipMem().pile.length;fl.view='end';fl.back=0;fl.note=fl.uhad?`${plural(fl.uhad,'record')} you unboxed were already on your shelf, so they were skipped.`:'';box.close();enter('flip');oneView('browse');oneTop()}
 async function byCat(a){const core=x=>bare(String(x).replace(/[([].*?[)\]]/g,' '));let d;try{d=await ds('catno',{catno:a.ucat,artist:a.artist})}catch(e){if(e.code==='busy'||e.code==='login')throw e;return pressings(a)}
