@@ -2,8 +2,6 @@
 import {ready,open,IN,sign,say,no,call,Oops} from '../../../lib/discogs.js';
 const num=x=>/^\d{1,10}$/.test(String(x))?+x:0,txt=x=>typeof x==='string'?x.trim().slice(0,200):'',NAME=/^[\w.-]{1,40}$/;
 // Every request that can be signed, spelled out. Changes only ever touch the signed-in person's own Discogs.
-// Looking an album up changes nothing and is counted against the visitor's own address, so it's signed for signed-out visitors too.
-const READ=new Set(['find','master','versions','release']);
 function plan(b,me){const u=me&&encodeURIComponent(me.u),id=num(b.id),pg=Math.max(1,num(b.page)),q=p=>new URLSearchParams(p);
   switch(b.op){
     case'records':return NAME.test(b.user)&&['GET',`/users/${b.user}/collection/folders/0/releases?`+q({sort:'added',sort_order:'desc',per_page:'100',page:pg})];
@@ -28,6 +26,6 @@ async function art(env,url){const db=env.DB,now=Date.now(),H=36e5,ids=[...new Se
 export async function onRequest(ctx){const{request:q,env}=ctx,u=new URL(q.url),[what='']=u.pathname.replace(/^\/api\/discogs\/?/,'').split('/');if(!ready(env))return no('off',503);const me=await open(env,q,IN);
   try{if(q.method==='GET'&&what==='me')return say({name:me?.u||null});
     if(q.method==='GET'&&what==='art'){const from=q.headers.get('sec-fetch-site');if(from&&from!=='same-origin')return no('origin',403);return say(env.DB?await art(env,u):{art:{}})}
-    if(q.method==='POST'&&what==='sign'){if(q.headers.get('origin')!==u.origin)return no('origin',403);const t=await q.text();if(t.length>2000)return no('big',413);let b;try{b=JSON.parse(t)}catch{return no('json')}if(!b||typeof b!=='object')return no('json');if(!me&&!READ.has(b.op))return no('login',401);const p=plan(b,me);return p?say(await sign(env,p[0],p[1],me)):no('name')}
+    if(q.method==='POST'&&what==='sign'){if(q.headers.get('origin')!==u.origin)return no('origin',403);const t=await q.text();if(t.length>2000)return no('big',413);let b;try{b=JSON.parse(t)}catch{return no('json')}if(!b||typeof b!=='object')return no('json');if(!me)return no('login',401);const p=plan(b,me);return p?say(await sign(env,p[0],p[1],me)):no('name')}
     return no('method',405)
   }catch(e){if(e instanceof Oops)return no(e.code,e.status);console.error('discogs',e.message);return no('discogs',502)}}
