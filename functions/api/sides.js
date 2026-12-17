@@ -14,4 +14,4 @@ export async function onRequestGet({request:r,env}){const u=new URL(r.url),from=
   try{if(!id){const q=o=>'/database/search?'+new URLSearchParams({type:'master',per_page:'10',...o}),hit=d=>(d.results||[]).find(x=>{const[n,...t]=String(x.title).split(' - ');return norm(String(n).replace(/\s\(\d+\)$/,'').replace(/\*$/,''))===norm(artist)&&norm(t.join(' - '))===norm(title)});
       const m=hit(await j(env,q({artist,release_title:title})))||hit(await j(env,q({q:artist+' '+title})));if(!m){const out={sides:null};await keep(db,keys,out);return say(out)}id=String(m.id);keys.push(id)}
     const m=await j(env,'/masters/'+id),out={master:+id,sides:m.main_release?sidesOf(await j(env,'/releases/'+m.main_release)):null};await keep(db,keys,out);return say(out)}
-  catch(e){return say({error:e.code||'discogs'},e.code==='none'?404:502)}}
+  catch(e){return say({error:e.code||'discogs'},e.code==='none'?404:e.code==='busy'?429:502)}}
