@@ -777,7 +777,7 @@ let oneLast=null,oneFor=null,oneRod=null,oneDefs=new Map(),miniT=0;
 const ONE_TABS={crates:'My crates',collect:'Collect',listen:'Together'},oneHome=r=>({legends:'collect',runs:'collect',platinum:'collect'})[r]||homeOf(r),oneGo=k=>k==='crates'?lastTab.crates||'crates':k==='collect'?lastTab.collect||'store':k;
 function oneMark(){$('#lowtabs')?.querySelectorAll('button').forEach(b=>b.setAttribute('aria-current',b.dataset.one===oneHome(room)))}
 const oneTop=()=>{if(scrollY>4)scrollTo({top:0,behavior:still?'auto':'smooth'})};
-function oneView(v){document.body.dataset.view=v;$('#vtog').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
+function oneView(v){document.body.dataset.view=v;queueMicrotask(()=>oneMini());$('#vtog').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
   if(v!=='crate'&&box.open)box.close();
   if(v==='crate'&&!box.open){if(oneLast&&all.get(oneLast.id)){bin=oneLast.bin;set=oneLast.set;show(oneLast.id)}else if(oneRod)oneCrate(oneRod.c,oneRod.a.id);else{const c=crates.find(c=>c.five);if(c)oneCrate(oneLeg(c))}}
 }
