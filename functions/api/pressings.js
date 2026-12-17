@@ -19,7 +19,7 @@ export async function onRequestGet({request:r,env}){const u=new URL(r.url),from=
         versions:(v.versions||[]).map(x=>({id:x.id,year:String(x.released||'').slice(0,4),country:txt(x.country),label:clean(x.label),format:txt(x.format)})),
         low:typeof m.lowest_price==='number'?m.lowest_price:null,sale:m.num_for_sale??null,
         labels:[...new Set((main?.labels||[]).map(l=>clean(l.name)).filter(Boolean))].slice(0,4),producers:[...new Set(ppl)].slice(0,4)}}}
-  catch(e){if(had)return say(JSON.parse(had.vids));return say({error:e.code||'discogs'},e.code==='none'?404:502)}
+  catch(e){if(had)return say(JSON.parse(had.vids));return say({error:e.code||'discogs',...e.seen},e.code==='none'?404:502)}
   if(out?.sides)await keep(db,[out.master,artist&&title&&norm(artist)+'|'+norm(title)].filter(Boolean),{master:out.master,sides:out.sides});
   try{await db?.prepare('INSERT INTO tubes(album,vids,at) VALUES(?,?,?) ON CONFLICT(album) DO UPDATE SET vids=excluded.vids,at=excluded.at').bind(key,JSON.stringify(out),now).run()}catch{}
   return say(out,200,{'cache-control':'public, max-age=3600'})}
