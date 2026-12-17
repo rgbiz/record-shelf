@@ -11,7 +11,7 @@ on:
         description: 'Preview address name (lowercase letters, numbers, dashes). Leave as preview unless another branch is using it.'
         default: preview
 permissions: {contents: read}
-concurrency: {group: "${{ inputs.job == 'sides' && 'sides' || 'site' }}", cancel-in-progress: false}
+concurrency: {group: "${{ inputs.job == 'sides' && format('sides-{0}', github.ref) || 'site' }}", cancel-in-progress: false}
 jobs:
   # The home that can host parties. Skips itself until the Cloudflare token is added as a repo secret.
   cloudflare:
