@@ -15,4 +15,4 @@
 .yao b{font-size:1.15rem}.yao small{font-size:14px;line-height:1.4;opacity:.8}
 .yao .yago{align-self:flex-start;display:inline-flex;align-items:center;justify-content:center;padding:12px 22px;line-height:1.2;margin-top:8px;background:#ffcf3f;color:#141416;text-decoration:none}
 .yao .fine{margin:0;font-size:13px;opacity:.65}
-@media(max-width:700px){[data-ya],.yao{margin-left:12px;margin-right:12px}.yao .yago{align-self:stretch;text-align:center}.yac{width:56px;height:56px}}
+@media(max-width:700px){[data-ya],.yao{margin-left:12px;margin-right:12px}.yao .yago{align-self:stretch;text-align:center}.yac{width:56px;height:56px}.yab{flex-direction:column}.yab .btn{flex:none}}
