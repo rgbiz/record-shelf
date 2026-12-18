@@ -190,3 +190,4 @@ body.tv.spin #now{display:flex!important;flex-direction:column}.tv.spin #now #cv
 #side .join .purl,#rjoin span{font-family:"Familjen Grotesk",system-ui,sans-serif}.tv #side .join .purl{overflow-wrap:normal;opacity:.85}
 /* A guest can always leave: the link takes them back to the regular site. */
 #gout{grid-column:1/-1;margin:8px 0 0;text-align:center}#gout .lk{text-decoration:underline;text-underline-offset:3px;font-weight:700;min-height:44px}.tv #gout{display:none}
+@media(min-width:861px){.tv .join{grid-template-columns:minmax(0,1fr)!important;gap:12px}.tv .join>div:first-child{width:min(22vh,200px)!important}}
