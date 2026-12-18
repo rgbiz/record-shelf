@@ -116,3 +116,5 @@
 .tv #now h1{font-size:clamp(22px,2.2vw,40px)!important}
 .tv #side{overflow:hidden;align-content:start!important}
 .tv .join>div:first-child{width:min(100%,26vh)!important}
+/* Spotify's (or YouTube's) own player has play and pause, so once it's showing the party keeps only Skip. */
+.spin #now:has(#dock:not(:empty)) #pplay{display:none!important}
