@@ -1,24 +1,33 @@
 # Going Gold Vinyl
 
-Own the legends. Go gold. A gamified-ish way to collect records: each genre has five Legends that guide what to get next, and owning one turns it gold.
+**A community for record collectors, built on top of Discogs.** Think of it as the Bluesky of record collecting.
 
 **[goinggoldvinyl.com](https://goinggoldvinyl.com)**
 
-- **Works with Discogs.** Sign in and your records file themselves into crates by genre. Add to your collection or wish list, or take a record off, with one tap. Nothing changes on your Discogs unless you tap.
-- **Plays on a turntable.** Pick a record, drop the needle, and listen through Spotify's own player. Nobody connects Spotify. On a phone, Open in Spotify takes you to the whole album in the Spotify app.
-- **Legends, Runs and Platinum.** Own five records from a label, producer or award list to get it certified gold. Platinum is the rarest and strangest pressings: own any copy of an album that has a Platinum pressing and it glows.
-- **Album pages.** Every album has its own page with its songs from Spotify (Apple fills in). Sign in with Discogs to see its pressings, with prices, and its credits.
-- **Unbox and Hauls.** Snap your shelf, copy our prompt into any AI that reads photos, and paste back the list it gives you. You check the haul, then add it to Discogs. Records you mark in Discover wait in Unsaved until you send them. Each batch becomes a haul.
-- **Discover and Digital.** Flip through For you (albums from your Spotify playlists you don't own yet) or the Legends mix. Paste a public Spotify playlist into Digital to spin its albums and find what's worth owning on vinyl.
-- **Friends.** Everyone has a profile at `/u/<discogs-name>`. Following is one way, like a bookmark. Together > Friends finds people, and Activity shows hauls and certifications from you and who you follow. Profiles can be private.
-- **Shares well.** Every record has its own link, with its cover and story on the card in Slack and messages.
+Discogs already has the world's best record database. Going Gold Vinyl makes something new from it: a place to show off your collection, see what friends are spinning, chase Legends and label runs together, and find your next record through people you trust.
+
+Think pulling a holographic Pokémon card and showing it off at lunch, but for records.
+
+## Wherever you're starting from, there's a way in
+
+- **Already on Discogs and love it?** Connect, and your collection comes to life, filed into crates by genre.
+- **Never put your shelf on Discogs because it's too much work?** Unbox makes it simple: snap your shelf, run our prompt through any AI that reads photos, and paste back the list. You check what it found, then add it to Discogs in one go.
+- **Never thought about sharing your collection?** Here's your chance. Follow friends and see who's into the same stuff.
+- **Small collection, or none yet?** Bring a Spotify playlist and spin its albums until one feels worth owning. That might be your first record.
+
+## What you can do today
+
+- **Show it off.** Everyone gets a profile at `/u/<discogs-name>` with their hauls, what they're spinning, and the runs they've certified gold. Every record has its own link that shares well in Slack and messages.
+- **See what friends spin.** Follow people (one way, like a bookmark). Activity shows hauls, certifications and spins from you and the people you follow. Profiles and spins can be private.
+- **Spin on a turntable or Spotify.** Drop the needle on a record you're playing at home, or listen through Spotify's own player. Nobody connects Spotify.
+- **Chase Legends and runs.** Each genre has five Legends to guide what to get next. Own five records from a label, producer or award list and that run is certified gold. Platinum marks the rarest and strangest pressings: own any copy of an album that has one and it glows.
+- **Find your next record.** Flip through Discover crates, or For you (albums from your Spotify playlists you don't own yet). Every album has a page with its songs, and its pressings and credits once you connect Discogs.
+- **Your Discogs stays yours.** Add to your collection or wish list, or take a record off, with one tap. Nothing changes on your Discogs unless you tap.
 - **Coming later.** Spin Party, where your laptop plays and friends add picks from their phones (try it at `/?try=party`), and Radio.
 
-This is a fun side project, shared as is, with no promised support.
+## Open source
 
-## Contributing
-
-Ideas, fixes and better-sourced legends are welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.md).
+It's open source, so the community can shape it too. Code, ideas and bug reports are all welcome: start with [CONTRIBUTING.md](CONTRIBUTING.md). It's a side project, shared as is, so replies can take a while.
 
 ## How it works
 
@@ -32,6 +41,7 @@ The site is one page, `index.html`, with no framework and no dependencies. It ru
 - `schema.sql`: the small D1 database, bound as `DB`. What it keeps:
   - **Profiles:** a Discogs name, its Discogs picture, whether it's private, and the last 30 hauls (album names and covers only).
   - **Follows:** who follows whom. Nobody is told and nobody has to say yes.
+  - **Spinning:** what each person is spinning now, what they spun last, and their last 30 spins, unless they turn sharing off.
   - **Digital:** each signed-in person's pasted playlist links and the albums from them. Spotify's public album info only.
   - **Lookups:** what Spotify, Discogs and YouTube said about an album, so each one is only asked once. Most are asked again after a week.
   - **Spin Parties:** the line of picks and guests' first names. A host's crates go along with their party. All of it is deleted when the party ends, or after 12 hours.
