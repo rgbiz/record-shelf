@@ -49,3 +49,6 @@
 body:not(.tv) .join .ptv,.tv .join .phost{display:none}
 .join p.phost{font-size:15px;margin:2px 0 6px!important;opacity:.9}
 .spin #dock:empty{display:none}
+/* TV mode fills the screen: no side nav, no collapse button. */
+.one.tv{--rail:0px;padding:0!important}.tv #onav,.tv #nowx,.tv #space{display:none!important}
+#recv .rvpick #ask2>.btn{width:auto;display:inline-flex}
