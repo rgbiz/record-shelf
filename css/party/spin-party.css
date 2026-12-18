@@ -89,8 +89,8 @@
 #rnext .upnext{padding-bottom:12px}
 .one.spin:not(.tv)[data-ptab=record] #now{order:1}.one.spin:not(.tv)[data-ptab=record] #rig{order:2}
 @media(min-width:861px){
-.one.spin:not(.tv)[data-ptab=record][data-view=now] .room{display:grid;max-width:1180px;grid-template-columns:minmax(260px,.8fr) minmax(0,1.4fr);grid-template-areas:"tabs tabs" "now rig";gap:16px clamp(20px,3vw,44px);align-items:start}
-.one.spin:not(.tv)[data-ptab=record] #ptabs{grid-area:tabs}.one.spin:not(.tv)[data-ptab=record] #now{grid-area:now;padding-top:12px}.one.spin:not(.tv)[data-ptab=record] #rig{grid-area:rig}
+.spin:not(.tv)[data-ptab=record] .room{display:grid;max-width:1180px;grid-template-columns:minmax(260px,.8fr) minmax(0,1.4fr);grid-template-areas:"tabs tabs" "now rig" "info info";gap:16px clamp(20px,3vw,44px);align-items:start}
+.spin:not(.tv)[data-ptab=record] #ptabs{grid-area:tabs}.spin:not(.tv)[data-ptab=record] #now{grid-area:now;padding-top:12px}.spin:not(.tv)[data-ptab=record] #rig{grid-area:rig}
 .one.spin:not(.tv)[data-ptab=record] #deck{max-width:none!important;margin:0}}
 /* At a party the title says what is on, so it shows on phones too. */
 .one.spin #now h1{display:block}
@@ -146,3 +146,15 @@ body.tv.spin #now{display:grid!important;grid-template-columns:min(24vh,230px) m
 @media(max-width:520px){#ptabs button{padding:0 16px;font-size:15px}}
 .hsteps .torec{width:auto;margin-top:8px;background:#ffcf3f;color:#111;border:0;padding:0 22px;min-height:52px;font-weight:800;box-shadow:0 3px 0 #0004}.hsteps .torec:hover{filter:brightness(1.06)}
 .spin:not(.tv) .join .purl{font-size:16px;font-weight:700;overflow-wrap:anywhere;margin:2px 0 6px!important}.join .purl #pcopy{min-height:32px;margin-left:8px;font-size:15px}
+
+/* Record tab for everyone: album and title left, record right, the album's details underneath. On a phone: title and album, record, details. */
+@media(max-width:860px){.spin:not(.tv)[data-ptab=record] .room{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"tabs" "now" "rig" "info";gap:16px}.spin:not(.tv)[data-ptab=record] #ptabs{grid-area:tabs}.spin:not(.tv)[data-ptab=record] #now{grid-area:now}.spin:not(.tv)[data-ptab=record] #rig{grid-area:rig}}
+.spin .room>#info{grid-area:info;display:none}.spin:not(.tv)[data-ptab=record] .room>#info{display:block}
+.guest.spin #rig{max-width:none}.guest.spin:not(.tv)[data-ptab=record] #deck{max-width:none!important;margin:0}
+/* Up next: what's next, Add a pick, then the whole line folded. */
+#hq #qnext{padding:14px 16px;border-radius:10px;background:#0000002b;margin-bottom:12px}#hq #qnext .k{margin:0 0 6px;font-weight:700;font-size:14px;opacity:.85}
+.qn1{display:flex;align-items:center;gap:12px}.qn1 img,.qn1 em{width:56px;height:56px;border-radius:4px;object-fit:cover;flex:none;background:#0003}.qn1 b{display:block;font-size:19px}.qn1 small{font-size:14px}.qn0{margin:0}
+#hq #addp{width:100%;justify-content:center;text-align:center;margin-bottom:12px}
+#qall{border-radius:10px;background:#0000002b;padding:0 14px}#qall summary{cursor:pointer;min-height:52px;display:flex;align-items:center;gap:6px;font-weight:800;font-size:18px}#qall .upnext{margin:0 0 10px}
+.tv #hq #qnext,.tv #hq #addp{display:none!important}.tv #qall{background:none;padding:0}
+#in>.pfind{margin:0 0 16px}
