@@ -1,6 +1,6 @@
 // Checks how past Discogs adds turn into Activity days. Runs in plain Node, no browser, with made-up records and dates.
 import fs from 'node:fs';
-const dir=new URL('.',import.meta.url).pathname,html=fs.readFileSync(dir+'../index.html','utf8'),i=html.indexOf('function pastDays(');
+const dir=new URL('.',import.meta.url).pathname,html=fs.readFileSync(dir+'../index.html','utf8').match(/src="\/js\/[^"]+"/g).map(s=>fs.readFileSync(dir+'..'+s.slice(5,-1),'utf8')).join('\n'),i=html.indexOf('function pastDays(');
 let d=0,j=i;for(;j<html.length;j++){if(html[j]==='{')d++;else if(html[j]==='}'&&!--d)break}
 const pastDays=new Function('CATDAY','return '+html.slice(i,j+1))(25),t=(ok,m)=>console.log(`${ok?'ok':'FAIL'} ${m}`);
 const NOW=Date.parse('2026-12-18T12:00:00Z'),rec=n=>({id:'a'+n,artist:'Artist '+n,title:'Album '+n,year:1990,cover:n%2?'https://i.discogs.com/x.jpg':'http://bad.test/x.jpg'}),at=(day,h=15)=>new Date(Date.UTC(2025,0,day,h)).toISOString();

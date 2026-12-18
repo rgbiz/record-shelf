@@ -1,7 +1,7 @@
 // Checks Digital crates: one crate per playlist, and that albums saved before playlists were tracked get sorted back into their playlist crates.
-// Runs in plain Node, no browser: the Digital code is lifted out of index.html and run against a pretend Spotify.
+// Runs in plain Node, no browser: the Digital code is lifted out of the app's js/ files and run against a pretend Spotify.
 import fs from 'node:fs';
-const dir=new URL('.',import.meta.url).pathname,html=fs.readFileSync(dir+'../index.html','utf8'),i=html.indexOf('const dgCrates='),j=html.indexOf('rooms.digital=()=>');
+const dir=new URL('.',import.meta.url).pathname,html=fs.readFileSync(dir+'../index.html','utf8').match(/src="\/js\/[^"]+"/g).map(s=>fs.readFileSync(dir+'..'+s.slice(5,-1),'utf8')).join('\n'),i=html.indexOf('const dgCrates='),j=html.indexOf('rooms.digital=()=>');
 const store=new Map(),SAFE={get:k=>store.get(k),set:(k,v)=>store.set(k,JSON.parse(JSON.stringify(v)))};
 let saves=0,calls=[],busy=new Set();const answer=new Map();
 const fetch=async u=>{const id=/playlist%2F([A-Za-z0-9]{22})/.exec(u)[1];calls.push(id);if(!u.includes('lite=1'))throw new Error('not lite');

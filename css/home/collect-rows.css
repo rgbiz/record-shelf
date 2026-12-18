@@ -1,0 +1,9 @@
+/* Rows of crates on Collect. */
+.colr{padding:4px 0 26px}
+.colr header{display:flex;justify-content:space-between;align-items:center;padding:0 24px 10px}
+.colr h3{margin:0;font-size:21px}
+.colw{position:relative}
+.cnav{position:absolute;z-index:4;top:calc(50% - 30px);translate:0 -50%;width:48px;height:48px;padding:0;border-radius:99px;border:1px solid #ffffff40;background:#111d;color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 14px #0008;transition:opacity .15s,background .15s}.cnav:hover{background:#000}.cnav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}.cnav.p{left:6px}.cnav.n{right:6px}.cnav[disabled]{opacity:0;pointer-events:none}.colrow.drag{scroll-snap-type:none;cursor:grabbing;user-select:none}.colrow.drag *{pointer-events:none}@media(hover:hover){.colrow{cursor:grab}}
+.colrow{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(140px,16vw,196px);gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 24px 8px;scroll-padding-inline:24px;scrollbar-width:none;align-items:end}
+.colrow::-webkit-scrollbar{display:none}
+.colrow .crate{scroll-snap-align:start}

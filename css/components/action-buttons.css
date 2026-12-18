@@ -1,0 +1,15 @@
+/* Own it, Want it, Pass and Spin buttons. */
+.cacts{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:12px}
+.cab{display:inline-flex;align-items:center;gap:6px;font:inherit;font-weight:700;font-size:14px;line-height:1;padding:10px 14px;border-radius:99px;border:0;cursor:pointer;color:inherit;background:color-mix(in srgb,currentColor 12%,transparent)}
+.cab svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.cab svg .f{fill:currentColor;stroke:none}
+.cab[aria-pressed=true]{background:currentColor}.cab[aria-pressed=true]>*{filter:invert(1)}
+.cab.own[aria-pressed=true],.cab.on.own{background:#2f9e55;color:#fff}.cab.own:disabled{opacity:1;cursor:default}.cab.own[aria-pressed=true]>*,.cab.wt[aria-pressed=true]>*{filter:none}
+.cab.wt[aria-pressed=true]{background:#e6b422;color:#111}
+.cab.no[aria-pressed=true]{background:#c9453a;color:#fff}.cab.no[aria-pressed=true]>*{filter:none}
+.cab.spin{background:#1db954;color:#0b0b0b}
+.cab.ic{padding:10px}.cab.ic svg{width:20px;height:20px}.cab.sm{padding:9px}.cab.sm svg{width:20px;height:20px}
+.cab.on{cursor:default}
+#recv .cab{background:#ffffff1a;color:#fff}
+.one .dpl.gs{background:#e6b422!important;color:#111}
+@media (max-width:520px){.cab{padding:9px 11px;font-size:13px}.cab svg{width:16px;height:16px}.cacts{gap:6px}}

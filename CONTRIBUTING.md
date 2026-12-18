@@ -4,7 +4,7 @@ Thanks for taking a look. Going Gold Vinyl is a small side project, so replies c
 
 ## Run it locally
 
-Most of the site is one file, `index.html`. There is nothing to build.
+The site is plain files: `index.html`, with styles in `css/` and scripts in `js/`. "Where things live" in the README says what is where. There is nothing to build.
 
 ```sh
 python3 -m http.server 8000

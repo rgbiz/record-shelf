@@ -1,0 +1,11 @@
+/* The mini player at the bottom. */
+.one #mini[data-on]{display:flex}
+#mini{position:fixed;top:0;left:0;right:0;z-index:60;align-items:center;gap:12px;padding:8px max(16px,calc((100vw - 1500px)/2 + 28px));background:var(--bg);color:var(--ink);box-shadow:0 2px 14px #0004;cursor:pointer}
+#mini>button{display:flex;align-items:center;gap:12px;text-align:left;color:inherit;background:none;flex:1;min-width:0;cursor:pointer}
+#mini .md{width:46px;height:46px;flex:none}
+#mini .md svg{width:100%;height:100%;display:block}
+#mini.spin .md,#tmini.spin .md{animation:mspin 1.8s linear infinite}
+@keyframes mspin{to{rotate:360deg}}
+#mini b,#mini small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#mini small{opacity:.75}
+#mini .up{font-weight:700;padding:9px 14px;border-radius:99px;border:2px solid currentColor;flex:none}
