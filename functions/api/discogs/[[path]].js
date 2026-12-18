@@ -25,9 +25,17 @@ async function art(env,url){const db=env.DB,now=Date.now(),H=36e5,ids=[...new Se
   let busy=false;for(const id of ids){const k='art|'+id;let u=kept.get(k);if(u===undefined&&!busy){u='';try{const x=await Promise.race([call(env,'/releases/'+id),new Promise((_,f)=>setTimeout(()=>f(Error('slow')),4000))]),l=(await x.json()).images||[],i=l.find(i=>i.type==='primary')||l[0];if(/^https:\/\/i\.discogs\.com\//.test(i?.uri||''))u=i.uri}catch(e){busy=e.code!=='none';console.log('art '+id+': '+e.message)}
     await db.prepare('INSERT INTO tubes(album,vids,at) VALUES(?,?,?) ON CONFLICT(album) DO UPDATE SET vids=excluded.vids,at=excluded.at').bind(k,u,now).run()}if(u)out[id]=u}
   return{art:out}}
+// Discogs owner counts for Grail pressings. Discogs blocks this server, so a signed-in visitor's browser counts and the site keeps one number per Grail album, with its date, for everyone.
+// Only albums in data/platinum.json are kept, and a count is replaced at most once an hour.
+async function owners(env,url,b){const db=env.DB,keys=new Set((await(await env.ASSETS.fetch(new URL('/data/platinum.json',url))).json()).map(x=>x.artist+'|'+x.title));
+  if(!b){const out={};for(const r of(await db.prepare("SELECT album,vids,at FROM tubes WHERE album LIKE 'own|%'").all()).results){const k=r.album.slice(4);if(keys.has(k))out[k]={n:+r.vids||0,at:r.at}}return{owners:out}}
+  const k=typeof b.key==='string'?b.key:'',n=Number(b.n);if(!keys.has(k)||!Number.isInteger(n)||n<0||n>1e7)return null;const now=Date.now();
+  await db.prepare('INSERT INTO tubes(album,vids,at) VALUES(?,?,?) ON CONFLICT(album) DO UPDATE SET vids=excluded.vids,at=excluded.at WHERE tubes.at<?').bind('own|'+k,String(n),now,now-36e5).run();return{ok:true}}
 export async function onRequest(ctx){const{request:q,env}=ctx,u=new URL(q.url),[what='']=u.pathname.replace(/^\/api\/discogs\/?/,'').split('/');if(!ready(env))return no('off',503);const me=await open(env,q,IN);
   try{if(q.method==='GET'&&what==='me')return say({name:me?.u||null});
     if(q.method==='GET'&&what==='art'){const from=q.headers.get('sec-fetch-site');if(from&&from!=='same-origin')return no('origin',403);return say(env.DB?await art(env,u):{art:{}})}
+    if(q.method==='GET'&&what==='owners'){const from=q.headers.get('sec-fetch-site');if(from&&from!=='same-origin')return no('origin',403);return say(env.DB?await owners(env,u):{owners:{}})}
+    if(q.method==='POST'&&what==='owners'){if(q.headers.get('origin')!==u.origin)return no('origin',403);const t=await q.text();if(t.length>500)return no('big',413);let b;try{b=JSON.parse(t)}catch{return no('json')}if(!b||typeof b!=='object')return no('json');if(!me)return no('login',401);if(!env.DB)return no('off',503);const r=await owners(env,u,b);return r?say(r):no('name')}
     if(q.method==='POST'&&what==='sign'){if(q.headers.get('origin')!==u.origin)return no('origin',403);const t=await q.text();if(t.length>2000)return no('big',413);let b;try{b=JSON.parse(t)}catch{return no('json')}if(!b||typeof b!=='object')return no('json');if(!me)return no('login',401);const p=plan(b,me);return p?say(await sign(env,p[0],p[1],me)):no('name')}
     return no('method',405)
   }catch(e){if(e instanceof Oops)return no(e.code,e.status);console.error('discogs',e.message);return no('discogs',502)}}
