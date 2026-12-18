@@ -302,8 +302,8 @@ const SCEN=[
 
 /* ---------- state ---------- */
 const LS='gg-proto-v2';
-const S=Object.assign({odd:'Novelty pressing',hints:true},JSON.parse(localStorage.getItem(LS)||'{}'));S.plat='Grail';
-const save=()=>localStorage.setItem(LS,JSON.stringify({odd:S.odd,hints:S.hints}));
+const S=Object.assign({hints:true},JSON.parse(localStorage.getItem(LS)||'{}'));S.plat='Grail';S.odd='Novelty pressing';
+const save=()=>localStorage.setItem(LS,JSON.stringify({hints:S.hints}));
 let F=fresh();
 function fresh(){return{discovered:false,bleach:'basic',pick:null,submitted:false,pale:'basic',paleHidden:false,jarHidden:false,justSwapped:null,toast:null}}
 const T=s=>String(s).replaceAll('{P}',S.plat).replaceAll('{O}',S.odd);
@@ -356,10 +356,7 @@ function vIndex(){
  <p class="lede">Tap through five moments people will hit. Sample data only: nothing goes to Discogs or Spotify.</p>
  ${SCEN.map((x,i)=>`<button class="sc" data-go="${x.r}" data-reset="1"><span class="cv"><img src="${A[x.c].cover}" alt=""></span><span><span class="num">Scenario ${i+1}</span><b>${esc(T(x.n))}</b><small>${esc(T(x.s))}</small></span><span>›</span></button>`).join('')}
  <button class="btn gold" data-go="discover" data-reset="1" style="margin-top:6px">Play the whole flow from the start</button>
- <div class="opt"><h3>Name for the wild ones</h3>
-  <div class="tg" role="group" aria-label="Name for odd records">${['Novelty pressing','Oddity'].map(v=>`<button data-odd="${v}" aria-pressed="${S.odd===v}">${v}</button>`).join('')}</div>
-  <p>For records like flies in the vinyl or the desk sleeve. Not settled yet, so this swaps it on every screen. Scarce pressing stays as is.</p>
- </div>
+ <div class="opt"><h3>Labels</h3><p><b style="color:#fff">Scarce pressing</b>: 1,000 or fewer made, or Limited/Numbered with a stated count.<br><b style="color:#fff">Novelty pressing</b>: the wild ones, like flies in the vinyl or the desk sleeve.</p></div>
  <div class="opt"><h3>Tap hints</h3><div class="tg">${[[true,'Show blue rings'],[false,'Hide']].map(([v,l])=>`<button data-hints="${v}" aria-pressed="${S.hints===v}">${l}</button>`).join('')}</div><p>A blue ring pulses on the next thing to tap.</p></div>
  </div></div>${nav('collect')}`;
 }
