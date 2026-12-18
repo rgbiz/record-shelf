@@ -41,6 +41,7 @@ The scripts are plain `<script>` files, not modules. They share one global scope
 
 - `js/components/`, `css/components/`: pieces used in more than one place, each in its own file
   - `vinyl.js`: draws a record and its label
+  - `share.js`, `share.css`: every share button: the phone's share sheet, or the link copied
   - `record-card.js`, `record-card.css`: a record in a grid, with its cover, tag and gold front
   - `crate.js`, `crate.css`: a crate you flip through, record by record
   - `popover.js`: the mark icons and the small popover they open
