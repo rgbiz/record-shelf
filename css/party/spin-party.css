@@ -91,3 +91,5 @@
 .one.spin:not(.tv)[data-ptab=record][data-view=now] .room{display:grid;max-width:1180px;grid-template-columns:minmax(260px,.8fr) minmax(0,1.4fr);grid-template-areas:"tabs tabs" "now rig";gap:16px clamp(20px,3vw,44px);align-items:start}
 .one.spin:not(.tv)[data-ptab=record] #ptabs{grid-area:tabs}.one.spin:not(.tv)[data-ptab=record] #now{grid-area:now;padding-top:12px}.one.spin:not(.tv)[data-ptab=record] #rig{grid-area:rig}
 .one.spin:not(.tv)[data-ptab=record] #deck{max-width:none!important;margin:0}}
+/* At a party the title says what is on, so it shows on phones too. */
+.one.spin #now h1{display:block}
