@@ -252,6 +252,7 @@ img{display:block}
   <div class="phone" id="phone"><div class="screen" id="screen"><div class="notch"></div><div class="app" id="app"></div></div></div>
   <aside class="side" id="side"></aside>
 </div>
+<script>addEventListener('error',e=>{document.body.insertAdjacentHTML('afterbegin','<pre id=err style="position:fixed;z-index:999;top:0;left:0;right:0;background:#fff;color:#c00;white-space:pre-wrap;font:12px monospace;padding:8px">'+String(e.message)+' @'+e.lineno+':'+e.colno+'</pre>')});</script>
 <script>
 /* Sample data only. Nothing here talks to Discogs, Spotify or any server. */
 const COVERS={
