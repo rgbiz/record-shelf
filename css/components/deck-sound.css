@@ -1,0 +1,32 @@
+/* DESIGN PREVIEW ONLY (never merged): the sound effects switch drawn on the turntable, four ways, plus the bar to flip between them. */
+#deck{container-type:inline-size}
+.dks{position:absolute;inset:0;pointer-events:none;z-index:3}
+.dks .dkx{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.dks button{pointer-events:auto;cursor:pointer;font:inherit}
+.dkh{position:absolute;border:0;background:transparent;border-radius:14px;padding:0;min-width:40px;min-height:40px;translate:0 0}
+.dkh:focus-visible{outline:3px solid #ffcf3f;outline-offset:2px}
+.dki{position:absolute;width:max(26px,3cqw);height:max(26px,3cqw);translate:-50% -50%;border:0;border-radius:99px;display:grid;place-items:center;padding:0;background:#f1ede4;color:#6f675a}
+.dki svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.dki:hover,.dki:focus-visible{color:#1b1b1e}
+.dkt{fill:#9a917e;font:700 17px 'Familjen Grotesk',system-ui,sans-serif;letter-spacing:2px}
+.dkled{fill:#b9b09d;transition:fill .2s}
+.dkon .dkled{fill:#ffb700}
+.dks1 .dkp{transition:rotate .25s cubic-bezier(.3,1.4,.5,1);rotate:-45deg}
+.dks1.dkon .dkp{rotate:45deg}
+.dks2 .dkp{transition:translate .2s cubic-bezier(.3,1.3,.5,1)}
+.dks2.dkon .dkp{translate:44px 0}
+.dks2.dkon rect[x="772"]{fill:#e0a100}
+.dks3 .dkring{stroke:#b9b09d;transition:stroke .2s}
+.dks3.dkon .dkring{stroke:#ffb700}
+.dks3.dkon .dkp{fill:#ffe7a8}
+.dks4 .dk4{position:absolute;right:3.5%;top:96.4%;translate:0 -50%;display:flex;align-items:center;gap:6px}
+.dk4 [data-dks]{display:flex;align-items:center;gap:max(5px,.7cqw);border:0;border-radius:99px;background:#1b1b1e;color:#f1ede4;padding:max(5px,.6cqw) max(10px,1.3cqw);font-size:max(12px,1.5cqw);font-weight:700;min-height:32px}
+.dk4 [data-dks] svg{width:max(16px,2cqw);height:max(16px,2cqw);fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.dk4 [data-dks] b{opacity:.65;font-weight:700}
+.dkled4{width:8px;height:8px;border-radius:99px;background:#6f675a;flex:none}
+.dkon .dkled4{background:#ffb700;box-shadow:0 0 8px #ffb700}
+.dk4 .dki{position:static;translate:none;background:#1b1b1e;color:#f1ede4}
+#dksbar{position:fixed;z-index:95;top:8px;left:50%;translate:-50% 0;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;padding:6px 8px;border-radius:16px;background:#111e;color:#fff;font-size:12px;box-shadow:0 4px 16px #0005;max-width:calc(100vw - 16px)}
+#dksbar>span{font-weight:700;opacity:.8;padding:0 4px}
+#dksbar button{border:0;border-radius:99px;padding:6px 10px;background:#ffffff1f;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+#dksbar button[aria-pressed=true]{background:#ffcf3f;color:#111}
