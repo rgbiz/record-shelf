@@ -137,9 +137,12 @@ body.tv.spin #now{display:grid!important;grid-template-columns:min(24vh,230px) m
 #rjoin{display:none}.spin:not(.tv)[data-ptab=record] #now #rjoin{display:flex;order:7;align-items:center;gap:14px;margin-top:14px;padding:12px;border-radius:10px;background:#0000002b}#rjoin>div:first-child{width:96px;flex:0 0 96px;background:#fff;padding:6px;border-radius:6px}#rjoin>div:first-child svg,#rjoin>div:first-child img{width:100%;height:auto;display:block}#rjoin b{display:block;font-size:18px}#rjoin span{font-size:13px;overflow-wrap:anywhere}
 .hsteps{margin:8px 0 10px}.tv .hsteps{display:none}
 
-/* Up next lives on the Record screen (#rup); the Party tab is setup only. TV mode keeps a read-only copy beside the record (#tvq). */
-.spin:not(.tv) #side .tvq{display:none}.tv #rup{display:none!important}
-#rup{display:none}.spin:not(.tv)[data-ptab=record] #now #rup{display:block;order:6;margin-top:14px;padding:0 14px 6px;border-radius:10px;background:#0000002b}
-#rup summary{cursor:pointer;min-height:52px;display:flex;align-items:center;gap:6px;font-weight:800;font-size:20px}#rup #addp{margin:2px 0 10px}#rup .upnext{margin:0 0 8px}
+/* Tabs: Party (host setup), Up next (search box and the line), Record. TV mode shows the line beside the record. */
+.spin:not(.tv)[data-ptab=queue] #rig,.spin:not(.tv)[data-ptab=queue] #now{display:none!important}
+.spin:not(.tv):not(.guest)[data-ptab=queue] #side>:not(#hq),.spin:not(.tv):not(.guest)[data-ptab=party] #side>#hq{display:none!important}
+.spin:not(.tv) #side{max-width:760px;width:100%;justify-self:center}
+.pfind{display:grid;gap:6px;margin:0 0 14px}.pfind label{font-weight:700}.pfind .pair{display:flex;gap:8px}.pfind input{flex:1;min-width:0;min-height:52px;padding:0 14px;border:0;border-radius:6px;font:inherit;font-size:17px;background:#fff;color:#111}.pfind .btn{min-height:52px}
+.tv .pfind,.tv .hcr{display:none!important}
+@media(max-width:520px){#ptabs button{padding:0 16px;font-size:15px}}
 .hsteps .torec{width:auto;margin-top:8px;background:#ffcf3f;color:#111;border:0;padding:0 22px;min-height:52px;font-weight:800;box-shadow:0 3px 0 #0004}.hsteps .torec:hover{filter:brightness(1.06)}
 .spin:not(.tv) .join .purl{font-size:16px;font-weight:700;overflow-wrap:anywhere;margin:2px 0 6px!important}.join .purl #pcopy{min-height:32px;margin-left:8px;font-size:15px}
