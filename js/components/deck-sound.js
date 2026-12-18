@@ -10,7 +10,7 @@ const DKS=[
      <circle cx="84" cy="88" r="33" fill="url(#dkgold)" stroke="#a87708" stroke-width="2"/><circle cx="84" cy="88" r="22" fill="none" stroke="#fff4" stroke-width="2"/>
      <g class="dkp" style="transform-origin:84px 88px"><path d="M84 86V61" stroke="#241600" stroke-width="7" stroke-linecap="round"/></g><circle class="dkled" cx="128" cy="44" r="6"/>
      <g class="dkt"><text x="40" y="38" text-anchor="middle">OFF</text><text x="128" y="28" text-anchor="middle">ON</text><text class="dkt1" x="84" y="160" text-anchor="middle">DECK SOUNDS</text></g>`,
-   hit:[44,46,80,84],info:[84,190],quiet:true},
+   hit:[44,46,80,84],info:[84,186],quiet:true},
   {n:'Switch',title:'Vinyl sounds',
    art:`<rect x="760" y="584" width="104" height="48" rx="24" fill="#d9d3c6"/><rect x="772" y="597" width="80" height="22" rx="11" fill="#1b1b1e"/><g class="dkp"><rect x="768" y="589" width="44" height="38" rx="10" fill="#c9ccd1"/><path d="M780 596v24M790 596v24M800 596v24" stroke="#9fa3a9" stroke-width="3" stroke-linecap="round"/></g>
      <g class="dkt"><text x="812" y="566" text-anchor="middle">VINYL SOUNDS</text><text x="790" y="654" text-anchor="middle">OFF</text><text x="836" y="654" text-anchor="middle">ON</text></g>`,
