@@ -2,7 +2,7 @@
 .hamb{display:none!important}
 @media(max-width:600px){
   .top.hb{flex-wrap:nowrap!important;gap:0}
-  .top.hb .rooms>button,.top.hb #who2{display:none!important}
+  .top.hb .rooms>button,.top.hb #who2,.one .top.hb .rooms>button.btn{display:none!important}
   .top.hb .rooms{flex:none!important;order:1;margin-left:auto!important;gap:0}
   .top.hb .rooms:not(:has(.lsw:not([hidden]))){display:none}
   .top.hb .lsw{margin-right:8px}
