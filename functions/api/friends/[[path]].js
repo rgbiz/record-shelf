@@ -30,7 +30,7 @@ const spinRow=(db,n)=>db.prepare('SELECT name,share,cur,prev,log FROM spinning W
 // Followers of a profile, and who it follows: public profiles only, newest first. A follower who never set up a profile counts as public
 // (nothing is kept for them but the name); only someone who joined can be followed, so the following side always has a profile.
 const FOLN='SELECT COUNT(*) AS n FROM follows f LEFT JOIN profiles p ON p.name=f.who WHERE f.whom=? AND COALESCE(p.private,0)=0',FINGN='SELECT COUNT(*) AS n FROM follows f JOIN profiles p ON p.name=f.whom WHERE f.who=? AND p.private=0';
-const FOLL='SELECT f.who AS name,COALESCE(p.avatar,\'\') AS avatar FROM follows f LEFT JOIN profiles p ON p.name=f.who WHERE f.whom=? AND COALESCE(p.private,0)=0 ORDER BY f.at DESC LIMIT 500',FINGL='SELECT f.whom AS name,p.avatar AS avatar FROM follows f JOIN profiles p ON p.name=f.whom WHERE f.who=? AND p.private=0 ORDER BY f.at DESC LIMIT 500';
+const FOLL='SELECT f.who AS name,COALESCE(p.avatar,\'\') AS avatar,f.at AS at FROM follows f LEFT JOIN profiles p ON p.name=f.who WHERE f.whom=? AND COALESCE(p.private,0)=0 ORDER BY f.at DESC LIMIT 500',FINGL='SELECT f.whom AS name,p.avatar AS avatar FROM follows f JOIN profiles p ON p.name=f.whom WHERE f.who=? AND p.private=0 ORDER BY f.at DESC LIMIT 500';
 const row=(db,n)=>db.prepare('SELECT name,avatar,private,hauls FROM profiles WHERE name=?').bind(n).first();
 // What anyone may see of a Digital library: the playlists and the albums from them. Spotify's public album info only.
 async function digi(db,n){const r=await db.prepare('SELECT data FROM digital WHERE name=?').bind(n).first();if(!r)return null;try{const d=JSON.parse(r.data);return{links:(d.links||[]).slice(0,60),crates:(d.crates||[]).slice(0,600),albums:(d.albums||[]).slice(0,300)}}catch{return null}}
@@ -67,7 +67,7 @@ export async function onRequest({request:q,env}){const db=env.DB,u=new URL(q.url
     return say({feed:out.sort((a,b)=>b.at-a.at).slice(0,40)})}
   if(what==='me'){
     if(q.method==='GET'){const p=await row(db,me),l=(await db.prepare('SELECT f.whom AS name,COALESCE(p.avatar,\'\') AS avatar,COALESCE(p.private,0) AS private FROM follows f LEFT JOIN profiles p ON p.name=f.whom WHERE f.who=? ORDER BY f.at DESC').bind(me).all()).results;
-      const sr=await spinRow(db,me),cd=await cardOf(db,me);return say({name:me,joined:!!p,avatar:p?.avatar||'',private:!!p?.private,spinShare:sr?!!sr.share:true,card:{v:CARDV,ok:fresh(cd)},following:l.map(x=>({name:x.name,avatar:x.avatar,private:!!x.private})),followers:(await db.prepare(FOLL).bind(me).all()).results.map(x=>({name:x.name,avatar:avatar(x.avatar)}))})}
+      const sr=await spinRow(db,me),cd=await cardOf(db,me);return say({name:me,joined:!!p,avatar:p?.avatar||'',private:!!p?.private,spinShare:sr?!!sr.share:true,card:{v:CARDV,ok:fresh(cd)},following:l.map(x=>({name:x.name,avatar:x.avatar,private:!!x.private})),followers:(await db.prepare(FOLL).bind(me).all()).results.map(x=>({name:x.name,avatar:avatar(x.avatar),at:+x.at||0}))})}
     if(q.method==='PUT'){const x=await q.text();if(x.length>400_000)return no('big',413);let b;try{b=JSON.parse(x)}catch{return no('json')}if(!b||typeof b!=='object')return no('json');
       const p=await row(db,me),hs=b.hauls!==undefined?JSON.stringify(cleanHauls(b.hauls)):p?.hauls??null;if(hs&&hs.length>350_000)return no('big',413);
       await db.prepare('INSERT INTO profiles(name,avatar,private,hauls,at) VALUES(?,?,?,?,?) ON CONFLICT(name) DO UPDATE SET avatar=excluded.avatar,private=excluded.private,hauls=excluded.hauls,at=excluded.at')
