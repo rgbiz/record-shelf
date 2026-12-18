@@ -24,6 +24,13 @@ ck('you still see that you follow a private profile',p.following===true&&(await 
 p=await c('GET','u/sam',undefined,'Sam');ck('you always see your own',p.self&&p.hauls.length===1,p);
 ck('a picture change keeps private and hauls',(await c('PUT','me',{avatar:'https://i.discogs.com/b.jpg'},'Sam')).ok&&(await c('GET','u/sam',undefined,'Sam')).private&&(await c('GET','u/sam',undefined,'Sam')).hauls.length===1);
 {const n=await c('GET','u/newbie');ck('someone who never came by: a lookup, marked not joined, nothing kept',n.s===200&&n.joined===false&&n.followers===0)}
+// Stats bar: follower and following counts and lists, public profiles only.
+{await c('PUT','me',{private:false},'Sam');await c('PUT','me',{},'Kim');await c('POST','follow/sam',undefined,'Kim');await c('PUT','me',{private:true},'Kim');await c('POST','follow/sam',undefined,'Rob');await c('POST','follow/kim',undefined,'Sam');
+  const p=await c('GET','u/sam');ck('a private follower is not counted',p.followers===1&&p.followingN===0,p);
+  const q=await c('GET','people/sam');ck('follower lists name public profiles only',q.followers.map(x=>x.name).join()==='rob'&&q.following.length===0,q);
+  const m=await c('GET','me',undefined,'Sam');ck('your own followers list leaves out private profiles',m.followers.map(x=>x.name).join()==='rob',m.followers);
+  ck('a private profile keeps its lists to itself',(await c('GET','people/kim',undefined,'Rob')).private===true&&(await c('GET','people/kim',undefined,'Kim')).following.length===1);
+  await c('DELETE','follow/sam',undefined,'Kim');await c('DELETE','follow/kim',undefined,'Sam');await c('DELETE','follow/sam',undefined,'Rob');await c('PUT','me',{private:true},'Sam')}
 ck('members are marked joined',(await c('GET','u/sam')).joined===true);
 ck('your own row says whether you have joined yet',(await c('GET','me',undefined,'Newbie2')).joined===false&&(await c('PUT','me',{},'Newbie2')).ok&&(await c('GET','me',undefined,'Newbie2')).joined===true);
 ck('unfollow',(await c('DELETE','follow/sam',undefined,'Rob')).ok&&(await c('GET','me',undefined,'Rob')).following.length===0);
