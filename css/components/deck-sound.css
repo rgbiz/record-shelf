@@ -10,7 +10,12 @@
 .dki:hover,.dki:focus-visible{color:#1b1b1e}
 .dkt{fill:#9a917e;font:700 17px 'Familjen Grotesk',system-ui,sans-serif;letter-spacing:2px}
 .dkled{fill:#b9b09d;transition:fill .2s}
-.dkon .dkled{fill:#ffb700}
+.dks1 .dkt1{font-size:19px;letter-spacing:2px}
+.dkiq{width:max(16px,2.2cqw);height:max(16px,2.2cqw);background:transparent;color:#a99f8a}
+.dkiq::after{content:'';position:absolute;inset:-12px}
+.dkiq svg{stroke-width:2.2}
+.dkiq:hover,.dkiq:focus-visible{color:#c9930f}
+.dkon .dkled{fill:#ffb700;filter:drop-shadow(0 0 5px #ffb700)}
 .dks1 .dkp{transition:rotate .25s cubic-bezier(.3,1.4,.5,1);rotate:-45deg}
 .dks1.dkon .dkp{rotate:45deg}
 .dks2 .dkp{transition:translate .2s cubic-bezier(.3,1.3,.5,1)}
