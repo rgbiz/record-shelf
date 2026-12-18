@@ -34,4 +34,6 @@ p=await get('search.js','/search?q=sade');ck('artist search: name, picture',p.ti
 p=await get('search.js','/search?q=blue');ck('other search: its words, site picture',p.title==='blue | Going Gold Vinyl'&&/share\.png/.test(p.img),p);
 p=await get('search.js','/search?q=%22%3E%3Cb%3E');ck('search words are made safe',!/"><b>/.test(p.h.split('</head>')[0]),p.title);
 p=await get('search.js','/search');ck('empty search: the site as is',/Going Gold Vinyl: share/.test(p.title));
+const {SECURITY}=await import('file://'+R+'lib/headers.js');
+for(const[f,path,params]of[['legends.js','/legends'],['grail.js','/grail'],['friends.js','/friends'],['discover.js','/discover'],['crates/[slug].js','/crates/jazz-legends',{slug:'jazz-legends'}],['crates/[slug].js','/crates/mine',{slug:'mine'}],['search.js','/search?q=sade'],['search.js','/search']]){const r=(await get(f,path,params)).r;ck(path+': security headers',Object.entries(SECURITY).every(([k,v])=>r.headers.get(k)===v))}
 console.log(bad?'BAD '+bad:'ALL GOOD');process.exit(bad?1:0)
