@@ -67,3 +67,5 @@ body:not(.tv) .join .ptv,.tv .join .phost{display:none}
 .ptalbum .rvpick .landed{display:grid;gap:4px;margin-bottom:12px}.ptalbum #ask2>.btn{margin:0 8px 8px 0}
 .ptcrate,.ptalbum{display:block;padding:4px 24px 40px}.ptcrate h2{font-size:30px;margin:2px 0 4px}
 @media(max-width:620px){.ptcrate,.ptalbum{padding-inline:16px}.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* TV mode is the record screen made big, so its button lives on the Record tab only. */
+.spin:not(.tv)[data-ptab=party] #ptv{display:none!important}
