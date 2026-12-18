@@ -494,6 +494,7 @@ const mode=()=>'spotify';let just=null;
 // How you're listening this session: in Spotify's player here, or on your own turntable while the record spins along here.
 // Asked at the first spin of a session. A session ends after two hours with nothing playing, and the next spin asks again.
 const SPM='going-gold.spinmode',SPIDLE=2*36e5,spinS=()=>{const x=SAFE.get(SPM);return x&&(x.m==='vinyl'||x.m==='spotify')&&Date.now()-(+x.t||0)<SPIDLE?x:null},spinM=()=>spinS()?.m||null;
+if(PREVIEW){const u=new URL(location.href);if(u.searchParams.get('test')==='ask'){SAFE.set(SPM,null);u.searchParams.delete('test');history.replaceState(null,'',u.pathname+u.search+u.hash)}}
 function spinSet(m){const x=spinS();SAFE.set(SPM,{m,t:Date.now(),s:x?.s||String(Date.now())})}
 let spinT0=0;function spinTouch(){const n=Date.now();if(n-spinT0<6e4)return;spinT0=n;const x=spinS();if(x)SAFE.set(SPM,{...x,t:n})}
 // Turntable or Spotify: a record and a pair of headphones, never a CD.
