@@ -15,7 +15,8 @@ function plan(b,me){const u=me&&encodeURIComponent(me.u),id=num(b.id),pg=Math.ma
     case'want':return u&&id&&['PUT',`/users/${u}/wants/${id}`];
     case'unwant':return u&&id&&['DELETE',`/users/${u}/wants/${id}`];
     case'have':return u&&id&&['POST',`/users/${u}/collection/folders/1/releases/${id}`];
-    case'unhave':return u&&id&&num(b.instance)&&['DELETE',`/users/${u}/collection/folders/1/releases/${id}/instances/${num(b.instance)}`]}
+    case'copies':return u&&id&&['GET',`/users/${u}/collection/releases/${id}`];
+    case'unhave':return u&&id&&num(b.instance)&&['DELETE',`/users/${u}/collection/folders/${num(b.folder)||1}/releases/${id}/instances/${num(b.instance)}`]}
   return null}
 // Covers for the few rare pressings nobody else has a picture of. Discogs wants its photos fresh, so an address is kept for five hours at most.
 // Discogs is often busy for our shared address. One busy answer ends the round, and a miss is left alone for ten minutes.
