@@ -7,7 +7,7 @@ Agreed on December 16, 2026. In this order unless something changes.
 Spotify sometimes refuses the site's lookups. When it does, albums without a saved Spotify link can't be previewed, and some can't be matched on YouTube.
 
 - Find the album and its song list through Apple first. The store search already does this, in the visitor's browser, for free. Built.
-- Use Apple's song list to check YouTube matches at a Spin Party, so the party works while Spotify is down. Built.
+- Use Apple's song list to check YouTube matches at a Needle Drop, so the party works while Spotify is down. Built.
 - Ask Spotify last, and only for its link. Never look albums up in bulk: that's what got the site blocked.
 - Tried and skipped: MusicBrainz for Spotify links. It had one for 1 of 5 albums checked.
 
@@ -17,7 +17,7 @@ Changed December 16, 2026: YouTube is no longer a way to listen to your own reco
 
 - Everyday listening is Spotify's own player. On a phone, a small "Open in Spotify" link takes you to the whole album in the Spotify app.
 - The big "Play in the Spotify app" button is gone.
-- YouTube stays only at a Spin Party, filling in when Spotify can't. Radio, when it's built, is planned on YouTube too: decide that again before building it.
+- YouTube stays only at a Needle Drop, filling in when Spotify can't. Radio, when it's built, is planned on YouTube too: decide that again before building it.
 
 ## 3. Crate Flip, and building your collection by swiping
 
@@ -31,7 +31,7 @@ Still worth a second look: Garbage's two albums (the band is credited, and Butch
 
 ## Later
 
-- **Spin Party.** Built and hidden. Open `/?try=party` to try it. It needs one real test first: a laptop, a friend's phone and three songs. Check that each song starts by itself and that full songs play, not previews.
+- **Needle Drop.** Built and hidden. Open `/?try=party` to try it. It needs one real test first: a laptop, a friend's phone and three songs. Check that each song starts by itself and that full songs play, not previews.
 - **Radio.** Stations that play from YouTube, with everyone hearing about the same thing at once.
 - **Community runs.** The Hauls feed (Activity) and following friends are built.
 - **Borrowed Tastes, a friends crate in Discover.** Replaces Surprise me (Rob, December 17, 2026). It pulls albums from your friends' crates when songs from them are on your Spotify playlists and the album isn't in your own crate or wants. It's built and hidden behind `SOON.friends` in `js/core/settings.js`; following friends has shipped, so what's left is to write the matching and turn it on. Until then Discover has two crates: For you and the Legends mix.

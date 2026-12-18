@@ -42,7 +42,7 @@ function hamburger(top){
   });
   // A swipe to the right closes it, like a side panel should.
   let sx=null;d.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});d.addEventListener('touchend',e=>{if(sx!==null&&e.changedTouches[0].clientX-sx>70)close();sx=null},{passive:true});
-  // Hide the menu button when there is nothing to fold (a Spin Party screen, say).
+  // Hide the menu button when there is nothing to fold (a Needle Drop screen, say).
   const sync=()=>{const it=items();b.hidden=!it.rows.length&&!it.acct};
   sync();addEventListener('resize',sync);document.addEventListener('click',()=>setTimeout(sync,60));addEventListener('popstate',()=>setTimeout(sync,60));
 }

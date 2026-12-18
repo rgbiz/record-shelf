@@ -1,5 +1,5 @@
 // Which page this is: preview, test mode, a friend's shelf, a profile.
-// The one layout everywhere. Spin Party pages (?party= and /p/) still run on the older party screens.
+// The one layout everywhere. Needle Drop pages (?party= and /p/) still run on the older party screens.
 const PREVIEW=/\.pages\.dev$/.test(location.hostname);
 const HOMET='Going Gold Vinyl: share your record collection';const ONE=!/[?&]party=/.test(location.search)&&!location.pathname.startsWith('/p/');try{localStorage.removeItem('going-gold.home')}catch{}
 // Previews only: pretend to be a signed-out visitor, a new member with nothing on the shelf, or a member with crates, or switch to "My Discogs" to sign in for real (the preview has its own D1, never the live one).

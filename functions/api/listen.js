@@ -1,4 +1,4 @@
-// How to hear an album: its Spotify ID, and for a Spin Party the YouTube videos that make it up. Apple's free catalog is asked first for the songs,
+// How to hear an album: its Spotify ID, and for a Needle Drop the YouTube videos that make it up. Apple's free catalog is asked first for the songs,
 // and Spotify only when the visitor wants its player. Spotify blocks sites that look albums up in bulk, so it's only ever asked about one album.
 // YouTube YouTube allows 100 searches a day for the whole site,
 // so every answer is saved and only new albums are ever searched for.
@@ -54,7 +54,7 @@ async function onSpotify(env,artist,title,id){const db=env.DB,key='spotify3|'+(i
   const old=had?JSON.parse(had.vids):null;if(had&&now-had.at<(old?7*DAY:DAY))return old;let x;try{x=id?await byId(env,id):await album(env,artist,title)}catch(e){if(old)return old;throw e}try{await db?.prepare('INSERT INTO tubes(album,vids,at) VALUES(?,?,?) ON CONFLICT(album) DO UPDATE SET vids=excluded.vids,at=excluded.at').bind(key,JSON.stringify(x),now).run()}catch{}return x}
 export async function onRequestGet({request:q,env}){const u=new URL(q.url),artist=(u.searchParams.get('artist')||'').trim().slice(0,150),title=(u.searchParams.get('title')||'').trim().slice(0,150),from=q.headers.get('sec-fetch-site');if(!artist||!title)return say({error:'name'},400);if(from&&from!=='same-origin')return say({error:'origin'},403);
   const out={spotify:null,videos:[]},tube=u.searchParams.get('on')==='youtube',ap=/^\d{1,12}$/.test(u.searchParams.get('apple')||'')?u.searchParams.get('apple'):'';
-  // A Spin Party's YouTube lookups only need the song list, so Apple's is enough and Spotify isn't asked at all.
+  // A Needle Drop's YouTube lookups only need the song list, so Apple's is enough and Spotify isn't asked at all.
   // An album page asks for Apple's list (by an ID its browser found) only when Spotify had none, so on=songs skips Spotify and YouTube both.
   if(u.searchParams.get('on')==='songs'){const x=ap?await onApple(env,ap,artist):null;return say(x?{songs:x.tracks}:{songs:[]})}
   const apple=tube&&ap?await onApple(env,ap,artist):null;if(apple)out.songs=apple.tracks;

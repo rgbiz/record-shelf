@@ -1,4 +1,4 @@
-// Spin Party: one laptop is the speaker, friends add picks from their phones. The host's page plays the music and reports where it is;
+// Needle Drop: one laptop is the speaker, friends add picks from their phones. The host's page plays the music and reports where it is;
 // this keeps the line and passes it around. It knows guests by a first name and a random browser tag, and deletes it all when the party is over.
 const HOURS=12,MAX_PARTIES=200,MAX_PICKS=300,LIVE=45e3,ID=/^[A-HJ-NP-Z2-9]{6}$/;
 const say=(d,s=200)=>new Response(JSON.stringify(d),{status:s,headers:{'content-type':'application/json','cache-control':'no-store','x-content-type-options':'nosniff'}});

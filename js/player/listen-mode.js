@@ -1,6 +1,6 @@
 // Turntable or Spotify, Spinning now posts, welcome and account menu.
 // Discogs is who you are here. Spotify is how you listen to your own records: its own player on a computer, a preview or the Spotify app on a phone.
-// Listening is there to help the collecting, so there's one way to do it. YouTube only plays at a Spin Party, when Spotify can't.
+// Listening is there to help the collecting, so there's one way to do it. YouTube only plays at a Needle Drop, when Spotify can't.
 const LISTEN='going-gold.listen',WELCOME='going-gold.welcome',UA=navigator.userAgent,FROM={spotify:'Spotify',youtube:'YouTube'},OTHER={spotify:'youtube',youtube:'spotify'};
 // Spotify's web player only gives previews on phones and in Safari, so those get a small link to the Spotify app for the whole album.
 const clips=/Android|iPhone|iPad|Mobile/i.test(UA)||/Safari/.test(UA)&&!/Chrom|Edg|Firefox/.test(UA)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1;

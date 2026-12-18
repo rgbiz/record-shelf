@@ -1,9 +1,9 @@
 // Playing a record on vinyl, Spotify or YouTube.
 // ---------- Playing on this page: YouTube or Spotify's own player. No login of ours, so it works for everyone. ----------
 const known2=new Map();let ytReady=null;
-// Apple's ID for an album, found in the visitor's browser for free. A Spin Party's YouTube lookups check songs against Apple's list, so they never need Spotify.
+// Apple's ID for an album, found in the visitor's browser for free. A Needle Drop's YouTube lookups check songs against Apple's list, so they never need Spotify.
 const appleOf=a=>{const h=a.hear||a;if(a.appleId)return Promise.resolve(a.appleId);return apple('search?entity=album&limit=15&term='+encodeURIComponent(h.artist+' '+h.title.replace(/\(.*?\)/g,''))).then(l=>a.appleId=l.find(r=>by(h,r.artistName)&&titled(h,r.collectionName))?.collectionId||'').catch(()=>'')};
-// Asks the site once per album: its Spotify ID when someone wants to play it, and at a Spin Party the YouTube videos that make it up.
+// Asks the site once per album: its Spotify ID when someone wants to play it, and at a Needle Drop the YouTube videos that make it up.
 function facts(a,tube){const k=a.id+(tube?'|yt':'');if(!API)return Promise.resolve({videos:[]});if(!known2.has(k))known2.set(k,(tube?appleOf(a):Promise.resolve('')).then(ap=>fetch('/api/listen?'+new URLSearchParams({...a.hear||{artist:a.artist,title:a.title},.../^[A-Za-z0-9]{22}$/.test(a.spotify||'')&&{id:a.spotify},...tube&&{on:'youtube'},...ap&&{apple:ap}}))).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>{known2.delete(k);return{videos:[],busy:true}}));return known2.get(k).then(d=>{if(d.busy)known2.delete(k);if(!a.spotify&&d.spotify?.id){a.spotify=d.spotify.id;a.cover||=d.spotify.cover}return d})}
 const tubeApi=()=>ytReady??=new Promise((ok,no)=>{if(window.YT?.Player)return ok();window.onYouTubeIframeAPIReady=ok;const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=()=>{ytReady=null;no()};document.head.append(s)});
 // One mode, one player, with that service's own controls and none of ours. Spotify mode is Spotify's own embed, left exactly as Spotify ships it. YouTube mode is YouTube's.
