@@ -132,3 +132,6 @@ body.tv.spin #now{display:grid!important;grid-template-columns:min(24vh,230px) m
 .psetup{padding:16px 18px;border-radius:10px;background:#0000002b}.psetup h2{margin:0 0 8px;font-size:24px}.psetup p{margin:0 0 12px}.psetup label{display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:700}.psetup select{min-height:44px}.psetup .cnote{margin:12px 0}.psetup #psave{width:100%;text-align:center;justify-content:center;margin-top:6px}
 .pset-sum{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.pset-sum span{flex:1;min-width:0}.psetup:not(.done) .pset-sum,.psetup.done .pset-body{display:none}.psetup.done{padding:12px 18px}
 .tv .psetup{display:none!important}
+/* Record screen: a small code so guests can join from the TV. TV mode shows the big one instead. */
+#rjoin{display:none}.spin:not(.tv)[data-ptab=record] #now #rjoin{display:flex;order:7;align-items:center;gap:14px;margin-top:14px;padding:12px;border-radius:10px;background:#0000002b}#rjoin>div:first-child{width:96px;flex:0 0 96px;background:#fff;padding:6px;border-radius:6px}#rjoin>div:first-child svg,#rjoin>div:first-child img{width:100%;height:auto;display:block}#rjoin b{display:block;font-size:18px}#rjoin span{font-size:13px;overflow-wrap:anywhere}
+.hsteps{margin:8px 0 10px}.tv .hsteps{display:none}
