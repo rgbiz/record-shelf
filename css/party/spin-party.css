@@ -65,3 +65,5 @@ body:not(.tv) .join .ptv,.tv .join .phost{display:none}
 .pal .rvpick .tracks button{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left}
 .pal .rvpick .tracks button::after{content:"+ Add";flex:none;font-weight:700;font-size:14px;opacity:.75}.pal .rvpick .tracks button:disabled::after{content:none}
 .pal .rvpick .landed{display:grid;gap:4px;margin-bottom:12px}.pal #ask2>.btn{margin:0 8px 8px 0}
+.pcr,.pal{display:block;padding:4px 24px 40px}.pcr h2{font-size:30px;margin:2px 0 4px}
+@media(max-width:620px){.pcr,.pal{padding-inline:16px}.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
