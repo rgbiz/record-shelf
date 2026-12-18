@@ -224,6 +224,7 @@ img{display:block}
 
 /* Grail mark + popover (same white popover style as the app's mark popovers) */
 .gm{position:absolute;left:8px;bottom:8px;z-index:3;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#ffe58a,#ffcf3f 55%,#d9a520);color:var(--dark);font-size:16px;box-shadow:0 0 0 2px var(--dark),0 3px 8px #0008;cursor:pointer}
+.scrim.over{z-index:74}
 .scrim.clear{background:transparent;animation:none}
 .mkp{position:absolute;z-index:72;width:268px;display:flex;flex-direction:column;gap:12px;padding:14px;border-radius:14px;background:#fff;color:#111;box-shadow:0 8px 30px #0007;font-size:14px;animation:zoom .2s ease-out}
 .mkp::before{content:"";position:absolute;top:-7px;left:calc(var(--ax,30px) - 7px);width:14px;height:14px;background:#fff;rotate:45deg;border-radius:2px}
@@ -472,7 +473,7 @@ function vLearn(key){
 
 function vConfirm(key){
  const a=A[key],p=a.plat;
- return `<div class="scrim" data-go="shelf/learn${key==='pale'?'':'-'+key}"></div><div class="dlg" role="alertdialog" aria-label="Swap your copy">
+ return `<div class="scrim over" data-go="shelf/learn${key==='pale'?'':'-'+key}"></div><div class="dlg" role="alertdialog" aria-label="Swap your copy">
  <h3>Swap your copy?</h3>
  <div class="swap"><div><span class="dk">${disc(a.basic,52)}</span><b>${esc(a.basic.name)}</b><span style="color:var(--mute)">${esc(a.basic.meta.split(' · ')[0])}</span></div><span class="ar2">→</span><div class="to"><span class="dk">${disc(p,52)}</span><b>${esc(p.name)}</b><span style="color:var(--mute)">${esc(p.meta.split(' · ')[0])}</span></div></div>
  <p>This changes the copy of <b>${a.title}</b> in your Discogs collection. You can swap it back anytime.</p>
