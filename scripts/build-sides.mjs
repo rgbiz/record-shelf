@@ -1,6 +1,6 @@
 // Bakes vinyl side maps (which songs are on side A, B, C...) for the Legends and Platinum albums into data/sides.json,
 // so those records flip without asking anyone while someone listens. Run by hand, rarely, from the "Sides" workflow:
-//   node scripts/build-sides.mjs > sides.json      (PARTS=4 PART=0..3 splits the list across machines)
+//   node scripts/build-sides.mjs > sides.json      (PARTS=4 PART=0..3 splits the list across machines; ONLY_MISSING=1 for just the misses)
 // No keys. MusicBrainz is the main source: its vinyl releases number tracks by side (A1, A2, B1...). The earliest official
 // 12-inch pressing is read, so a later 45 rpm or deluxe reissue doesn't move the sides. Discogs is tried first only for the
 // Platinum records that name an exact Discogs pressing, and only while Discogs answers without a key (it stopped doing so in 2026).
@@ -39,7 +39,9 @@ async function fromDiscogs(release){const r=await dc('/releases/'+release),s=sid
 const legends=JSON.parse(readFileSync('data/must-haves.json','utf8')),platinum=JSON.parse(readFileSync('data/platinum.json','utf8'));
 const todo=[...(Array.isArray(legends)?legends:legends.genres).flatMap(g=>g.albums.map(a=>({artist:a.artist,title:a.title,also:a.hear}))),...platinum.map(a=>({artist:a.artist,title:a.title,release:a.discogs}))];
 const PARTS=+process.env.PARTS||1,PART=+process.env.PART||0;
-const seen=new Set(),out={},miss=[];let i=0,j=-1;
+// ONLY_MISSING=1 skips the records data/sides.json already has, to try the misses again.
+const have=process.env.ONLY_MISSING==='1'?JSON.parse(readFileSync('data/sides.json','utf8')):{};
+const seen=new Set(Object.keys(have)),out={},miss=[];let i=0,j=-1;
 for(const a of todo){const k=a.artist+'|'+a.title;if(seen.has(k))continue;seen.add(k);if(++j%PARTS!==PART)continue;i++;let got=null,src='';
   try{if(a.release){got=await fromDiscogs(a.release);if(got)src='discogs'}
     if(!got)for(const[ar,ti]of[[a.artist,a.title],a.also&&[a.also.artist,a.also.title]].filter(Boolean)){const g=await groupOf(ar,ti);if(!g)continue;got=await fromMB(g.id);if(got){src='musicbrainz';break}}}
