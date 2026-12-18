@@ -337,7 +337,7 @@ const ICON={
  search:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2.4"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>'
 };
 const nav=on=>`<nav class="nav">${[['crates','My crates'],['browse','Browse'],['collect','Collect'],['wall','My wall'],['together','Together']].map(([k,l])=>`<span class="${k===on?'on':''}">${ICON[k]}${l}</span>`).join('')}</nav>`;
-const top=()=>`<header class="top"><span class="logo">Going Gold Vinyl</span><span class="tr"><span class="ib">${ICON.search}</span><span class="av">R</span></span></header>`;
+const topbar=()=>`<header class="top"><span class="logo">Going Gold Vinyl</span><span class="tr"><span class="ib">${ICON.search}</span><span class="av">R</span></span></header>`;
 function scenOf(r){if(r.startsWith('unsaved/pick'))return 2;if(r.startsWith('shelf/mark'))return 4;if(r.startsWith('shelf/'))return 5;return SCEN.findIndex(x=>x.r===r)}
 const proto=()=>{const i=scenOf(route()),x=SCEN[i],nx=SCEN[i+1];return`<div class="proto"><button data-go="index">‹ Scenarios</button><span class="mid">${x?`${i+1} / ${SCEN.length} · ${esc(x.n)}`:'Grail pressing prototype'}</span>${nx?`<button data-go="${nx.r}" data-reset="1">Next ›</button>`:'<span style="width:48px"></span>'}</div>`};
 const cov=(a,cls='',extra='')=>`<span class="cov ${cls}"><img src="${a.cover}" alt="" loading="eager">${extra}</span>`;
@@ -350,7 +350,7 @@ const hot=b=>b?' hot':'';
 
 /* ---------- screens ---------- */
 function vIndex(){
- return `${proto()}${top()}<div class="body"><div class="pad ix">
+ return `${proto()}${topbar()}<div class="body"><div class="pad ix">
  <span class="pill plat">✦ Prototype</span>
  <h1>The Grail pressing flow</h1>
  <p class="lede">Tap through five moments people will hit. Sample data only: nothing goes to Discogs or Spotify.</p>
@@ -390,7 +390,7 @@ function bleachRow(){
 }
 function vUnsaved(){
  const pale=A.pale;
- return `${proto()}${top()}<div class="body"><div class="pad">
+ return `${proto()}${topbar()}<div class="body"><div class="pad">
  <div class="seg"><span>Record store</span><span>Discover</span><span class="on">Unsaved</span></div>
  <h2 class="h1">Unsaved</h2><p class="lede">3 records waiting. Nothing goes to Discogs until you tap Submit.</p>
  ${bleachRow()}
@@ -436,7 +436,7 @@ function shelfRec(k){
 }
 function burst(){let s='<span class="burst">';for(let i=0;i<12;i++){const ang=i/12*6.283,d=70+(i%3)*18;s+=`<i style="--x:calc(-50% + ${Math.cos(ang)*d|0}px);--y:calc(-50% + ${Math.sin(ang)*d|0}px);animation-delay:${(i%4)*40}ms"></i>`}return s+'</span>'}
 function vShelf(){
- return `${proto()}${top()}<div class="body"><div class="pad">
+ return `${proto()}${topbar()}<div class="body"><div class="pad">
  <div class="seg"><span class="on">Library</span><span>Hauls</span><span>Digital</span><span>Wish list</span></div>
  <div class="crumb">‹ Library</div>
  <div class="crhd"><b>Everything I own</b><small>68 records</small></div>
