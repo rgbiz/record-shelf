@@ -155,7 +155,7 @@ body.tv.spin #now{display:grid!important;grid-template-columns:min(24vh,230px) m
 #hq #qnext{padding:14px 16px;border-radius:10px;background:#0000002b;margin-bottom:12px}#hq #qnext .k{margin:0 0 6px;font-weight:700;font-size:14px;opacity:.85}
 .qn1{display:flex;align-items:center;gap:12px}.qn1 img,.qn1 em{width:56px;height:56px;border-radius:4px;object-fit:cover;flex:none;background:#0003}.qn1 b{display:block;font-size:19px}.qn1 small{font-size:14px}.qn0{margin:0}
 #hq #addp{width:100%;justify-content:center;text-align:center;margin-bottom:12px}
-#qall{border-radius:10px;background:#0000002b;padding:0 14px}#qall summary{cursor:pointer;min-height:52px;display:flex;align-items:center;gap:6px;font-weight:800;font-size:18px}#qall .upnext{margin:0 0 10px}
+#qall{border-radius:10px;background:#0000002b;padding:0 14px}#qall h3{display:flex;align-items:center;gap:6px;padding:14px 0 8px;font:800 18px/1.2 "Familjen Grotesk",system-ui,sans-serif}#qall .upnext{margin:0 0 10px}
 .tv #hq #qnext,.tv #hq #addp{display:none!important}.tv #qall{background:none;padding:0}
 #in>.pfind{margin:0 0 16px}
 
@@ -173,3 +173,14 @@ body.tv.spin #now{display:grid!important;grid-template-columns:min(24vh,230px) m
 .one.tv.spin[data-view=now] .room{grid-template-areas:"rig side" "top side" "now side";grid-template-rows:auto auto 1fr}
 .tv.spin:not(.guest) #rtop{grid-area:top;display:flex;align-items:center;gap:1vh 2vw;flex-wrap:wrap}.tv #rtop #rjoin{display:none!important}
 @media(max-width:860px){.one.tv.spin[data-view=now] .room{grid-template-areas:"rig" "top" "now" "side"}}
+/* TV mode on a big screen: album and record side by side, Spotify and Skip under them, the line and the code on the right. */
+@media(min-width:861px){.one.tv.spin[data-view=now] main{--h:min(calc(86vh - 250px),calc((88vw - 380px)/2.42))}
+.one.tv.spin[data-view=now] .room{grid-template-columns:var(--h) calc(var(--h)*1.389) minmax(300px,1fr);grid-template-areas:"now rig side" "top top side";grid-template-rows:auto 1fr;gap:3vh 3vw;justify-content:start;align-items:start}
+.tv.spin #deck{max-width:none!important;width:100%;margin:0}
+body.tv.spin #now{display:flex!important;flex-direction:column}.tv.spin #now #cv{width:100%!important;margin:0!important}.tv.spin #now #byw{margin:12px 0 0;font-size:clamp(16px,1.2vw,22px)}
+.tv #side{grid-area:side;height:100%;display:flex;flex-direction:column;justify-content:space-between;gap:3vh;overflow:hidden}
+.tv .join{grid-template-columns:min(20vh,170px) minmax(0,1fr);gap:16px;align-items:center}.tv .join>div:first-child{width:100%!important}
+.tv .join h2{font-size:clamp(20px,1.6vw,30px)!important}.tv .join .purl{font-size:clamp(13px,.95vw,17px)!important;font-weight:600;margin:6px 0 0!important}}
+/* Top row order: Spotify and Skip together on the left, then the join code and TV mode on the right. */
+#rtop #pbar{display:contents}#rtop #dock{order:1}#rtop #pskip{order:2}#rtop #rjoin{order:3;margin-left:auto}#rtop #ptv{order:4}
+@media(max-width:860px){#rtop #ptv{order:2}}
