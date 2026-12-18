@@ -610,6 +610,8 @@ async function dropAsk(a,kind){if(!a||!editable())return;const d=dropSheet(),hav
     ${many?`<div class="dcp" role="radiogroup" aria-label="Which copy"><label><input type="radio" name="dcp" value="all" ${pick==='all'?'checked':''}><span><b>All ${copies.length} copies</b><small>The album leaves your shelf</small></span></label>${copies.map((c,i)=>`<label><input type="radio" name="dcp" value="${i}" ${i===pick?'checked':''}><span><b>${esc(c.format||'Vinyl')}</b>${c.added?`<small>Added ${esc(dmy(c.added))}</small>`:''}</span></label>`).join('')}</div>`:''}
     <div class="dbt"><button type="button" class="btn o" data-dk="no">Keep it</button><button type="button" class="btn dgr" data-dk="go" ${wait||err?'disabled':''}>Take it off</button></div></div>`};
   d.onclick=e=>{const b=e.target.closest('[data-dk]'),r=e.target.closest('input[name=dcp]');if(r)pick=r.value==='all'?'all':+r.value;if(!b)return;d.close();if(b.dataset.dk==='go')dropDo(a,kind,copies,pick,wid)};
+  // While you decide, the clock on earlier removals waits, so a few in a row share one Undo.
+  clearTimeout(DQ.t);clearTimeout($('#undot')?.t);d.onclose=()=>{if(DQ.l.length)dropToast()};
   draw();if(!d.open)d.showModal();if(have){try{copies=await copiesOf(a)}catch(e){copies=[];err=DG[e.code]||DG.discogs}if(d.open)draw()}}
 // A haul keeps its history but lets go of the record, and its certifications are counted again.
 const haulCert=h=>{try{h.cert=haulCols(h.ps.map(piled),new Set(h.ps.filter(p=>h.kind?.[p.id]!=='want').map(p=>p.id))).cols.filter(c=>c.cert).map(c=>c.x.name)}catch{}};
