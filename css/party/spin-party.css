@@ -96,7 +96,7 @@
 /* Needle Drop record screen: the album stands big like a sleeve on a shelf, Spotify's player under it (it already shows the song and artist,
    so ours hide), then who picked it, the controls, Up next and the album's details. The Party tab is setup only. */
 .spin:is(.tv,[data-ptab=record]) #now{display:flex;flex-direction:column}
-.spin:is(.tv,[data-ptab=record]) #now :is(.face,.face>div){display:contents}
+.spin:is(.tv,[data-ptab=record]) #now :is(.face,.face>div:not(#cv)){display:contents}
 .spin:is(.tv,[data-ptab=record]) #now>*{order:7}
 .spin:is(.tv,[data-ptab=record]) #now #k{order:0}.spin:is(.tv,[data-ptab=record]) #now #t{order:0}
 .spin:is(.tv,[data-ptab=record]) #now #cv{order:1}.spin:is(.tv,[data-ptab=record]) #now #dock{order:2}.spin:is(.tv,[data-ptab=record]) #now #pv{order:3}
@@ -109,7 +109,7 @@
 #side .torec{width:100%;margin-top:4px}.tv #side .torec{display:none}
 /* TV mode fits one screen: the album stands left of Spotify's player under the turntable, the line and a smaller code on the right. */
 .tv.spin #now{display:grid;grid-template-columns:min(24vh,230px) minmax(0,1fr);column-gap:2vw;align-content:start;min-height:0;overflow:hidden}
-.tv.spin #now>*,.tv.spin #now .face>div>*{grid-column:2}
+.tv.spin #now>*,.tv.spin #now .face>div:not(#cv)>*{grid-column:2}
 .tv.spin #now #cv{grid-column:1;grid-row:1/span 6;width:100%;margin:0;align-self:start}
 .tv.spin #now :is(#info,#rnext,#sub,#ny,#hello){display:none!important}
 .tv.spin #now #byw{margin:8px 0 6px}
