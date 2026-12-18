@@ -6,6 +6,7 @@ import {cardOf,fresh} from '../api/friends/[[path]].js';
 import {shareCard} from '../../lib/share-cards.js';
 import {framed} from '../og/cover.js';
 import {SECURITY,secure} from '../../lib/headers.js';
+import {withLd,profileLd} from '../../lib/seo.js';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`),HOME='https://goinggoldvinyl.com',NAME=/^[\w.-]{1,40}$/;
 const page=async(env,u)=>secure(await env.ASSETS.fetch(new URL('/',u)));
 export async function onRequestGet({params,request,env}){const u=new URL(request.url),parts=[].concat(params.path||[]);let n='';try{n=decodeURIComponent(String(parts[0]||'')).trim().toLowerCase()}catch{}
@@ -23,9 +24,12 @@ export async function onRequestGet({params,request,env}){const u=new URL(request
   const tag=(p,v)=>{h=h.replace(new RegExp(`(<meta (?:property|name)="${p}" content=")[^"]*`),(_,x)=>x+esc(v))};
   h=h.replace(/<title>[^<]*<\/title>/,()=>`<title>${esc(t)}</title>`).replace(/(<link rel="canonical" href=")[^"]*/,(_,x)=>x+esc(at));
   for(const[p,v]of[['description',d],['og:type',s?.type||'profile'],['og:title',t],['og:description',d],['og:url',at]])tag(p,v);
-  if(!joined)h=h.replace(/<head>/,'<head><meta name="robots" content="noindex">');
+  // Search engines list public profiles only: someone who hasn't joined (only a lookup of their Discogs shelf) or a private profile is noindex.
+  const hide=!joined||priv;if(hide)h=h.replace(/<head>/,'<head><meta name="robots" content="noindex">');
+  // A public profile's own page says whose it is, for search and AI tools. Their Discogs picture only if they've been on the site.
+  else if(parts.length===1){let av='';try{if(env.DB)av=(await env.DB.prepare('SELECT avatar FROM profiles WHERE name=?').bind(n).first())?.avatar||''}catch{}h=withLd(h,profileLd(n,at,av))}
   if(s?.img){const alb=s.type==='music.album';tag('og:image',alb?framed(u,s.img):s.img);tag('og:image:alt',s.alt);tag('twitter:card',alb?'summary_large_image':'summary');h=h.replace(/<meta property="og:image:(width|height)"[^>]*>/g,'')}
   else if(fresh(c)){tag('og:image',`${u.origin}/u/${encodeURIComponent(n)}/card.jpg?v=${c.at}`);tag('og:image:alt',`${n}'s records on Going Gold Vinyl`)}
   // A spin link opens that record, the same way an album link does.
   if(s?.shared)h=h.replace('</head>',()=>`<script type="application/json" id="shared">${JSON.stringify(s.shared).replace(/</g,'\\u003c')}</script></head>`);
-  return new Response(h,{headers:{'content-type':'text/html; charset=utf-8','cache-control':'public, max-age=300',...SECURITY,...!joined&&{'x-robots-tag':'noindex'}}})}
+  return new Response(h,{headers:{'content-type':'text/html; charset=utf-8','cache-control':'public, max-age=300',...SECURITY,...hide&&{'x-robots-tag':'noindex'}}})}

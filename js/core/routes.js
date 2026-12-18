@@ -11,7 +11,8 @@ function routeOut(){rq=0;if(!ONE||PARTY||location.protocol==='file:'||!routed)re
 // A share link's own bits (?r=, ?c=, ?m=) only matter to its link card, so they don't follow you around.
 function qsNow(p){const s=new URLSearchParams(location.search);for(const k of['q','r','c','m'])s.delete(k);const v=p==='/search'&&$('#q')?.value.trim();if(v)s.set('q',v);const t=s.toString();return t?'?'+t:''}
 function routeSoon(){if(!rq)rq=requestAnimationFrame(routeOut)}
-function crateAt(k){for(const c of crates.filter(c=>c.five)){const d=oneLeg(c);if(slug(d.name)===k)return()=>oneCrate(d,cur)}for(const r of RUNS)if(slug(crName(r))===k)return()=>oneCrate(oneRun(r),cur);for(const t of['scarce','odd']){const d=onePlat(t);if(d.l.length&&slug(d.name)===k)return()=>oneCrate(d,cur)}
+// A run opens from its full label name (blue-note-records) or its short one (blue-note, as the sitemap lists it).
+function crateAt(k){for(const c of crates.filter(c=>c.five)){const d=oneLeg(c);if(slug(d.name)===k)return()=>oneCrate(d,cur)}for(const r of RUNS)if(slug(crName(r))===k||slug(r.name)===k)return()=>oneCrate(oneRun(r),cur);for(const t of['scarce','odd']){const d=onePlat(t);if(d.l.length&&slug(d.name)===k)return()=>oneCrate(d,cur)}
   for(const c of crates)if(c.have?.length&&slug(c.name)===k)return()=>{enter('crates');openCrate(c.id);oneView('crate')};for(const d of dgCrates())if('digital-'+slug(d.name)===k)return()=>oneCrate(d,cur);return null}
 const albumAt=k=>{try{k=decodeURIComponent(k)}catch{}return all.get(k)||[...all.values()].find(a=>slug(a.artist+' '+a.title)===k||albumPath(a)==='/album/'+k)};
 function routeIn(){let p=location.pathname.replace(/\/+$/,'')||'/';if(PROF&&p.toLowerCase().startsWith(UB.toLowerCase()))p=p.slice(UB.length)||'/';const[,a,b]=p.split('/'),r=$('#recv'),hash=decodeURIComponent(location.hash.slice(1));
