@@ -1,7 +1,7 @@
 // Page addresses: /album/, /crates/ and back and forward.
 // Addresses: each page, crate and album has its own, so links can be shared and Back works. Old #id and /a/ links still open their album.
 const RP={activity:'feed',discover:'flip',store:'store',legends:'cl-legends',platinum:'cl-plat',grail:'cl-plat',runs:'cl-runs',library:'crates',digital:'digital',wishlist:'wish',certified:'badges',hunting:'hunting',party:'party',radio:'radio',hauls:'hauls',unbox:'unbox',search:'search',settings:'settings',taste:'taste',pile:'pile',unsaved:'pile',friends:'friends'},RPU={library:'crates',digital:'p-digital',activity:'p-activity',certified:'badges',hunting:'hunting'},PRU=Object.fromEntries(Object.entries(RPU).map(([k,v])=>[v,k])),PR=Object.fromEntries(Object.entries(RP).map(([k,v])=>[v,k]));PR.haul='hauls';
-let routing=true,rq=0,routed=false;
+let routing=true,rq=0,routed=false,PNOTE='';// PNOTE: a note that should still show once routing opens Unsaved (the unbox link back).
 const albumPath=a=>linkOf(a).slice(location.origin.length),crateSlug=c=>(String(c.key||c.id).startsWith('dig-')?'digital-':'')+slug(c.name);
 function hereNow(){const p=hereNow0();if(!PROF)return p;if(PRU[room]&&!/^\/(album|crates)\//.test(p))return UB+(room==='crates'?'':'/'+PRU[room]);return UB+(p==='/'?'':p)}
 function hereNow0(){const r=$('#recv'),v=document.body.dataset.view;if(r&&r._a&&document.body.classList.contains('rvon'))return albumPath(r._a);if(v==='now'&&(on||rack))return albumPath(on||rack);if(v==='crate'&&bin?.c)return'/crates/'+crateSlug(bin.c);if(room==='crates'&&!drawer.open)return'/';return'/'+(PR[subNow()==='pile'?'pile':room]||'')}
@@ -17,6 +17,6 @@ function routeIn(){let p=location.pathname.replace(/\/+$/,'')||'/';if(PROF&&p.to
   else if(!b&&hash&&all.has(hash))return recOpen(all.get(hash));
   if(r&&!r.hidden)recClose();if(document.body.dataset.view==='now')oneView('browse');
   if(a==='crates'&&b){const go=crateAt(b);if(go)return go()}
-  const k=PROF&&RPU[a]||RP[a];if(k==='pile')return openPile();if(box.open)box.close();enter(k||'crates');oneView('browse');if(k==='search'){const v=new URLSearchParams(location.search).get('q');if(v){$('#q').value=v.slice(0,120);search(true)}}}
+  const k=PROF&&RPU[a]||RP[a];if(k==='pile'){openPile();if(PNOTE){fl.note=PNOTE;PNOTE='';flipDraw()}return}if(box.open)box.close();enter(k||'crates');oneView('browse');if(k==='search'){const v=new URLSearchParams(location.search).get('q');if(v){$('#q').value=v.slice(0,120);search(true)}}}
 if(ONE&&!PARTY){const wrapR=g=>function(...x){const v=g.apply(this,x);routeSoon();return v};enter=wrapR(enter);oneView=wrapR(oneView);oneCrate=wrapR(oneCrate);recOpen=wrapR(recOpen);recClose=wrapR(recClose);openPile=wrapR(openPile);
   addEventListener('popstate',()=>{routing=true;try{routeIn()}finally{requestAnimationFrame(()=>{routeOut();routing=false})}})}
