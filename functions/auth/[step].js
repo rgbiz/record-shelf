@@ -1,6 +1,6 @@
 // Sign in with Discogs (OAuth 1.0a). The server signs each step and the visitor's browser sends it, because Discogs limits requests by
 // address and Cloudflare's shared ones are usually used up. The login ends up in one encrypted cookie that scripts can't read.
-import {ready,seal,open,drop,IN,TRY,DAYS90,sign,whoIs,Oops,no,say} from '../../lib/discogs.js';
+import {ready,seal,open,drop,IN,TRY,DAYS90,sign,whoIs,whoViaHelper,helperOn,Oops,no,say} from '../../lib/discogs.js';
 const back=x=>typeof x==='string'&&/^\/(?![\/\\])[^\s\\]{0,200}$/.test(x)?x:'/',tok=x=>typeof x==='string'&&/^[\w-]{4,100}$/.test(x)?x:'';
 const go=(u,to,q={},cookie)=>{const x=new URL(back(to),u);for(const[k,v]of Object.entries(q))x.searchParams.set(k,v);return new Response(null,{status:302,headers:{location:x.href,'cache-control':'no-store','referrer-policy':'no-referrer',...cookie&&{'set-cookie':cookie}}})};
 export async function onRequest({request:q,env,params}){const u=new URL(q.url),step=params.step;
@@ -15,8 +15,9 @@ export async function onRequest({request:q,env,params}){const u=new URL(q.url),s
   const t=await open(env,q,TRY);if(!t?.v)return no('expired',401);
   if(step==='trade')return say(await sign(env,'POST','/oauth/access_token',t,{oauth_verifier:t.v},true));
   const me={t:tok(b.t),s:tok(b.s)};if(!me.t||!me.s)return no('failed');if(step==='who')return say(await sign(env,'GET','/oauth/identity',me,{},true));
-  // The browser reports whose login this is (Discogs often refuses this server, so the browser asks). A page loaded before Dec 18 2pm ET
-  // may not send it; then this server asks Discogs once itself. Confirming the name on the server is being redone (security task).
-  if(step==='done'){let name=/^[\w.-]{1,40}$/.test(b.u||'')?b.u:'';if(!name)try{name=await whoIs(env,me,2)}catch(e){return e instanceof Oops?no(e.code,e.status):no('failed')}
+  // Whose login this is. With the sign-in helper switched on, Discogs' own answer decides, and a different name from the browser is refused.
+  // Without it (until it's set up), the browser's report is used, as before; a page that sends none gets one quick check from here.
+  if(step==='done'){let name=/^[\w.-]{1,40}$/.test(b.u||'')?b.u:'';
+    try{if(helperOn(env)){const real=await whoViaHelper(env,me);if(name&&name.toLowerCase()!==real.toLowerCase())return no('failed',401);name=real}else if(!name)name=await whoIs(env,me,2)}catch(e){return e instanceof Oops?no(e.code,e.status):no('failed')}
     const h=new Headers({'content-type':'application/json','cache-control':'no-store'});h.append('set-cookie',await seal(env,IN,{...me,u:name},DAYS90));h.append('set-cookie',drop(TRY));return new Response(JSON.stringify({ok:true,name}),{headers:h})}
   return no('method',404)}

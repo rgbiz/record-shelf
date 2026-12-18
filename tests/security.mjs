@@ -54,4 +54,30 @@ x=await own(150000,'mal');ck('a wild jump is held back',x.held&&await now()===12
 raw.prepare("DELETE FROM tubes WHERE album LIKE 'ownp|%'").run();raw.prepare("UPDATE tubes SET vids='90000' WHERE album LIKE 'own|%'").run();
 await own(125,'ana');ck('one real count can\'t fix a wrong one alone',await now()===90000);await own(128,'bo');ck('two people who agree put it right',await now()===128);
 raw.prepare("UPDATE tubes SET at=0 WHERE album LIKE 'own|%'").run();await own(131,'cy');ck('a close count replaces it',await now()===131);
+
+// The sign-in helper (helper/identity.js): once it's switched on, Discogs' own answer decides who signs in.
+const hp=await import('file://'+R+'helper/identity.js'),HK='k'.repeat(32),HE={...env,IDENTITY_URL:'https://gg-helper.example',IDENTITY_KEY:HK};
+let helperKey=HK,tamper=null;const F2=globalThis.fetch;globalThis.fetch=async(u,o)=>{if(String(u).startsWith('https://gg-helper.example')){const r=await hp.handle(new Request(String(u),o),helperKey);if(!tamper)return r;return new Response(tamper(await r.text()),{status:r.status,headers:r.headers})}return F2(u,o)};
+const hdone=async(body,cookie)=>auth.onRequest({request:new Request(O+'/auth/done',{method:'POST',headers:{origin:O,'content-type':'application/json',...cookie&&{cookie}},body:JSON.stringify(body)}),env:HE,params:{step:'done'}});
+answers=[{username:'rae.digs'}];asked=[];r=await hdone({t:'acctok',s:'accsec',u:'rae.digs'},await tryCookie());ck('helper: a real sign-in works',r.status===200&&await nameIn(r)==='rae.digs'&&asked.length===1&&/oauth_token="acctok"/.test(asked[0].auth),[r.status,asked.length]);
+answers=[{username:'rae.digs'}];r=await hdone({t:'acctok',s:'accsec',u:'hellobiz'},await tryCookie());ck('helper: claiming someone else is refused',r.status===401&&!await nameIn(r),r.status);
+answers=[{username:'rae.digs'}];r=await hdone({t:'acctok',s:'accsec'},await tryCookie());ck('helper: no name sent, Discogs\' name is used',r.status===200&&await nameIn(r)==='rae.digs',r.status);
+answers=[401];r=await hdone({t:'fake',s:'fake',u:'hellobiz'},await tryCookie());ck('helper: a made-up login is refused',r.status===401&&!await nameIn(r),r.status);
+answers=[429];asked=[];r=await hdone({t:'acctok',s:'accsec',u:'rae.digs'},await tryCookie());ck('helper: Discogs busy means try again, nobody signed in',r.status===503&&(await r.json()).error==='busy'&&asked.length===3&&!await nameIn(r),[r.status,asked.length]);
+helperKey='x'.repeat(32);answers=[{username:'rae.digs'}];r=await hdone({t:'acctok',s:'accsec',u:'rae.digs'},await tryCookie());ck('helper: a helper without the right password can\'t vouch',r.status===503&&!await nameIn(r),r.status);helperKey=HK;
+tamper=t=>t.replace('rae.digs','hellobiz');answers=[{username:'rae.digs'}];r=await hdone({t:'acctok',s:'accsec'},await tryCookie());ck('helper: a changed answer is refused',r.status===503&&!await nameIn(r),r.status);tamper=null;
+// The helper itself only does the one job.
+const call=async(body,sig)=>hp.handle(new Request('https://h/identity',{method:'POST',headers:{'x-gg-sig':sig??await hp.seal(HK,body)},body}),HK);
+const okReq={url:'https://api.discogs.com/oauth/identity',auth:'OAuth oauth_consumer_key="k", oauth_token="t", oauth_signature="abc%3D"',ts:Date.now()};
+ck('helper refuses requests without the password',(await call(JSON.stringify(okReq),'0'.repeat(64))).status===403);
+ck('helper refuses any other address',(await call(JSON.stringify({...okReq,url:'https://api.discogs.com/users/hellobiz'}))).status===400);
+ck('helper refuses old requests',(await call(JSON.stringify({...okReq,ts:Date.now()-6e5}))).status===400);
+ck('helper is off without a long password',(await hp.handle(new Request('https://h/identity',{method:'POST',body:'{}'}),'short')).status===503);
+answers=[401];ck('helper check page says Discogs answered',/Discogs answered \(401/.test(await(await hp.handle(new Request('https://h/check'),'')).text()));
+answers=[429];ck('helper check page says when Discogs is busy',/busy \(429\)/.test(await(await hp.handle(new Request('https://h/check'),'')).text()));
+// The Vercel files call the same helper.
+process.env.IDENTITY_KEY=HK;const vi=await import('file://'+R+'helper/api/identity.js'),vc=await import('file://'+R+'helper/api/check.js');
+answers=[{username:'rae.digs'}];{const body=JSON.stringify(okReq.ts?{...okReq,ts:Date.now()}:okReq),r2=await vi.POST(new Request('https://x.vercel.app/api/identity',{method:'POST',headers:{'x-gg-sig':await hp.seal(HK,body)},body}));ck('vercel: /api/identity answers',r2.status===200&&JSON.parse(await r2.text()).status===200,r2.status)}
+answers=[401];ck('vercel: /api/check answers',/Discogs answered \(401/.test(await(await vc.GET(new Request('https://x.vercel.app/api/check'))).text()));
+globalThis.fetch=F2;
 globalThis.fetch=F;process.exit(bad?1:0)

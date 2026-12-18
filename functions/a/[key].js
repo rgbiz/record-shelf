@@ -3,6 +3,7 @@
 import {call} from '../../lib/discogs.js';
 import {SECURITY} from '../../lib/headers.js';
 import {ask,album,plain} from '../../lib/spotify.js';
+import {framed} from '../og/cover.js';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`),LISTS=['must-haves','platinum','runs'],HOME='https://goinggoldvinyl.com';
 // The same names for records as the page uses (norm and slug in js/core/records.js).
 export const norm=s=>String(s).normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\s*[([][^)\]]*(deluxe|edition|anniversary|remaster|reissue|expanded)[^)\]]*[)\]]/g,'').replace(/&/g,' and ').replace(/[^\p{L}\p{N}]+/gu,' ').trim().replace(/^the /,'');export const slug=s=>norm(s).replace(/ /g,'-');
@@ -32,6 +33,6 @@ export async function onRequestGet({params,request,env}){const u=new URL(request
   const page=await(await env.ASSETS.fetch(new URL('/',u))).text(),t=a.title?`${a.title} by ${a.artist}`:a.name,d=[a.rare&&`Grail: ${a.rare.replace(/\.$/,'')}.`,a.why,`Put it on the turntable${a.year?`. Released ${a.year}`:''}.`].filter(Boolean).join(' '),at=`${HOME}/${u.pathname.startsWith('/album/')?'album':'a'}/${encodeURIComponent(key)}`;
   const tag=(h,p,v)=>h.replace(new RegExp(`(<meta (?:property|name)="${p}" content=")[^"]*`),(_,x)=>x+esc(v));let h=page.replace(/<title>[^<]*<\/title>/,()=>`<title>${esc(t)} | Going Gold Vinyl</title>`).replace(/(<link rel="canonical" href=")[^"]*/,(_,x)=>x+esc(at));
   for(const[p,v]of[['description',d],['og:type','music.album'],['og:title',t],['og:description',d],['og:url',at]])h=tag(h,p,v);
-  if(a.cover){for(const[p,v]of[['og:image',a.cover],['og:image:alt',`Cover of ${t}`],['twitter:card','summary']])h=tag(h,p,v);h=h.replace(/<meta property="og:image:(width|height)"[^>]*>/g,'')}
+  if(a.cover){for(const[p,v]of[['og:image',framed(u,a.cover)],['og:image:alt',`Cover of ${t}`],['twitter:card','summary_large_image']])h=tag(h,p,v);h=h.replace(/<meta property="og:image:(width|height)"[^>]*>/g,'')}
   h=h.replace('</head>',()=>`<script type="application/json" id="shared">${JSON.stringify(a).replace(/</g,'\\u003c')}</script></head>`);
   return new Response(h,{headers:{'content-type':'text/html; charset=utf-8','cache-control':'public, max-age=300',...SECURITY}})}

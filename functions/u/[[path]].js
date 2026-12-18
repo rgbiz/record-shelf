@@ -4,6 +4,7 @@
 // Links to something on a public profile (a spin, a haul, the wall, the hunt) get their own words and an album cover (lib/share-cards.js).
 import {cardOf,fresh} from '../api/friends/[[path]].js';
 import {shareCard} from '../../lib/share-cards.js';
+import {framed} from '../og/cover.js';
 import {SECURITY,secure} from '../../lib/headers.js';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`),HOME='https://goinggoldvinyl.com',NAME=/^[\w.-]{1,40}$/;
 const page=async(env,u)=>secure(await env.ASSETS.fetch(new URL('/',u)));
@@ -11,7 +12,7 @@ export async function onRequestGet({params,request,env}){const u=new URL(request
   if(!NAME.test(n))return page(env,u);
   let c=null;try{if(env.DB)c=await cardOf(env.DB,n)}catch(e){console.log('card '+n+': '+e.message)}
   // The card itself.
-  if(parts.length===2&&parts[1]==='card.jpg'){if(!fresh(c))return new Response(null,{status:302,headers:{location:new URL('/img/logo-card.png?v=1',u).href,'cache-control':'no-store'}});
+  if(parts.length===2&&parts[1]==='card.jpg'){if(!fresh(c))return new Response(null,{status:302,headers:{location:new URL('/img/logo-banner.png?v=1',u).href,'cache-control':'no-store'}});
     return new Response(Uint8Array.from(atob(c.img),x=>x.charCodeAt(0)),{headers:{'content-type':'image/jpeg','cache-control':'public, max-age=86400','x-content-type-options':'nosniff'}})}
   const r=await page(env,u);if(!r.ok)return r;let h=await r.text();
   // Someone who hasn't joined: the page is only a lookup of their public Discogs shelf, so search engines are told not to list it.
@@ -23,7 +24,7 @@ export async function onRequestGet({params,request,env}){const u=new URL(request
   h=h.replace(/<title>[^<]*<\/title>/,()=>`<title>${esc(t)}</title>`).replace(/(<link rel="canonical" href=")[^"]*/,(_,x)=>x+esc(at));
   for(const[p,v]of[['description',d],['og:type',s?.type||'profile'],['og:title',t],['og:description',d],['og:url',at]])tag(p,v);
   if(!joined)h=h.replace(/<head>/,'<head><meta name="robots" content="noindex">');
-  if(s?.img){tag('og:image',s.img);tag('og:image:alt',s.alt);tag('twitter:card','summary');h=h.replace(/<meta property="og:image:(width|height)"[^>]*>/g,'')}
+  if(s?.img){const alb=s.type==='music.album';tag('og:image',alb?framed(u,s.img):s.img);tag('og:image:alt',s.alt);tag('twitter:card',alb?'summary_large_image':'summary');h=h.replace(/<meta property="og:image:(width|height)"[^>]*>/g,'')}
   else if(fresh(c)){tag('og:image',`${u.origin}/u/${encodeURIComponent(n)}/card.jpg?v=${c.at}`);tag('og:image:alt',`${n}'s records on Going Gold Vinyl`)}
   // A spin link opens that record, the same way an album link does.
   if(s?.shared)h=h.replace('</head>',()=>`<script type="application/json" id="shared">${JSON.stringify(s.shared).replace(/</g,'\\u003c')}</script></head>`);
