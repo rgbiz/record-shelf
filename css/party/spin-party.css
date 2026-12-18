@@ -174,7 +174,7 @@ body.tv.spin #now{display:grid!important;grid-template-columns:min(24vh,230px) m
 .tv.spin:not(.guest) #rtop{grid-area:top;display:flex;align-items:center;gap:1vh 2vw;flex-wrap:wrap}.tv #rtop #rjoin{display:none!important}
 @media(max-width:860px){.one.tv.spin[data-view=now] .room{grid-template-areas:"rig" "top" "now" "side"}}
 /* TV mode on a big screen: album and record side by side, Spotify and Skip under them, the line and the code on the right. */
-@media(min-width:861px){.one.tv.spin[data-view=now] main{--h:min(calc(86vh - 250px),calc((88vw - 380px)/2.42))}
+@media(min-width:861px){.one.tv.spin[data-view=now] main{--h:min(calc(86vh - 250px),23vw)}
 .one.tv.spin[data-view=now] .room{grid-template-columns:var(--h) calc(var(--h)*1.389) minmax(300px,1fr);grid-template-areas:"now rig side" "top top side";grid-template-rows:auto 1fr;gap:3vh 3vw;justify-content:start;align-items:start}
 .tv.spin #deck{max-width:none!important;width:100%;margin:0}
 body.tv.spin #now{display:flex!important;flex-direction:column}.tv.spin #now #cv{width:100%!important;margin:0!important}.tv.spin #now #byw{margin:12px 0 0;font-size:clamp(16px,1.2vw,22px)}
@@ -184,3 +184,7 @@ body.tv.spin #now{display:flex!important;flex-direction:column}.tv.spin #now #cv
 /* Top row order: Spotify and Skip together on the left, then the join code and TV mode on the right. */
 #rtop #pbar{display:contents}#rtop #dock{order:1}#rtop #pskip{order:2}#rtop #rjoin{order:3;margin-left:auto}#rtop #ptv{order:4}
 @media(max-width:860px){#rtop #ptv{order:2}}
+/* TV mode: the preview notice stays on the Record tab, the line reads at a calmer size, and the link sits quietly under the code. */
+.tv.spin #pv{display:none!important}.tv.spin #info,.spin:not(.tv):not([data-ptab=record]) .room>#info{display:none!important}
+.tv .upnext b{font-size:clamp(16px,1.15vw,24px)!important;overflow-wrap:normal}.tv .upnext small,.tv .upnext u{font-size:clamp(13px,.9vw,18px)!important}.tv .upnext img,.tv .upnext em{width:7vh!important;height:7vh!important}
+#side .join .purl,#rjoin span{font-family:"Familjen Grotesk",system-ui,sans-serif}.tv #side .join .purl{overflow-wrap:normal;opacity:.85}
