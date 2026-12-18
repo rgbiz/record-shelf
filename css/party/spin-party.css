@@ -13,3 +13,4 @@
 .cnote{display:grid;gap:4px;padding:12px 14px;border-radius:8px;background:#fff;color:#111}
 .cnote b{font-size:15px}.cnote span{font-size:14px;line-height:1.35}.cnote .lk{color:#e8391f;font-weight:700;font-size:14px;justify-self:start}
 #pnone p{margin:0;max-width:56ch}#pnone section{margin-top:28px}#pnone section p+p{margin-top:12px}
+.hcr{margin:10px 0 0;text-align:center}
