@@ -31,7 +31,7 @@ It's open source, so the community can shape it too. Code, ideas and bug reports
 
 ## How it works
 
-The site is one page, `index.html`, with no framework and no dependencies. It runs on Cloudflare Pages.
+The front end is one page, `index.html`, with no framework and no npm dependencies. The server parts are Cloudflare Pages Functions with a small D1 database. Nothing to build.
 
 - `data/must-haves.json`: the 27 genres and their five legends each, with the sources behind every pick. `hear` is the name streaming services use when it differs
 - `data/runs.json`: runs. Any five records from one get it certified. A label run counts every record on that label (`label` is a pattern), the others count the albums listed
@@ -43,7 +43,7 @@ The site is one page, `index.html`, with no framework and no dependencies. It ru
   - **Follows:** who follows whom. Nobody is told and nobody has to say yes.
   - **Spinning:** what each person is spinning now, what they spun last, and their last 30 spins, unless they turn sharing off.
   - **Digital:** each signed-in person's pasted playlist links and the albums from them. Spotify's public album info only.
-  - **Lookups:** what Spotify, Discogs and YouTube said about an album, so each one is only asked once. Most are asked again after a week.
+  - **Lookups:** what Spotify and Discogs said about an album (and YouTube, only for the hidden Spin Party), so each one is only asked once. Most are asked again after a week.
   - **Spin Parties:** the line of picks and guests' first names. A host's crates go along with their party. All of it is deleted when the party ends, or after 12 hours.
   - Nobody's crates are kept outside a party. They come straight from Discogs each time.
 - `scripts/check.mjs`: the check that runs on every pull request
