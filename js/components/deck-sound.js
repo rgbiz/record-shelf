@@ -10,7 +10,7 @@ const DKS=[
   {n:'Switch',title:'Vinyl sounds',
    art:`<rect x="760" y="584" width="104" height="48" rx="24" fill="#d9d3c6"/><rect x="772" y="597" width="80" height="22" rx="11" fill="#1b1b1e"/><g class="dkp"><rect x="768" y="589" width="44" height="38" rx="10" fill="#c9ccd1"/><path d="M780 596v24M790 596v24M800 596v24" stroke="#9fa3a9" stroke-width="3" stroke-linecap="round"/></g>
      <g class="dkt"><text x="812" y="566" text-anchor="middle">VINYL SOUNDS</text><text x="790" y="654" text-anchor="middle">OFF</text><text x="836" y="654" text-anchor="middle">ON</text></g>`,
-   hit:[752,570,120,76],info:[874,560]},
+   hit:[752,570,120,76],info:[884,652]},
   {n:'Button',title:'Needle sounds',
    art:`<circle cx="900" cy="330" r="40" fill="#d9d3c6"/><circle class="dkring" cx="900" cy="330" r="35" fill="none" stroke-width="5"/><circle cx="900" cy="330" r="30" fill="#1b1b1e"/><circle class="dkp" cx="900" cy="330" r="23" fill="#f1ede4"/>
      <g stroke="#1b1b1e" stroke-width="4" stroke-linecap="round" fill="none"><circle cx="910" cy="318" r="4"/><path d="M907 321L892 340"/><path d="M887 338l6 7"/></g>
