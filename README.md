@@ -49,7 +49,7 @@ The scripts are plain `<script>` files, not modules. They share one global scope
   - `mini-player.js`, `mini-player.css`: the mini player at the bottom
   - `action-buttons.css`: the Own it, Want it, Pass and Spin buttons
   - `you-and.js`, `you-and.css`: You & them on someone else's profile: the records you both own (Common ground) and theirs on your wish list (Want it), worked out in your browser and kept nowhere
-  - `buy-discogs.js`, `buy-discogs.css`: the Buy on Discogs button, on every album page, crate card and the record that's playing
+  - `buy-discogs.js`, `buy-discogs.css`: the Buy on Discogs button (Sell on Discogs on records you own), on every album page, crate card and the record that's playing
 - `js/core/`: helpers, shared state, settings, page addresses (`routes.js`), every page (`rooms.js`) and startup (`start.js`)
 - `js/player/`, `css/player/`: the turntable, Spotify, Turntable or Spotify, and Spinning now
 - `js/home/`, `css/home/`: the one-page home, Collect rows, playlists and the start screen
