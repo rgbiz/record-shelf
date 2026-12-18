@@ -12,12 +12,15 @@ async function load(a,as){if(inParty())return;just=as||null;
     // The record you picked goes on the platter while the question is up, so a restored one never looks stuck there.
     if(ONE){rack=a;keepOn(a);aura(a);$('#rec').innerHTML=disc(a.pressing,lab(a),a.id,'',inked(a));$('#rec').classList.add('in');face(a);$('#ready').hidden=true;oneInfo();oneMini()}welcome();return lsnSheet(1)}
   const me=++run;uncue();short();$('#k').hidden=false;ducked=false;quiet();platter.src=HUSH;platter.play().catch(()=>{});music?.kill();music=null;box.open&&box.close();drawer.open&&drawer.close();scrollTo({top:0,behavior:'smooth'});
-  const was0=on||rack,had=was0!==a&&was0;rack=null;if(playing){playing=false;lift()}deck.classList.remove('on','down');arm(REST);if(had)spin(0,600);const R=$('#rec');if(had){aura();R.classList.remove('in');await wait(650);if(me!==run)return}
-  on=a;keepOn(a);sign2(a);spun=0;last=0;along=null;hop=0;at0=OUT;paint(a.bg,a.ink);R.innerHTML=disc(a.pressing,lab(a),a.id,'',inked(a));$('#ny').hidden=a.owned;aura(a);R.offsetWidth;R.classList.add('in');face(a);if(ONE)oneInfo();$('#ctl').hidden=false;$('#k').textContent='Putting it on';document.body.classList.add('has');
-  let player=null,dropped=false,none=false;const start=()=>{if(dropped&&player&&me===run)player.play()};
+  const was0=on||rack,had=was0!==a&&was0;rack=null;if(playing){playing=false;lift()}deck.classList.remove('on','down');arm(REST);if(had)spin(0,600);const R=$('#rec');
+  // With sound effects off, the music doesn't wait for the record swap or the needle drop. Both still animate alongside it.
+  const fast=!sndOn;if(had){aura();R.classList.remove('in');if(!fast){await wait(650);if(me!==run)return}}
+  on=a;keepOn(a);sign2(a);spun=0;last=0;along=null;hop=0;at0=OUT;paint(a.bg,a.ink);const put=()=>{R.innerHTML=disc(a.pressing,lab(a),a.id,'',inked(a));R.offsetWidth;R.classList.add('in')};if(had&&fast)setTimeout(()=>{if(me===run)put()},650);else put();$('#ny').hidden=a.owned;aura(a);face(a);if(ONE)oneInfo();$('#ctl').hidden=false;$('#k').textContent='Putting it on';document.body.classList.add('has');
+  let player=null,dropped=fast,none=false;const start=()=>{if(dropped&&player&&me===run)player.play()};
   sourceUI();appUI();if(clips&&!a.spotify)facts(a).then(()=>on===a&&appUI()).catch(()=>{});if(clips&&spinM()!=='vinyl'&&!met().phone){met('phone');short('phone')}music=stereo(a,(x,took)=>{if(me!==run)return;player=music.x=x;if(!took)start()},d=>me===run&&heard(d),()=>{none=true});
-  await wait(800);if(me!==run)return;deck.classList.add('on');spin(1,900);await wait(350);arm(OUT);await wait(1200);if(me!==run)return;
-  deck.classList.add('down');needle(2.6);$('#k').textContent='Needle down';await wait(2700);if(me!==run)return;dropped=true;start();
+  // The needle drop. Once the music is already going, the turntable follows it instead.
+  const show=async()=>{await wait(800);if(me!==run)return;if(!playing){deck.classList.add('on');spin(1,900)}await wait(350);if(me!==run)return;if(!playing)arm(OUT);await wait(1200);if(me!==run||playing)return;deck.classList.add('down');needle(2.6);$('#k').textContent='Needle down'};
+  if(fast)show();else{await show();if(me!==run)return;await wait(2700);if(me!==run)return;dropped=true;start()}
   // Some browsers, iPhones above all, won't let a page start the music. Then it has to be plain that the play button is theirs to press.
   for(let t=0,up=0;t<60&&me===run&&!playing&&!spun;t++){await wait(500);if(me!==run||playing||spun)return;if(none){if(t<9)continue;stop();$('#k').textContent='On the turntable';return}if(player&&++up>=(ios?2:7))return cue()}}
 // Points at the player from just above it, never on top of it.
