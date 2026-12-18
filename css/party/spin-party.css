@@ -188,3 +188,5 @@ body.tv.spin #now{display:flex!important;flex-direction:column}.tv.spin #now #cv
 .tv.spin #pv{display:none!important}.tv.spin #info,.spin:not(.tv):not([data-ptab=record]) .room>#info{display:none!important}
 .tv .upnext b{font-size:clamp(16px,1.15vw,24px)!important;overflow-wrap:normal}.tv .upnext small,.tv .upnext u{font-size:clamp(13px,.9vw,18px)!important}.tv .upnext img,.tv .upnext em{width:7vh!important;height:7vh!important}
 #side .join .purl,#rjoin span{font-family:"Familjen Grotesk",system-ui,sans-serif}.tv #side .join .purl{overflow-wrap:normal;opacity:.85}
+/* A guest can always leave: the link takes them back to the regular site. */
+#gout{grid-column:1/-1;margin:8px 0 0;text-align:center}#gout .lk{text-decoration:underline;text-underline-offset:3px;font-weight:700;min-height:44px}.tv #gout{display:none}
