@@ -28,7 +28,7 @@
 .spin:not(.tv) #ptabs{display:flex;gap:4px;width:max-content;max-width:100%;margin:0 auto 8px;padding:4px;border-radius:99px;background:#0000002e;align-self:center}
 #ptabs button{min-height:44px;padding:0 26px;border-radius:99px;font-weight:700;font-size:16px;color:inherit}
 #ptabs [aria-selected=true]{background:#fff;color:#111}
-.spin:not(.tv) .room{grid-template-columns:minmax(0,1fr);grid-template-areas:none}
+.spin:not(.tv) .room{grid-template-columns:minmax(0,1fr);grid-template-areas:none;grid-template-rows:none;align-content:start}
 .spin:not(.tv) #rig,.spin:not(.tv) #now,.spin:not(.tv) #side{grid-area:auto}
 .spin:not(.tv)[data-ptab=party] #rig{display:none!important}
 .spin:not(.tv)[data-ptab=record] #side{display:none!important}
