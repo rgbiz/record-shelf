@@ -35,4 +35,23 @@ const st=fs.readFileSync(R+'_headers','utf8');ck('_headers covers every static f
 const csp=SECURITY['content-security-policy'];ck('no framing, no plugins',/frame-ancestors 'none'/.test(csp)&&/object-src 'none'/.test(csp)&&SECURITY['x-frame-options']==='DENY');
 ck('Spotify player still allowed to autoplay and play protected audio',!/autoplay|encrypted-media/.test(SECURITY['permissions-policy']));
 ck('deploys copy _headers',fs.readFileSync(R+'.github/workflows/site.yml','utf8').split('\n').filter(l=>/cp -r index\.html/.test(l)).every(l=>/_headers/.test(l)));
+
+// The smaller fixes. A shared in-memory database, like the party tests use.
+const {DatabaseSync}=await import('node:sqlite');const raw=new DatabaseSync(':memory:');raw.exec(fs.readFileSync(R+'schema.sql','utf8'));
+const sq=(q,a=[])=>({bind:(...b)=>sq(q,b),first:async()=>raw.prepare(q).get(...a)??null,all:async()=>({results:raw.prepare(q).all(...a)}),run:async()=>({meta:{changes:Number(raw.prepare(q).run(...a).changes)}})}),DB={prepare:q=>sq(q),batch:async l=>{for(const x of l)await x.run()}};
+const E2={...env,DB},who=async u=>(await dg.seal(E2,dg.IN,{t:'t',s:'s',u},3600)).split(';')[0];
+// Covers can't carry quotes or brackets into a page's styles.
+const digi=await import('file://'+R+'functions/api/digital.js'),BAD="https://i.scdn.co/a');background-image:url(https://evil.example/p.png);x:url('";
+await digi.onRequest({request:new Request(O+'/api/digital',{method:'PUT',headers:{origin:O,cookie:await who('mal')},body:JSON.stringify({crates:[{id:'x',artist:'a',title:'b',cover:BAD},{id:'y',artist:'a',title:'b',cover:'https://i.scdn.co/image/ab67616d0000b273'}]})}),env:E2});
+const kept=JSON.parse(raw.prepare("SELECT data FROM digital WHERE name='mal'").get().data).crates;ck('a cover that breaks out of url() is dropped',kept[0].cover===''&&kept[1].cover==='https://i.scdn.co/image/ab67616d0000b273',kept);
+const CO=new RegExp(/const COVER_OK=\/(.*)\/;/.exec(fs.readFileSync(R+'js/core/page-kit.js','utf8'))[1]);ck('the page only puts plain covers in url() too',!CO.test(BAD)&&CO.test('https://i.discogs.com/abc/rs:fit/g:sm/q:90/h:600/w:600/czM6.jpeg'));
+// Grail owner counts: close numbers replace, a wild one waits for a second person.
+const dz=await import('file://'+R+'functions/api/discogs/[[path]].js'),k0=JSON.parse(fs.readFileSync(R+'data/platinum.json','utf8')).map(x=>x.artist+'|'+x.title)[0];
+const own=async(n,u)=>(await dz.onRequest({request:new Request(O+'/api/discogs/owners',{method:'POST',headers:{origin:O,cookie:await who(u)},body:JSON.stringify({key:k0,n})}),env:E2})).json(),now=async()=>(await(await dz.onRequest({request:new Request(O+'/api/discogs/owners'),env:E2})).json()).owners[k0]?.n;
+await own(120,'ana');ck('first count is kept',await now()===120);
+let x=await own(9999999,'mal');ck('silly numbers refused outright',x.error==='name'&&await now()===120,x);
+x=await own(150000,'mal');ck('a wild jump is held back',x.held&&await now()===120,x);await own(150000,'mal');ck('the same person again changes nothing',await now()===120);
+raw.prepare("DELETE FROM tubes WHERE album LIKE 'ownp|%'").run();raw.prepare("UPDATE tubes SET vids='90000' WHERE album LIKE 'own|%'").run();
+await own(125,'ana');ck('one real count can\'t fix a wrong one alone',await now()===90000);await own(128,'bo');ck('two people who agree put it right',await now()===128);
+raw.prepare("UPDATE tubes SET at=0 WHERE album LIKE 'own|%'").run();await own(131,'cy');ck('a close count replaces it',await now()===131);
 globalThis.fetch=F;process.exit(bad?1:0)
