@@ -11,27 +11,27 @@ let bad=0;const ck=(k,v,x='')=>{if(!v)bad++;console.log(v?'ok  ':'FAIL',k,v?'':J
 const get=async(f,path,params={})=>{const r=await(await fn(f)).onRequestGet({request:new Request(O+path),env,params}),h=await r.text();
   const t=k=>((new RegExp(`(?:property|name)="${k}" content="([^"]*)`).exec(h)||[])[1]||'').replace(/&#(\d+);/g,(_,n)=>String.fromCharCode(n));
   return{r,h,t,title:t('og:title'),d:t('og:description'),img:t('og:image'),url:t('og:url'),tw:t('twitter:card'),wh:/og:image:width/.test(h)}};
-const size=f=>{const b=fs.readFileSync(R+'img/'+f);return b.readUInt32BE(16)===1200&&b.readUInt32BE(20)===630};
+const sq=f=>{const b=fs.readFileSync(R+'img/'+f);return b.readUInt32BE(16)===600&&b.readUInt32BE(20)===600};
 let p=await get('unbox.js','/unbox');
 ck('unbox: html page',p.r.status===200&&/text\/html/.test(p.r.headers.get('content-type')),p.r.status);
 ck('unbox: its own title',/^Unbox: snap your shelf/.test(p.title)&&/<title>Unbox: snap your shelf/.test(p.h),p.title);
 ck('unbox: says what it does',/photo of your record shelf/.test(p.d)&&p.t('description')===p.d,p.d);
-ck('unbox: its own picture, from the address it was opened on',p.img===O+'/img/unbox-card.png?v=1',p.img);
-ck('unbox: big card, link to /unbox',p.tw==='summary_large_image'&&p.wh&&p.url==='https://goinggoldvinyl.com/unbox'&&/rel="canonical" href="https:\/\/goinggoldvinyl.com\/unbox"/.test(p.h),p.url);
+ck('unbox: the site logo, from the address it was opened on',p.img===O+'/img/logo-card.png?v=1',p.img);
+ck('unbox: square logo card, link to /unbox',p.tw==='summary'&&p.wh&&p.url==='https://goinggoldvinyl.com/unbox'&&/rel="canonical" href="https:\/\/goinggoldvinyl.com\/unbox"/.test(p.h),p.url);
 ck('unbox: still the whole site',/<script src="\/js\/hauls\/unbox.js"><\/script>/.test(p.h));
 for(const[f,path,img,word]of[['legends.js','/legends','legends-card.png',/135 records every collection needs, five for each of 27 genres/],['grail.js','/grail','grail-card.png',/rare pressings/],['platinum.js','/platinum','grail-card.png',/rare pressings/],['friends.js','/friends','friends-card.png',/Follow your friends/],['discover.js','/discover','discover-card.png',/up to own it, right to want it, left to pass/]]){
-  p=await get(f,path);ck(`${path}: own words and big picture`,(word.test(p.d)||word.test(p.title))&&p.img===O+'/img/'+img+'?v=1'&&p.tw==='summary_large_image'&&p.url==='https://goinggoldvinyl.com'+(path==='/platinum'?'/grail':path),p)}
-ck('every drawn picture is 1200x630',['unbox','legends','grail','friends','discover'].every(n=>size(n+'-card.png')));
+  p=await get(f,path);ck(`${path}: own words, site logo`,(word.test(p.d)||word.test(p.title))&&p.img===O+'/img/logo-card.png?v=1'&&p.tw==='summary'&&p.url==='https://goinggoldvinyl.com'+(path==='/platinum'?'/grail':path),p)}
+ck('the logo is a 600x600 square',sq('logo-card.png'));
 p=await get('crates/[slug].js','/crates/jazz-legends',{slug:'jazz-legends'});
-ck('Legends crate: name, its records, a cover',p.title==='Jazz Legends | Going Gold Vinyl'&&/Kind of Blue, A Love Supreme, Time Out and more/.test(p.d)&&/^https:\/\/i\.scdn\.co\//.test(p.img)&&p.tw==='summary'&&!p.wh&&p.url==='https://goinggoldvinyl.com/crates/jazz-legends',p);
+ck('Legends crate: name, its records, the logo',p.title==='Jazz Legends | Going Gold Vinyl'&&/Kind of Blue, A Love Supreme, Time Out and more/.test(p.d)&&p.img===O+'/img/logo-card.png?v=1'&&p.tw==='summary'&&p.url==='https://goinggoldvinyl.com/crates/jazz-legends',p);
 p=await get('crates/[slug].js','/crates/blue-note-records',{slug:'blue-note-records'});
-ck('label run: rule, goes gold, a cover',/^Blue Note run/.test(p.title)&&/Any five records on Blue Note\. Own five and the run goes gold\. Like Blue Train/.test(p.d)&&/^https:\/\/i\.scdn\.co\//.test(p.img),p);
+ck('label run: rule, goes gold, the logo',/^Blue Note run/.test(p.title)&&/Any five records on Blue Note\. Own five and the run goes gold\. Like Blue Train/.test(p.d)&&p.img===O+'/img/logo-card.png?v=1',p);
 p=await get('crates/[slug].js','/crates/rick-rubin',{slug:'rick-rubin'});ck('producer run',/^Rick Rubin \|/.test(p.title),p.title);
-p=await get('crates/[slug].js','/crates/scarce-pressings',{slug:'scarce-pressings'});ck('Grail crate: Grail picture',p.title.startsWith('Scarce pressings')&&p.img===O+'/img/grail-card.png?v=1',p);
-p=await get('crates/[slug].js','/crates/my-own-shelf',{slug:'my-own-shelf'});ck("someone's own crate keeps the site's card",/share\.png/.test(p.img)&&/Going Gold Vinyl: share/.test(p.title),p.title);
-p=await get('crates/[slug].js','/crates/%3Cscript%3E',{slug:'%3Cscript%3E'});ck('nothing unsafe comes through',!/<script>alert|%3Cscript/.test(p.title)&&/share\.png/.test(p.img),p.title);
-p=await get('search.js','/search?q=sade');ck('artist search: name, picture',p.title==='Records by Sade | Going Gold Vinyl'&&p.img===ART&&p.tw==='summary'&&p.url==='https://goinggoldvinyl.com/search?q=sade',p);
-p=await get('search.js','/search?q=blue');ck('other search: its words, site picture',p.title==='blue | Going Gold Vinyl'&&/share\.png/.test(p.img),p);
+p=await get('crates/[slug].js','/crates/scarce-pressings',{slug:'scarce-pressings'});ck('Grail crate: its words, the logo',p.title.startsWith('Scarce pressings')&&p.img===O+'/img/logo-card.png?v=1',p);
+p=await get('crates/[slug].js','/crates/my-own-shelf',{slug:'my-own-shelf'});ck("someone's own crate keeps the site's card",/logo-card\.png/.test(p.img)&&/Going Gold Vinyl: share/.test(p.title),p.title);
+p=await get('crates/[slug].js','/crates/%3Cscript%3E',{slug:'%3Cscript%3E'});ck('nothing unsafe comes through',!/<script>alert|%3Cscript/.test(p.title)&&/logo-card\.png/.test(p.img),p.title);
+p=await get('search.js','/search?q=sade');ck('artist search: name, the logo',p.title==='Records by Sade | Going Gold Vinyl'&&p.img===O+'/img/logo-card.png?v=1'&&p.tw==='summary'&&p.url==='https://goinggoldvinyl.com/search?q=sade',p);
+p=await get('search.js','/search?q=blue');ck('other search: its words, site picture',p.title==='blue | Going Gold Vinyl'&&/logo-card\.png/.test(p.img),p);
 p=await get('search.js','/search?q=%22%3E%3Cb%3E');ck('search words are made safe',!/"><b>/.test(p.h.split('</head>')[0]),p.title);
 p=await get('search.js','/search');ck('empty search: the site as is',/Going Gold Vinyl: share/.test(p.title));
 const {SECURITY}=await import('file://'+R+'lib/headers.js');

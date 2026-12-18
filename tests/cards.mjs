@@ -12,7 +12,7 @@ const page=async p=>{const r=await pu.onRequestGet({params:{path:p.split('/')},r
 const AV='https://i.discogs.com/abc/rs:fill/w:500/pic.jpeg';
 ck('reads a JPEG size from its header',JSON.stringify(fr.jpegSize(jpeg(1200,630)))==='{"h":630,"w":1200}'&&fr.jpegSize(new Uint8Array([0x89,0x50,0x4E,0x47]))===null);
 // No profile yet: the site's own card, but the name in the title.
-let p=await page('Rob');ck('not joined: site card, their shelf in the title',/share\.png/.test(p.img)&&p.title==='rob&#39;s Discogs shelf'&&p.url==='https://goinggoldvinyl.com/u/rob'&&/<title>rob&#39;s Discogs shelf<\/title>/.test(p.h),p);
+let p=await page('Rob');ck('not joined: site card, their shelf in the title',/logo-card\.png/.test(p.img)&&p.title==='rob&#39;s Discogs shelf'&&p.url==='https://goinggoldvinyl.com/u/rob'&&/<title>rob&#39;s Discogs shelf<\/title>/.test(p.h),p);
 ck('not joined: search engines told not to list it',/<meta name="robots" content="noindex">/.test(p.h)&&p.r.headers.get('x-robots-tag')==='noindex');
 ck('bad names just get the page',(await page('..%2F..')).s===200);
 await api('PUT','me',{avatar:AV},'Rob');
@@ -29,14 +29,14 @@ me=await api('GET','me',undefined,'Rob');ck('me says the card is ready',me.card.
 p=await page('rob');ck('profile link shows the card',/^https:\/\/x\.test\/u\/rob\/card\.jpg\?v=\d+$/.test(p.img)&&/See rob&#39;s records/.test(p.d),p.img);
 const img=await page('rob/card.jpg');const got=new Uint8Array(await img.r.arrayBuffer());ck('the card itself',img.type==='image/jpeg'&&got.length===J.length&&got.every((x,i)=>x===J[i]),[img.type,got.length]);
 // A new picture makes the card stale until it's drawn again.
-await api('PUT','me',{avatar:AV+'?2'},'Rob');p=await page('rob');ck('new picture: site card until redrawn',/share\.png/.test(p.img),p.img);
-ck('stale card image sends the site card',(await page('rob/card.jpg')).loc?.endsWith('/img/share.png?v=3'));
+await api('PUT','me',{avatar:AV+'?2'},'Rob');p=await page('rob');ck('new picture: site card until redrawn',/logo-card\.png/.test(p.img),p.img);
+ck('stale card image sends the site card',(await page('rob/card.jpg')).loc?.endsWith('/img/logo-card.png?v=1'));
 await api('PUT','card?v='+fr.CARDV,J,'Rob','image/jpeg');ck('redrawn',/card\.jpg/.test((await page('rob')).img));
 // Private: no card, no picture, and it's deleted.
-await api('PUT','me',{private:true},'Rob');p=await page('rob');ck('private profile: site card and says private',/share\.png/.test(p.img)&&/private/.test(p.d),p);
+await api('PUT','me',{private:true},'Rob');p=await page('rob');ck('private profile: site card and says private',/logo-card\.png/.test(p.img)&&/private/.test(p.d),p);
 ck('private: card gone from the database',!env.DB.raw.prepare('SELECT 1 FROM cards WHERE name=?').get('rob'));
 ck('private: can\'t send a card',(await api('PUT','card?v='+fr.CARDV,J,'Rob','image/jpeg')).s===409);
-ck('private: card image is the site card',(await page('rob/card.jpg')).loc?.endsWith('/img/share.png?v=3'));
+ck('private: card image is the site card',(await page('rob/card.jpg')).loc?.endsWith('/img/logo-card.png?v=1'));
 await api('PUT','me',{private:false},'Rob');
 // Pictures through the site: your own, or a public profile's, only from Discogs or Gravatar.
 const F=globalThis.fetch;let asked='';globalThis.fetch=async u=>{asked=String(u);return /discogs/.test(asked)?new Response(new Uint8Array([1,2,3]),{headers:{'content-type':'image/jpeg'}}):F(u)};
@@ -51,7 +51,7 @@ const AP=(artist,title)=>({artistName:artist,collectionName:title,artworkUrl100:
 let apple=[];globalThis.fetch=async u=>{u=String(u);if(/itunes.*search/.test(u))return new Response(JSON.stringify({results:apple}));if(/api.discogs/.test(u))return new Response(JSON.stringify({title:'Lost Tape',year:1985,artists:[{name:'Demo Band (2)'}]}));return new Response('',{status:500})};
 const alb=async k=>{const r=await al.onRequestGet({params:{key:k},request:new Request('https://goinggoldvinyl.com/album/'+k),env}),h=await r.text();return{img:(/property="og:image" content="([^"]*)/.exec(h)||[])[1],card:(/name="twitter:card" content="([^"]*)/.exec(h)||[])[1]}};
 apple=[AP('Someone Else','Lost Tape'),AP('Demo Band','Lost Tape - EP')];let x=await alb('demo-band-lost-tape-d4455');ck('Discogs record gets a matching cover',/mzstatic.*600x600/.test(x.img)&&x.card==='summary',x);
-apple=[AP('Demo Band','Other Album')];x=await alb('demo-band-lost-tape-d4456');ck('no exact match: site card',/share\.png/.test(x.img),x);
+apple=[AP('Demo Band','Other Album')];x=await alb('demo-band-lost-tape-d4456');ck('no exact match: site card',/logo-card\.png/.test(x.img),x);
 globalThis.fetch=async u=>/itunes.*search/.test(String(u))?new Response(JSON.stringify({results:[AP('Demo Band','Lost Tape')]})):new Response('',{status:429});
 x=await alb('demo-band-lost-tape-d4457');ck('Discogs busy: still matched by the name in the link',/mzstatic/.test(x.img),x);
 globalThis.fetch=F;console.log(bad?'BAD '+bad:'ALL GOOD');process.exit(bad?1:0)
