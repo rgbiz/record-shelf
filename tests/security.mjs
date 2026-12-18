@@ -75,5 +75,9 @@ ck('helper refuses old requests',(await call(JSON.stringify({...okReq,ts:Date.no
 ck('helper is off without a long password',(await hp.handle(new Request('https://h/identity',{method:'POST',body:'{}'}),'short')).status===503);
 answers=[401];ck('helper check page says Discogs answered',/Discogs answered \(401/.test(await(await hp.handle(new Request('https://h/check'),'')).text()));
 answers=[429];ck('helper check page says when Discogs is busy',/busy \(429\)/.test(await(await hp.handle(new Request('https://h/check'),'')).text()));
+// The Vercel files call the same helper.
+process.env.IDENTITY_KEY=HK;const vi=await import('file://'+R+'helper/api/identity.js'),vc=await import('file://'+R+'helper/api/check.js');
+answers=[{username:'rae.digs'}];{const body=JSON.stringify(okReq.ts?{...okReq,ts:Date.now()}:okReq),r2=await vi.POST(new Request('https://x.vercel.app/api/identity',{method:'POST',headers:{'x-gg-sig':await hp.seal(HK,body)},body}));ck('vercel: /api/identity answers',r2.status===200&&JSON.parse(await r2.text()).status===200,r2.status)}
+answers=[401];ck('vercel: /api/check answers',/Discogs answered \(401/.test(await(await vc.GET(new Request('https://x.vercel.app/api/check'))).text()));
 globalThis.fetch=F2;
 globalThis.fetch=F;process.exit(bad?1:0)

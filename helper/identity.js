@@ -1,10 +1,12 @@
-// Going Gold Vinyl's sign-in helper. It runs on Deno Deploy, outside Cloudflare, and does one thing: when someone signs in,
+// Going Gold Vinyl's sign-in helper. It runs on Vercel (free Hobby plan), outside Cloudflare, and does one thing: when someone signs in,
 // it asks Discogs whose login it is. Discogs limits requests per internet address, and Cloudflare's shared addresses are
 // nearly always used up, so the site can't ask Discogs itself. The site signs the Discogs request (the Discogs keys never
 // leave Cloudflare); this helper only passes that one request on and hands back Discogs' answer, sealed so the site knows
 // it came from here and answers that exact request.
 //
 // Setup: one environment variable, IDENTITY_KEY, the same long random password the site has. No packages.
+// Vercel serves it from helper/api/ as /api/identity and /api/check (see helper/README.md). Any host that runs a
+// standard fetch handler works too.
 // GET /check asks Discogs with a made-up login, to show whether Discogs answers this host at all (it should say 401).
 const DISCOGS='https://api.discogs.com/oauth/identity',UA='GoingGoldHelper/1.0 +https://goinggoldvinyl.com',enc=new TextEncoder();
 const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
@@ -14,10 +16,10 @@ const plain=(s,status=200)=>new Response(s,{status,headers:{'content-type':'text
 // Discogs is asked up to three times when it says it's busy.
 async function ask(auth){let r=null;for(let n=0;n<3;n++){if(n)await new Promise(f=>setTimeout(f,500*n));try{r=await fetch(DISCOGS,{headers:{'User-Agent':UA,Authorization:auth}})}catch{r=null;continue}if(r.status!==429&&r.status<500)break}return r}
 export async function handle(req,key){const u=new URL(req.url);
-  if(req.method==='GET'&&u.pathname==='/check'){const r=await ask('OAuth oauth_consumer_key="check", oauth_token="check", oauth_signature_method="PLAINTEXT", oauth_signature="x%26y", oauth_timestamp="1", oauth_nonce="1", oauth_version="1.0"');
+  if(req.method==='GET'&&/\/check\/?$/.test(u.pathname)){const r=await ask('OAuth oauth_consumer_key="check", oauth_token="check", oauth_signature_method="PLAINTEXT", oauth_signature="x%26y", oauth_timestamp="1", oauth_nonce="1", oauth_version="1.0"');
     if(!r)return plain("Couldn't reach Discogs from here.",502);
     return plain(r.status===401||r.status===403?`Discogs answered (${r.status}, as expected for a made-up login). The helper can reach Discogs.`:r.status===429?'Discogs says this host is busy (429). It may not work from here.':`Discogs answered ${r.status}.`)}
-  if(req.method!=='POST'||u.pathname!=='/identity')return plain('Not here.',404);
+  if(req.method!=='POST'||!/\/identity\/?$/.test(u.pathname))return plain('Not here.',404);
   if(!key||key.length<24)return plain('Helper not set up: IDENTITY_KEY is missing or too short.',503);
   const body=await req.text(),sig=req.headers.get('x-gg-sig')||'';if(body.length>4000||!same(await seal(key,body),sig))return plain('No.',403);
   let b;try{b=JSON.parse(body)}catch{return plain('No.',400)}
