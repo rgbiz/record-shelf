@@ -74,7 +74,7 @@ The scripts are plain `<script>` files, not modules. They share one global scope
   - **Spinning:** what each person is spinning now, what they spun last, and their last 30 spins, unless they turn sharing off.
   - **Digital:** each signed-in person's pasted playlist links and the albums from them. Spotify's public album info only.
   - **Lookups:** what Spotify and Discogs said about an album (and YouTube, only for the hidden Spin Party), so each one is only asked once. Most are asked again after a week.
-  - **Spin Parties:** the line of picks and guests' first names. A host's crates go along with their party. All of it is deleted when the party ends, or after 12 hours.
+  - **Spin Parties:** the line of picks and guests' first names. A host's crates are never copied: if their Discogs collection is public, guests' phones read it straight from Discogs. All of it is deleted when the party ends, or after 12 hours.
   - Nobody's crates are kept outside a party. They come straight from Discogs each time.
 - `scripts/check.mjs`: the check that runs on every pull request
 - `tests/`: fuller tests, run by hand with `node tests/run.mjs`. They need Playwright on your machine and use made-up shelves and stand-in players

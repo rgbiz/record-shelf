@@ -6,7 +6,6 @@ CREATE INDEX IF NOT EXISTS picks_party ON picks(party,state);
 CREATE TABLE IF NOT EXISTS tubes(album TEXT PRIMARY KEY,vids TEXT NOT NULL,at INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS used(day TEXT PRIMARY KEY,n INTEGER NOT NULL);
 -- A host's crates, for one Spin Party. Deleted when the party ends, or after six hours without a refresh.
-CREATE TABLE IF NOT EXISTS shelves(name TEXT PRIMARY KEY,data TEXT NOT NULL,at INTEGER NOT NULL,ends INTEGER NOT NULL);
 -- Each signed-in person's Digital library: albums from playlists they pasted, the playlist links, and records saved to Digital. Spotify's public album info only.
 CREATE TABLE IF NOT EXISTS digital(name TEXT PRIMARY KEY,data TEXT NOT NULL,at INTEGER NOT NULL);
 -- Friends. A profile is a Discogs name, its Discogs picture, whether it's private, and recent hauls (album names and covers only).
