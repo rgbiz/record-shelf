@@ -9,7 +9,7 @@
 .yar{margin-top:14px}.yar>small{display:block;margin-bottom:6px;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;opacity:.75}
 .yacv{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.yacv::-webkit-scrollbar{display:none}
 .yac{flex:none;width:64px;height:64px;border-radius:6px;overflow:hidden;display:block}.yac .cov{width:100%;height:100%;border-radius:6px}
-.yab{display:flex;gap:10px;margin-top:12px;max-width:900px}.yab .btn{flex:1 1 0;min-width:0;justify-content:center}
+.yab{display:flex;gap:10px;margin-top:12px;max-width:900px}.yab .btn{flex:1 1 0;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-align:center}
 .yaf{margin:8px 0 0;font-size:13px;opacity:.7;text-align:center;max-width:900px}
 .yao{display:flex;flex-direction:column;gap:6px;margin:0 0 22px;border:2px dashed #ffcf3f;background:#1f1f23}
 .yao b{font-size:1.15rem}.yao small{font-size:14px;line-height:1.4;opacity:.8}
