@@ -48,3 +48,4 @@
 /* The host reads "Invite your friends"; on the TV, guests read "Scan to join". */
 body:not(.tv) .join .ptv,.tv .join .phost{display:none}
 .join p.phost{font-size:15px;margin:2px 0 6px!important;opacity:.9}
+.spin #dock:empty{display:none}
