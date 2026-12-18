@@ -128,3 +128,7 @@ body.tv.spin #now{display:grid!important;grid-template-columns:min(24vh,230px) m
 .tv #mini,.tv [aria-label="Back up to the turntable"]{display:none!important}
 .tv.spin #now #pv{order:6}.tv .join .purl{overflow-wrap:anywhere}
 @media(max-width:860px){.spin:not(.tv)[data-ptab=record] #now #cv{width:min(52vw,210px);margin-bottom:16px}}
+/* Party tab setup box: open until saved, then one line with Edit. */
+.psetup{padding:16px 18px;border-radius:10px;background:#0000002b}.psetup h2{margin:0 0 8px;font-size:24px}.psetup p{margin:0 0 12px}.psetup label{display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:700}.psetup select{min-height:44px}.psetup .cnote{margin:12px 0}.psetup #psave{width:100%;text-align:center;justify-content:center;margin-top:6px}
+.pset-sum{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.pset-sum span{flex:1;min-width:0}.psetup:not(.done) .pset-sum,.psetup.done .pset-body{display:none}.psetup.done{padding:12px 18px}
+.tv .psetup{display:none!important}
