@@ -1383,7 +1383,7 @@ async function fapi(m,p,b){if(TEST)return fxApi(m,p,b);let r;try{r=await fetch('
 async function frBoot(){if(!ONE||PARTY||!API&&!TEST)return;await Promise.all([PROF&&fapi('GET','u/'+encodeURIComponent(guest)).then(p=>FR.prof=p).catch(()=>FR.prof={name:guest}),me&&fapi('GET','me').then(p=>FR.me=p).catch(()=>{})])}
 const shutP=()=>PROF&&!!FR.prof?.private&&guest!==me,ownP=()=>PROF&&!!me&&guest===me;
 // Your picture comes from your Discogs profile. Discogs only answers signed requests for it now, so the server signs a read and this browser sends it. It's shown next to your name and saved to your profile.
-async function avBoot(){if(!me||TEST||PARTY)return;try{const u=String((await ds('user',{user:me})).avatar_url||''),ok=AVOK.test(u)&&!/\/default[\w-]*\.(png|jpe?g)/i.test(u)?u:'';if(ok!==myAv()){SAFE.set(AVK,{of:me,url:ok});accountUI();if(room==='friends'&&drawer.open)rooms.friends()}if(FR.me&&FR.me.avatar!==ok)fapi('PUT','me',{avatar:ok}).then(()=>FR.me.avatar=ok).catch(()=>{})}catch(e){if(e?.code==='login'){dgStale=true;accountUI();return}if((avBoot.n=(avBoot.n||0)+1)<3)setTimeout(avBoot,avBoot.n*20000)}}
+async function avBoot(){if(!me||TEST||PARTY)return;try{const u=String((await ds('user',{user:me})).avatar_url||''),ok=AVOK.test(u)&&!/\/default[\w-]*\.(png|jpe?g)/i.test(u)?u:'';if(ok!==myAv()){SAFE.set(AVK,{of:me,url:ok});accountUI();if(room==='friends'&&drawer.open)rooms.friends()}if(FR.me&&FR.me.avatar!==ok)fapi('PUT','me',{avatar:ok}).then(()=>{FR.me.avatar=ok;cardStale()}).catch(()=>{})}catch(e){if(e?.code==='login'){dgStale=true;accountUI();return}if((avBoot.n=(avBoot.n||0)+1)<3)setTimeout(avBoot,avBoot.n*20000)}}
 // Your last 30 hauls go to your profile for Activity: album names and covers, and whether each went to your shelf or your wish list.
 const certPs=(h,n)=>{const x=every1().find(y=>y.name===n);if(!x)return[];const ids=new Set(h.ps.map(p=>p.id)),g=got5(x);return[...g.filter(a=>ids.has(a.id)),...g.filter(a=>!ids.has(a.id))].slice(0,12).map(a=>({id:a.id,artist:a.artist,title:a.title,year:a.year||null,cover:/^https:/.test(a.cover||'')?a.cover:''}))};
 // A haul only shows a certification that's still true: the whole collection is on your shelf right now.
@@ -1399,6 +1399,30 @@ const profCard=()=>`<section class="pcd"><div class="pcr">${faceH(me,myAv()||FR.
 async function profShare(n){const s=n===me,u=location.origin+'/u/'+encodeURIComponent(n),t=s?'My records on Going Gold Vinyl':`${n}'s records on Going Gold Vinyl`;
   if(matchMedia('(pointer:coarse)').matches&&navigator.share){try{return await navigator.share({title:t,text:s?`My ${SEES}.`:t,url:u})}catch(e){if(e.name==='AbortError')return}}
   try{await navigator.clipboard.writeText(u);shToast(s?`Link copied. Friends see your ${SEES}.`:'Link copied')}catch{shToast(u)}}
+// Your link card: the picture chat apps show when someone shares your profile. Your browser draws it (your Discogs picture and
+// name on the site's card) and keeps it on your profile, since the server can't draw. Redrawn when your picture changes or the
+// design does (CARDV, the same number as the friends API). A private profile has none, and its link shows the site's own card.
+const CARDV=1,CARDF='"Dela Gothic One","Arial Black",sans-serif';
+const cardPic=(src,cors)=>new Promise((ok,no)=>{const i=new Image();if(cors)i.crossOrigin='anonymous';i.referrerPolicy='no-referrer';i.onload=()=>ok(i);i.onerror=no;i.src=src});
+async function cardDraw(n,av){const c=document.createElement('canvas');c.width=1200;c.height=630;const x=c.getContext('2d');
+  try{await document.fonts.load(`400 80px ${CARDF}`)}catch{}
+  x.drawImage(await cardPic('/img/share.png?v=3'),0,0,1200,630);x.fillStyle='#e8391f';x.fillRect(40,130,505,395);
+  // Their picture comes through the site first (Discogs pictures can't be drawn straight from Discogs), then straight, then their initial.
+  let face=null;if(AVOK.test(av||''))for(const[s,cr]of[['/api/friends/avatar/'+encodeURIComponent(n)],[av,1]])if(face=await cardPic(s,cr).catch(()=>null))break;
+  const R=74,cx=60+R,cy=152+R;x.save();x.beginPath();x.arc(cx,cy,R+8,0,7);x.fillStyle='#ffcf3f';x.fill();x.beginPath();x.arc(cx,cy,R,0,7);x.clip();
+  if(face){const k=Math.max(2*R/face.naturalWidth,2*R/face.naturalHeight),w=face.naturalWidth*k,h=face.naturalHeight*k;x.drawImage(face,cx-w/2,cy-h/2,w,h)}
+  else{x.fillStyle='#ffcf3f';x.fill();x.fillStyle='#e8391f';x.font=`400 84px ${CARDF}`;x.textAlign='center';x.textBaseline='middle';x.fillText((n||'?')[0].toUpperCase(),cx,cy+6)}
+  x.restore();x.fillStyle='#fff';x.textAlign='left';x.textBaseline='alphabetic';
+  let f=78,t=n;const fit=()=>{x.font=`400 ${f}px ${CARDF}`;return x.measureText(t).width};while(f>36&&fit()>478)f-=2;if(fit()>478){while(t.length>1&&x.measureText(t+'…').width>478)t=t.slice(0,-1);t+='…'}
+  x.fillText(t,58,398);x.font=`400 40px ${CARDF}`;x.fillText('See what I spin.',60,466);return c}
+let cardBusy=null;function cardSync(){const m=FR.me;if(!me||TEST||PARTY||!API||!m||m.private||!m.card||m.card.ok||m.card.v!==CARDV)return cardBusy||Promise.resolve();
+  return cardBusy||=(async()=>{try{const b=await new Promise(ok=>cardDraw(me,m.avatar).then(c=>c.toBlob(ok,'image/jpeg',.9)).catch(()=>ok(null)));if(!b)return;
+    const r=await fetch('/api/friends/card?v='+CARDV,{method:'PUT',headers:{'Content-Type':'image/jpeg'},body:b});if(r.ok)m.card.ok=true}catch{}finally{cardBusy=null}})()}
+const cardStale=()=>{if(FR.me?.card)FR.me.card.ok=false;cardSync()};
+// Previews only: /u/name?test=card shows that profile's card as it would be drawn, without keeping it.
+async function cardPeek(){try{const p=await(await fetch('/api/friends/u/'+encodeURIComponent(guest))).json(),c=await cardDraw(guest,p.private?'':p.avatar),d=document.createElement('div');
+  d.style.cssText='position:fixed;inset:0;z-index:99998;background:#141416;display:grid;place-content:center;gap:12px;padding:16px;color:#fff;font:15px system-ui';
+  d.innerHTML=`<img alt="Link card for ${esc(guest)}" style="width:min(1200px,92vw);height:auto;border-radius:10px" src="${c.toDataURL('image/jpeg',.9)}"><p style="margin:0">Link card for ${esc(guest)}${p.private?' (private profile: links show the site card instead)':''}. Tap to close.</p>`;d.onclick=()=>d.remove();document.body.append(d)}catch(e){shToast('Card: '+e.message)}}
 // Digital crates, the same for you and on a profile: one crate per playlist.
 const P8=['#e5372a','#1f6f8b','#2e7d4f','#6b3fa0','#c97a12','#24324f','#a3264b','#3c6e71'];
 function pdCrates(d){const L=d?.links||[],ids=new Set(L.map(x=>x.id)),by=new Map(L.map((x,i)=>[x.id,{id:'pdig-'+x.id,name:x.name||'A playlist',sub:'Digital crate',bg:P8[i%8],ink:'#fff',l:[]}]));
@@ -1470,7 +1494,7 @@ if(ONE&&!PARTY){TABS.listen=[['friends','Friends'],...TABS.listen];
     const b=e.target.closest('[data-fol]');if(!b||b.disabled)return;e.stopPropagation();const n=b.dataset.fol,on=b.getAttribute('aria-pressed')!=='true';b.disabled=true;
     try{await fapi(on?'POST':'DELETE','follow/'+encodeURIComponent(n));if(FR.prof?.name===n){FR.prof.following=on;FR.prof.followers=Math.max(0,(FR.prof.followers||0)+(on?1:-1))}if(FR.me){FR.me.following=FR.me.following.filter(x=>x.name!==n);if(on)FR.me.following.unshift({name:n,avatar:FR.prof?.avatar||'',private:!!FR.prof?.private})}shToast(on?`Following ${n}. They're on your Friends page.`:`Stopped following ${n}`);rooms[room]?.()}catch(x){b.disabled=false;shToast(x.code==='login'?'Sign in again to follow friends':"Couldn't do that just now. Try again.")}});
   document.addEventListener('change',async e=>{const c=e.target.closest('[data-spinshare]');if(!c)return;const v=c.checked;c.disabled=true;try{await fapi('PUT','spin',{share:v});if(FR.me)FR.me.spinShare=v;if(FR.prof&&ownP()){FR.prof.spinShare=v;if(!v){FR.prof.spinning=null;FR.prof.spins=[]}}spSent={};shToast(v?'Friends can see what you spin again':'Not sharing what you spin. What was shared is cleared.');rooms[room]?.()}catch{c.checked=!v;c.disabled=false;shToast("Couldn't change that just now. Try again.")}});
-  document.addEventListener('change',async e=>{const c=e.target.closest('[data-priv]');if(!c)return;const v=c.checked;c.disabled=true;try{await fapi('PUT','me',{private:v});if(FR.me)FR.me.private=v;shToast(v?'Your profile is private now':'Your profile is public again');rooms[room]?.()}catch{c.checked=!v;c.disabled=false;shToast("Couldn't change that just now. Try again.")}});
+  document.addEventListener('change',async e=>{const c=e.target.closest('[data-priv]');if(!c)return;const v=c.checked;c.disabled=true;try{await fapi('PUT','me',{private:v});if(FR.me){FR.me.private=v;if(!v)cardStale()}shToast(v?'Your profile is private now':'Your profile is public again');rooms[room]?.()}catch{c.checked=!v;c.disabled=false;shToast("Couldn't change that just now. Try again.")}});
   document.addEventListener('submit',e=>{const f=e.target.closest('[data-frf]');if(!f)return;e.preventDefault();const n=asName(f.n.value);if(!/^[\w.-]{1,40}$/.test(n))return shToast("That doesn't look like a Discogs username");location.href='/u/'+encodeURIComponent(n)})}
 // Every crate can show All, only the records you have, or the ones you still need. Hunting opens on Need, Certified on Have.
 let crNext='';const crOf=(f,id)=>{const a=all.get(id);return f==='all'||(f==='have'?!!a?.owned:!a?.owned)};
@@ -1881,7 +1905,7 @@ const roster=(async()=>{if(PARTY)try{seen2(await pt('GET','/'+PARTY))}catch{part
   if(TEST){me=TEST==='out'?'':'tester';live=true;shelf=guest||me}else if(API)try{me=((await dg('me')).name||'').toLowerCase();live=true;if(!guest&&me)shelf=me}catch{live=false}
   // At a party you dig through your own crates if you're signed in, otherwise the host's.
   if(PARTY&&!me&&party)guest=shelf=asName(party.shelf)
-  await frBoot();avBoot();
+  await frBoot();avBoot();setTimeout(cardSync,5000);if(PREVIEW&&PROF&&new URLSearchParams(location.search).get('test')==='card')cardPeek();
   return null})();
 // Crates come live from Discogs, which shows public collections to anyone signed in. Party guests who aren't signed in get the copy the host lent.
 const copyOf=n=>{let c;return()=>c??=fetch('/api/shelf/'+encodeURIComponent(n)).then(r=>r.ok?r.json():null).catch(()=>null)};
