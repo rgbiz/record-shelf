@@ -252,7 +252,6 @@ img{display:block}
   <div class="phone" id="phone"><div class="screen" id="screen"><div class="notch"></div><div class="app" id="app"></div></div></div>
   <aside class="side" id="side"></aside>
 </div>
-<script>addEventListener('error',e=>{document.body.insertAdjacentHTML('afterbegin','<pre id=err style="position:fixed;z-index:999;top:0;left:0;right:0;background:#fff;color:#c00;white-space:pre-wrap;font:12px monospace;padding:8px">'+String(e.message)+' @'+e.lineno+':'+e.colno+'</pre>')});</script>
 <script>
 /* Sample data only. Nothing here talks to Discogs, Spotify or any server. */
 const COVERS={
@@ -354,7 +353,7 @@ function vIndex(){
  return `${proto()}${topbar()}<div class="body"><div class="pad ix">
  <span class="pill plat">✦ Prototype</span>
  <h1>The Grail pressing flow</h1>
- <p class="lede">Tap through five moments people will hit. Sample data only: nothing goes to Discogs or Spotify.</p>
+ <p class="lede">Tap through six moments people will hit. Sample data only: nothing goes to Discogs or Spotify.</p>
  ${SCEN.map((x,i)=>`<button class="sc" data-go="${x.r}" data-reset="1"><span class="cv"><img src="${A[x.c].cover}" alt=""></span><span><span class="num">Scenario ${i+1}</span><b>${esc(T(x.n))}</b><small>${esc(T(x.s))}</small></span><span>›</span></button>`).join('')}
  <button class="btn gold" data-go="discover" data-reset="1" style="margin-top:6px">Play the whole flow from the start</button>
  <div class="opt"><h3>Labels</h3><p><b style="color:#fff">Scarce pressing</b>: 1,000 or fewer made, or Limited/Numbered with a stated count.<br><b style="color:#fff">Novelty pressing</b>: the wild ones, like flies in the vinyl or the desk sleeve.</p></div>
