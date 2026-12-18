@@ -1,5 +1,5 @@
 // DESIGN PREVIEW ONLY (never merged): four ways to put the sound effects switch on the turntable itself, each with an ⓘ.
-// Pick one with the bar at the top, or ?deck=1 to 4 in the address. The chosen one gets built for real elsewhere.
+// Pick one with the bar just above the turntable, or ?deck=1 to 4 in the address. The chosen one gets built for real elsewhere.
 // Drawn in the deck's own coordinates (1000 x 720) so each one looks like part of the turntable.
 const DKS_LINE="The turntable's own sounds: the needle drop, crackle and lift. Your music isn't touched. With them off, the music starts right away.";
 const DKS=[
@@ -25,8 +25,8 @@ function dksDraw(){const d=$('#deck');if(!d)return;d.querySelectorAll('.dks').fo
   const w=document.createElement('div');w.className='dks dks'+dksPick;w.classList.toggle('dkon',sndOn);
   w.innerHTML=o.html?`<div class="dk4"><button type="button" data-dks aria-pressed="${sndOn}" aria-label="${lbl}"><span class="dkled4"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h3l2-5 3 10 2-7 2 4 2-2h6"/></svg><span>${o.title}</span><b>${sndOn?'On':'Off'}</b></button><button type="button" class="dki" data-dki aria-label="What ${o.title.toLowerCase()} does">${dksI}</button></div>`
     :`<svg class="dkx" viewBox="0 0 1000 720" aria-hidden="true">${o.art}</svg><button type="button" class="dkh" data-dks aria-pressed="${sndOn}" aria-label="${lbl}" title="${lbl}" style="${dksPos(...o.hit)}"></button><button type="button" class="dki" data-dki aria-label="What ${o.title.toLowerCase()} does" style="${dksPos(...o.info)}">${dksI}</button>`;
-  d.append(w);dksBar()}
-function dksBar(){let b=$('#dksbar');if(!b){b=document.createElement('div');b.id='dksbar';document.body.append(b)}
+  d.append(w);dksBar(d)}
+function dksBar(d){let b=$('#dksbar');if(!b){b=document.createElement('div');b.id='dksbar'}if(b.nextElementSibling!==d)d.before(b);
   b.innerHTML=`<span>Deck sounds options</span>${DKS.map((o,i)=>`<button type="button" data-dkpick="${i+1}" aria-pressed="${dksPick===i+1}">${i+1} ${o.n}</button>`).join('')}`}
 addEventListener('click',e=>{const t=e.target.closest?.('[data-dks],[data-dki],[data-dkpick]');if(!t)return;e.preventDefault();e.stopPropagation();
   if(t.dataset.dkpick){dksPick=+t.dataset.dkpick;const u=new URL(location.href);u.searchParams.set('deck',dksPick);history.replaceState(history.state,'',u);mkShut();return dksDraw()}
