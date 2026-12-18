@@ -81,3 +81,13 @@
 #pbar2 .btn.o{background:none;color:#111;box-shadow:inset 0 0 0 2px #111}
 .one.spin:is([data-view=browse],[data-view=crate]) main,.one.spin.rvon #recv{padding-top:84px}
 @media(max-width:700px){.one.spin:is([data-view=browse],[data-view=crate]) #pbar2,.one.spin.rvon #pbar2{left:8px;right:8px;top:8px}#pbar2 small{display:none}.one.spin:is([data-view=browse],[data-view=crate]) main,.one.spin.rvon #recv{padding-top:110px}}
+/* Record tab: what's on and the buttons first (left on desktop, above the record on a phone), the record beside them. */
+#rnext{display:none}
+.spin:not(.tv)[data-ptab=record] #rnext{display:block;margin-top:14px;border-radius:8px;background:#0000002b;padding:0 14px}
+#rnext summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-weight:700;font-size:17px}
+#rnext .upnext{padding-bottom:12px}
+.one.spin:not(.tv)[data-ptab=record] #now{order:1}.one.spin:not(.tv)[data-ptab=record] #rig{order:2}
+@media(min-width:861px){
+.one.spin:not(.tv)[data-ptab=record][data-view=now] .room{display:grid;max-width:1180px;grid-template-columns:minmax(260px,.8fr) minmax(0,1.4fr);grid-template-areas:"tabs tabs" "now rig";gap:16px clamp(20px,3vw,44px);align-items:start}
+.one.spin:not(.tv)[data-ptab=record] #ptabs{grid-area:tabs}.one.spin:not(.tv)[data-ptab=record] #now{grid-area:now;padding-top:12px}.one.spin:not(.tv)[data-ptab=record] #rig{grid-area:rig}
+.one.spin:not(.tv)[data-ptab=record] #deck{max-width:none!important;margin:0}}
