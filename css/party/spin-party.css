@@ -32,7 +32,7 @@
 .spin:not(.tv) #rig,.spin:not(.tv) #now,.spin:not(.tv) #side{grid-area:auto}
 .spin:not(.tv)[data-ptab=party] #rig{display:none!important}
 .spin:not(.tv)[data-ptab=record] #side{display:none!important}
-.spin:not(.tv)[data-ptab=party] #now{padding-bottom:6px;border-bottom:2px solid #ffffff40}
+.spin:not(.tv)[data-ptab=party] #now{display:none!important}
 /* TV mode in the redesign: record on the left, the line and the code on the right. */
 .one.tv.spin[data-view=now] .room{display:grid;max-width:none;margin:0;height:100%;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);grid-template-areas:"rig side" "now side";grid-template-rows:auto 1fr;gap:2vh 4vw;align-items:start}
 @media(max-width:860px){.one.tv.spin[data-view=now] .room{grid-template-columns:minmax(0,1fr);grid-template-areas:"rig" "now" "side"}}
@@ -93,7 +93,18 @@
 .one.spin:not(.tv)[data-ptab=record] #deck{max-width:none!important;margin:0}}
 /* At a party the title says what is on, so it shows on phones too. */
 .one.spin #now h1{display:block}
-/* Spotify's player already shows the song, artist and cover, so the party keeps only who picked it. TV mode keeps Pause and Skip. */
-.spin #now:has(#dock:not(:empty)) :is(#k,#cv,#t,#w){display:none!important}
-.spin #now:has(#dock:not(:empty)) .face{display:block}
-.spin #now:has(#dock:not(:empty)) #byw{margin:0 0 10px}
+/* Needle Drop record screen: the album stands big like a sleeve on a shelf, Spotify's player under it (it already shows the song and artist,
+   so ours hide), then who picked it, the controls, Up next and the album's details. The Party tab is setup only. */
+.spin:is(.tv,[data-ptab=record]) #now{display:flex;flex-direction:column}
+.spin:is(.tv,[data-ptab=record]) #now :is(.face,.face>div){display:contents}
+.spin:is(.tv,[data-ptab=record]) #now>*{order:7}
+.spin:is(.tv,[data-ptab=record]) #now #k{order:0}.spin:is(.tv,[data-ptab=record]) #now #t{order:0}
+.spin:is(.tv,[data-ptab=record]) #now #cv{order:1}.spin:is(.tv,[data-ptab=record]) #now #dock{order:2}.spin:is(.tv,[data-ptab=record]) #now #pv{order:3}
+.spin:is(.tv,[data-ptab=record]) #now #byw{order:4}.spin:is(.tv,[data-ptab=record]) #now #pbar{order:5}.spin:is(.tv,[data-ptab=record]) #now #rnext{order:6}.spin:is(.tv,[data-ptab=record]) #now #info{order:8}
+.spin #now:has(#dock:not(:empty)) :is(#k,#t,#w){display:none!important}
+.spin:is(.tv,[data-ptab=record]) #now #cv{position:relative;align-self:center;width:min(100%,360px);margin:4px 0 22px;padding-bottom:10px}
+.spin:is(.tv,[data-ptab=record]) #now #cv .cov{margin:0;width:100%;height:auto;aspect-ratio:1;box-shadow:0 18px 30px -12px #000a,0 2px 0 #0003}
+.spin:is(.tv,[data-ptab=record]) #now #cv::after{content:"";position:absolute;left:-7%;right:-7%;bottom:0;height:14px;border-radius:3px;background:linear-gradient(#0000004d,#00000026);box-shadow:0 6px 10px -4px #0006}
+.tv.spin #now #cv{width:min(100%,30vh)}
+.spin:is(.tv,[data-ptab=record]) #now #byw{margin:12px 0 10px;font-size:18px}
+#side .torec{width:100%;margin-top:4px}.tv #side .torec{display:none}
