@@ -1,6 +1,7 @@
 // Shared records: /a/artist-title opens the site on that record, and its tags make the card Slack, iMessage and the rest show.
 // Records outside the site's own lists carry a number: -a123 is Apple's, -d123 is the Discogs release, -s plus 22 letters is Spotify's album.
 import {call} from '../../lib/discogs.js';
+import {SECURITY} from '../../lib/headers.js';
 import {ask,album,plain} from '../../lib/spotify.js';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`),LISTS=['must-haves','platinum','runs'],HOME='https://goinggoldvinyl.com';
 // The same names for records as the page uses (norm and slug in js/core/records.js).
@@ -33,4 +34,4 @@ export async function onRequestGet({params,request,env}){const u=new URL(request
   for(const[p,v]of[['description',d],['og:type','music.album'],['og:title',t],['og:description',d],['og:url',at]])h=tag(h,p,v);
   if(a.cover){for(const[p,v]of[['og:image',a.cover],['og:image:alt',`Cover of ${t}`],['twitter:card','summary']])h=tag(h,p,v);h=h.replace(/<meta property="og:image:(width|height)"[^>]*>/g,'')}
   h=h.replace('</head>',()=>`<script type="application/json" id="shared">${JSON.stringify(a).replace(/</g,'\\u003c')}</script></head>`);
-  return new Response(h,{headers:{'content-type':'text/html; charset=utf-8','cache-control':'public, max-age=300','x-content-type-options':'nosniff'}})}
+  return new Response(h,{headers:{'content-type':'text/html; charset=utf-8','cache-control':'public, max-age=300',...SECURITY}})}

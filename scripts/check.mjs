@@ -32,7 +32,12 @@ for(const f of walk('.github/workflows')){const y=text(f);if(/pull_request_targe
   for(const[,u]of y.matchAll(/uses:\s*(\S+)/g))if(!/@[0-9a-f]{40}$/.test(u))say(f,`${u} must be pinned to a full commit`);
   if(/^\s*pull_request:/m.test(y)&&/\$\{\{\s*secrets\./.test(y))say(f,'a pull request workflow must not use secrets');
   for(const line of y.split('\n'))if(/cp -r index\.html/.test(line)&&!(/\bcss\b/.test(line)&&/\bjs\b/.test(line)))say(f,'a deploy that copies index.html must copy css and js too: '+line.trim());
+  for(const line of y.split('\n'))if(/cp -r index\.html/.test(line)&&!/\b_headers\b/.test(line))say(f,'a deploy that copies index.html must copy _headers too, or the site loses its security headers: '+line.trim());
   let guarded=false;for(const line of y.split('\n')){if(/^ {2}[\w-]+:\s*$/.test(line))guarded=false;if(/install-safe-chain\.sh/.test(line))guarded=true;if(/\b(npm (ci|i|install|exec)|npx|yarn|pnpm)\b/.test(line.replace(/#.*/,''))&&!guarded)say(f,'package installs must come after safe-chain in the same job: '+line.trim())}}
+
+// Static files get their security headers from _headers, pages built by functions from lib/headers.js. The two lists must match.
+{const want=Object.fromEntries([...text('lib/headers.js').matchAll(/^\s*'([a-z-]+)':(?:"([^"]*)"|'([^']*)')/gm)].map(m=>[m[1],m[2]??m[3]])),got=Object.fromEntries(text('_headers').split('\n').filter(l=>/^\s+[\w-]+:/.test(l)).map(l=>{const i=l.indexOf(':');return[l.slice(0,i).trim().toLowerCase(),l.slice(i+1).trim()]}));
+  if(!Object.keys(want).length)say('lib/headers.js','no security headers found');for(const k of new Set([...Object.keys(want),...Object.keys(got)]))if(want[k]!==got[k])say('_headers',`${k} differs from lib/headers.js`)}
 
 const KEYS=/gh[pousr]_\w{30,}|github_pat_\w{30,}|(?<![\w+/])AIza[\w-]{35}(?![\w+/])|AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY/;
 for(const f of execFileSync('git',['ls-files'],{cwd:ROOT,encoding:'utf8'}).trim().split('\n'))if(!/\.(png|ico)$/.test(f)&&f!=='scripts/check.mjs'){if(KEYS.test(text(f)))say(f,'looks like it holds a secret key');if(/(^|\/)\.(env|dev\.vars)/.test(f))say(f,'must not be committed')}
