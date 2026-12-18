@@ -426,7 +426,7 @@ const FEW=1000;function rarity(x){const tags=(x.formats||[]).flatMap(f=>f.descri
 // a.platinum means you own the Grail pressing (or Discogs notes say your copy is rare). Wanting it, or owning a basic copy, keeps the dashes.
 const glows=a=>!!a?.platinum,platIn=(a,g)=>{if(a?.owned&&a.plat&&g){a.platinum=true;a.pressing=a.plat.pressing||a.pressing}return a},dashed=a=>!!a?.plat&&!a.platinum;
 const RING='<span class="ring" aria-hidden="true"><svg><rect x="0" y="0" width="100%" height="100%" rx="4"/></svg></span>';
-// Auras. Platinum: a rainbow, sparkling once it's yours. Gold: any record you own that counts toward a genre's Legends or a run; it sparkles once that set is certified.
+// Auras. Grail: a rainbow, sparkling once it's yours. Gold: any record you own that counts toward a genre's Legends or a run; it sparkles once that set is certified.
 const inRun=a=>{try{if(inRun.n!==RUNS.length){inRun.s=new Set(RUNS.flatMap(x=>x.albums));inRun.n=RUNS.length}return inRun.s.has(a)}catch{return false}};
 const certOf=a=>{try{return crates.some(c=>c.five?.includes(a)&&c.five.every(x=>x.owned))||RUNS.some(x=>x.albums.includes(a)&&earned(x))}catch{return false}};
 const auraOf=a=>!a?'':glows(a)?'ps':a.owned&&(a.category||inRun(a))?(certOf(a)?'gs':'g'):'';
@@ -1718,7 +1718,7 @@ function recDraw(){const r=$('#recv'),a=r?._a;if(!a)return;const p=inPile(a),her
     ${on&&!here?`<p class="rvn">${esc(on.title)} is on the turntable. Play swaps the record.</p>`:''}${infoHTML(a)}`;trackFill(a);if(me)pressFill(r,a,1)}
 function recClose(){const r=$('#recv');if(!r||r.hidden)return;if(recBack){const x=recBack;recBack=null;setTimeout(()=>certify(x,true),still?0:200)}r.classList.remove('in');document.body.classList.remove('rvon');setTimeout(()=>{if(!r.classList.contains('in'))r.hidden=true},still?0:260)}
 function spinIt(a){recClose();if(on?.id===a.id){oneView('now');return oneTop()}load(a);setTimeout(()=>{if(document.body.dataset.view!=='now')oneView('now');oneTop()},30)}
-// The cool info: Platinum, the pressing to hunt for, the songs, its pressings and credits, and every collection it's in. Each collection opens its crate.
+// The cool info: Grail, the pressing to hunt for, the songs, its pressings and credits, and every collection it's in. Each collection opens its crate.
 // Under the player the songs are left out: Spotify's player already lists them there.
 function infoHTML(a,songs=true){const part=partsOf(a).filter(p=>p.k),pr=a.pressing,link=/^https:\/\//.test(pr?.source||'');
   return`${a.plat||a.platinum?`<p class="iplat">${pill(kindOf(a))} ${GRAIL}: ${esc(a.rare||a.plat?.rare||'a rare pressing')}${a.plat?.why?`. ${esc(a.plat.why)}`:''}</p>`:''}${!songs&&a.plat&&(on||rack)?.id===a.id?`<div class="gwhy"><span class="gsp" aria-hidden="true">✦</span><span><b>Why the rainbow?</b> ${esc(a.title)} is a ${GRAIL} album. Every ${GRAIL} album glows while it spins, whichever copy you play. ${a.platinum?`And yours is the ${GRAIL} copy.`:'Tap the rainbow mark for the story.'}</span></div>`:''}${a.category?`<p class="iwhy">${esc(a.genre)} must-have. ${esc(SAY[a.category]||'')}.</p>`:''}${a.why?`<p class="iwhy">${esc(a.why)}</p>`:''}
