@@ -58,7 +58,7 @@ export async function onRequest({request:q,env}){const db=env.DB,u=new URL(q.url
     return say({feed:out.sort((a,b)=>b.at-a.at).slice(0,40)})}
   if(what==='me'){
     if(q.method==='GET'){const p=await row(db,me),l=(await db.prepare('SELECT f.whom AS name,COALESCE(p.avatar,\'\') AS avatar,COALESCE(p.private,0) AS private FROM follows f LEFT JOIN profiles p ON p.name=f.whom WHERE f.who=? ORDER BY f.at DESC').bind(me).all()).results;
-      const sr=await spinRow(db,me),cd=await cardOf(db,me);return say({name:me,avatar:p?.avatar||'',private:!!p?.private,spinShare:sr?!!sr.share:true,card:{v:CARDV,ok:fresh(cd)},following:l.map(x=>({name:x.name,avatar:x.avatar,private:!!x.private}))})}
+      const sr=await spinRow(db,me),cd=await cardOf(db,me);return say({name:me,joined:!!p,avatar:p?.avatar||'',private:!!p?.private,spinShare:sr?!!sr.share:true,card:{v:CARDV,ok:fresh(cd)},following:l.map(x=>({name:x.name,avatar:x.avatar,private:!!x.private}))})}
     if(q.method==='PUT'){const x=await q.text();if(x.length>400_000)return no('big',413);let b;try{b=JSON.parse(x)}catch{return no('json')}if(!b||typeof b!=='object')return no('json');
       const p=await row(db,me),hs=b.hauls!==undefined?JSON.stringify(cleanHauls(b.hauls)):p?.hauls??null;if(hs&&hs.length>350_000)return no('big',413);
       await db.prepare('INSERT INTO profiles(name,avatar,private,hauls,at) VALUES(?,?,?,?,?) ON CONFLICT(name) DO UPDATE SET avatar=excluded.avatar,private=excluded.private,hauls=excluded.hauls,at=excluded.at')

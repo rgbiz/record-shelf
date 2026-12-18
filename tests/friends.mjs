@@ -25,6 +25,7 @@ p=await c('GET','u/sam',undefined,'Sam');ck('you always see your own',p.self&&p.
 ck('a picture change keeps private and hauls',(await c('PUT','me',{avatar:'https://i.discogs.com/b.jpg'},'Sam')).ok&&(await c('GET','u/sam',undefined,'Sam')).private&&(await c('GET','u/sam',undefined,'Sam')).hauls.length===1);
 {const n=await c('GET','u/newbie');ck('someone who never came by: a lookup, marked not joined, nothing kept',n.s===200&&n.joined===false&&n.followers===0)}
 ck('members are marked joined',(await c('GET','u/sam')).joined===true);
+ck('your own row says whether you have joined yet',(await c('GET','me',undefined,'Newbie2')).joined===false&&(await c('PUT','me',{},'Newbie2')).ok&&(await c('GET','me',undefined,'Newbie2')).joined===true);
 ck('unfollow',(await c('DELETE','follow/sam',undefined,'Rob')).ok&&(await c('GET','me',undefined,'Rob')).following.length===0);
 ck('pages on other sites can\'t read profiles',(await onRequest({request:new Request(O+'/api/friends/u/sam',{headers:{'sec-fetch-site':'cross-site'}}),env})).status===403);
 // Spinning now: turntable spins post right away, Spotify listening collapses into one entry a session, and sharing can be turned off.
