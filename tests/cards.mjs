@@ -12,9 +12,11 @@ const page=async p=>{const r=await pu.onRequestGet({params:{path:p.split('/')},r
 const AV='https://i.discogs.com/abc/rs:fill/w:500/pic.jpeg';
 ck('reads a JPEG size from its header',JSON.stringify(fr.jpegSize(jpeg(1200,630)))==='{"h":630,"w":1200}'&&fr.jpegSize(new Uint8Array([0x89,0x50,0x4E,0x47]))===null);
 // No profile yet: the site's own card, but the name in the title.
-let p=await page('Rob');ck('unknown profile: site card, own title',/share\.png/.test(p.img)&&p.title==='rob on Going Gold Vinyl'&&p.url==='https://goinggoldvinyl.com/u/rob'&&/<title>rob on Going Gold Vinyl<\/title>/.test(p.h),p);
+let p=await page('Rob');ck('not joined: site card, their shelf in the title',/share\.png/.test(p.img)&&p.title==='rob&#39;s Discogs shelf'&&p.url==='https://goinggoldvinyl.com/u/rob'&&/<title>rob&#39;s Discogs shelf<\/title>/.test(p.h),p);
+ck('not joined: search engines told not to list it',/<meta name="robots" content="noindex">/.test(p.h)&&p.r.headers.get('x-robots-tag')==='noindex');
 ck('bad names just get the page',(await page('..%2F..')).s===200);
 await api('PUT','me',{avatar:AV},'Rob');
+{const j=await page('rob');ck('joined: own title, listed as usual',j.title==='rob on Going Gold Vinyl'&&!/noindex/.test(j.h)&&!j.r.headers.get('x-robots-tag'),j.title)}
 let me=await api('GET','me',undefined,'Rob');ck('me says the card is missing',me.card?.v===fr.CARDV&&me.card.ok===false,me.card);
 ck('signed out can\'t send a card',(await api('PUT','card?v='+fr.CARDV,jpeg(1200,630),null,'image/jpeg')).s===401);
 ck('wrong size refused',(await api('PUT','card?v='+fr.CARDV,jpeg(800,600),'Rob','image/jpeg')).s===400);
