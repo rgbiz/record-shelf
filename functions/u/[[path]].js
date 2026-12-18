@@ -11,10 +11,12 @@ export async function onRequestGet({params,request,env}){const u=new URL(request
   if(parts.length===2&&parts[1]==='card.jpg'){if(!fresh(c))return new Response(null,{status:302,headers:{location:new URL('/img/share.png?v=3',u).href,'cache-control':'no-store'}});
     return new Response(Uint8Array.from(atob(c.img),x=>x.charCodeAt(0)),{headers:{'content-type':'image/jpeg','cache-control':'public, max-age=86400','x-content-type-options':'nosniff'}})}
   const r=await page(env,u);if(!r.ok)return r;let h=await r.text();
-  let priv=!!c?.private;if(!c&&env.DB)try{priv=!!(await env.DB.prepare('SELECT private FROM profiles WHERE name=?').bind(n).first())?.private}catch{}
-  const at=`${HOME}/u/${encodeURIComponent(n)}`,t=`${n} on Going Gold Vinyl`,d=priv?`${n}'s profile is private.`:`See ${n}'s records, what they're spinning, and their latest hauls.`;
+  // Someone who hasn't joined: the page is only a lookup of their public Discogs shelf, so search engines are told not to list it.
+  let priv=!!c?.private,joined=!!c||!env.DB;if(!c&&env.DB)try{const p=await env.DB.prepare('SELECT private FROM profiles WHERE name=?').bind(n).first();joined=!!p;priv=!!p?.private}catch{joined=true}
+  const at=`${HOME}/u/${encodeURIComponent(n)}`,t=joined?`${n} on Going Gold Vinyl`:`${n}'s Discogs shelf`,d=priv?`${n}'s profile is private.`:joined?`See ${n}'s records, what they're spinning, and their latest hauls.`:`See ${n}'s records on Going Gold Vinyl, read live from Discogs.`;
   const tag=(p,v)=>{h=h.replace(new RegExp(`(<meta (?:property|name)="${p}" content=")[^"]*`),(_,x)=>x+esc(v))};
   h=h.replace(/<title>[^<]*<\/title>/,()=>`<title>${esc(t)}</title>`).replace(/(<link rel="canonical" href=")[^"]*/,(_,x)=>x+esc(at));
   for(const[p,v]of[['description',d],['og:type','profile'],['og:title',t],['og:description',d],['og:url',at]])tag(p,v);
+  if(!joined)h=h.replace(/<head>/,'<head><meta name="robots" content="noindex">');
   if(fresh(c)){tag('og:image',`${u.origin}/u/${encodeURIComponent(n)}/card.jpg?v=${c.at}`);tag('og:image:alt',`${n}'s records on Going Gold Vinyl`)}
-  return new Response(h,{headers:{'content-type':'text/html; charset=utf-8','cache-control':'public, max-age=300','x-content-type-options':'nosniff'}})}
+  return new Response(h,{headers:{'content-type':'text/html; charset=utf-8','cache-control':'public, max-age=300','x-content-type-options':'nosniff',...!joined&&{'x-robots-tag':'noindex'}}})}

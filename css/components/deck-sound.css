@@ -1,0 +1,18 @@
+/* Deck sounds: the gold knob on the turntable and its ⓘ. */
+#deck{container-type:inline-size}
+.dks{position:absolute;inset:0;pointer-events:none;z-index:3}
+.dks .dkx{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.dks button{pointer-events:auto;cursor:pointer;font:inherit}
+.dkh{position:absolute;border:0;background:transparent;border-radius:14px;padding:0;min-width:40px;min-height:40px}
+.dkh:focus-visible,.dki:focus-visible{outline:3px solid #ffcf3f;outline-offset:2px}
+.dki{position:absolute;width:max(16px,2.2cqw);height:max(16px,2.2cqw);translate:-50% -50%;border:0;border-radius:99px;display:grid;place-items:center;padding:0;background:transparent;color:#a99f8a}
+.dki::after{content:'';position:absolute;inset:-12px}
+.dki svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.dki:hover,.dki:focus-visible{color:#c9930f}
+.dkt{fill:#9a917e;font:700 17px 'Familjen Grotesk',system-ui,sans-serif;letter-spacing:2px}
+.dkt1{font-size:16px;letter-spacing:1.5px}
+.dkled{fill:#b9b09d;transition:fill .2s}
+.dkon .dkled{fill:#ffb700;filter:drop-shadow(0 0 5px #ffb700)}
+.dkp{transition:rotate .25s cubic-bezier(.3,1.4,.5,1);rotate:-45deg}
+.dkon .dkp{rotate:45deg}
+@media (prefers-reduced-motion:reduce){.dkp{transition:none}}

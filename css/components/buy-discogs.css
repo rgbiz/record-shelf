@@ -1,0 +1,3 @@
+/* Buy on Discogs: an action button (.cab) that's a link out. */
+.cab.buy,#recv .cab.buy{text-decoration:none;background:#f5f0e6;color:#141416}
+.cab.buy:hover,#recv .cab.buy:hover{background:#fff}
