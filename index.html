@@ -332,7 +332,7 @@ const A={
   hidden:'3 CDs and 1 tape'},
  jar:{artist:'Alice in Chains',title:'Jar of Flies',year:1994,cover:COVERS.jar,
   basic:{id:'j0',name:'Black vinyl',meta:'2016 reissue · LP',colors:['#141414'],type:'solid',tag:'Most common'},
-  plat:{id:'j1',name:'Fly-filled vinyl',meta:'Clear vinyl with flies pressed inside',colors:['#e3e8e8','#cfd6d6','#23252c'],type:'inside',kind:'odd',rare:'Real flies inside',owners:58,why:'They took the title literally.',
+  plat:{id:'j1',name:'Fly-filled vinyl',meta:'1994 · LP · flies pressed inside',colors:['#e3e8e8','#cfd6d6','#23252c'],type:'inside',kind:'odd',rare:'Real flies inside',owners:58,why:'They took the title literally.',
    tells:['Clear vinyl with small dark flies sealed inside','You can see them when you hold it up to the light','It says so in the release notes on Discogs'],read:'Wikipedia'},
   other:[{id:'j2',name:'Yellow vinyl',meta:'2020 · LP',colors:['#f6d51f'],type:'solid'}],hidden:'2 CDs and 1 tape'},
  kob:{artist:'Miles Davis',title:'Kind of Blue',year:1959,cover:COVERS.kob},
@@ -567,7 +567,7 @@ function vLearn(key){
 /* neutral check: both copies side by side, yours stays picked */
 function vCheck(key){
  const b=B(),a=A[key],p=a.plat,sel=F.sel[key]||'basic';
- const card=(v,q,lbl,sub)=>`<button class="${v==='plat'&&sel==='basic'?'hot':''}" role="radio" aria-checked="${sel===v}" data-sel="${v}" data-k="${key}">${v==='basic'?'<span class="now">Your copy now</span>':''}<span class="lbl">${lbl}</span><span class="dk">${disc(q,72)}</span><b>${esc(q.name)}</b><small>${sub}</small></button>`;
+ const card=(v,q,lbl,sub)=>`<button role="radio" aria-checked="${sel===v}" data-sel="${v}" data-k="${key}">${v==='basic'?'<span class="now">Your copy now</span>':''}<span class="lbl">${lbl}</span><span class="dk">${disc(q,72)}</span><b>${esc(q.name)}</b><small>${sub}</small></button>`;
  return `<div class="scrim" data-go="${b}"></div><div class="sheet" role="dialog" aria-label="Check your copy">
  <div class="grab"><i></i></div>
  <div class="shd">${cov(a)}<span><b>Which copy do you have?</b><span>${a.title} · ${a.artist}</span></span><button class="x" data-go="${b}" aria-label="Close">✕</button></div>
@@ -576,7 +576,7 @@ function vCheck(key){
   <p class="lnote">Most copies out there are the basic one. Switch only if yours matches all three below.</p>
   <div class="box"><h4>How to tell the ${esc(S.plat)} copy</h4><ul>${p.tells.map((t,i)=>`<li><i>${i+1}</i>${esc(t)}</li>`).join('')}</ul></div>
  </div>
- <div class="sfoot">${sel==='plat'?`<button class="btn gold hot" data-go="${b}/confirm-${key}">Mine's the ${esc(p.name.toLowerCase())}</button>`:`<button class="btn" data-act="keep" data-k="${key}">Keep my basic copy</button>`}
+ <div class="sfoot">${sel==='plat'?`<button class="btn hot" data-go="${b}/confirm-${key}">Mine's the ${esc(p.name.toLowerCase())}</button>`:`<button class="btn" data-act="keep" data-k="${key}">Keep my basic copy</button>`}
   <button class="btn t" data-act="pickfrom" data-k="${key}">Mine's a different pressing</button></div>
  </div>`;
 }
