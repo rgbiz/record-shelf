@@ -498,7 +498,7 @@ function render(){
  const r=route(),[base,ov]=r.split('/');let h='';
  if(base==='discover')h=vDiscover();
  else if(base==='unsaved'){h=vUnsaved();if(ov==='pick'){F.from='unsaved';h+=vPick('bleach')}if(ov==='pick-pale'){F.from='unsaved';h+=vPick('pale')}}
- else if(base==='shelf'){h=vShelf();if(ov==='learn')h+=vLearn('pale');if(ov==='learn-jar')h+=vLearn('jar');if(ov==='learn-bleach')h+=vLearn('bleach');if(ov&&ov.startsWith('mark-')){F.markSeen=true;h+=vMark(ov.slice(5))}if(ov==='confirm'){h=vShelf()+vLearn('pale')+vConfirm('pale')}if(ov==='confirm-jar'){h=vShelf()+vLearn('jar')+vConfirm('jar')}if(ov==='pick-pale'){F.from='shelf';h+=vPick('pale')}if(ov==='pick-jar'){F.from='shelf';h+=vPick('jar')}}
+ else if(base==='shelf'){F.bleach='plat';h=vShelf();if(ov==='learn')h+=vLearn('pale');if(ov==='learn-jar')h+=vLearn('jar');if(ov==='learn-bleach')h+=vLearn('bleach');if(ov&&ov.startsWith('mark-')){F.markSeen=true;h+=vMark(ov.slice(5))}if(ov==='confirm'){h=vShelf()+vLearn('pale')+vConfirm('pale')}if(ov==='confirm-jar'){h=vShelf()+vLearn('jar')+vConfirm('jar')}if(ov==='pick-pale'){F.from='shelf';h+=vPick('pale')}if(ov==='pick-jar'){F.from='shelf';h+=vPick('jar')}}
  else h=vIndex();
  const app=document.getElementById('app');app.innerHTML=h;
  document.getElementById('phone').classList.toggle('full',matchMedia('(max-width:500px)').matches);
