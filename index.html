@@ -1359,7 +1359,8 @@ if(ONE&&!PARTY){TABS.listen=[['friends','Friends'],...TABS.listen];
   rooms.feed=async function(){tone();set=[];bin=null;const hd=`<h2 class="sr">Activity</h2><p class="note pfn">Hauls, certifications and finds from you and the friends you follow, newest first.</p>`;
     if(!me)return body(`${hd}${live?`<section class="hero1 frin"><h3>See what your friends bring home</h3><p>Sign in with Discogs, follow a few friends, and their hauls show up here next to yours.</p><div class="ctl"><a class="btn lk2" href="${esc(signin('/activity'))}">Sign in with Discogs</a></div></section>`:''}`);
     let F=[];try{F=(await fapi('GET','feed')).feed||[]}catch{}if(room!=='feed')return;set=[];
-    const H=[...haulsOut().map(h=>({...h,who:me,avatar:myAv()})),...F.filter(h=>h.who!==me)].sort((a,b)=>b.at-a.at).slice(0,40),miss=[];
+    let mine=haulsOut();if(TEST&&!mine.length)mine=fxData(me+'.mine').hauls.slice(1).map(h=>({...h,at:Date.now()-3*36e5}));// a test account with no hauls of its own still shows one, so the mixed feed can be checked
+    const H=[...mine.map(h=>({...h,who:me,avatar:myAv()})),...F.filter(h=>h.who!==me)].sort((a,b)=>b.at-a.at).slice(0,40),miss=[];
     body(`${hd}${H.length?actList(H,true,miss):`<p class="note">Nothing yet. Send a haul to Discogs, or follow a friend on the Friends page, and it shows up here.</p>`}`);colAll();if(miss.length)setTimeout(()=>fill(miss))};
   rooms.friends=function(){tone();set=[];bin=null;const F=FR.me?.following||[];let y=0;try{y=+sessionStorage.getItem(FRY)||0;sessionStorage.removeItem(FRY)}catch{}if(y)setTimeout(()=>scrollTo({top:y,behavior:'auto'}),60);
     body(`<h2 class="sr">Friends</h2>${me?profCard():live?`<section class="hero1 frin"><h3>Follow your friends' crates</h3><p>Sign in with Discogs to follow friends and get a profile of your own to share.</p><div class="ctl"><a class="btn lk2" href="${esc(signin('/friends'))}">Sign in with Discogs</a></div></section>`:''}
