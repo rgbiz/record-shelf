@@ -55,6 +55,8 @@ async function onSpotify(env,artist,title,id){const db=env.DB,key='spotify3|'+(i
 export async function onRequestGet({request:q,env}){const u=new URL(q.url),artist=(u.searchParams.get('artist')||'').trim().slice(0,150),title=(u.searchParams.get('title')||'').trim().slice(0,150),from=q.headers.get('sec-fetch-site');if(!artist||!title)return say({error:'name'},400);if(from&&from!=='same-origin')return say({error:'origin'},403);
   const out={spotify:null,videos:[]},tube=u.searchParams.get('on')==='youtube',ap=/^\d{1,12}$/.test(u.searchParams.get('apple')||'')?u.searchParams.get('apple'):'';
   // A Spin Party's YouTube lookups only need the song list, so Apple's is enough and Spotify isn't asked at all.
+  // An album page asks for Apple's list (by an ID its browser found) only when Spotify had none, so on=songs skips Spotify and YouTube both.
+  if(u.searchParams.get('on')==='songs'){const x=ap?await onApple(env,ap,artist):null;return say(x?{songs:x.tracks}:{songs:[]})}
   const apple=tube&&ap?await onApple(env,ap,artist):null;if(apple)out.songs=apple.tracks;
   if(env.SPOTIFY_SECRET&&!apple)try{out.spotify=await onSpotify(env,artist,title,/^[A-Za-z0-9]{22}$/.test(u.searchParams.get('id')||'')?u.searchParams.get('id'):'')}catch(e){console.error(e.message);out.busy=true}else if(!apple)out.nokey=true
   if(!tube||!env.YOUTUBE_KEY||!env.DB)return say(out);const key=plain(artist)+'|'+plain(title),now=Date.now();
