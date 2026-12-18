@@ -67,7 +67,7 @@ img{display:block}
 .pill{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:700;line-height:1;padding:6px 9px;border-radius:99px;background:var(--cream);color:var(--dark);white-space:nowrap}
 .pill.odd{background:var(--odd);color:#fff}.pill.plat{background:linear-gradient(90deg,#ffe58a,#ffcf3f);color:var(--dark)}
 .pill.ghost{background:#ffffff1a;color:#fff}
-.cov{position:relative;aspect-ratio:1;border-radius:2px;background:#2a2a30}
+.cov{display:block;position:relative;aspect-ratio:1;border-radius:2px;background:#2a2a30}
 .cov>img{width:100%;height:100%;object-fit:cover;border-radius:2px}
 
 /* full Platinum glow: same rings as the live site */
@@ -111,11 +111,12 @@ img{display:block}
 .back{flex:none;padding:8px 14px;border-radius:99px;box-shadow:inset 0 0 0 2px #fff;font-weight:700;font-size:14px}
 .dh small{display:block;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#ffffffa8}
 .dh b{font:400 18px/1.1 "Dela Gothic One",sans-serif}
-.deck{position:relative;height:430px;margin:6px 0 0}
+.deck{position:relative;margin:6px 0 0}
+.deck .card:not(.under){position:relative}
 .card{position:absolute;inset:0;border-radius:14px;background:#26262c;padding:14px;box-shadow:0 18px 40px #0008;transition:transform .55s cubic-bezier(.3,.7,.2,1),opacity .45s}
 .card.under{transform:scale(.94) translateY(16px);opacity:.6}
 .card.gone{transform:translateY(-140%) rotate(-4deg);opacity:0}
-.card .cov{width:100%}
+.card .cov{width:100%;max-width:min(100%,46vh);margin:0 auto}
 .card .ct{margin-top:14px}.card .ct b{display:block;font:400 22px/1.1 "Dela Gothic One",sans-serif}.card .ct span{color:var(--mute)}
 .count{position:absolute;left:14px;top:14px;z-index:2;background:#000b;padding:5px 9px;border-radius:99px;font-size:12px;font-weight:700}
 .acts{display:flex;justify-content:center;gap:22px;margin:22px 0 10px}
@@ -364,7 +365,7 @@ function vIndex(){
 function vDiscover(){
  const gone=F.discovered;
  return `${proto()}<div class="body"><div class="pad" style="padding-top:18px">
- <div class="dh"><button class="back" data-go="index">‹ Back</button><span><small>Discover · Grunge crate</small><b>Up my alley</b></span></div>
+ <div class="dh"><button class="back" data-go="index">‹ Back</button><span><small>Discover · Grunge crate</small><b>For you</b></span></div>
  <div class="deck">
   <div class="card under" style="${gone?'transform:none;opacity:1':''}"><span class="count">5 of 12</span>${cov(A.slanted)}<div class="ct"><b>Slanted and Enchanted</b><span>Pavement · 1992</span></div></div>
   <div class="card ${gone?'gone':''}"><span class="count">4 of 12</span>${cov(A.bleach)}<div class="ct"><b>Bleach</b><span>Nirvana · 1989</span></div></div>
@@ -392,7 +393,7 @@ function vUnsaved(){
  const pale=A.pale;
  return `${proto()}${topbar()}<div class="body"><div class="pad">
  <div class="seg"><span>Record store</span><span>Discover</span><span class="on">Unsaved</span></div>
- <h2 class="h1">Unsaved</h2><p class="lede">3 records waiting. Nothing goes to Discogs until you tap Submit.</p>
+ <h2 class="h1">Unsaved</h2><p class="lede">4 records waiting. Nothing goes to Discogs until you tap Submit.</p>
  ${bleachRow()}
  <div class="urow"><div class="top2">${cov(pale)}<span><b>${pale.title}</b><span class="ar">${pale.artist}</span><br><span class="state own">Own it</span><span class="press"><span class="dot" style="background:#141414"></span>Basic pressing</span></span><span class="kebab">⋯</span></div>
  <button class="chip" data-go="unsaved/pick-pale"><span class="sp">✦</span><span><b>A ${esc(S.plat)} pressing exists</b><small>Is yours the double blue vinyl?</small></span><span class="go">Pick yours ›</span></button></div>
