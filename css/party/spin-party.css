@@ -121,3 +121,5 @@
 /* The album header from the regular player isn't part of the party: the record screen already shows the album big. */
 .spin #nhd{display:none!important}
 #side .torec{text-align:center;justify-content:center}
+/* End screen: what played, and who picked each one. */
+#recap{margin:0 0 18px;padding:16px 18px;border-radius:10px;background:#0000002b}#recap h2{margin:0 0 4px;font-size:24px}#recap>p{margin:0 0 10px;font-size:14px}#recap .upnext{margin:0 0 8px}
