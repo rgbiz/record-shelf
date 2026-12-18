@@ -20,7 +20,7 @@
 }
 .hmenu{position:fixed;inset:0 0 0 auto;margin:0;width:min(330px,86vw);height:100dvh;max-height:none;max-width:none;padding:0 0 calc(16px + env(safe-area-inset-bottom));border:0;background:#141416;color:#fff;box-shadow:-14px 0 40px #0007;overflow-y:auto;overscroll-behavior:contain}
 .hmenu[open]{display:flex;flex-direction:column}
-.hmenu::backdrop{background:#000a}
+.hmenu::backdrop{background:#000b}
 @media(prefers-reduced-motion:no-preference){.hmenu[open]{animation:hmin .22s ease-out}.hmenu[open]::backdrop{animation:hfade .22s ease-out}}
 @keyframes hmin{from{transform:translateX(100%)}}
 @keyframes hfade{from{opacity:0}}
@@ -40,4 +40,4 @@
 .hrow svg{width:24px;height:24px;flex:none}
 .hrow:hover,.hrow:focus-visible{background:#ffffff14;outline:0}
 .hdot{width:24px;height:24px;flex:none}
-.hsign{display:flex;justify-content:center;margin:8px 16px;background:#fff;color:#111;text-decoration:none}
+.hsign{display:flex;align-items:center;justify-content:center;min-height:50px;padding:0 16px;margin:8px 16px 10px;border-radius:8px;background:#fff;color:#111;text-decoration:none}
