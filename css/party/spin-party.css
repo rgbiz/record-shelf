@@ -58,12 +58,12 @@ body:not(.tv) .join .ptv,.tv .join .phost{display:none}
 .pgrid button{display:grid;gap:4px;text-align:left;align-content:start}
 .pgrid .wrap{width:100%;aspect-ratio:1}.pgrid img{width:100%;height:100%;object-fit:cover;border-radius:4px}
 .pgrid b{font-size:15px;line-height:1.25}.pgrid span{font-size:14px;opacity:.8}
-.pal .rvh{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:center;margin:6px 0 4px}
-.pal .rvh .wrap,.pal .rvh img{width:120px;height:120px;border-radius:4px;object-fit:cover}
-.pal .rvh b{display:block;font:400 22px/1.15 "Dela Gothic One","Arial Black",sans-serif}.pal .rvh span,.pal .rvh small{display:block;margin-top:4px}
-.pal .rvpick{margin-top:18px;display:grid;gap:10px}.pal .rvpick h3{font-size:22px;margin:0 0 8px}.pal .rvpick .tracks{max-height:none}
-.pal .rvpick .tracks button{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left}
-.pal .rvpick .tracks button::after{content:"+ Add";flex:none;font-weight:700;font-size:14px;opacity:.75}.pal .rvpick .tracks button:disabled::after{content:none}
-.pal .rvpick .landed{display:grid;gap:4px;margin-bottom:12px}.pal #ask2>.btn{margin:0 8px 8px 0}
-.pcr,.pal{display:block;padding:4px 24px 40px}.pcr h2{font-size:30px;margin:2px 0 4px}
-@media(max-width:620px){.pcr,.pal{padding-inline:16px}.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ptalbum .rvh{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:center;margin:6px 0 4px}
+.ptalbum .rvh .wrap,.ptalbum .rvh img{width:120px;height:120px;border-radius:4px;object-fit:cover}
+.ptalbum .rvh b{display:block;font:400 22px/1.15 "Dela Gothic One","Arial Black",sans-serif}.ptalbum .rvh span,.ptalbum .rvh small{display:block;margin-top:4px}
+.ptalbum .rvpick{margin-top:18px;display:grid;gap:10px}.ptalbum .rvpick h3{font-size:22px;margin:0 0 8px}.ptalbum .rvpick .tracks{max-height:none}
+.ptalbum .rvpick .tracks button{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left}
+.ptalbum .rvpick .tracks button::after{content:"+ Add";flex:none;font-weight:700;font-size:14px;opacity:.75}.ptalbum .rvpick .tracks button:disabled::after{content:none}
+.ptalbum .rvpick .landed{display:grid;gap:4px;margin-bottom:12px}.ptalbum #ask2>.btn{margin:0 8px 8px 0}
+.ptcrate,.ptalbum{display:block;padding:4px 24px 40px}.ptcrate h2{font-size:30px;margin:2px 0 4px}
+@media(max-width:620px){.ptcrate,.ptalbum{padding-inline:16px}.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
