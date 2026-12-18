@@ -14,7 +14,7 @@ const SPIN='CREATE TABLE IF NOT EXISTS spinning(name TEXT PRIMARY KEY,share INTE
 // Each profile's link card: the picture chat apps show when someone shares /u/name. The owner's own browser draws it (their
 // picture and Discogs name on the site's card) and sends it here, because the server has no way to draw. v is the card's design;
 // a card drawn from an older design, or from a picture they've since changed, isn't used. Gone when the profile goes private.
-export const CARDV=1;const CARD='CREATE TABLE IF NOT EXISTS cards(name TEXT PRIMARY KEY,img TEXT NOT NULL,avatar TEXT NOT NULL DEFAULT \'\',v INTEGER NOT NULL,at INTEGER NOT NULL)';
+export const CARDV=2;const CARD='CREATE TABLE IF NOT EXISTS cards(name TEXT PRIMARY KEY,img TEXT NOT NULL,avatar TEXT NOT NULL DEFAULT \'\',v INTEGER NOT NULL,at INTEGER NOT NULL)';
 let made=false;const spinT=async db=>{if(!made){await db.batch([db.prepare(SPIN),db.prepare(CARD)]);made=true}};
 // A JPEG of exactly 1200 by 630, read from its own header. Nothing else is taken.
 export const jpegSize=b=>{if(b.length<4||b[0]!==0xFF||b[1]!==0xD8)return null;let i=2;while(i+9<b.length){if(b[i]!==0xFF)return null;const m=b[i+1],n=b[i+2]<<8|b[i+3];if(m>=0xC0&&m<=0xCF&&m!==0xC4&&m!==0xC8&&m!==0xCC)return{h:b[i+5]<<8|b[i+6],w:b[i+7]<<8|b[i+8]};i+=2+n}return null};
