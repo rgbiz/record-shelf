@@ -118,3 +118,6 @@
 .tv .join>div:first-child{width:min(100%,26vh)!important}
 /* Spotify's (or YouTube's) own player has play and pause, so once it's showing the party keeps only Skip. */
 .spin #now:has(#dock:not(:empty)) #pplay{display:none!important}
+/* The album header from the regular player isn't part of the party: the record screen already shows the album big. */
+.spin #nhd{display:none!important}
+#side .torec{text-align:center;justify-content:center}
