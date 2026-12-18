@@ -15,7 +15,7 @@
 @media(max-width:700px){.aib>p,.aib .aibb,.aib .aisay{margin-left:0}}
 /* Icon buttons: a white disc per AI so each logo keeps its own colors on the dark page. The tip names the AI on hover and keyboard focus. */
 .aibt.aic{width:42px;height:42px;padding:0;border-radius:50%;background:#fff;color:#111;display:grid;place-items:center;position:relative}
-.aibt.aic svg{width:22px;height:22px}
+.aibt.aic svg{width:22px;height:22px;stroke:none}
 .aibt.aip::before{content:'';position:absolute;right:-2px;bottom:-2px;width:16px;height:16px;border-radius:50%;background:#e6b422 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='8' y='8' width='12' height='12' rx='2'/%3E%3Cpath d='M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3'/%3E%3C/svg%3E") center/10px no-repeat;box-shadow:0 0 0 2px #111}
 .aibt.aic::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);white-space:nowrap;background:#111;color:#fff;font-size:12px;font-weight:600;padding:5px 8px;border-radius:6px;box-shadow:0 0 0 1px #fff3;opacity:0;pointer-events:none;transition:opacity .12s;z-index:5}
 .aibt.aic:hover::after,.aibt.aic:focus-visible::after{opacity:1}
