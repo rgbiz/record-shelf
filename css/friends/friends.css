@@ -24,3 +24,8 @@
 .pmore{margin:2px 0 0;font-size:13px;opacity:.7}.pcrt{margin:4px 0 0}.pact .pcb{scroll-snap-align:start;cursor:pointer;padding:0;border:0;background:none}.pfn{margin:0 0 18px}.pact .colr{padding:0}.pact .colrow{padding:18px 16px 8px;margin-inline:-16px;scroll-padding-inline:16px;align-items:start}.pact .colrow .rec{scroll-snap-align:start}.pact .rec .ttl{font-size:14px}.pact .rec .by{font-size:13px}.pact .rec .cov{margin-bottom:16px}.pact .rec .seal{display:none}.pact .cov .tx small{display:none}.pshut{padding:4px 24px 24px!important}
 @media(min-width:701px){#in>.pact{margin-left:22px;margin-right:22px}}
 @media(max-width:700px){#in>.phd,#in>.pcd{margin-left:12px;margin-right:12px;padding:16px 22px}#in>.frs{margin-left:12px;margin-right:12px}#in>.pact{margin-left:16px;margin-right:16px}.pav{width:58px;height:58px}.pha{flex-basis:100%}.pfol{flex:1}.frg{grid-template-columns:1fr}}
+/* Following | Followers switch: on the Friends page and above a profile's lists. */
+.frtab{margin:4px 0 16px}.frtab a{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;font-weight:700;border-radius:4px;color:inherit;text-decoration:none}.frtab a i{font-style:normal;opacity:.7}.frtab [aria-pressed=true] i{opacity:.6}
+.frs .frtab{margin-inline:0}.frt .frb{min-width:0;min-height:40px;padding:0 14px;font-size:15px;flex:none}.frt:has(.frb) .frd{display:none}
+@media(max-width:700px){#in>.frtab{margin-left:12px;margin-right:12px;display:flex}.frtab a{flex:1;justify-content:center;padding:0 10px}.frs .frtab{display:flex}}
+.frnew{font:800 12px/1 system-ui,sans-serif;background:#ffd23f;color:#111;border-radius:99px;padding:4px 7px;margin-left:2px}
