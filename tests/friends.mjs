@@ -9,7 +9,8 @@ ck('signed out can\'t follow',(await c('POST','follow/sam')).s===401);
 ck('other sites refused',(await c('POST','follow/sam',undefined,'Rob','https://evil.test')).s===403);
 ck('bad names refused',(await c('POST','follow/..%2Fx',undefined,'Rob')).s===400);
 ck('can\'t follow yourself',(await c('POST','follow/rob',undefined,'Rob')).s===400);
-ck('follow',(await c('POST','follow/Sam',undefined,'Rob')).ok);ck('follow twice is fine',(await c('POST','follow/sam',undefined,'Rob')).ok);
+ck('can\'t follow someone who hasn\'t joined',(await c('POST','follow/Sam',undefined,'Rob')).s===409&&(await c('GET','me',undefined,'Rob')).following.length===0);
+await c('PUT','me',{},'Sam');ck('follow',(await c('POST','follow/Sam',undefined,'Rob')).ok);ck('follow twice is fine',(await c('POST','follow/sam',undefined,'Rob')).ok);
 await c('PUT','me',{avatar:'https://i.discogs.com/a.jpg',hauls:[{id:'h1',at:5,src:'unbox',ps:[{id:'x',artist:'A',title:'B',year:1970,cover:'https://evil.test/x.png',k:'want'},{id:'y',artist:'C',title:'D',cover:'https://is1-ssl.mzstatic.com/a.jpg'}]},{id:'empty',ps:[]}],private:false},'Sam');
 let m=await c('GET','me',undefined,'Rob');ck('following list has their picture',m.following.length===1&&m.following[0].name==='sam'&&m.following[0].avatar==='https://i.discogs.com/a.jpg',m);
 let p=await c('GET','u/sam');ck('anyone can see a public profile',p.s===200&&p.hauls.length===1&&p.followers===1&&!p.following,p);
@@ -22,7 +23,9 @@ await c('PUT','me',{private:true},'Sam');p=await c('GET','u/sam',undefined,'Rob'
 ck('you still see that you follow a private profile',p.following===true&&(await c('GET','u/sam')).following===false);
 p=await c('GET','u/sam',undefined,'Sam');ck('you always see your own',p.self&&p.hauls.length===1,p);
 ck('a picture change keeps private and hauls',(await c('PUT','me',{avatar:'https://i.discogs.com/b.jpg'},'Sam')).ok&&(await c('GET','u/sam',undefined,'Sam')).private&&(await c('GET','u/sam',undefined,'Sam')).hauls.length===1);
-ck('someone who never came by still has a profile',(await c('GET','u/newbie')).s===200);
+{const n=await c('GET','u/newbie');ck('someone who never came by: a lookup, marked not joined, nothing kept',n.s===200&&n.joined===false&&n.followers===0)}
+ck('members are marked joined',(await c('GET','u/sam')).joined===true);
+ck('your own row says whether you have joined yet',(await c('GET','me',undefined,'Newbie2')).joined===false&&(await c('PUT','me',{},'Newbie2')).ok&&(await c('GET','me',undefined,'Newbie2')).joined===true);
 ck('unfollow',(await c('DELETE','follow/sam',undefined,'Rob')).ok&&(await c('GET','me',undefined,'Rob')).following.length===0);
 ck('pages on other sites can\'t read profiles',(await onRequest({request:new Request(O+'/api/friends/u/sam',{headers:{'sec-fetch-site':'cross-site'}}),env})).status===403);
 // Spinning now: turntable spins post right away, Spotify listening collapses into one entry a session, and sharing can be turned off.

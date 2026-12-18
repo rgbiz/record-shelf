@@ -1,0 +1,4 @@
+// Look up any Discogs shelf: type a username and that shelf opens at /u/name, read live from Discogs in your own browser.
+// Nothing about the lookup is sent to us or kept. Used on the Friends page and on the signed-out home.
+const lookupForm=(label='Look up any Discogs shelf',id='frn')=>`<form class="frf" data-frf><label for="${id}">${esc(label)}</label><div><input id="${id}" name="n" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Discogs username" maxlength="120" required><button class="btn">Go</button></div></form>`;
+document.addEventListener('submit',e=>{const f=e.target.closest('[data-frf]');if(!f)return;e.preventDefault();const n=asName(f.n.value);if(!/^[\w.-]{1,40}$/.test(n))return shToast("That doesn't look like a Discogs username");location.href='/u/'+encodeURIComponent(n)});

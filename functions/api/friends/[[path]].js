@@ -37,10 +37,11 @@ export async function onRequest({request:q,env}){const db=env.DB,u=new URL(q.url
   // Someone's profile. Anyone can look, signed in or not, unless it's private.
   if(what==='u'&&q.method==='GET'){if(!NAME.test(who))return no('name');const p=await row(db,who),self=me===who,priv=!!p?.private,f=me&&!self?!!(await db.prepare('SELECT 1 AS y FROM follows WHERE who=? AND whom=?').bind(me,who).first()):false;
     // A private profile shows only its name and picture, and whether you already follow it (that part is about you, not them).
-    if(priv&&!self)return say({name:who,avatar:p.avatar||'',private:true,following:f});
+    if(priv&&!self)return say({name:who,avatar:p.avatar||'',private:true,joined:true,following:f});
     const n=(await db.prepare('SELECT COUNT(*) AS n FROM follows WHERE whom=?').bind(who).first())?.n||0;
     let hauls=[];try{hauls=p?.hauls?JSON.parse(p.hauls):[]}catch{}const sr=await spinRow(db,who);
-    return say({name:who,avatar:p?.avatar||'',private:priv,self,following:f,followers:n,hauls,digital:await digi(db,who),spinning:spinOf(sr),spins:sr?.share?cleanSpins(js(sr.log,[])):[],...self&&{spinShare:sr?!!sr.share:true}})}
+    // joined: they've signed in here at least once. Anyone else is only a Discogs name someone typed, and nothing is kept for them.
+    return say({name:who,avatar:p?.avatar||'',private:priv,joined:!!p,self,following:f,followers:n,hauls,digital:await digi(db,who),spinning:spinOf(sr),spins:sr?.share?cleanSpins(js(sr.log,[])):[],...self&&{spinShare:sr?!!sr.share:true}})}
   // A profile's Discogs picture, from here, so a browser may draw it on that profile's link card. Only the picture saved on a
   // public profile (or your own), only from Discogs or Gravatar, and only an image.
   if(what==='avatar'&&q.method==='GET'){const n=who||me;if(!NAME.test(n))return no('name');const p=await row(db,n),a=avatar(p?.avatar);if(!a||p.private&&n!==me)return no('none',404);
@@ -57,7 +58,7 @@ export async function onRequest({request:q,env}){const db=env.DB,u=new URL(q.url
     return say({feed:out.sort((a,b)=>b.at-a.at).slice(0,40)})}
   if(what==='me'){
     if(q.method==='GET'){const p=await row(db,me),l=(await db.prepare('SELECT f.whom AS name,COALESCE(p.avatar,\'\') AS avatar,COALESCE(p.private,0) AS private FROM follows f LEFT JOIN profiles p ON p.name=f.whom WHERE f.who=? ORDER BY f.at DESC').bind(me).all()).results;
-      const sr=await spinRow(db,me),cd=await cardOf(db,me);return say({name:me,avatar:p?.avatar||'',private:!!p?.private,spinShare:sr?!!sr.share:true,card:{v:CARDV,ok:fresh(cd)},following:l.map(x=>({name:x.name,avatar:x.avatar,private:!!x.private}))})}
+      const sr=await spinRow(db,me),cd=await cardOf(db,me);return say({name:me,joined:!!p,avatar:p?.avatar||'',private:!!p?.private,spinShare:sr?!!sr.share:true,card:{v:CARDV,ok:fresh(cd)},following:l.map(x=>({name:x.name,avatar:x.avatar,private:!!x.private}))})}
     if(q.method==='PUT'){const x=await q.text();if(x.length>400_000)return no('big',413);let b;try{b=JSON.parse(x)}catch{return no('json')}if(!b||typeof b!=='object')return no('json');
       const p=await row(db,me),hs=b.hauls!==undefined?JSON.stringify(cleanHauls(b.hauls)):p?.hauls??null;if(hs&&hs.length>350_000)return no('big',413);
       await db.prepare('INSERT INTO profiles(name,avatar,private,hauls,at) VALUES(?,?,?,?,?) ON CONFLICT(name) DO UPDATE SET avatar=excluded.avatar,private=excluded.private,hauls=excluded.hauls,at=excluded.at')
@@ -82,6 +83,7 @@ export async function onRequest({request:q,env}){const db=env.DB,u=new URL(q.url
     const x=new Uint8Array(await q.arrayBuffer());if(x.length>500_000)return no('big',413);const d=jpegSize(x);if(!d||d.w!==1200||d.h!==630)return no('image');
     await db.prepare('INSERT INTO cards(name,img,avatar,v,at) VALUES(?,?,?,?,?) ON CONFLICT(name) DO UPDATE SET img=excluded.img,avatar=excluded.avatar,v=excluded.v,at=excluded.at').bind(me,b64(x),p.avatar||'',v,Date.now()).run();return say({ok:true})}
   if(what==='follow'){if(!NAME.test(who))return no('name');if(who===me)return no('self');
-    if(q.method==='POST'){const n=(await db.prepare('SELECT COUNT(*) AS n FROM follows WHERE who=?').bind(me).first())?.n||0;if(n>=MAXF)return no('many',429);await db.prepare('INSERT OR IGNORE INTO follows(who,whom,at) VALUES(?,?,?)').bind(me,who,Date.now()).run();return say({ok:true})}
+    // Only people who have joined can be followed, so a shelf someone looked up is never saved here.
+    if(q.method==='POST'){if(!await row(db,who))return no('notjoined',409);const n=(await db.prepare('SELECT COUNT(*) AS n FROM follows WHERE who=?').bind(me).first())?.n||0;if(n>=MAXF)return no('many',429);await db.prepare('INSERT OR IGNORE INTO follows(who,whom,at) VALUES(?,?,?)').bind(me,who,Date.now()).run();return say({ok:true})}
     if(q.method==='DELETE'){await db.prepare('DELETE FROM follows WHERE who=? AND whom=?').bind(me,who).run();return say({ok:true})}}
   return no('method',405)}
