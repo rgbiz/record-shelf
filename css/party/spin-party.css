@@ -126,3 +126,4 @@ body.tv.spin #now{display:grid!important;grid-template-columns:min(24vh,230px) m
 @media(max-width:860px){.one[data-view=now] .room>#recap{order:-1}#recap summary{font-size:18px}}
 @media(min-width:861px){.one[data-view=now]:not(.spin) .room:has(>#recap){display:grid;max-width:1180px;grid-template-columns:minmax(0,1.4fr) minmax(280px,.8fr);grid-template-areas:"rig recap" "now recap";gap:16px clamp(20px,3vw,44px);align-items:start}.one[data-view=now] .room>#recap{grid-area:recap;margin:0;max-height:calc(100dvh - 140px);overflow:auto}.one[data-view=now]:not(.spin) .room:has(>#recap) #rig{grid-area:rig}.one[data-view=now]:not(.spin) .room:has(>#recap) #now{grid-area:now}}
 .tv #mini,.tv [aria-label="Back up to the turntable"]{display:none!important}
+.tv.spin #now #pv{order:6}.tv .join .purl{overflow-wrap:anywhere}
