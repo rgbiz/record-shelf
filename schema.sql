@@ -9,3 +9,8 @@ CREATE TABLE IF NOT EXISTS used(day TEXT PRIMARY KEY,n INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS shelves(name TEXT PRIMARY KEY,data TEXT NOT NULL,at INTEGER NOT NULL,ends INTEGER NOT NULL);
 -- Each signed-in person's Digital library: albums from playlists they pasted, the playlist links, and records saved to Digital. Spotify's public album info only.
 CREATE TABLE IF NOT EXISTS digital(name TEXT PRIMARY KEY,data TEXT NOT NULL,at INTEGER NOT NULL);
+-- Friends. A profile is a Discogs name, its Discogs picture, whether it's private, and recent hauls (album names and covers only).
+-- Following is one way, like a bookmark: nobody is told and nobody has to say yes. Deleting a row here never touches Discogs.
+CREATE TABLE IF NOT EXISTS profiles(name TEXT PRIMARY KEY,avatar TEXT NOT NULL DEFAULT '',private INTEGER NOT NULL DEFAULT 0,hauls TEXT,at INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS follows(who TEXT NOT NULL,whom TEXT NOT NULL,at INTEGER NOT NULL,PRIMARY KEY(who,whom));
+CREATE INDEX IF NOT EXISTS follows_whom ON follows(whom);

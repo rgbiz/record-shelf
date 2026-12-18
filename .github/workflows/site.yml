@@ -6,13 +6,12 @@ on:
   push: {branches: [main]}
   workflow_dispatch:
     inputs:
-      job: {description: 'preview, sides to rebuild data/sides.json, or sides-missing for only the records it has no sides for', default: preview}
+      job: {description: 'preview, or sides to rebuild data/sides.json', default: preview}
       alias:
         description: 'Preview address name (lowercase letters, numbers, dashes). Leave as preview unless another branch is using it.'
         default: preview
 permissions: {contents: read}
-# Each preview address deploys in its own lane, so parallel work doesn't knock out another address's waiting deploy.
-concurrency: {group: "${{ startsWith(inputs.job, 'sides') && format('sides-{0}', github.ref) || (inputs.alias && inputs.alias != 'preview') && format('site-{0}', inputs.alias) || 'site' }}", cancel-in-progress: false}
+concurrency: {group: "${{ inputs.job == 'sides' && 'sides' || 'site' }}", cancel-in-progress: false}
 jobs:
   # The home that can host parties. Skips itself until the Cloudflare token is added as a repo secret.
   cloudflare:
@@ -47,7 +46,7 @@ jobs:
   # A look before publishing: run this by hand on any other branch and it goes to a private preview address on Cloudflare,
   # never to goinggoldvinyl.com. Previews have no database or keys, so signing in and parties don't work there.
   preview:
-    if: github.repository == 'rgbiz/record-shelf' && github.event_name == 'workflow_dispatch' && github.ref != 'refs/heads/main' && !startsWith(inputs.job, 'sides')
+    if: github.repository == 'rgbiz/record-shelf' && github.event_name == 'workflow_dispatch' && github.ref != 'refs/heads/main' && inputs.job != 'sides'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions: {contents: read}
@@ -82,17 +81,14 @@ jobs:
   # Rebuilds the vinyl side maps for Legends and Platinum (scripts/build-sides.mjs). Run by hand, rarely. It needs no keys and installs
   # nothing; it only prints the new data/sides.json into this run's log, to be checked and committed by a person.
   sides:
-    if: github.repository == 'rgbiz/record-shelf' && github.event_name == 'workflow_dispatch' && startsWith(inputs.job, 'sides')
+    if: github.repository == 'rgbiz/record-shelf' && github.event_name == 'workflow_dispatch' && inputs.job == 'sides'
     runs-on: ubuntu-latest
     timeout-minutes: 120
     permissions: {contents: read}
-    # Four machines share the list, because MusicBrainz slows down any one busy address. Each prints its own part.
-    strategy: {matrix: {part: [0, 1, 2, 3]}, fail-fast: false}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: {persist-credentials: false}
       - run: node scripts/build-sides.mjs > sides.json && echo "SIDESJSON $(base64 -w0 sides.json)"
-        env: {PARTS: '4', PART: '${{ matrix.part }}', ONLY_MISSING: "${{ inputs.job == 'sides-missing' && '1' || '' }}"}
   # The old address. It only sends people to goinggoldvinyl.com.
   old-address:
     if: github.repository == 'rgbiz/record-shelf' && github.ref == 'refs/heads/main'
