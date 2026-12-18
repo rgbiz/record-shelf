@@ -10,9 +10,9 @@ Most of the site is one file, `index.html`. There is nothing to build.
 python3 -m http.server 8000
 ```
 
-Open http://localhost:8000. The store, legends, runs and platinum finds all work this way.
+Open http://localhost:8000. Legends, runs and Platinum work this way.
 
-Sign in, YouTube lookups and Spin Parties need the server parts in `functions/`. To run those too:
+Sign in, search, album pages, Digital, friends and Spin Parties need the server parts in `functions/`. To run those too:
 
 ```sh
 cd .github/deploy && npm ci --ignore-scripts && cd ../..
