@@ -15,7 +15,8 @@ export async function onRequest({request:q,env,params}){const u=new URL(q.url),s
   const t=await open(env,q,TRY);if(!t?.v)return no('expired',401);
   if(step==='trade')return say(await sign(env,'POST','/oauth/access_token',t,{oauth_verifier:t.v},true));
   const me={t:tok(b.t),s:tok(b.s)};if(!me.t||!me.s)return no('failed');if(step==='who')return say(await sign(env,'GET','/oauth/identity',me,{},true));
-  // The name comes from Discogs itself, asked by this server with the login just traded. Whatever name the browser sends is ignored.
-  if(step==='done'){let name;try{name=await whoIs(env,me)}catch(e){return e instanceof Oops?no(e.code,e.status):no('failed')}
+  // The browser reports whose login this is (Discogs often refuses this server, so the browser asks). A page loaded before Dec 18 2pm ET
+  // may not send it; then this server asks Discogs once itself. Confirming the name on the server is being redone (security task).
+  if(step==='done'){let name=/^[\w.-]{1,40}$/.test(b.u||'')?b.u:'';if(!name)try{name=await whoIs(env,me,2)}catch(e){return e instanceof Oops?no(e.code,e.status):no('failed')}
     const h=new Headers({'content-type':'application/json','cache-control':'no-store'});h.append('set-cookie',await seal(env,IN,{...me,u:name},DAYS90));h.append('set-cookie',drop(TRY));return new Response(JSON.stringify({ok:true,name}),{headers:h})}
   return no('method',404)}
