@@ -1,5 +1,5 @@
 /* Claim this shelf, under the top of a profile whose owner hasn't joined. */
-.clm{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;max-width:900px;box-sizing:border-box;margin:-8px 12px 20px;padding:16px 22px;border-radius:16px;background:#ffcf3f;color:#141416}
+.clm{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;max-width:900px;box-sizing:border-box;margin:-8px 0 20px;padding:16px 22px;border-radius:16px;background:#ffcf3f;color:#141416}
 .clmt{flex:1 1 300px;min-width:0}.clmt b{display:block;font-size:1.15rem}.clmt small{display:block;margin-top:4px;font-size:14px;line-height:1.4;opacity:.85}
 .clmb{background:#141416;color:#fff;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;flex:none}
 .clm .fine{flex-basis:100%;margin:0;font-size:13px;opacity:.75}
