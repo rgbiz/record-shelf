@@ -33,6 +33,8 @@ It's open source, so the community can shape it too. Code, ideas and bug reports
 
 The front end is one page, `index.html`, with no framework and no npm dependencies. The server parts are Cloudflare Pages Functions with a small D1 database. Nothing to build.
 
+**Planned:** split `index.html` into plain JavaScript modules and CSS files, so it's easier to find your way around and contribute. Still no framework and no build step.
+
 - `data/must-haves.json`: the 27 genres and their five legends each, with the sources behind every pick. `hear` is the name streaming services use when it differs
 - `data/runs.json`: runs. Any five records from one get it certified. A label run counts every record on that label (`label` is a pattern), the others count the albums listed
 - `data/platinum.json`: rare pressings. `kind` is `scarce` (1,000 copies or fewer, or withdrawn) or `odd` (nothing else is like it), and `rare` says why in a few words. `match` is what Discogs calls that pressing, `pressed` is its year
