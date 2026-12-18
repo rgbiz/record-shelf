@@ -142,3 +142,4 @@ body.tv.spin #now{display:grid!important;grid-template-columns:min(24vh,230px) m
 #rup{display:none}.spin:not(.tv)[data-ptab=record] #now #rup{display:block;order:6;margin-top:14px;padding:0 14px 6px;border-radius:10px;background:#0000002b}
 #rup summary{cursor:pointer;min-height:52px;display:flex;align-items:center;gap:6px;font-weight:800;font-size:20px}#rup #addp{margin:2px 0 10px}#rup .upnext{margin:0 0 8px}
 .hsteps .torec{width:auto;margin-top:8px;background:#ffcf3f;color:#111;border:0;padding:0 22px;min-height:52px;font-weight:800;box-shadow:0 3px 0 #0004}.hsteps .torec:hover{filter:brightness(1.06)}
+.spin:not(.tv) .join .purl{font-size:16px;font-weight:700;margin:2px 0 6px!important}.join .purl #pcopy{min-height:32px;margin-left:8px;font-size:15px}
