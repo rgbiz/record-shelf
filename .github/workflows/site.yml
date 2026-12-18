@@ -85,10 +85,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 120
     permissions: {contents: read}
+    # Four machines share the list, because MusicBrainz slows down any one busy address. Each prints its own part.
+    strategy: {matrix: {part: [0, 1, 2, 3]}, fail-fast: false}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: {persist-credentials: false}
       - run: node scripts/build-sides.mjs > sides.json && echo "SIDESJSON $(base64 -w0 sides.json)"
+        env: {PARTS: '4', PART: '${{ matrix.part }}'}
   # The old address. It only sends people to goinggoldvinyl.com.
   old-address:
     if: github.repository == 'rgbiz/record-shelf' && github.ref == 'refs/heads/main'
