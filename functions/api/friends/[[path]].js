@@ -3,7 +3,7 @@
 // Following is one way, like a bookmark: nobody is told and nobody has to say yes. A private profile shows only its name and picture to anyone else.
 import {open,IN,ready,say,no} from '../../../lib/discogs.js';
 const NAME=/^[\w.-]{1,40}$/,MAXF=500,t=(x,n)=>typeof x==='string'?x.slice(0,n):'',sid=x=>/^[A-Za-z0-9]{22}$/.test(x||'')?x:'';
-const img=x=>/^https:\/\/[\w.-]+\.(scdn\.co|spotifycdn\.com|mzstatic\.com|discogs\.com)\/\S{1,400}$/.test(x||'')?x:'';
+const img=x=>/^https:\/\/[\w.-]+\.(scdn\.co|spotifycdn\.com|mzstatic\.com|discogs\.com)\/[^\s"'()<>\\]{1,400}$/.test(x||'')?x:'';
 export const avatar=x=>/^https:\/\/([\w-]+\.)*(discogs\.com|gravatar\.com)\/[^\s"'<>]{1,500}$/.test(x||'')?x:'';
 // A certification travels with the records behind it, and it takes five of them: one without is dropped.
 const csOf=l=>(Array.isArray(l)?l:[]).slice(0,12).filter(p=>p&&typeof p==='object'&&t(p.id,120)).map(p=>({id:t(p.id,120),artist:t(p.artist,200),title:t(p.title,200),year:+p.year||null,cover:img(p.cover)})),certs=h=>(Array.isArray(h.cert)?h.cert:[]).slice(0,10).map((x,i)=>[t(x,80),csOf(Array.isArray(h.cs)?h.cs[i]:[])]).filter(([n,l])=>n&&new Set(l.map(p=>p.id)).size>=5);

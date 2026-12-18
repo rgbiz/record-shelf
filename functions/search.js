@@ -1,5 +1,5 @@
 // /search?q=<words>: artist names on album pages link here, so a shared artist link gets its own card:
-// the artist's name and their Spotify picture (or one of their album covers from Apple), only when the name matches exactly.
+// "Records by <artist>" when the name matches an artist on Spotify (or Apple) exactly. The picture is the site's logo.
 // Anything else searched keeps the site's own picture with its own words. Never more than a few seconds.
 import {pageCard,plainPage} from '../lib/page-card.js';
 import {ask,plain} from '../lib/spotify.js';
@@ -12,5 +12,5 @@ export async function artistOf(env,q){const want=plain(q);if(!want)return null;
   return null}
 export async function onRequestGet({request,env}){const u=new URL(request.url),q=(u.searchParams.get('q')||'').trim().slice(0,80);if(!q)return plainPage(env,u);
   const a=await soon(artistOf(env,q),4500),path='/search?q='+encodeURIComponent(q);
-  if(a)return pageCard(env,u,{path,title:`Records by ${a.name} | Going Gold Vinyl`,desc:`Play ${a.name}'s albums, put one on the turntable, and add the records you own to your crate.`,...a.img&&{img:a.img,alt:a.name,small:true}});
+  if(a)return pageCard(env,u,{path,title:`Records by ${a.name} | Going Gold Vinyl`,desc:`Play ${a.name}'s albums, put one on the turntable, and add the records you own to your crate.`});
   return pageCard(env,u,{path,title:`${q} | Going Gold Vinyl`,desc:`Albums for \u201c${q}\u201d on Going Gold Vinyl: play them and add the records you own to your crate.`})}

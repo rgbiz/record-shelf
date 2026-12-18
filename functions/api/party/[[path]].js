@@ -7,7 +7,7 @@ const text=(x,n)=>typeof x==='string'?x.replace(/[\u0000-\u001f\u007f]/g,' ').re
 const num=(x,max)=>Math.min(max,Math.max(0,Math.round(+x)||0));
 const hash=async s=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)))].map(b=>b.toString(16).padStart(2,'0')).join('');
 const pickId=()=>{const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';return[...crypto.getRandomValues(new Uint8Array(6))].map(b=>A[b%32]).join('')};
-const ART=/^https:\/\/([\w-]+\.)*(scdn\.co|spotifycdn\.com|mzstatic\.com|discogs\.com|coverartarchive\.org|udiscovermusic\.com)\/\S{1,400}$/,SONG=/^spotify:track:[A-Za-z0-9]{22}$/;
+const ART=/^https:\/\/([\w-]+\.)*(scdn\.co|spotifycdn\.com|mzstatic\.com|discogs\.com|coverartarchive\.org|udiscovermusic\.com)\/[^\s"'()<>\\]{1,400}$/,SONG=/^spotify:track:[A-Za-z0-9]{22}$/;
 const art=x=>ART.test(x||'')?x:'';
 const line=(db,id)=>db.prepare("SELECT * FROM picks WHERE party=? AND state IN('on','wait') ORDER BY ord,n LIMIT 120").bind(id).all().then(r=>r.results);
 // What everyone sees. A guest's browser tag is never sent to anybody else, only whether a pick is yours.

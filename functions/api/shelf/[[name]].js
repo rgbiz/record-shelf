@@ -2,7 +2,7 @@
 // Everyone else's crates always come straight from Discogs, and nothing else is ever kept here.
 import {open,IN,ready,say,no} from '../../../lib/discogs.js';
 const FRESH=6*36e5,LONG=12*36e5,NAME=/^[\w.-]{1,40}$/,MAX=1_500_000;
-const t=(x,n)=>typeof x==='string'?x.slice(0,n):'',art=x=>/^https:\/\/i\.discogs\.com\/\S{1,400}$/.test(x||'')?x:'';
+const t=(x,n)=>typeof x==='string'?x.slice(0,n):'',art=x=>/^https:\/\/i\.discogs\.com\/[^\s"'()<>\\]{1,400}$/.test(x||'')?x:'';
 const tidy=l=>(Array.isArray(l)?l:[]).slice(0,5000).filter(r=>r&&typeof r==='object').map(r=>({artist:t(r.artist,200),title:t(r.title,200),year:+r.year||null,format:t(r.format,200),styles:(Array.isArray(r.styles)?r.styles:[]).slice(0,12).map(x=>t(x,40)),tags:t(r.tags,200),labels:t(r.labels,300),label:t(r.label,100),cat:t(r.cat,60),art:art(r.art)}));
 export async function onRequest({request:q,env,params}){const db=env.DB,u=new URL(q.url),name=decodeURIComponent([params.name||[]].flat()[0]||'').toLowerCase(),now=Date.now();if(!db||!ready(env))return no('off',503);
   // Discogs data can't be shown once it's six hours old. A host's tab sends a fresh copy before then, so anything older belongs to a party that's over.
