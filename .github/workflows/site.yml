@@ -7,6 +7,9 @@ on:
   workflow_dispatch:
     inputs:
       job: {description: 'preview, or sides to rebuild data/sides.json', default: preview}
+      alias:
+        description: 'Preview address name (lowercase letters, numbers, dashes). Leave as preview unless another branch is using it.'
+        default: preview
 permissions: {contents: read}
 concurrency: {group: "${{ inputs.job == 'sides' && 'sides' || 'site' }}", cancel-in-progress: false}
 jobs:
@@ -67,10 +70,14 @@ jobs:
           cd .github/deploy && npm ci --ignore-scripts --no-audit --no-fund
       - name: Send to a preview address
         if: steps.ready.outputs.go
-        env: {CLOUDFLARE_API_TOKEN: '${{ secrets.CLOUDFLARE_API_TOKEN }}', CLOUDFLARE_ACCOUNT_ID: 57c92a12f27de54c7261d63f2f924553, WRANGLER_SEND_METRICS: 'false'}
+        env: {CLOUDFLARE_API_TOKEN: '${{ secrets.CLOUDFLARE_API_TOKEN }}', CLOUDFLARE_ACCOUNT_ID: 57c92a12f27de54c7261d63f2f924553, WRANGLER_SEND_METRICS: 'false', ALIAS: '${{ inputs.alias }}'}
+        # Two branches can be looked at side by side, each on its own address. The name is checked so it can only ever be a plain preview name.
         run: |
+          ALIAS="${ALIAS:-preview}"
+          case "$ALIAS" in main|production|*[!a-z0-9-]*|-*|*-) echo "::error::preview name must be lowercase letters, numbers and dashes"; exit 1;; esac
+          [ "${#ALIAS}" -le 28 ] || { echo "::error::preview name is too long"; exit 1; }
           mkdir _site && cp -r index.html favicon.ico img data _site/
-          .github/deploy/node_modules/.bin/wrangler pages deploy _site --project-name goinggoldrecords --branch preview
+          .github/deploy/node_modules/.bin/wrangler pages deploy _site --project-name goinggoldrecords --branch "$ALIAS"
   # Rebuilds the vinyl side maps for Legends and Platinum (scripts/build-sides.mjs). Run by hand, rarely. It needs no keys and installs
   # nothing; it only prints the new data/sides.json into this run's log, to be checked and committed by a person.
   sides:
