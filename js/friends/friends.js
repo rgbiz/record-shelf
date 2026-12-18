@@ -66,19 +66,23 @@ async function profShare(n){const s=n===me,u=location.origin+'/u/'+encodeURIComp
 // Your link card: the picture chat apps show when someone shares your profile. Your browser draws it (your Discogs picture and
 // name on the site's card) and keeps it on your profile, since the server can't draw. Redrawn when your picture changes or the
 // design does (CARDV, the same number as the friends API). A private profile has none, and its link shows the site's own card.
-const CARDV=1,CARDF='"Dela Gothic One","Arial Black",sans-serif';
+const CARDV=2,CARDF='"Dela Gothic One","Arial Black",sans-serif';
 const cardPic=(src,cors)=>new Promise((ok,no)=>{const i=new Image();if(cors)i.crossOrigin='anonymous';i.referrerPolicy='no-referrer';i.onload=()=>ok(i);i.onerror=no;i.src=src});
+// The design follows the logo banner: their picture is the label of the gold record in the middle, with their name under it,
+// both inside the middle square, since Slack's small preview shows only that square. "Going Gold" and "Vinyl" sit either side.
 async function cardDraw(n,av){const c=document.createElement('canvas');c.width=1200;c.height=630;const x=c.getContext('2d');
   try{await document.fonts.load(`400 80px ${CARDF}`)}catch{}
-  x.drawImage(await cardPic('/img/share.png?v=3'),0,0,1200,630);x.fillStyle='#e8391f';x.fillRect(40,130,505,395);
+  x.fillStyle='#e8391f';x.fillRect(0,0,1200,630);const cx=600,cy=246,S=520;x.drawImage(await cardPic('/img/logo-card.png?v=1'),cx-S/2,cy-S/2,S,S);
   // Their picture comes through the site first (Discogs pictures can't be drawn straight from Discogs), then straight, then their initial.
   let face=null;if(AVOK.test(av||''))for(const[s,cr]of[['/api/friends/avatar/'+encodeURIComponent(n)],[av,1]])if(face=await cardPic(s,cr).catch(()=>null))break;
-  const R=74,cx=60+R,cy=152+R;x.save();x.beginPath();x.arc(cx,cy,R+8,0,7);x.fillStyle='#ffcf3f';x.fill();x.beginPath();x.arc(cx,cy,R,0,7);x.clip();
+  const R=100;x.save();x.beginPath();x.arc(cx,cy,R+7,0,7);x.fillStyle='#1b1b1b';x.fill();x.beginPath();x.arc(cx,cy,R,0,7);x.clip();
   if(face){const k=Math.max(2*R/face.naturalWidth,2*R/face.naturalHeight),w=face.naturalWidth*k,h=face.naturalHeight*k;x.drawImage(face,cx-w/2,cy-h/2,w,h)}
-  else{x.fillStyle='#ffcf3f';x.fill();x.fillStyle='#e8391f';x.font=`400 84px ${CARDF}`;x.textAlign='center';x.textBaseline='middle';x.fillText((n||'?')[0].toUpperCase(),cx,cy+6)}
-  x.restore();x.fillStyle='#fff';x.textAlign='left';x.textBaseline='alphabetic';
-  let f=78,t=n;const fit=()=>{x.font=`400 ${f}px ${CARDF}`;return x.measureText(t).width};while(f>36&&fit()>478)f-=2;if(fit()>478){while(t.length>1&&x.measureText(t+'…').width>478)t=t.slice(0,-1);t+='…'}
-  x.fillText(t,58,398);x.font=`400 40px ${CARDF}`;x.fillText('See what I spin.',60,466);return c}
+  else{x.fillStyle='#ffcf3f';x.fill();x.fillStyle='#e8391f';x.font=`400 110px ${CARDF}`;x.textAlign='center';x.textBaseline='middle';x.fillText((n||'?')[0].toUpperCase(),cx,cy+8)}
+  x.restore();x.fillStyle='#fff';x.textAlign='center';x.textBaseline='alphabetic';
+  // Text that fits a width: smaller first, then cut short with an ellipsis.
+  const put=(t,px,min,w,tx,ty)=>{const fit=()=>{x.font=`400 ${px}px ${CARDF}`;return x.measureText(t).width};while(px>min&&fit()>w)px-=2;if(fit()>w){while(t.length>1&&x.measureText(t+'…').width>w)t=t.slice(0,-1);t+='…'}x.fillText(t,tx,ty)};
+  put(n||'',74,34,590,cx,552);
+  put('Going',54,30,240,142,298);put('Gold',54,30,240,142,362);put('Vinyl',54,30,240,1058,298);put('See what',30,20,240,1058,346);put('I spin.',30,20,240,1058,384);return c}
 let cardBusy=null;function cardSync(){const m=FR.me;if(!me||TEST||PARTY||!API||!m||m.private||!m.card||m.card.ok||m.card.v!==CARDV)return cardBusy||Promise.resolve();
   return cardBusy||=(async()=>{try{const b=await new Promise(ok=>cardDraw(me,m.avatar).then(c=>c.toBlob(ok,'image/jpeg',.9)).catch(()=>ok(null)));if(!b)return;
     const r=await fetch('/api/friends/card?v='+CARDV,{method:'PUT',headers:{'Content-Type':'image/jpeg'},body:b});if(r.ok)m.card.ok=true}catch{}finally{cardBusy=null}})()}
