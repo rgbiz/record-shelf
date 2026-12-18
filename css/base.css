@@ -1,0 +1,9 @@
+/* Page basics: colors, type, buttons and the top bar. */
+:root{--bg:#e8391f;--ink:#fff}*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}html{background:var(--bg);overflow-x:clip;overscroll-behavior-x:none}.slots{position:relative}
+body{margin:0;color:var(--ink);background:var(--bg);font:17px/1.45 "Familjen Grotesk",system-ui,sans-serif;transition:background .8s,color .8s;overflow-x:clip}
+h1,h2,h3{font-family:"Dela Gothic One","Arial Black",sans-serif;font-weight:400;line-height:1;margin:0;text-wrap:balance;overflow-wrap:anywhere}
+a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:start}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px;border-radius:4px}
+.btn{font-weight:700;min-height:50px;padding:0 20px;border-radius:4px;background:var(--ink);color:var(--bg);transition:background .8s,color .8s}.btn.o{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}.btn:disabled{opacity:.45;cursor:default}
+main{min-height:100dvh;display:grid;grid-template-rows:auto 1fr auto;max-width:1500px;margin:0 auto;padding:22px 28px 24px;gap:14px}
+.top{display:flex;justify-content:space-between;align-items:center}.logo{font:400 24px/1 "Dela Gothic One","Arial Black",sans-serif;display:flex;align-items:center;color:inherit;text-decoration:none}.lmark,.lshort{display:none}.lmark{width:34px;height:34px}.lshort{font-size:22px;margin-left:8px;letter-spacing:.02em}@media(max-width:600px){.lword{display:none}.lmark{display:block}.lshort{display:inline}}

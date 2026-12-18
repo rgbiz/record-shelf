@@ -3,7 +3,7 @@
 import {call} from '../../lib/discogs.js';
 import {ask,album,plain} from '../../lib/spotify.js';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`),LISTS=['must-haves','platinum','runs'],HOME='https://goinggoldvinyl.com';
-// The same names for records as the page uses (norm and slug in index.html).
+// The same names for records as the page uses (norm and slug in js/core/records.js).
 const norm=s=>String(s).normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\s*[([][^)\]]*(deluxe|edition|anniversary|remaster|reissue|expanded)[^)\]]*[)\]]/g,'').replace(/&/g,' and ').replace(/[^\p{L}\p{N}]+/gu,' ').trim().replace(/^the /,''),slug=s=>norm(s).replace(/ /g,'-');
 const soon=p=>Promise.race([p,new Promise((_,no)=>setTimeout(()=>no(Error('slow')),3000))]),clean=n=>String(n||'').replace(/\s\(\d+\)$/,'').slice(0,200);
 async function find(env,url,key){let hit=null;for(const f of LISTS){const l=await(await env.ASSETS.fetch(new URL(`/data/${f}.json`,url))).json();for(const a of l.flatMap(g=>g.albums||[g]))if(a.id===key||slug(a.artist+' '+a.title)===key){hit={id:key,artist:a.artist,title:a.title,year:a.year||null,why:'',rare:'',cover:'',...hit};hit.cover||=a.cover||'';hit.why||=f==='must-haves'?a.why||'':'';hit.rare||=a.rare||''}}if(hit)return hit;

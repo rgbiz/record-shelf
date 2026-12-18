@@ -1,6 +1,6 @@
 // Checks the Unboxing paste-list reader against a sample list an AI gave back. Runs in plain Node, no browser.
 import fs from 'node:fs';
-const dir=new URL('.',import.meta.url).pathname,html=fs.readFileSync(dir+'../index.html','utf8'),i=html.indexOf('function unboxRows(');
+const dir=new URL('.',import.meta.url).pathname,html=fs.readFileSync(dir+'../index.html','utf8').match(/src="\/js\/[^"]+"/g).map(s=>fs.readFileSync(dir+'..'+s.slice(5,-1),'utf8')).join('\n'),i=html.indexOf('function unboxRows(');
 let d=0,j=i;for(;j<html.length;j++){if(html[j]==='{')d++;else if(html[j]==='}'&&!--d)break}
 const unboxRows=new Function('csvRows','return '+html.slice(i,j+1))(()=>[]),rows=unboxRows(fs.readFileSync(dir+'fixtures/unbox-sample.txt','utf8'));
 const t=(ok,m)=>console.log(`${ok?'ok':'FAIL'} ${m}`),by=a=>rows.find(r=>r.title===a);

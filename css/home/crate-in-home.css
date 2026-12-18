@@ -1,0 +1,20 @@
+/* A crate open in the one-page home. */
+/* Crates in the one-page home: records stay in the crate, flipped up and down. */
+.one #sleeve .bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 14px 0}
+.one #sleeve .bar .dpl,.one #sleeve .bar .cab{background:color-mix(in srgb,currentColor 12%,transparent)}
+.one #sleeve .open{display:flex;flex-direction:column;align-items:stretch;gap:6px;padding:4px 14px 18px}
+.one #flip{touch-action:none;max-width:min(330px,42dvh,78vw);margin:14px auto 0}
+/* The crate's name shrinks with the crate so it stays on one line under the handle. */
+.one #flip{container-type:inline-size}.one #flip .front b{display:block;font-size:clamp(13px,8.5cqi,32px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.one #sleeve .turn2,.one #sleeve .az{display:none}
+.one #flip .fl.top{transition:translate .2s,rotate .2s}
+.one #flip[data-say]:not([data-say=""])::after{position:absolute;top:18%;left:50%;translate:-50% 0;z-index:99;padding:8px 16px;border:3px solid;border-radius:10px;font-weight:800;font-size:22px;letter-spacing:.04em;background:#141416d9;pointer-events:none}
+.one #flip[data-say=got]::after{content:"OWN IT";color:#7be08a}
+.one #flip[data-say=pass]::after{content:"NOT MINE";color:#ff8a7a}
+.one #flip[data-say=want]::after{content:"WANT IT";color:#ffd54a}
+.one #sleeve .info{max-width:560px;margin:0 auto;width:100%;text-align:center}
+.one .cinfo h2{font-size:20px;line-height:1.2;margin:8px 0 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.one .cinfo .who{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.one .cinfo .who{margin:0;opacity:.8}
+.one .cinfo .dcp{justify-content:center}
+.one .cinfo .why{font-size:14px;opacity:.8;margin:6px 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.one[data-view=crate] footer{display:none}@media (max-width:860px){.one[data-view=crate] main>.top{display:none}}html:has(body.one[data-view=crate]){overflow:hidden;overscroll-behavior:none}body.one[data-view=crate]{overflow:hidden}

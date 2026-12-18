@@ -1,0 +1,11 @@
+// A record card: cover, tag, gold front and links.
+const cover=(a,mode='ghost',ov)=>{const au=ov??auraOf(a);return`<span class="cov ${a.cover?'pic ':''}${{ps:'plat',p:'rare',gs:'king ksp',g:'king'}[au]||(a.owned&&ov==null?'':mode)}"><span class="tx"><b>${esc(a.title)}</b><small>${esc(a.artist)}</small>${a.plat?.discogs&&!a.cover&&live&&!me?`<span class="nocov">Discogs only shows this cover when you're signed in. <a href="${esc(signin('/#'+a.id))}">Sign in with Discogs</a></span>`:''}</span>${a.cover?`<img src="${esc(a.cover)}" alt="" loading="lazy" draggable="false" onerror="this.parentNode.classList.remove('pic');this.remove()">`:''}${au==='ps'||au==='gs'?SPARK:''}${ov==null&&dashed(a)?RING:''}${a.want&&!a.owned?'<span class="star" aria-hidden="true">★</span>':''}</span>`};
+// Every legend carries a tab with its title, like a divider in a record store. Gold once it's owned.
+const RANK=Object.keys(CAT),tag=a=>a.category?`<span class="tag ${a.owned?'won':''}" style="--at:${RANK.indexOf(a.category)}"><i aria-hidden="true">${a.category==='crown'?'♛':'★'}</i><b>${CAT[a.category].replace(/^\S+ /,'')}</b></span>`:'';
+// One flat panel with a hand hole. On the shelf it wears the genre's color, on the flip page it inverts the page.
+const front=(c,flip)=>`<span class="front ${c.full?'gold':''}" ${flip?'':`style="background:${c.bg};color:${c.ink}"`}><b>${esc(c.name)}</b>${marks(c)}</span>`;
+const state=a=>a.owned?(PROF?'on their shelf':'on my shelf'):a.want?(PROF?'on their want list':'on my want list'):'not on the shelf yet';
+const lab=a=>a.bg==='#1b1b1f'||a.bg==='#1e1e24'?'#e8391f':a.bg;
+const inked=a=>lab(a)===a.bg?a:{...a,ink:'#ffffff'};
+const card=(a,mode,ov)=>`<button class="rec" data-id="${esc(a.id)}">${cover(a,mode,ov).replace(/<\/span>$/,mode==='wrap'&&a.owned?`<span class="got">${PARTY&&!me||PROF?'On the shelf':'On my shelf'}</span></span>`:'</span>')}${mode!=='plain'?tag(a):''}<span class="ttl">${esc(a.title)}</span><span class="by">${esc(a.artist)}</span>${mode==='wrap'&&a.why?`<span class="why1">${esc(a.why)}</span>`:''}<span class="sr">${state(a)}</span></button>`;
+const uri=a=>'spotify:'+(a.spotify.includes(':')?a.spotify:'album:'+a.spotify),path=a=>a.spotify.includes(':')?a.spotify.replace(':','/'):'album/'+a.spotify;

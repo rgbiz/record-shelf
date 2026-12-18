@@ -31,9 +31,33 @@ It's open source, so the community can shape it too. Code, ideas and bug reports
 
 ## How it works
 
-The front end is one page, `index.html`, with no framework and no npm dependencies. The server parts are Cloudflare Pages Functions with a small D1 database. Nothing to build.
+The front end is plain HTML, CSS and JavaScript, with no framework and no npm dependencies. The server parts are Cloudflare Pages Functions with a small D1 database. Nothing to build.
 
-**Planned:** split `index.html` into plain JavaScript modules and CSS files, so it's easier to find your way around and contribute. Still no framework and no build step.
+### Where things live
+
+`index.html` is the page itself: the markup, the share tags, and the list of style and script files in the order they load.
+
+The scripts are plain `<script>` files, not modules. They share one global scope and run top to bottom in the order `index.html` lists them, so a file can use anything from the files above it while it loads, and anything at all inside a function that runs later. Keep `js/core/start.js` last: it loads the data and starts the app. Styles work the same way: later files win ties, so keep their order too.
+
+- `js/components/`, `css/components/`: pieces used in more than one place, each in its own file
+  - `vinyl.js`: draws a record and its label
+  - `record-card.js`, `record-card.css`: a record in a grid, with its cover, tag and gold front
+  - `crate.js`, `crate.css`: a crate you flip through, record by record
+  - `popover.js`: the mark icons and the small popover they open
+  - `grail.js`, `grail.css`: the Grail popover, the swap sheet and the rainbow ring
+  - `mini-player.js`, `mini-player.css`: the mini player at the bottom
+  - `action-buttons.css`: the Own it, Want it, Pass and Spin buttons
+- `js/core/`: helpers, shared state, settings, page addresses (`routes.js`), every page (`rooms.js`) and startup (`start.js`)
+- `js/player/`, `css/player/`: the turntable, Spotify, Turntable or Spotify, and Spinning now
+- `js/home/`, `css/home/`: the one-page home, Collect rows, playlists and the start screen
+- `js/discover/`, `css/discover/`: Discover, Crate Flip and the swipe deck
+- `js/album/`, `css/album/`: the album page
+- `js/collect/`, `css/collect/`: runs, the wall, gold plaques and Digital
+- `js/friends/`, `css/friends/`: profiles, the profile card and the feed
+- `js/hauls/`, `css/hauls/`: Unbox and hauls
+- `js/discogs/`: signing in with Discogs and keeping your shelf in step
+- `js/party/`, `css/party/`: Spin Party
+- `js/search/`: search and the top bar
 
 - `data/must-haves.json`: the 27 genres and their five legends each, with the sources behind every pick. `hear` is the name streaming services use when it differs
 - `data/runs.json`: runs. Any five records from one get it certified. A label run counts every record on that label (`label` is a pattern), the others count the albums listed
@@ -55,7 +79,7 @@ The front end is one page, `index.html`, with no framework and no npm dependenci
 
 ### Running your own
 
-Fork it, connect your own Cloudflare account, and create your own Discogs and Spotify apps. Set `CLIENT` in `lib/spotify.js` to yours, and change the address, project and account names in `index.html` and `.github/workflows/site.yml`.
+Fork it, connect your own Cloudflare account, and create your own Discogs and Spotify apps. Set `CLIENT` in `lib/spotify.js` to yours, and change the address, project and account names in `index.html`, `js/party/spin-party.js` and `.github/workflows/site.yml`.
 
 | Where | Name | For |
 | --- | --- | --- |
