@@ -118,7 +118,7 @@ body.tv.spin #now{display:grid!important;grid-template-columns:min(24vh,230px) m
 .tv #side{overflow:hidden;align-content:start!important}
 .tv .join>div:first-child{width:min(100%,26vh)!important}
 /* Spotify's (or YouTube's) own player has play and pause, so once it's showing the party keeps only Skip. */
-.spin #now:has(#dock:not(:empty)) #pplay{display:none!important}
+.spin:has(#dock:not(:empty)) #pplay{display:none!important}
 /* The album header from the regular player isn't part of the party: the record screen already shows the album big. */
 .spin #nhd{display:none!important}
 #side .torec{text-align:center;justify-content:center}
@@ -134,7 +134,7 @@ body.tv.spin #now{display:grid!important;grid-template-columns:min(24vh,230px) m
 .pset-sum{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.pset-sum span{flex:1;min-width:0}.psetup:not(.done) .pset-sum,.psetup.done .pset-body{display:none}.psetup.done{padding:12px 18px}
 .tv .psetup{display:none!important}
 /* Record screen: a small code so guests can join from the TV. TV mode shows the big one instead. */
-#rjoin{display:none}.spin:not(.tv)[data-ptab=record] #now #rjoin{display:flex;order:7;align-items:center;gap:14px;margin-top:14px;padding:12px;border-radius:10px;background:#0000002b}#rjoin>div:first-child{width:96px;flex:0 0 96px;background:#fff;padding:6px;border-radius:6px}#rjoin>div:first-child svg,#rjoin>div:first-child img{width:100%;height:auto;display:block}#rjoin b{display:block;font-size:18px}#rjoin span{font-size:13px;overflow-wrap:anywhere}
+#rjoin{display:none}.spin:not(.tv)[data-ptab=record] #rjoin{display:flex;align-items:center;gap:14px;padding:12px;border-radius:10px;background:#0000002b}#rjoin>div:first-child{width:96px;flex:0 0 96px;background:#fff;padding:6px;border-radius:6px}#rjoin>div:first-child svg,#rjoin>div:first-child img{width:100%;height:auto;display:block}#rjoin b{display:block;font-size:18px}#rjoin span{font-size:13px;overflow-wrap:anywhere}
 .hsteps{margin:8px 0 10px}.tv .hsteps{display:none}
 
 /* Tabs: Party (host setup), Up next (search box and the line), Record. TV mode shows the line beside the record. */
@@ -158,3 +158,9 @@ body.tv.spin #now{display:grid!important;grid-template-columns:min(24vh,230px) m
 #qall{border-radius:10px;background:#0000002b;padding:0 14px}#qall summary{cursor:pointer;min-height:52px;display:flex;align-items:center;gap:6px;font-weight:800;font-size:18px}#qall .upnext{margin:0 0 10px}
 .tv #hq #qnext,.tv #hq #addp{display:none!important}.tv #qall{background:none;padding:0}
 #in>.pfind{margin:0 0 16px}
+
+/* The host's top row on the record screen: Start the music, Skip, TV mode and the join code, above the album and the record. */
+#rtop{display:none}.spin:not(.tv):not(.guest)[data-ptab=record] #rtop{grid-area:top;display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap}
+#rtop #pbar{margin:0}#rtop #rjoin>div:first-child{width:64px;flex-basis:64px}
+.spin:not(.tv):not(.guest)[data-ptab=record] .room{grid-template-areas:"tabs tabs" "top top" "now rig" "info info"}
+@media(max-width:860px){.spin:not(.tv):not(.guest)[data-ptab=record] .room{grid-template-areas:"tabs" "top" "now" "rig" "info"}#rtop #rjoin{flex:1 1 100%}}
