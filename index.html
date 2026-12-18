@@ -1633,7 +1633,7 @@ async function aisle(c){const shop={...c,five:null,full:false},me=++asked,top=c.
   const got=await Promise.allSettled([...new Set(c.five.map(a=>a.artist))].filter(n=>!/various/i.test(n)).map(n=>apple('search?entity=album&attribute=artistTerm&limit=25&term='+encodeURIComponent(n)).then(l=>pressed(l.filter(r=>same(n,r.artistName))).filter(a=>!a.category).slice(0,5))));
   const more=got.flatMap(r=>r.value||[]).filter(a=>!a.owned);if(!more.length)return;const l=alpha(new Set([...top,...more]));if(!top.length&&me===asked&&!box.open)return dig(shop,l);if(!box.open||set!==mineSet)return;const held=[heard2,up];set=l.map(a=>a.id);bin={c:shop,set,all:set.slice(),f:'all'};if(held[0])return flip(set.indexOf(cur));show(cur)}
 const pressed=l=>{const k=new Set;return[...new Set(l.filter(r=>r.collectionId&&r.trackCount>0&&!/ - Single$|karaoke|tribute/i.test(r.collectionName)).map(stock))].filter(a=>{const x=norm(a.artist)+'|'+bare(a.title);return!k.has(x)&&k.add(x)})};
-// Search forgives typos and missing words, then ranks by how much of the query a record explains.
+// Search forgives typos and missing words, then ranks by how much of the query a record explains. When the words are exactly an artist's name, that artist's records come first (an album merely titled after them comes after).
 let asked=0,timer;const SMALL=/^(the|and|a|an|of|in|on|to|by|s|t)$/,JUNK=/karaoke|tribute|lullab|for babies|string quartet|piano (version|cover|rendition)|made famous|8.?bit|renditions? of|in the style of|originally performed/i;
 function near(a,b,max){if(Math.abs(a.length-b.length)>max)return false;let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const r=[i];for(let j=1;j<=b.length;j++)r[j]=Math.min(p[j]+1,r[j-1]+1,p[j-1]+(a[i-1]!==b[j-1]));p=r}return p[b.length]<=max}
 const fit=(w,x)=>w===x?1:x.startsWith(w)&&w.length>1?.92:w.length>3&&near(w,x,w.length>6?2:1)?.8:0;
@@ -1641,7 +1641,7 @@ function score(q,text){const t=[...new Set(norm(text).split(' '))];let got=0,all
 const title=a=>bare(a.title),once=l=>{const seen=new Set();return l.filter(a=>{const k=norm(a.artist)+'|'+title(a);return!seen.has(k)&&seen.add(k)})};
 const links=l=>l.map(a=>card(a,'wrap')).join('');
 async function dive1(raw,q){const r=await fetch('/api/albums?v=2&q='+encodeURIComponent(raw));const d=await r.json().catch(()=>null);if(!r.ok||!d)throw Error(d?.error||'albums');
-  const sc=x=>score(q,x.artist+' '+x.title)+(bare(x.title)===q.join(' ')?.3:0)-(x.ep?.1:0),l=once(d.albums.map((x,i)=>[stockX(x),sc(x)-i*.004]).sort((a,b)=>b[1]-a[1]).map(x=>x[0])),off=once(d.off.map(stockX)).filter(a=>!l.includes(a));
+  const sc=x=>score(q,x.artist+' '+x.title)+(bare(x.title)===q.join(' ')?.3:0)+(x.artist.split(', ').some(n=>norm(n)===q.join(' '))?.4:0)-(x.ep?.1:0),l=once(d.albums.map((x,i)=>[stockX(x),sc(x)-i*.004]).sort((a,b)=>b[1]-a[1]).map(x=>x[0])),off=once(d.off.map(stockX)).filter(a=>!l.includes(a));
   return{best:l[0],tunes:[],star:null,list:l.slice(1,25),more:[],off,busy:d.busy}}
 // Spotify's catalog comes first. If the server can't ask it (no key, or it's down with nothing from Discogs either), Apple's search fills in, so an artist always turns up.
 async function dive(raw,q,apple0){if(ONE&&!apple0)return dive1(raw,q).catch(e=>{console.warn(e);return dive(raw,q,1)});const t='&limit=50&term='+encodeURIComponent(raw),[S,B]=await Promise.allSettled([apple('search?entity=song'+t),apple('search?entity=album'+t)]);if(S.status==='rejected'&&B.status==='rejected')throw S.reason;
