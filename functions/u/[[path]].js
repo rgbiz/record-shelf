@@ -11,7 +11,7 @@ export async function onRequestGet({params,request,env}){const u=new URL(request
   if(!NAME.test(n))return page(env,u);
   let c=null;try{if(env.DB)c=await cardOf(env.DB,n)}catch(e){console.log('card '+n+': '+e.message)}
   // The card itself.
-  if(parts.length===2&&parts[1]==='card.jpg'){if(!fresh(c))return new Response(null,{status:302,headers:{location:new URL('/img/share.png?v=3',u).href,'cache-control':'no-store'}});
+  if(parts.length===2&&parts[1]==='card.jpg'){if(!fresh(c))return new Response(null,{status:302,headers:{location:new URL('/img/logo-card.png?v=1',u).href,'cache-control':'no-store'}});
     return new Response(Uint8Array.from(atob(c.img),x=>x.charCodeAt(0)),{headers:{'content-type':'image/jpeg','cache-control':'public, max-age=86400','x-content-type-options':'nosniff'}})}
   const r=await page(env,u);if(!r.ok)return r;let h=await r.text();
   // Someone who hasn't joined: the page is only a lookup of their public Discogs shelf, so search engines are told not to list it.
