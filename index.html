@@ -597,7 +597,7 @@ async function add(a,kind,rel){if(a.dg?.busy)return;const was=a.dg?.kind===kind?
     if(was)await pullOut(was).catch(()=>{a.dg.err='discogs'});settle(a)}catch(e){a.dg={...was,err:e.code};dgUI(a)}}
 async function undo(a){const d=a.dg;a.dg={...d,busy:true};dgUI(a);try{await pullOut(d);if(d.kind==='want')a.want=false;else{a.owned=a.platinum=false;a.rare='';Object.assign(a,a.before);a.before=null}a.dg=null;settle(a)}catch(e){a.dg={...d,err:e.code};dgUI(a)}}
 // Taking a record off: one question, then a few seconds to undo before Discogs hears about it. No haul. Records still in Unsaved come off with a tap instead.
-const DROPWAIT=6000,dmy=s=>{const d=new Date(s);return isNaN(d)?'':d.toLocaleDateString([],{month:'short',day:'numeric',year:'numeric'})};
+const DROPWAIT=8000,dmy=s=>{const d=new Date(s);return isNaN(d)?'':d.toLocaleDateString([],{month:'short',day:'numeric',year:'numeric'})};
 function dropSheet(){let d=$('#rmq');if(!d){d=document.createElement('dialog');d.id='rmq';d.setAttribute('aria-labelledby','dropt');document.body.append(d);d.addEventListener('click',e=>{if(e.target===d)d.close()})}return d}
 // Every copy of this album in your Discogs collection, across its pressings, so you pick the one that goes. Test mode makes them up (two for a platinum find, so the picker shows) and never asks Discogs.
 async function copiesOf(a){if(TEST)return Array.from({length:a.platinum?2:1},(_,i)=>({id:a.rid||1,instance:i+1,folder:1,format:i?'Vinyl, LP, Reissue':'Vinyl, LP, Album',added:new Date(Date.now()-(i+1)*1728e7).toISOString()}));
