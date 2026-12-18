@@ -82,14 +82,13 @@ img{display:block}
 @keyframes tw{50%{scale:.55;opacity:.7}}
 
 /* aura: a Platinum pressing exists, yours is basic */
-.aura{outline:2px dashed var(--gold);outline-offset:5px;animation:breathe 2.8s ease-in-out infinite}
-@keyframes breathe{0%,100%{box-shadow:0 0 0 0 #ffcf3f00}50%{box-shadow:0 0 22px 4px #ffcf3f55}}
-.badge{position:absolute;right:-9px;top:-9px;z-index:3;width:30px;height:30px;border-radius:50%;background:var(--gold);color:var(--dark);display:grid;place-items:center;font-size:15px;box-shadow:0 0 0 3px var(--bg)}
-@media(prefers-reduced-motion:reduce){.aura,.spk i,.hot::after{animation:none!important}}
+.aura{animation:breathe 2.8s ease-in-out infinite}
+@keyframes breathe{0%,100%{box-shadow:0 0 0 0 #b14bff00}50%{box-shadow:0 0 22px 5px #b14bff66}}
+@media(prefers-reduced-motion:reduce){.aura,.ring rect,.spk i,.hot::after,.platter>svg,.pile .n.bump{animation:none!important}}
 
 /* tap hint (prototype only) */
 .hints .hot{position:relative}
-.hints .gm.hot{position:absolute}
+
 .hints .hot::after{content:"";position:absolute;inset:-6px;border-radius:12px;border:2px solid #27c4f5;animation:hp 1.6s ease-out infinite;pointer-events:none;z-index:9}
 @keyframes hp{0%{opacity:.95;scale:.96}100%{opacity:0;scale:1.08}}
 
@@ -187,7 +186,7 @@ img{display:block}
 .tip .k2{display:grid;gap:7px;flex:1}
 .lg{display:flex;align-items:center;gap:10px}
 .lg i{flex:none;width:22px;height:22px;border-radius:2px;background:#555}
-.lg i.a{outline:2px dashed var(--gold);outline-offset:2px}
+.lg i.a{position:relative;background:#555}.lg i.a .ring{inset:-4px}.lg i.a .ring rect{stroke-width:2;stroke-dasharray:5 4}
 .lg i.g{box-shadow:0 0 0 2px #fff7d6,0 0 0 4px #ff4fa3,0 0 0 6px #ffcf3f,0 0 0 8px #27c4f5}
 .crhd{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:16px;border-radius:6px;background:#f6f4ef;color:#111;margin:0 0 22px}
 .crhd b{font:400 22px/1 "Dela Gothic One",sans-serif}.crhd small{font-weight:700;font-size:14px}
@@ -248,9 +247,57 @@ img{display:block}
 .dlg p{margin:0 0 16px;color:#ffffffcc;font-size:14.5px}
 .dlg .row{display:grid;gap:8px}
 .dlg small{display:block;text-align:center;margin-top:10px;font-size:12px;color:#ffffff70}
+
+/* ---------- round 2 ---------- */
+/* rainbow dashes: a Grail pressing exists, you don't own it */
+.ring{position:absolute;inset:-7px;z-index:1;pointer-events:none}
+.ring svg{display:block;width:100%;height:100%;overflow:visible}
+.ring rect{fill:none;stroke:url(#rbw);stroke-width:3;stroke-dasharray:10 7;animation:march 1.4s linear infinite}
+@keyframes march{to{stroke-dashoffset:-17}}
+.urow .ring,.shd .ring,.lgx .ring,.npt .ring{inset:-5px}.urow .ring rect,.lgx .ring rect{stroke-width:2.5;stroke-dasharray:7 5}
+.lgx{display:inline-block;width:26px;vertical-align:middle;margin:0 10px 0 4px}
+/* collection marks under the album, like the live app */
+.dcp{display:flex;gap:7px;margin:10px 2px 0;min-height:28px;align-items:center}
+.dbg{width:28px;height:28px;border-radius:99px;display:grid;place-items:center;flex:none;box-shadow:inset 0 0 0 1.5px #ffffff40;background:#3a3a42;color:#fff}
+.dbg svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}.dbg svg .f{fill:currentColor}
+.dbg.grail{width:30px;height:30px;background:linear-gradient(#2e2347,#2e2347) padding-box,conic-gradient(#ff4fa3,#ffcf3f,#27c4f5,#b14bff,#ff4fa3) border-box;border:2.5px solid transparent;box-shadow:0 0 10px #b14bff88;cursor:pointer}
+.card .dcp{margin-left:0}
+/* Unsaved pile button in Discover */
+.dh>span{flex:1;min-width:0}
+.pile{position:relative;display:inline-flex;align-items:center;gap:6px;padding:7px 12px 7px 10px;border-radius:99px;background:#ffffff14;font-weight:700;font-size:13.5px;color:#fff}
+.pile svg{width:18px;height:18px}
+.pile .n{position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;padding:0 5px;border-radius:99px;background:var(--gold);color:var(--dark);font-size:12px;display:grid;place-items:center;box-shadow:0 0 0 2px var(--bg)}
+.pile .n.bump{animation:pop .5s ease-out}
+/* neutral check sheet */
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 12px}
+.cmp button{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:26px 10px 14px;border-radius:12px;background:var(--card);text-align:center;box-shadow:inset 0 0 0 1.5px #ffffff22}
+.cmp button[aria-checked="true"]{box-shadow:inset 0 0 0 2.5px #fff}
+.cmp .lbl{position:absolute;top:8px;left:10px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#ffffffb0}
+.cmp .now{position:absolute;top:7px;right:8px;font-size:10.5px;font-weight:700;padding:2px 6px;border-radius:99px;background:#ffffff22}
+.cmp b{line-height:1.2;font-size:14px}.cmp small{color:var(--mute);font-size:12.5px;line-height:1.3}
+.lnote{margin:0 0 14px;font-size:13.5px;line-height:1.4;color:#ffffffcc}
+.sfoot .btn.t{background:none;color:#fff;text-decoration:underline;text-underline-offset:3px;font-weight:600}
+/* now spinning */
+.np{padding:12px 18px 24px}
+.nph{display:flex;align-items:center;justify-content:space-between;margin:0 0 16px}
+.nph span{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#ffffffb0}
+.nph button{width:36px;height:36px;display:grid;place-items:center;border-radius:50%;color:#fff}.nph svg{width:22px;height:22px}
+.npt{display:grid;grid-template-columns:76px 1fr;gap:16px;align-items:center}
+.npt .cov{width:76px}.npt b{display:block;font:400 20px/1.1 "Dela Gothic One",sans-serif}.npt .ar{color:var(--mute);font-size:14px}.npt .dcp{margin-left:0}
+.deckp{position:relative;margin:30px auto 22px;width:min(100%,290px);aspect-ratio:1.12;border-radius:16px;background:linear-gradient(160deg,#3a2c20,#1d1712);box-shadow:inset 0 0 0 1px #ffffff14,0 14px 30px #0008;display:grid;place-items:center}
+.platter{width:74%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:#101012}
+.platter>svg{width:96%;height:96%;animation:spin 2.2s linear infinite}
+.arm{position:absolute;right:14%;top:12%;width:6px;height:52%;border-radius:4px;background:linear-gradient(#ddd,#999);transform-origin:top center;rotate:22deg;box-shadow:0 4px 8px #0007}
+.arm::before{content:"";position:absolute;top:-9px;left:-7px;width:20px;height:20px;border-radius:50%;background:#bbb}
+.spot{display:flex;align-items:center;gap:12px;padding:12px;border-radius:12px;background:#1c3b2a}
+.spot .pl{width:38px;height:38px;border-radius:50%;background:#1ed760;color:#000;display:grid;place-items:center;font-size:15px;flex:none}
+.spot b{display:block}.spot small{color:#ffffffb0}
+.why2{display:flex;gap:10px;align-items:flex-start;margin-top:14px;padding:12px;border-radius:12px;font-size:13.5px;line-height:1.4;background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(90deg,#ff4fa3,#ffcf3f,#27c4f5,#b14bff) border-box;border:1.5px solid transparent}
+.mi.dsk{background:none}.mi.dsk svg{width:28px;height:28px}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="rbw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff4fa3"/><stop offset=".33" stop-color="#ffcf3f"/><stop offset=".66" stop-color="#27c4f5"/><stop offset="1" stop-color="#b14bff"/></linearGradient></defs></svg>
 <div class="stage">
   <div class="phone" id="phone"><div class="screen" id="screen"><div class="notch"></div><div class="app" id="app"></div></div></div>
   <aside class="side" id="side"></aside>
@@ -289,26 +336,31 @@ const A={
    tells:['Clear vinyl with small dark flies sealed inside','You can see them when you hold it up to the light','It says so in the release notes on Discogs'],read:'Wikipedia'},
   other:[{id:'j2',name:'Yellow vinyl',meta:'2020 · LP',colors:['#f6d51f'],type:'solid'}],hidden:'2 CDs and 1 tape'},
  kob:{artist:'Miles Davis',title:'Kind of Blue',year:1959,cover:COVERS.kob},
- rumours:{artist:'Fleetwood Mac',title:'Rumours',year:1977,cover:COVERS.rumours},
+ rumours:{artist:'Fleetwood Mac',title:'Rumours',year:1977,cover:COVERS.rumours,
+  basic:{id:'r0',name:'Black vinyl',meta:'2011 reissue · LP',colors:['#141414'],type:'solid',tag:'Most common'},
+  plat:{id:'r1',name:'Clear vinyl, numbered',meta:'2011 · LP',colors:['#e3e8e8'],type:'clear',kind:'scarce',rare:'1,000 made',owners:141,why:'A numbered run, each sleeve stamped by hand.',
+   tells:['The vinyl is clear','The back of the sleeve has a stamped number','The catalog number matches the numbered release on Discogs'],read:'Discogs release notes'},
+  other:[{id:'r2',name:'Black vinyl, original',meta:'1977 · LP',colors:['#141414'],type:'solid'},{id:'r3',name:'Gold vinyl',meta:'2024 · LP',colors:['#d9a520'],type:'solid'}],hidden:'4 CDs and 3 tapes'},
  up:{artist:'Joy Division',title:'Unknown Pleasures',year:1979,cover:COVERS.up},
  slanted:{artist:'Pavement',title:'Slanted and Enchanted',year:1992,cover:COVERS.slanted},
  dayd:{artist:'Sonic Youth',title:'Daydream Nation',year:1988,cover:COVERS.dayd}
 };
 const SCEN=[
- {r:'discover',n:'Discover swipe',s:'No pressing choice. Own it sends the record to Unsaved as the basic pressing.',c:'bleach',see:['Swiping stays fast: no pressing question here.','Own it drops Bleach into Unsaved as the basic pressing.','Tap Own it, then Open Unsaved on the toast.']},
- {r:'unsaved',n:'Unsaved',s:'Records with a Grail pressing get a glowing chip. This is where you pick.',c:'pale',see:['Rows say "Basic pressing" until you pick.','Bleach and Pale Folklore have a Grail pressing, so they get the glowing chip.','Tap the chip on Bleach.']},
+ {r:'discover',n:'Discover swipe',s:'No pressing question and no banner. Grail albums get rainbow dashes in every crate.',c:'bleach',see:['Bleach has a Grail pressing, so its cover gets rainbow dashes. Every crate does this, not just Discover.','The rainbow mark under it is the Grail mark. Tap it for the fun info.','Own it adds Bleach to Unsaved as the basic pressing. Only the count on Unsaved goes up, so nothing covers the next card.','Tap Own it, then Unsaved up top.']},
+ {r:'unsaved',n:'Unsaved',s:'Own it and Want it both start as basic. Records with a Grail get a suggestion to pick it.',c:'pale',see:['Rows say "Basic pressing" until you pick, for Own it and for Want it.','Records with a Grail pressing get the glowing chip and rainbow dashes.','Want a Grail? Rumours lets you pick it, and it keeps its dashes on your wish list until you own it.','Tap the chip on Bleach.']},
  {r:'unsaved/pick',n:'Pressing picker',s:'Vinyl only. Basic first, then Grail, then other vinyl.',c:'bleach',see:['CDs and tapes are hidden. Vinyl only.','Order: Basic, then Grail, then other vinyl pressings.','Pick the white first pressing, then Use this pressing.']},
- {r:'shelf',n:'Shelf aura',s:'Dashed glow = a Grail version exists, yours is basic. Full glow = you own it.',c:'jar',see:['Bleach glows with the rainbow aura: you own the Grail copy.','Pale Folklore and Jar of Flies have a dashed aura: yours is basic, a Grail one exists.','Tap the ✦ mark on Bleach for the rarity details.']},
- {r:'shelf/mark-bleach',n:'Grail mark',s:'Tap the ✦ on the cover: label, copies made, Discogs owners, Learn more.',c:'bleach',see:['Same white popover as the other marks in the app.','Rarity lives here, not as a line under the record.','The Discogs owner count is an example number with an as-of date.','Tap Learn more.']},
- {r:'shelf/learn',n:'Learn and swap',s:'What it is, how to tell, then swap with one confirm.',c:'pale',see:['Why it\'s special and how to tell if yours is.','"That\'s mine, swap" asks once before changing your Discogs copy.','"Not mine" stops the nudge on that record.']}
+ {r:'shelf',n:'Shelf aura',s:'Rainbow dashes = a Grail pressing exists, yours is basic. Full glow = you own it.',c:'jar',see:['Bleach glows: you own the Grail copy.','Pale Folklore and Jar of Flies have rainbow dashes: a Grail one exists, yours is basic.','Tap the rainbow mark under Bleach.']},
+ {r:'shelf/mark-bleach',n:'Grail mark',s:'The mark under the album has a rainbow ring. Tap it for the fun info.',c:'bleach',see:['It sits with the other collection marks, like the Sub Pop label mark next to it.','Same white popover as the other marks.','The owner count is an example with an as-of date, shown to everyone.','Tap Learn more.']},
+ {r:'shelf/learn-pale',n:'Check your copy',s:'A neutral check: both copies side by side, and yours stays basic unless it matches.',c:'pale',see:['Opens from "Which copy do I have?" in the Grail mark popover.','Both copies get the same weight, and your current copy stays picked.','It says most copies are the basic one, so nobody swaps by accident.','Pick the double blue vinyl, then confirm once.']},
+ {r:'play',n:'Now spinning',s:'Every Grail album gets the full rainbow while it spins, even a basic copy.',c:'jar',see:['Jar of Flies is your basic copy, and it still glows on the turntable.','A line under the player says why.','Tap the rainbow mark for the story and a way to check your copy.']}
 ];
 
 /* ---------- state ---------- */
-const LS='gg-proto-v2';
+const LS='gg-proto-v3';
 const S=Object.assign({hints:true},JSON.parse(localStorage.getItem(LS)||'{}'));S.plat='Grail';S.odd='Novelty pressing';
 const save=()=>localStorage.setItem(LS,JSON.stringify({hints:S.hints}));
 let F=fresh();
-function fresh(){return{discovered:false,bleach:'basic',pick:null,submitted:false,pale:'basic',paleHidden:false,jarHidden:false,justSwapped:null,toast:null}}
+function fresh(){return{discovered:false,bleach:'basic',upale:'basic',want:'basic',pick:null,submitted:false,pale:'basic',jar:'basic',sel:{},markSeen:false,playSeen:false,justSwapped:null,toast:null,from:null}}
 const T=s=>String(s).replaceAll('{P}',S.plat).replaceAll('{O}',S.odd);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const kindLabel=k=>k==='odd'?S.odd:'Scarce pressing';
@@ -341,101 +393,115 @@ const ICON={
 };
 const nav=on=>`<nav class="nav">${[['crates','My crates'],['browse','Browse'],['collect','Collect'],['wall','My wall'],['together','Together']].map(([k,l])=>`<span class="${k===on?'on':''}">${ICON[k]}${l}</span>`).join('')}</nav>`;
 const topbar=()=>`<header class="top"><span class="logo">Going Gold Vinyl</span><span class="tr"><span class="ib">${ICON.search}</span><span class="av">R</span></span></header>`;
-function scenOf(r){if(r.startsWith('unsaved/pick'))return 2;if(r.startsWith('shelf/mark'))return 4;if(r.startsWith('shelf/'))return 5;return SCEN.findIndex(x=>x.r===r)}
+function scenOf(r){if(r.startsWith('discover'))return 0;if(r.startsWith('unsaved/want'))return 1;if(r.startsWith('unsaved/pick'))return 2;if(r.startsWith('shelf/mark'))return 4;if(r.startsWith('shelf/'))return 5;if(r.startsWith('play'))return 6;return SCEN.findIndex(x=>x.r===r)}
 const proto=()=>{const i=scenOf(route()),x=SCEN[i],nx=SCEN[i+1];return`<div class="proto"><button data-go="index">‹ Scenarios</button><span class="mid">${x?`${i+1} / ${SCEN.length} · ${esc(x.n)}`:'Grail pressing prototype'}</span>${nx?`<button data-go="${nx.r}" data-reset="1">Next ›</button>`:'<span style="width:48px"></span>'}</div>`};
-const cov=(a,cls='',extra='')=>`<span class="cov ${cls}"><img src="${a.cover}" alt="" loading="eager">${extra}</span>`;
+const RING='<span class="ring" aria-hidden="true"><svg><rect x="0" y="0" width="100%" height="100%" rx="5"/></svg></span>';
+const cov=(a,cls='',extra='')=>`<span class="cov ${cls}"><img src="${a.cover}" alt="" loading="eager">${/\baura\b/.test(cls)?RING:''}${extra}</span>`;
 const spk='<span class="spk"><i></i><i></i><i></i><i></i></span>';
 const kindPills=(p)=>`<span class="pill ${p.kind==='odd'?'odd':''}">${esc(kindLabel(p.kind))}</span>${/made/.test(p.rare)?`<span class="pill ghost">${esc(p.rare)}</span>`:''}`;
 const ASOF='Dec 18, 2026';
 const owners=p=>`<span class="own-n">👥 <span><b>${p.owners}</b> on Discogs own it</span> <span class="ex">example · as of ${ASOF}</span></span>`;
-const mark=(k,h)=>`<span class="gm${hot(h)}" data-mark="${k}" role="button" aria-label="Grail details">✦</span>`;
 const hot=b=>b?' hot':'';
+const B=()=>route().split('/')[0];
+const MKI={grail:'<svg viewBox="0 0 24 24"><path d="M6.5 4h11l3.5 5-9 11L3 9z"/><path d="M3 9h18M9 4l3 16 3-16"/></svg>',label:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3" class="f"/></svg>'};
+const gmark=(k,h)=>`<button type="button" class="dbg grail${hot(h)}" data-mark="${k}" aria-label="Grail: ${esc(kindLabel(A[k].plat.kind))}">${MKI.grail}</button>`;
+const plainMk=(name)=>`<span class="dbg" role="img" aria-label="Label run: ${name}" title="Label run: ${name}">${MKI.label}</span>`;
+const LABEL={bleach:'Sub Pop',jar:'Columbia',dayd:'Enigma'};
+const marks=(k,h)=>`<div class="dcp">${A[k].plat?gmark(k,h):''}${LABEL[k]?plainMk(LABEL[k]):''}</div>`;
+/* who owns the Grail copy, by where you are */
+function owns(k){const b=B();if(k==='bleach')return b==='shelf';if(k==='pale')return F.pale==='plat';if(k==='jar')return F.jar==='plat';return false}
+const yr=p=>p.meta.split(' · ')[0];
 
 /* ---------- screens ---------- */
 function vIndex(){
  return `${proto()}${topbar()}<div class="body"><div class="pad ix">
  <span class="pill plat">✦ Prototype</span>
  <h1>The Grail pressing flow</h1>
- <p class="lede">Tap through six moments people will hit. Sample data only: nothing goes to Discogs or Spotify.</p>
+ <p class="lede">Tap through seven moments people will hit. Sample data only: nothing goes to Discogs or Spotify.</p>
  ${SCEN.map((x,i)=>`<button class="sc" data-go="${x.r}" data-reset="1"><span class="cv"><img src="${A[x.c].cover}" alt=""></span><span><span class="num">Scenario ${i+1}</span><b>${esc(T(x.n))}</b><small>${esc(T(x.s))}</small></span><span>›</span></button>`).join('')}
  <button class="btn gold" data-go="discover" data-reset="1" style="margin-top:6px">Play the whole flow from the start</button>
+ <div class="opt"><h3>The rule</h3><p><span class="lgx">${cov(A.pale,'aura')}</span><b style="color:#fff">Rainbow dashes</b>: a Grail pressing of this album exists, and you don't own it. Shows in every crate.<br><span class="lgx">${cov(A.bleach,'glow sm')}</span><b style="color:#fff">Full rainbow</b>: you own the Grail copy, or the record is spinning on your turntable.</p></div>
  <div class="opt"><h3>Labels</h3><p><b style="color:#fff">Scarce pressing</b>: 1,000 or fewer made, or Limited/Numbered with a stated count.<br><b style="color:#fff">Novelty pressing</b>: the wild ones, like flies in the vinyl or the desk sleeve.</p></div>
  <div class="opt"><h3>Tap hints</h3><div class="tg">${[[true,'Show blue rings'],[false,'Hide']].map(([v,l])=>`<button data-hints="${v}" aria-pressed="${S.hints===v}">${l}</button>`).join('')}</div><p>A blue ring pulses on the next thing to tap.</p></div>
  </div></div>${nav('collect')}`;
 }
 
+const SLEEVE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="12" height="14" rx="1.5"/><path d="M15 6.6a5.4 5.4 0 0 1 0 10.8"/><circle cx="9" cy="12" r="2"/></svg>';
 function vDiscover(){
  const gone=F.discovered;
  return `${proto()}<div class="body"><div class="pad" style="padding-top:18px">
- <div class="dh"><button class="back" data-go="index">‹ Back</button><span><small>Discover · Grunge crate</small><b>For you</b></span></div>
+ <div class="dh"><button class="back" data-go="index">‹ Back</button><span><small>Discover · Grunge crate</small><b>For you</b></span>
+  <button class="pile${hot(gone)}" data-go="unsaved" aria-label="Unsaved, ${gone?4:3} records">${SLEEVE}Unsaved<span class="n${gone?' bump':''}">${gone?4:3}</span></button></div>
  <div class="deck">
-  <div class="card under" style="${gone?'transform:none;opacity:1':''}"><span class="count">5 of 12</span>${cov(A.slanted)}<div class="ct"><b>Slanted and Enchanted</b><span>Pavement · 1992</span></div></div>
-  <div class="card ${gone?'gone':''}"><span class="count">4 of 12</span>${cov(A.bleach)}<div class="ct"><b>Bleach</b><span>Nirvana · 1989</span></div></div>
+  <div class="card under" style="${gone?'transform:none;opacity:1':''}"><span class="count">5 of 12</span>${cov(A.slanted)}<div class="ct"><b>Slanted and Enchanted</b><span>Pavement · 1992</span><div class="dcp"></div></div></div>
+  <div class="card ${gone?'gone':''}"><span class="count">4 of 12</span>${cov(A.bleach,'aura')}<div class="ct"><b>Bleach</b><span>Nirvana · 1989</span>${marks('bleach')}</div></div>
  </div>
  <div class="acts">
   <button class="ab"><span>✕</span>Not mine</button>
   <button class="ab own${hot(!gone)}" data-act="own"><span>✓</span>Own it</button>
   <button class="ab"><span>☆</span>Want it</button>
  </div>
- <p class="quiet">Flick up if you own it. Everything waits in Unsaved.</p>
+ <p class="quiet">${gone?'Bleach went to Unsaved as the basic pressing. Keep swiping.':'Flick up if you own it. Everything waits in Unsaved.'}</p>
  </div></div>
- ${gone?`<div class="toast"><span class="tc"><img src="${A.bleach.cover}" alt=""></span><p><b>Bleach is in Unsaved</b>Basic pressing for now</p><button class="hot" data-go="unsaved">Open Unsaved</button></div>`:''}
  ${nav('browse')}`;
 }
 
-function bleachRow(){
- const a=A.bleach,picked=F.bleach==='plat',p=picked?a.plat:a.basic;
- return `<div class="urow"><div class="top2">${cov(a,picked?'glow sm':'',picked?spk:'')}<span><b>${a.title}</b><span class="ar">${a.artist}</span><br><span class="state own">Own it</span>
+/* Unsaved: own rows (bleach, pale) and a want row (rumours) */
+const ustate=k=>k==='bleach'?F.bleach:F.upale;
+function ownRow(k){
+ const a=A[k],picked=ustate(k)==='plat',p=picked?a.plat:a.basic,route=k==='bleach'?'unsaved/pick':'unsaved/pick-'+k;
+ return `<div class="urow"><div class="top2">${cov(a,picked?'glow sm':'aura',picked?spk:'')}<span><b>${a.title}</b><span class="ar">${a.artist}</span><br><span class="state own">Own it</span>
  <span class="press"><span class="dot" style="background:${dot(p)}"></span>${picked?esc(p.name):'Basic pressing'}</span></span><span class="kebab">⋯</span></div>
- ${picked?`<button class="chip done" data-go="unsaved/pick"><span class="sp">✦</span><span><b>${esc(S.plat)} pressing · ${esc(p.rare)}</b><small>${esc(kindLabel(p.kind))}. It'll glow on your shelf.</small></span><span class="go">Change</span></button>`
- :`<button class="chip${hot(F.discovered||!F.pick)}" data-go="unsaved/pick"><span class="sp">✦</span><span><b>A ${esc(S.plat)} pressing exists</b><small>Is yours the white first pressing?</small></span><span class="go">Pick yours ›</span></button>`}
+ ${picked?`<button class="chip done" data-go="${route}"><span class="sp">✦</span><span><b>${esc(S.plat)} pressing · ${esc(p.rare)}</b><small>${esc(kindLabel(p.kind))}. It'll glow on your shelf.</small></span><span class="go">Change</span></button>`
+ :`<button class="chip${hot(k==='bleach'&&F.bleach!=='plat')}" data-go="${route}"><span class="sp">✦</span><span><b>A ${esc(S.plat)} pressing exists</b><small>Is yours the ${esc(a.plat.name.toLowerCase())}?</small></span><span class="go">Pick yours ›</span></button>`}
+ </div>`;
+}
+function wantRow(){
+ const a=A.rumours,w=F.want,p=w==='plat'?a.plat:w==='basic'?a.basic:[...a.other].find(x=>x.id===w)||a.basic;
+ return `<div class="urow" style="border:0"><div class="top2">${cov(a,'aura')}<span><b>${a.title}</b><span class="ar">${a.artist}</span><br><span class="state want">Want it</span>
+ <span class="press"><span class="dot" style="background:${dot(p)}"></span>${w==='basic'?'Basic pressing':esc(p.name)}</span></span><span class="kebab">⋯</span></div>
+ ${w==='plat'?`<button class="chip done" data-go="unsaved/want-rumours"><span class="sp">✦</span><span><b>Wanting the ${esc(S.plat)} pressing</b><small>It keeps the rainbow dashes on your wish list until you own it.</small></span><span class="go">Change</span></button>`
+ :`<button class="chip" data-go="unsaved/want-rumours"><span class="sp">✦</span><span><b>Want a specific pressing?</b><small>Suggested: the ${esc(S.plat)} ${esc(a.plat.name.toLowerCase())}</small></span><span class="go">Pick ›</span></button>`}
  </div>`;
 }
 function vUnsaved(){
- const pale=A.pale;
  return `${proto()}${topbar()}<div class="body"><div class="pad">
  <div class="seg"><span>Record store</span><span>Discover</span><span class="on">Unsaved</span></div>
  <h2 class="h1">Unsaved</h2><p class="lede">4 records waiting. Nothing goes to Discogs until you tap Submit.</p>
- ${bleachRow()}
- <div class="urow"><div class="top2">${cov(pale)}<span><b>${pale.title}</b><span class="ar">${pale.artist}</span><br><span class="state own">Own it</span><span class="press"><span class="dot" style="background:#141414"></span>Basic pressing</span></span><span class="kebab">⋯</span></div>
- <button class="chip" data-go="unsaved/pick-pale"><span class="sp">✦</span><span><b>A ${esc(S.plat)} pressing exists</b><small>Is yours the double blue vinyl?</small></span><span class="go">Pick yours ›</span></button></div>
+ ${ownRow('bleach')}${ownRow('pale')}
  <div class="urow"><div class="top2">${cov(A.kob)}<span><b>${A.kob.title}</b><span class="ar">${A.kob.artist}</span><br><span class="state own">Own it</span><span class="press"><span class="dot" style="background:#141414"></span>Basic pressing</span></span><span class="kebab">⋯</span></div>
  <button class="chg">Change pressing</button></div>
- <div class="urow" style="border:0"><div class="top2">${cov(A.rumours)}<span><b>${A.rumours.title}</b><span class="ar">${A.rumours.artist}</span><br><span class="state want">Want it</span><span class="press">Any pressing</span></span><span class="kebab">⋯</span></div></div>
+ ${wantRow()}
  <div class="sticky"><button class="btn${hot(F.bleach==='plat')}" data-act="submit">Submit 4 to Discogs</button><small>Prototype: nothing is sent</small></div>
  </div></div>
  ${F.toast?toastHTML():''}${nav('browse')}`;
 }
 
-function vPick(key){
- const a=A[key],cur=F.pick??(key==='bleach'&&F.bleach==='plat'?a.plat.id:key==='pale'&&F.pale==='plat'?a.plat.id:a.basic.id);
+function curPick(k,mode){const a=A[k];
+ if(mode==='want')return F.want==='plat'?a.plat.id:F.want==='basic'?a.basic.id:F.want;
+ const st=F.from==='unsaved'?ustate(k):F[k];return st==='plat'?a.plat.id:a.basic.id}
+function vPick(key,mode=''){
+ const a=A[key],cur=F.pick??curPick(key,mode),want=mode==='want';
  const row=(p,pl)=>`<button class="pr${pl?' pl':''}${hot(pl&&cur!==p.id)}" role="radio" aria-checked="${cur===p.id}" data-pick="${p.id}"><span class="dk">${disc(p)}</span><span><b>${esc(p.name)}</b><small>${esc(p.meta)}${p.tag?` · ${esc(p.tag)}`:''}</small>${pl?`<span class="pl-meta">${kindPills(p)}</span>`:''}</span><span class="rad"></span></button>`;
- return `<div class="scrim" data-go="${F.from||'unsaved'}"></div><div class="sheet" role="dialog" aria-label="Pick your pressing">
+ return `<div class="scrim" data-go="${F.from||'unsaved'}"></div><div class="sheet" role="dialog" aria-label="Pick a pressing">
  <div class="grab"><i></i></div>
- <div class="shd">${cov(a)}<span><b>Which copy is yours?</b><span>${a.title} · ${a.artist}</span></span><button class="x" data-go="${F.from||'unsaved'}" aria-label="Close">✕</button></div>
+ <div class="shd">${cov(a)}<span><b>${want?'Which pressing do you want?':'Which copy is yours?'}</b><span>${a.title} · ${a.artist}</span></span><button class="x" data-go="${F.from||'unsaved'}" aria-label="Close">✕</button></div>
  <div class="sbody">
   <div class="filt">💿 <span><b>Vinyl only.</b> ${esc(a.hidden)} hidden.</span></div>
-  <div class="sec"><span>Basic</span></div>${row(a.basic)}
-  <div class="sec"><span>✦ ${esc(S.plat)}</span><span style="letter-spacing:0;text-transform:none;font-weight:500">The one to hunt</span></div>${row(a.plat,true)}
+  <div class="sec"><span>Basic</span>${want?'<span style="letter-spacing:0;text-transform:none;font-weight:500">Default</span>':''}</div>${row(a.basic)}
+  <div class="sec"><span>✦ ${esc(S.plat)}</span><span style="letter-spacing:0;text-transform:none;font-weight:500">${want?'Suggested':'The one to hunt'}</span></div>${row(a.plat,true)}
   <div class="sec"><span>Other vinyl pressings</span><span style="letter-spacing:0;text-transform:none;font-weight:500">${a.other.length}</span></div>${a.other.map(p=>row(p)).join('')}
  </div>
- <div class="sfoot"><button class="btn${hot(cur===a.plat.id)}" data-act="usepress" data-k="${key}">Use this pressing</button></div>
+ <div class="sfoot"><button class="btn${hot(cur===a.plat.id)}" data-act="usepress" data-k="${key}" data-mode="${mode}">${want?'Want this pressing':'Use this pressing'}</button></div>
  </div>`;
 }
 
 function shelfRec(k){
  const a=A[k];
- if(k==='bleach')return`<div class="rec">${cov(a,'glow',spk+mark('bleach',!F.markSeen))}<span class="t">${a.title}</span><span class="a">${a.artist}</span></div>`;
- if(k==='pale'){
-  if(F.pale==='plat')return`<div class="rec">${cov(a,'glow'+(F.justSwapped==='pale'?' pop':''),spk+mark('pale')+(F.justSwapped==='pale'?burst():''))}<span class="t">${a.title}</span><span class="a">${a.artist}</span></div>`;
-  if(F.paleHidden)return`<button class="rec">${cov(a)}<span class="t">${a.title}</span><span class="a">${a.artist}</span></button>`;
-  return`<button class="rec${hot(F.bleach!=='plat'||route()!=='shelf'||F.markSeen)}" data-go="shelf/learn">${cov(a,'aura','<span class="badge">✦</span>')}<span class="t">${a.title}</span><span class="a">${a.artist}</span><span class="ck">✦ Check your copy</span></button>`;
- }
- if(k==='jar'){
-  if(F.jarHidden)return`<button class="rec">${cov(a)}<span class="t">${a.title}</span><span class="a">${a.artist}</span></button>`;
-  return`<button class="rec" data-go="shelf/learn-jar">${cov(a,'aura','<span class="badge">✦</span>')}<span class="t">${a.title}</span><span class="a">${a.artist}</span><span class="ck">✦ Check your copy</span></button>`;
- }
- return`<button class="rec">${cov(a)}<span class="t">${a.title}</span><span class="a">${a.artist}</span></button>`;
+ if(!a.plat)return`<div class="rec">${cov(a)}<span class="t">${a.title}</span><span class="a">${a.artist}</span>${marks(k)}</div>`;
+ const own=owns(k),sw=F.justSwapped===k;
+ const h=k==='bleach'?!F.markSeen:k==='pale'?F.markSeen&&!own:false;
+ return`<div class="rec">${cov(a,own?'glow'+(sw?' pop':''):'aura',own?spk+(sw?burst():''):'')}<span class="t">${a.title}</span><span class="a">${a.artist}</span>${marks(k,h)}</div>`;
 }
 function burst(){let s='<span class="burst">';for(let i=0;i<12;i++){const ang=i/12*6.283,d=70+(i%3)*18;s+=`<i style="--x:calc(-50% + ${Math.cos(ang)*d|0}px);--y:calc(-50% + ${Math.sin(ang)*d|0}px);animation-delay:${(i%4)*40}ms"></i>`}return s+'</span>'}
 function vShelf(){
@@ -443,64 +509,106 @@ function vShelf(){
  <div class="seg"><span class="on">Library</span><span>Hauls</span><span>Digital</span><span>Wish list</span></div>
  <div class="crumb">‹ Library</div>
  <div class="crhd"><b>Everything I own</b><small>68 records</small></div>
- <div class="tip"><span class="k2"><span class="lg"><i class="a"></i><span><b>Dashed glow:</b> a ${esc(S.plat)} pressing of this album exists. Tap to check your copy.</span></span><span class="lg"><i class="g"></i><span><b>Full glow:</b> your copy is the ${esc(S.plat)} one.</span></span></span></div>
+ <div class="tip"><span class="k2"><span class="lg"><i class="a">${RING}</i><span><b>Rainbow dashes:</b> a ${esc(S.plat)} pressing of this album exists. Tap the rainbow mark to check your copy.</span></span><span class="lg"><i class="g"></i><span><b>Full rainbow:</b> your copy is the ${esc(S.plat)} one.</span></span></span></div>
  <div class="grid">${['bleach','pale','kob','jar','up','dayd'].map(shelfRec).join('')}</div>
  </div></div>${F.toast?toastHTML():''}${nav('crates')}`;
 }
 
+const CHEV='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 9l7 7 7-7"/></svg>';
+const SHARE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 13v6h14v-6"/></svg>';
+function vPlay(){
+ const a=A.jar,mine=owns('jar'),p=mine?a.plat:a.basic;
+ return `${proto()}<div class="body"><div class="np">
+ <div class="nph"><button aria-label="Collapse">${CHEV}</button><span>Now spinning</span><button aria-label="Share">${SHARE}</button></div>
+ <div class="npt">${cov(a,'glow sm')}<span><b>${a.title}</b><span class="ar">${a.artist} · ${a.year}</span>${marks('jar',!F.playSeen)}</span></div>
+ <div class="deckp"><span class="platter glow">${disc(p,220)}</span><span class="arm"></span></div>
+ <div class="spot"><span class="pl">▶</span><span><b>Rotten Apple</b><small>Spotify player · 0:42 / 6:58</small></span></div>
+ <div class="why2"><span class="mi gold">✦</span><span><b>Why the rainbow?</b> ${a.title} is a ${esc(S.plat)} album. Every ${esc(S.plat)} album glows while it spins, whichever copy you play. ${mine?'And yours is the '+esc(S.plat)+' copy.':'Tap the rainbow mark for the story.'}</span></div>
+ </div></div>${F.toast?toastHTML():''}${nav('crates')}`;
+}
+
+/* Grail mark popover: same white popover as the app's other marks */
+function vMark(k){
+ const b=B(),a=A[k],p=a.plat,mine=owns(k),have=b!=='discover';
+ const row=(mi,t,s)=>`<span class="mkr"><span class="mi${mi[1]?' '+mi[1]:''}">${mi[0]}</span><span><b>${t}</b><small>${s}</small></span></span>`;
+ const link=mine?['Learn more',`${b}/learn-${k}`]:have?['Which copy do I have?',`${b}/learn-${k}`]:['Learn more',`${b}/learn-${k}`];
+ return `<div class="scrim clear" data-go="${b}"></div><div class="mkp" id="mkp" data-for="${k}" role="dialog" aria-label="Grail details">
+ ${b==='play'?row(['✦','gold'],'Why it glows',`Every ${esc(S.plat)} album gets the rainbow while it spins.`):''}
+ ${row(['✦',b==='play'?'':'gold'],`${esc(S.plat)} · ${esc(kindLabel(p.kind))}`,mine?`Your copy: ${esc(p.name)}, ${esc(yr(p))}`:`The ${esc(S.plat)} copy: ${esc(p.name)}, ${esc(yr(p))}`)}
+ ${/made/.test(p.rare)?row(['#'],esc(p.rare),'From the release notes on Discogs'):row(['?'],esc(p.rare),esc(p.why))}
+ ${row(['👥'],`${p.owners} on Discogs own it`,`Example number · as of ${ASOF}`)}
+ ${have&&!mine?row([disc(a.basic,28),'dsk'],`Your copy: ${esc(a.basic.name)}`,'Basic pressing, for now'):''}
+ <button class="lk${hot(true)}" data-go="${link[1]}">${link[0]}</button>
+ </div>`;
+}
+function placeMark(){const m=document.getElementById('mkp');if(!m)return;const g=document.querySelector(`#app .dbg[data-mark="${m.dataset.for}"]`),sc=document.getElementById('screen').getBoundingClientRect();if(!g)return;const r=g.getBoundingClientRect();let left=r.left-sc.left-14,topp=r.bottom-sc.top+10;const w=m.offsetWidth;left=Math.max(12,Math.min(left,sc.width-w-12));if(topp+m.offsetHeight>sc.height-80)topp=r.top-sc.top-m.offsetHeight-10;m.style.left=left+'px';m.style.top=topp+'px';m.style.setProperty('--ax',(r.left-sc.left+r.width/2-left)+'px');m.classList.toggle('above',topp<r.top-sc.top)}
+
+/* fun info sheet (you own it, or just browsing) */
 function vLearn(key){
- const a=A[key],p=a.plat,mine=(key==='pale'&&F.pale==='plat')||(key==='bleach'&&F.bleach==='plat');
- return `<div class="scrim" data-go="shelf"></div><div class="sheet" role="dialog" aria-label="${esc(S.plat)} pressing">
+ const b=B(),a=A[key],p=a.plat,mine=owns(key);
+ if(!mine&&b!=='discover')return vCheck(key);
+ return `<div class="scrim" data-go="${b}"></div><div class="sheet" role="dialog" aria-label="${esc(S.plat)} pressing">
  <div class="grab"><i></i></div>
  <div class="sbody" style="padding-top:4px">
-  <div style="display:flex;justify-content:flex-end;margin:0 -4px -6px"><button class="x" data-go="shelf" aria-label="Close">✕</button></div>
+  <div style="display:flex;justify-content:flex-end;margin:0 -4px -6px"><button class="x" data-go="${b}" aria-label="Close">✕</button></div>
   <div class="hero">${cov(a)}<span class="disc">${disc(p,188)}</span></div>
-  <div class="kick"><span class="pill plat">✦ Grail pressing</span>${kindPills(p)}</div>${mine?'<p class="mine">✦ This is your copy</p>':''}
+  <div class="kick"><span class="pill plat">✦ ${esc(S.plat)} pressing</span>${kindPills(p)}</div>${mine?'<p class="mine">✦ This is your copy</p>':''}
   <h3 class="lt">${esc(p.name)}</h3>
   <p class="lsub">${a.title} · ${a.artist} · ${esc(p.meta)}</p>
   <p class="why">${esc(p.why)}</p>
   ${owners(p)}
-  <div class="box" style="margin-top:14px"><h4>How to tell if yours is</h4><ul>${p.tells.map((t,i)=>`<li><i>${i+1}</i>${esc(t)}</li>`).join('')}</ul></div>
-  <div class="box yours"><span class="dk">${disc(mine?p:a.basic,38)}</span><span>Your copy now: <b>${mine?esc(p.name):esc(a.basic.name)}</b><br><span style="color:var(--mute);font-size:13px">${mine?esc(p.meta):esc(a.basic.meta)}</span></span></div>
+  <div class="box" style="margin-top:14px"><h4>How to spot one</h4><ul>${p.tells.map((t,i)=>`<li><i>${i+1}</i>${esc(t)}</li>`).join('')}</ul></div>
   <p class="src">Read more: ${esc(p.read)}</p>
  </div>
- <div class="sfoot">${mine?`<button class="btn o" data-go="shelf">Done</button>`:`
-  <button class="btn gold${hot(true)}" data-go="shelf/confirm${key==='pale'?'':'-'+key}">That's mine, swap</button>
-  <button class="btn o" data-act="notmine" data-k="${key}">Not mine</button>
-  <button class="btn t" data-act="pickfromshelf" data-k="${key}">Mine's a different pressing</button>`}
- </div></div>`;
+ <div class="sfoot"><button class="btn o${hot(true)}" data-go="${b}">Done</button></div>
+ </div>`;
+}
+
+/* neutral check: both copies side by side, yours stays picked */
+function vCheck(key){
+ const b=B(),a=A[key],p=a.plat,sel=F.sel[key]||'basic';
+ const card=(v,q,lbl,sub)=>`<button class="${v==='plat'&&sel==='basic'?'hot':''}" role="radio" aria-checked="${sel===v}" data-sel="${v}" data-k="${key}">${v==='basic'?'<span class="now">Your copy now</span>':''}<span class="lbl">${lbl}</span><span class="dk">${disc(q,72)}</span><b>${esc(q.name)}</b><small>${sub}</small></button>`;
+ return `<div class="scrim" data-go="${b}"></div><div class="sheet" role="dialog" aria-label="Check your copy">
+ <div class="grab"><i></i></div>
+ <div class="shd">${cov(a)}<span><b>Which copy do you have?</b><span>${a.title} · ${a.artist}</span></span><button class="x" data-go="${b}" aria-label="Close">✕</button></div>
+ <div class="sbody">
+  <div class="cmp" role="radiogroup">${card('basic',a.basic,'Basic',esc(a.basic.meta)+' · Most copies')}${card('plat',p,'✦ '+esc(S.plat),esc(yr(p))+' · '+esc(kindLabel(p.kind)))}</div>
+  <p class="lnote">Most copies out there are the basic one. Switch only if yours matches all three below.</p>
+  <div class="box"><h4>How to tell the ${esc(S.plat)} copy</h4><ul>${p.tells.map((t,i)=>`<li><i>${i+1}</i>${esc(t)}</li>`).join('')}</ul></div>
+ </div>
+ <div class="sfoot">${sel==='plat'?`<button class="btn gold hot" data-go="${b}/confirm-${key}">Mine's the ${esc(p.name.toLowerCase())}</button>`:`<button class="btn" data-act="keep" data-k="${key}">Keep my basic copy</button>`}
+  <button class="btn t" data-act="pickfrom" data-k="${key}">Mine's a different pressing</button></div>
+ </div>`;
 }
 
 function vConfirm(key){
- const a=A[key],p=a.plat;
- return `<div class="scrim over" data-go="shelf/learn${key==='pale'?'':'-'+key}"></div><div class="dlg" role="alertdialog" aria-label="Swap your copy">
+ const b=B(),a=A[key],p=a.plat;
+ return `<div class="scrim over" data-go="${b}/learn-${key}"></div><div class="dlg" role="alertdialog" aria-label="Swap your copy">
  <h3>Swap your copy?</h3>
- <div class="swap"><div><span class="dk">${disc(a.basic,52)}</span><b>${esc(a.basic.name)}</b><span style="color:var(--mute)">${esc(a.basic.meta.split(' · ')[0])}</span></div><span class="ar2">→</span><div class="to"><span class="dk">${disc(p,52)}</span><b>${esc(p.name)}</b><span style="color:var(--mute)">${esc(p.meta.split(' · ')[0])}</span></div></div>
+ <div class="swap"><div><span class="dk">${disc(a.basic,52)}</span><b>${esc(a.basic.name)}</b><span style="color:var(--mute)">${esc(yr(a.basic))}</span></div><span class="ar2">→</span><div class="to"><span class="dk">${disc(p,52)}</span><b>${esc(p.name)}</b><span style="color:var(--mute)">${esc(yr(p))}</span></div></div>
  <p>This changes the copy of <b>${a.title}</b> in your Discogs collection. You can swap it back anytime.</p>
- <div class="row"><button class="btn gold hot" data-act="swap" data-k="${key}">Swap it</button><button class="btn o" data-go="shelf/learn${key==='pale'?'':'-'+key}">Cancel</button></div>
+ <div class="row"><button class="btn gold hot" data-act="swap" data-k="${key}">Swap it</button><button class="btn o" data-go="${b}/learn-${key}">Cancel</button></div>
  <small>Prototype: nothing is sent to Discogs</small>
  </div>`;
 }
-
-function vMark(k){
- const a=A[k],p=a.plat;
- return `<div class="scrim clear" data-go="shelf"></div><div class="mkp" id="mkp" data-for="${k}" role="dialog" aria-label="Grail details">
- <span class="mkr"><span class="mi gold">✦</span><span><b>Grail · ${esc(kindLabel(p.kind))}</b><small>${esc(p.name)}, ${esc(p.meta.split(' · ')[0])}</small></span></span>
- ${/made/.test(p.rare)?`<span class="mkr"><span class="mi">#</span><span><b>${esc(p.rare)}</b><small>From the release notes on Discogs</small></span></span>`:`<span class="mkr"><span class="mi">?</span><span><b>${esc(p.rare)}</b><small>${esc(p.why)}</small></span></span>`}
- <span class="mkr"><span class="mi">👥</span><span><b>${p.owners} on Discogs own it</b><small>Example number · as of ${ASOF}</small></span></span>
- <button class="lk${hot(true)}" data-go="shelf/learn-${k}">Learn more</button>
- </div>`;
-}
-function placeMark(){const m=document.getElementById('mkp');if(!m)return;const g=document.querySelector(`.gm[data-mark="${m.dataset.for}"]`),sc=document.getElementById('screen').getBoundingClientRect();if(!g)return;const r=g.getBoundingClientRect();let left=r.left-sc.left-6,topp=r.bottom-sc.top+10;const w=m.offsetWidth;left=Math.max(12,Math.min(left,sc.width-w-12));if(topp+m.offsetHeight>sc.height-80)topp=r.top-sc.top-m.offsetHeight-10;m.style.left=left+'px';m.style.top=topp+'px';m.style.setProperty('--ax',(r.left-sc.left+r.width/2-left)+'px');m.classList.toggle('above',topp<r.top-sc.top)}
 function toastHTML(){const t=F.toast;return`<div class="toast ${t.gold?'gold':''}">${t.c?`<span class="tc"><img src="${t.c}" alt=""></span>`:''}<p><b>${esc(t.b)}</b>${esc(t.s||'')}</p>${t.go?`<button class="hot" data-go="${t.go}">${esc(t.l)}</button>`:''}</div>`}
 
 /* ---------- router ---------- */
 function route(){return(location.hash.replace(/^#\/?/,'')||'index')}
 function render(){
- const r=route(),[base,ov]=r.split('/');let h='';
- if(base==='discover')h=vDiscover();
- else if(base==='unsaved'){h=vUnsaved();if(ov==='pick'){F.from='unsaved';h+=vPick('bleach')}if(ov==='pick-pale'){F.from='unsaved';h+=vPick('pale')}}
- else if(base==='shelf'){F.bleach='plat';h=vShelf();if(ov==='learn')h+=vLearn('pale');if(ov==='learn-jar')h+=vLearn('jar');if(ov==='learn-bleach')h+=vLearn('bleach');if(ov&&ov.startsWith('mark-')){F.markSeen=true;h+=vMark(ov.slice(5))}if(ov==='confirm'){h=vShelf()+vLearn('pale')+vConfirm('pale')}if(ov==='confirm-jar'){h=vShelf()+vLearn('jar')+vConfirm('jar')}if(ov==='pick-pale'){F.from='shelf';h+=vPick('pale')}if(ov==='pick-jar'){F.from='shelf';h+=vPick('jar')}}
+ const r=route();let[base,ov='']=r.split('/');
+ if(ov==='learn')ov='learn-pale';if(ov==='confirm')ov='confirm-pale';
+ const k=ov.includes('-')?ov.slice(ov.indexOf('-')+1):'';let h='';
+ if(base==='discover'){h=vDiscover();if(ov.startsWith('mark-'))h+=vMark(k);if(ov.startsWith('learn-'))h+=vLearn(k)}
+ else if(base==='unsaved'){h=vUnsaved();F.from='unsaved';if(ov==='pick')h+=vPick('bleach');if(ov==='pick-pale')h+=vPick('pale');if(ov==='want-rumours')h+=vPick('rumours','want')}
+ else if(base==='shelf'||base==='play'){
+  if(base==='shelf')F.bleach='plat';
+  if(ov==='mark-bleach'&&base==='shelf')F.markSeen=true;if(base==='play'&&ov.startsWith('mark-'))F.playSeen=true;
+  h=base==='shelf'?vShelf():vPlay();
+  if(ov.startsWith('mark-'))h+=vMark(k);
+  if(ov.startsWith('learn-'))h+=vLearn(k);
+  if(ov.startsWith('confirm-'))h+=vLearn(k)+vConfirm(k);
+  if(ov.startsWith('pick-')){F.from=base;h+=vPick(k)}}
  else h=vIndex();
  const app=document.getElementById('app');app.innerHTML=h;
  document.getElementById('phone').classList.toggle('full',matchMedia('(max-width:500px)').matches);
@@ -519,31 +627,31 @@ function go(r){if(route()===r)render();else location.hash='#/'+r}
 let tt;function toast(t,ms=0){F.toast=t;clearTimeout(tt);if(ms)tt=setTimeout(()=>{F.toast=null;render()},ms)}
 
 document.addEventListener('click',e=>{
- const mk=e.target.closest('[data-mark]');if(mk){e.stopPropagation();return go('shelf/mark-'+mk.dataset.mark)}
+ const mk=e.target.closest('[data-mark]');if(mk){e.stopPropagation();return go(B()+'/mark-'+mk.dataset.mark)}
  const b=e.target.closest('button,[data-go]');if(!b)return;
- if(b.dataset.plat){S.plat=b.dataset.plat;save();return render()}
- if(b.dataset.odd){S.odd=b.dataset.odd;save();return render()}
  if(b.dataset.hints){S.hints=b.dataset.hints==='true';save();return render()}
  if(b.dataset.pick){F.pick=b.dataset.pick;return render()}
- const act=b.dataset.act,k=b.dataset.k;
+ if(b.dataset.sel){F.sel[b.dataset.k]=b.dataset.sel;return render()}
+ const act=b.dataset.act,k=b.dataset.k,here=B();
  if(act==='own'){if(F.discovered)return;F.discovered=true;return render()}
  if(act==='usepress'){
-  const a=A[k];const sel=F.pick??a.basic.id;const isPlat=sel===a.plat.id;
-  if(k==='bleach')F.bleach=isPlat?'plat':'basic';
-  if(k==='pale'&&F.from==='shelf'){if(isPlat){F.pale='plat';F.justSwapped='pale';toast({gold:true,b:`✦ ${a.title} is ${S.plat} now`,s:'It glows on your shelf and in your hauls.',c:a.cover},3200)}else if(sel!==a.basic.id){F.paleHidden=true;toast({b:'Pressing updated',s:'Your copy now matches Discogs.',c:a.cover},2600)}}
-  if(k==='jar'&&F.from==='shelf'&&sel!==a.basic.id){F.jarHidden=!isPlat;if(isPlat)toast({gold:true,b:`✦ ${a.title} is ${S.plat} now`,s:'It glows on your shelf.',c:a.cover},3200)}
-  F.pick=null;const back=F.from||'unsaved';return go(back)}
+  const a=A[k],mode=b.dataset.mode,sel=F.pick??curPick(k,mode),isPlat=sel===a.plat.id,from=F.from||'unsaved';
+  if(mode==='want')F.want=isPlat?'plat':sel===a.basic.id?'basic':sel;
+  else if(from==='unsaved'){if(k==='bleach')F.bleach=isPlat?'plat':'basic';else F.upale=isPlat?'plat':'basic'}
+  else if(isPlat){F[k]='plat';F.justSwapped=k;toast({gold:true,b:`✦ ${a.title} is ${S.plat} now`,s:'It glows on your shelf and in your hauls.',c:a.cover},3200);setTimeout(()=>{F.justSwapped=null},1200)}
+  else if(sel!==a.basic.id)toast({b:'Pressing updated',s:'The rainbow dashes stay, since a Grail copy exists.',c:a.cover},2800);
+  F.pick=null;F.sel={};return go(from)}
  if(act==='submit'){toast({b:'Sent to Discogs',s:'Prototype: nothing was sent.',go:'shelf',l:'See your shelf'});return render()}
- if(act==='notmine'){if(k==='pale')F.paleHidden=true;else F.jarHidden=true;toast({b:'Got it, yours stays basic',s:'We won\'t nudge you on this one again.',c:A[k].cover},2800);return go('shelf')}
- if(act==='pickfromshelf'){F.pick=null;return go('shelf/pick-'+k)}
- if(act==='swap'){if(k==='pale'){F.pale='plat';F.justSwapped='pale'}else{F.jarHidden=true}toast({gold:true,b:`✦ ${A[k].title} is ${S.plat} now`,s:'Your Discogs copy was updated (not really, it\'s a prototype).',c:A[k].cover},3400);setTimeout(()=>{F.justSwapped=null},1200);return go('shelf')}
+ if(act==='keep'){F.sel={};toast({b:'Got it, yours stays basic',s:'The rainbow dashes stay to show a Grail copy exists.',c:A[k].cover},2800);return go(here)}
+ if(act==='pickfrom'){F.pick=null;return go(here+'/pick-'+k)}
+ if(act==='swap'){F[k]='plat';F.justSwapped=k;F.sel={};toast({gold:true,b:`✦ ${A[k].title} is ${S.plat} now`,s:'Your Discogs copy was updated (not really, it\'s a prototype).',c:A[k].cover},3400);setTimeout(()=>{F.justSwapped=null},1200);return go(here)}
  const g=b.dataset.go;if(g!=null){
-  if(b.dataset.reset){F=fresh();if(g.startsWith('unsaved')){F.discovered=true}if(g==='shelf'||g.startsWith('shelf/')){F.bleach='plat';F.submitted=true}}
+  if(b.dataset.reset){F=fresh();if(g.startsWith('unsaved')){F.discovered=true}if(g==='shelf'||g.startsWith('shelf/')){F.bleach='plat';F.submitted=true}if(g==='shelf/learn-pale')F.markSeen=true}
   if(g==='shelf'&&route()==='unsaved')F.toast=null;
-  if(g.startsWith('unsaved/pick'))F.pick=null;
+  if(g.startsWith('unsaved/'))F.pick=null;
   return go(g)}
 });
-addEventListener('hashchange',()=>{if(!/^(discover|unsaved)/.test(route()))F.discovered=F.discovered;render();const bd=document.querySelector('.body');if(bd&&!route().includes('/'))bd.scrollTop=0});
+addEventListener('hashchange',()=>{render();const bd=document.querySelector('.body');if(bd&&!route().includes('/'))bd.scrollTop=0});
 addEventListener('resize',()=>document.getElementById('phone').classList.toggle('full',matchMedia('(max-width:500px)').matches));
 render();
 </script>
