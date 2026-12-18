@@ -1598,7 +1598,7 @@ const gYour=a=>{const n=a.platinum?(a.pressing&&a.pressing!==BLACK&&a.pressing.n
 const grName=p=>p.pressing.name+(p.pressed?', '+p.pressed:'');
 const gRow=(i,t,s,c='')=>`<div class="mkr"><span class="dbg ${c}" aria-hidden="true">${i}</span><span><b>${esc(t)}</b>${s?`<small>${esc(s)}</small>`:''}</span></div>`;
 function grailPop(a){const p=a.plat,k=kindOf(a),mine=a.platinum,o=gOwn(a),chk=a.owned&&!mine&&editable();if(p)ownCount(a);
-  return(on?.id===a.id?gRow('✦','Why it glows',`Every ${GRAIL} album gets the rainbow while it spins, whichever copy you play.`,'gst'):'')
+  return((on||rack)?.id===a.id?gRow('✦','Why it glows',`Every ${GRAIL} album gets the rainbow while it spins, whichever copy you play.`,'gst'):'')
   +gRow(ICO.plat,`${GRAIL} · ${KIND[k]||'Rare pressing'}`,p?(mine?'Your copy: ':`The ${GRAIL} copy: `)+grName(p):'Your copy: '+a.rare,'grail')
   +(p?gRow('#',p.rare,p.why):'')+(p?gRow('👥',o.b,o.s):'')
   +(p&&a.owned&&!mine?gRow('●',gYour(a),'Not the '+GRAIL+' copy, for now'):'')
@@ -1721,7 +1721,7 @@ function spinIt(a){recClose();if(on?.id===a.id){oneView('now');return oneTop()}l
 // The cool info: Platinum, the pressing to hunt for, the songs, its pressings and credits, and every collection it's in. Each collection opens its crate.
 // Under the player the songs are left out: Spotify's player already lists them there.
 function infoHTML(a,songs=true){const part=partsOf(a).filter(p=>p.k),pr=a.pressing,link=/^https:\/\//.test(pr?.source||'');
-  return`${a.plat||a.platinum?`<p class="iplat">${pill(kindOf(a))} ${GRAIL}: ${esc(a.rare||a.plat?.rare||'a rare pressing')}${a.plat?.why?`. ${esc(a.plat.why)}`:''}</p>`:''}${!songs&&a.plat&&on?.id===a.id?`<div class="gwhy"><span class="gsp" aria-hidden="true">✦</span><span><b>Why the rainbow?</b> ${esc(a.title)} is a ${GRAIL} album. Every ${GRAIL} album glows while it spins, whichever copy you play. ${a.platinum?`And yours is the ${GRAIL} copy.`:'Tap the rainbow mark for the story.'}</span></div>`:''}${a.category?`<p class="iwhy">${esc(a.genre)} must-have. ${esc(SAY[a.category]||'')}.</p>`:''}${a.why?`<p class="iwhy">${esc(a.why)}</p>`:''}
+  return`${a.plat||a.platinum?`<p class="iplat">${pill(kindOf(a))} ${GRAIL}: ${esc(a.rare||a.plat?.rare||'a rare pressing')}${a.plat?.why?`. ${esc(a.plat.why)}`:''}</p>`:''}${!songs&&a.plat&&(on||rack)?.id===a.id?`<div class="gwhy"><span class="gsp" aria-hidden="true">✦</span><span><b>Why the rainbow?</b> ${esc(a.title)} is a ${GRAIL} album. Every ${GRAIL} album glows while it spins, whichever copy you play. ${a.platinum?`And yours is the ${GRAIL} copy.`:'Tap the rainbow mark for the story.'}</span></div>`:''}${a.category?`<p class="iwhy">${esc(a.genre)} must-have. ${esc(SAY[a.category]||'')}.</p>`:''}${a.why?`<p class="iwhy">${esc(a.why)}</p>`:''}
     ${pr&&pr!==BLACK&&pr.name!=='Standard black'?`<p class="iwhy">${a.owned?'Your pressing':'Pressing to hunt for'}: ${link?`<a href="${esc(pr.source)}" target="_blank" rel="noopener">${esc(pr.name)}</a>`:esc(pr.name)}</p>`:''}
     ${songs?`<h3>Songs</h3><div class="itr" aria-live="polite">${trackHTML(a)}</div>`:''}${!me?GATE():`
     <h3>Pressings</h3><div class="ipress" aria-live="polite">${PRESS.has(pkey(a))?pressHTML(a,PRESS.get(pkey(a))):songs?'<p class="iwhy ild">Getting the pressings from Discogs…</p>':PBTN}</div>`}
