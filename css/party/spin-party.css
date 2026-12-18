@@ -36,3 +36,12 @@
 /* TV mode in the redesign: record on the left, the line and the code on the right. */
 .one.tv.spin[data-view=now] .room{display:grid;max-width:none;margin:0;height:100%;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);grid-template-areas:"rig side" "now side";grid-template-rows:auto 1fr;gap:2vh 4vw;align-items:start}
 @media(max-width:860px){.one.tv.spin[data-view=now] .room{grid-template-columns:minmax(0,1fr);grid-template-areas:"rig" "now" "side"}}
+/* Picking at a Spin Party on the album page: the songs, each with an Add on the right. */
+#recv .rvpick{margin-top:20px;display:grid;gap:10px}
+#recv .rvpick h3{font-size:22px;margin:0 0 8px}
+#recv .rvpick .tracks{max-height:none}
+#recv .rvpick .tracks button{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left}
+#recv .rvpick .tracks button::after{content:"+ Add";flex:none;font-weight:700;font-size:14px;opacity:.75}
+#recv .rvpick .tracks button:disabled::after{content:none}
+#recv .rvpick .landed{display:grid;gap:4px;margin-bottom:12px}
+#recv .rvpick #ask2>.btn{margin:0 8px 8px 0}
