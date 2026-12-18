@@ -24,7 +24,7 @@
 #pty .pneed{max-width:640px;padding:12px 16px;border-radius:8px;background:#ffffff1f;box-shadow:inset 4px 0 0 #ffcf3f}#pty .pneed b{color:#ffcf3f}.pgo #jm{margin:0!important;min-height:0}
 #pty>.fine{margin-top:18px;font-size:14px;opacity:.8}
 @media(max-width:700px){.pgo{grid-template-columns:1fr}}
-/* Party | Record tabs (ptabs in spin-party.js). One column, tabs on top; TV mode has no tabs and shows everything. */
+/* Needle Drop tabs (ptabs in spin-party.js). One column, tabs on top; TV mode has no tabs and shows everything. */
 #ptabs{display:none}
 .spin:not(.tv) #ptabs{display:flex;gap:4px;width:max-content;max-width:100%;margin:0 auto 8px;padding:4px;border-radius:99px;background:#0000002e;align-self:center}
 #ptabs button{min-height:44px;padding:0 26px;border-radius:99px;font-weight:700;font-size:16px;color:inherit}
