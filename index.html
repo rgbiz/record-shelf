@@ -592,7 +592,7 @@ async function closest(a){const sp=mode()==='spotify',out=[],add=(x,why)=>{if(x&
   for(const s of sides){const l=found.filter(r=>bare(r.trackName)===s).sort((x,y)=>x.collectionName.length-y.collectionName.length);if(l[0]){const x=stock(l[0]);if(await there(x))add(x,`Has "${l[0].trackName}" on it`)}}
   const kin=[...new Set(all.values())].filter(x=>x!==a&&x.spotify&&!x.spotify.startsWith('track:')&&by(a,x.artist)).sort((x,y)=>!!y.owned-!!x.owned);for(const x of kin)add(x,x.owned?'Same artist, on your shelf':'Same artist');
   if(out.length<3){const tally=new Map();for(const r of found){const x=stock(r);tally.set(x,(tally.get(x)||0)+1)}for(const[x]of[...tally].sort((p,q)=>q[1]-p[1]).slice(0,3))if(out.length<3&&await there(x))add(x,'Same artist')}
-  if(!out.length){const c=crates.find(c=>c.five&&(a.crate===c.id||a.genre===c.name)),x=c&&[...c.five].sort((x,y)=>!!y.owned-!!x.owned).find(x=>x!==a&&x.spotify);add(x,x?`${c.name} legend`:'')}
+  // Only the same artist's albums. With none, nothing is offered (Rob: a genre pick reads as random).
   return out}
 async function instead(a,h,head,here){if(!h||!a||inParty())return;const k=a.id+mode();if(!near2.has(k))near2.set(k,closest(a).catch(()=>[]));const l=await near2.get(k);if(!l.length)near2.delete(k);if(!here()||!l.length)return;
   h.innerHTML=`<p class="inh">${head}</p>${l.map(({x,why})=>`<button class="ins" data-spin="${esc(x.id)}">${cover(x,'wrap')}<span><small>${esc(why)}</small><b>${esc(x.title)}</b><i>${esc(x.artist)}</i></span></button>`).join('')}`;h.onclick=e=>{const b=e.target.closest('[data-spin]');if(b){e.stopPropagation();load(all.get(b.dataset.spin))}}}
