@@ -6,10 +6,10 @@ on:
   push: {branches: [main]}
   workflow_dispatch:
     inputs:
+      job: {description: 'preview, or sides to rebuild data/sides.json', default: preview}
       alias:
         description: 'Preview address name (lowercase letters, numbers, dashes). Leave as preview unless another branch is using it.'
         default: preview
-      job: {description: 'preview, or sides to rebuild data/sides.json', default: preview}
 permissions: {contents: read}
 concurrency: {group: "${{ inputs.job == 'sides' && 'sides' || 'site' }}", cancel-in-progress: false}
 jobs:
