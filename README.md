@@ -23,7 +23,7 @@ Think pulling a holographic Pokémon card and showing it off at lunch, but for r
 - **Chase Legends and runs.** Each genre has five Legends to guide what to get next. Own five records from a label, producer or award list and that run is certified gold. A Grail is the rarest or strangest pressing of an album (a Scarce or Novelty pressing). Albums with a Grail get a rainbow dashed outline; own the Grail pressing itself and it gets the full rainbow aura.
 - **Find your next record.** Flip through Discover crates, or For you (albums from your Spotify playlists you don't own yet). Every album has a page with its songs, and its pressings and credits once you connect Discogs.
 - **Your Discogs stays yours.** Add to your collection or wish list, or take a record off, with one tap. Nothing changes on your Discogs unless you tap.
-- **Coming later.** Spin Party, where your laptop plays and friends add picks from their phones (try it at `/?try=party`), and Radio.
+- **Coming later.** Needle Drop, where your laptop plays and friends add picks from their phones (try it at `/?try=party`), and Radio.
 
 ## Open source
 
@@ -60,21 +60,21 @@ The scripts are plain `<script>` files, not modules. They share one global scope
 - `js/friends/`, `css/friends/`: profiles, the profile card and the feed
 - `js/hauls/`, `css/hauls/`: Unbox and hauls
 - `js/discogs/`: signing in with Discogs and keeping your shelf in step
-- `js/party/`, `css/party/`: Spin Party
+- `js/party/`, `css/party/`: Needle Drop
 - `js/search/`: search and the top bar
 
 - `data/must-haves.json`: the 27 genres and their five legends each, with the sources behind every pick. `hear` is the name streaming services use when it differs
 - `data/runs.json`: runs. Any five records from one get it certified. A label run counts every record on that label (`label` is a pattern), the others count the albums listed
 - `data/platinum.json`: Grail pressings (file name kept). `kind` is `scarce` (Scarce pressing: 1,000 copies or fewer, or withdrawn) or `odd` (Novelty pressing: nothing else is like it), and `rare` says why in a few words. `match` is what Discogs calls that pressing, `pressed` is its year
 - `data/extras.json`: Spotify IDs and covers for some records outside the legends, and colored pressings to show on the turntable, keyed by `Artist|Title`
-- `functions/`, `lib/`: the server parts. Sign in with Discogs, search (Spotify first, then Discogs), album songs and pressings, reading public Spotify playlists, Digital, friends and profiles, share cards, and Spin Parties
+- `functions/`, `lib/`: the server parts. Sign in with Discogs, search (Spotify first, then Discogs), album songs and pressings, reading public Spotify playlists, Digital, friends and profiles, share cards, and Needle Drops
 - `schema.sql`: the small D1 database, bound as `DB`. What it keeps:
   - **Profiles:** a Discogs name, its Discogs picture, whether it's private, and the last 30 hauls (album names and covers only).
   - **Follows:** who follows whom. Nobody is told and nobody has to say yes.
   - **Spinning:** what each person is spinning now, what they spun last, and their last 30 spins, unless they turn sharing off.
   - **Digital:** each signed-in person's pasted playlist links and the albums from them. Spotify's public album info only.
-  - **Lookups:** what Spotify and Discogs said about an album (and YouTube, only for the hidden Spin Party), so each one is only asked once. Most are asked again after a week.
-  - **Spin Parties:** the line of picks and guests' first names. A host's crates go along with their party. All of it is deleted when the party ends, or after 12 hours.
+  - **Lookups:** what Spotify and Discogs said about an album (and YouTube, only for the hidden Needle Drop), so each one is only asked once. Most are asked again after a week.
+  - **Needle Drops:** the line of picks and guests' first names. A host's crates are never copied: if their Discogs collection is public, guests' phones read it straight from Discogs. All of it is deleted when the party ends, or after 12 hours.
   - Nobody's crates are kept outside a party. They come straight from Discogs each time.
 - `scripts/check.mjs`: the check that runs on every pull request
 - `tests/`: fuller tests, run by hand with `node tests/run.mjs`. They need Playwright on your machine and use made-up shelves and stand-in players
@@ -90,7 +90,7 @@ Fork it, connect your own Cloudflare account, and create your own Discogs and Sp
 | Cloudflare | `DISCOGS_KEY`, `DISCOGS_SECRET` | Sign in with Discogs, and pressings |
 | Cloudflare | `COOKIE_KEY` | Encrypting sign-ins. Any long random text |
 | Cloudflare | `SPOTIFY_SECRET` | Search, album songs and reading playlists |
-| Cloudflare | `YOUTUBE_KEY` | Optional. Only the hidden Spin Party uses it, when Spotify can't play a song |
+| Cloudflare | `YOUTUBE_KEY` | Optional. Only the hidden Needle Drop uses it, when Spotify can't play a song |
 | GitHub | `CLOUDFLARE_API_TOKEN` | Publishing |
 
 Sign-in addresses: `https://your-domain/auth/callback` in the Discogs app. The Spotify app needs no sign-in address, because nobody signs in to it.

@@ -33,7 +33,7 @@ function nudge(p){const n=set.length-1;pos=p<0?p*.3:p>n?n+(p-n)*.3:p;const j=cla
 function release(v=0){held=false;vel=clamp(v,-14,14);aim=clamp(Math.round(pos+vel*.16),0,set.length-1);if(still)pos=aim;if(set[aim]!==cur)show(set[aim],true);lay3();wake()}
 // Every crate is in record-store order: by artist (norm drops a leading "The"), then oldest first. Discover's dives are the one exception.
 const letter=a=>(norm(a.artist)[0]||'#').replace(/[^a-z]/,'#').toUpperCase(),alpha=l=>[...l].sort((a,b)=>norm(a.artist).localeCompare(norm(b.artist))||(a.year||0)-(b.year||0));
-let late=0;function show(id,soft){const a=all.get(id);if(!a)return;quiet();cur=id;up=false;if(!set.includes(id))set=[id];const i=set.indexOf(id),before=all.get(set[i-1]),after=all.get(set[i+1]);
+let late=0;function show(id,soft){const a=all.get(id);if(!a)return;if(ONE&&inParty()){if(box.open)box.close();return recOpen(a)}if(PARTY&&party){if(box.open)box.close();return partyAlbum(a)}quiet();cur=id;up=false;if(!set.includes(id))set=[id];const i=set.indexOf(id),before=all.get(set[i-1]),after=all.get(set[i+1]);
   box.style.background=a.bg;box.style.color=a.ink;box.style.setProperty('--bg',a.bg);box.style.setProperty('--ink',a.ink);const p=a.pressing,dq='https://www.discogs.com/search/?type=master&q='+encodeURIComponent(a.artist+' '+a.title);
   if(!$('#flip'))box.innerHTML=`<div class="bar"></div><div class="open"><div><div id="flip"></div><div class="turn2"></div><div class="az"></div></div><div class="info" aria-live="polite"></div></div>`;
   const fc=!!(ONE&&fl&&bin&&set===bin.set&&bin.c.flip),home=bin&&set===bin.set?bin.c:crates.find(c=>c.id===a.crate&&c.id!=='odds')||{name:a.owned?'Odds and ends':a.genre||'Record store',bg:'#f6f4ef',ink:'#111'};

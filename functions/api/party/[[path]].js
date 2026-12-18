@@ -1,4 +1,4 @@
-// Spin Party: one laptop is the speaker, friends add picks from their phones. The host's page plays the music and reports where it is;
+// Needle Drop: one laptop is the speaker, friends add picks from their phones. The host's page plays the music and reports where it is;
 // this keeps the line and passes it around. It knows guests by a first name and a random browser tag, and deletes it all when the party is over.
 const HOURS=12,MAX_PARTIES=200,MAX_PICKS=300,LIVE=45e3,ID=/^[A-HJ-NP-Z2-9]{6}$/;
 const say=(d,s=200)=>new Response(JSON.stringify(d),{status:s,headers:{'content-type':'application/json','cache-control':'no-store','x-content-type-options':'nosniff'}});
@@ -22,7 +22,7 @@ export async function onRequest({request:q,env}){
     await db.batch([db.prepare('DELETE FROM picks WHERE party IN (SELECT id FROM spins WHERE ends<?)').bind(now),db.prepare('DELETE FROM spins WHERE ends<?').bind(now)]);
     if((await db.prepare('SELECT COUNT(*) AS c FROM spins').first()).c>=MAX_PARTIES)return no('full',503);
     const key=[...crypto.getRandomValues(new Uint8Array(24))].map(b=>b.toString(16).padStart(2,'0')).join(''),nid=pickId(),ends=now+HOURS*36e5;
-    await db.prepare('INSERT INTO spins(id,key,shelf,seen,ends) VALUES(?,?,?,?,?)').bind(nid,await hash(key),shelf,now,ends).run();return say({id:nid,key,ends},201)}
+    await db.prepare('INSERT INTO spins(id,key,shelf,seen,ends,cap) VALUES(?,?,?,?,?,1)').bind(nid,await hash(key),shelf,now,ends).run();return say({id:nid,key,ends},201)}
   if(!ID.test(id))return no('gone',404);
   if(q.method==='GET'&&!act){const who=text(url.searchParams.get('who')||'',40),w=warm.get(id);if(w&&now-w.at<1500)return say(view(w.p,w.l,who));
     const p=await db.prepare('SELECT * FROM spins WHERE id=?').bind(id).first();if(!p||p.ends<now){warm.delete(id);return no('gone',404)}const l=await line(db,id);if(warm.size>500)warm.clear();warm.set(id,{at:now,p,l});return say(view(p,l,who))}
@@ -31,10 +31,14 @@ export async function onRequest({request:q,env}){
   const key=(q.headers.get('authorization')||'').replace(/^Bearer /,''),host=!!key&&await hash(key)===p.key;if(key&&!host)return no('host',403);
   if(q.method==='POST'&&act==='ask'){const name=text(body.name,20)||(host?'Host':''),song=text(body.song,200),artist=text(body.artist,200),who=host?'host':text(body.who,40),uri=SONG.test(body.uri||'')?body.uri:'';if(!name||!song||!artist||!who||!host&&who==='host')return no('name');
     const l=await line(db,id),wait=l.filter(x=>x.state==='wait'),on=l.find(x=>x.state==='on');
-    if(wait.some(x=>uri&&x.uri===uri||x.song===song&&x.artist===artist))return no('same',409);if(!host&&p.cap&&wait.filter(x=>x.who===who).length>=p.cap)return no('cap',409);
+    if(wait.some(x=>uri&&x.uri===uri||x.song===song&&x.artist===artist))return no('same',409);
     const c=await db.prepare('SELECT COUNT(*) AS total,MAX(CASE WHEN who=? AND state<>\'gone\' THEN round END) AS last FROM picks WHERE party=?').bind(who,id).first();if(c.total>=MAX_PICKS||wait.length>=100)return no('full',409);
-    // Turns go in rounds: your next pick sits in the round after your last one, behind everyone whose turn comes first.
-    const round=Math.max(on?.round??wait[0]?.round??0,(c.last??-1)+1),at=wait.findLastIndex(x=>x.round<=round)+1,before=wait[at-1]?.ord??on?.ord,after=wait[at]?.ord,ord=after===undefined?(before??0)+1:before===undefined?after-1:(before+after)/2;
+    // The host's setting (cap) is the most songs in a row from one person; 0 means no limit, so picks just go on the end.
+    // Turns go in rounds of up to that many picks each. Your next pick sits right after your last one while that round has room,
+    // or else in the round after it, behind everyone whose turn comes first. Nobody is limited in how many songs they can line up.
+    const base=on?.round??wait[0]?.round??0,run=p.cap&&c.last!=null&&c.last>=base?(await db.prepare("SELECT COUNT(*) AS k FROM picks WHERE party=? AND who=? AND round=? AND state<>'gone'").bind(id,who,c.last).first()).k:0;
+    let round,at;if(!p.cap){round=Math.max(base,wait.at(-1)?.round??base);at=wait.length}else if(run&&run<p.cap){round=c.last;at=wait.findLastIndex(x=>x.who===who&&x.round===round)+1}else{round=Math.max(base,(c.last??-1)+1);at=wait.findLastIndex(x=>x.round<=round)+1}
+    const before=wait[at-1]?.ord??on?.ord,after=wait[at]?.ord,ord=after===undefined?(before??0)+1:before===undefined?after-1:(before+after)/2;
     await db.prepare("INSERT INTO picks(party,who,name,song,artist,album,year,cover,uri,ms,round,ord,state) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,'wait')").bind(id,who,name,song,artist,text(body.album,200),num(body.year,2100)||null,art(body.cover),uri,num(body.ms,36e5),round,ord).run();
     return say({...view(p,await line(db,id),who,host),place:at+1},201)}
   // Everything below belongs to the host.

@@ -21,7 +21,7 @@ const albumsBy=async n=>{try{const who=(await apple('search?entity=musicArtist&l
   return pressed([...one.values()])}catch{return[]}};
 // Tapping Discover always starts at its three crates. The Pile's own back button is the way back to where you were.
 const flipFresh=()=>{if(!fl)return;fl.pick=null;fl.view='';fl.back=0;fl.backRoom='';fl.mix=null;fl.deck=null;fl.card=null;if(box.open&&bin?.c?.flip)box.close()};
-function flipRoom(){const m=flipMem();if(!fl)fl={src:'you',q:[],done:new Set(),n:0,view:'',extra:new Map(),followed:new Set(),passes:[],friend:null,cards:[]};fl.G=flipGenres();if(PARTY)return body('<p class="note">Discover is off during a Spin Party.</p>');
+function flipRoom(){const m=flipMem();if(!fl)fl={src:'you',q:[],done:new Set(),n:0,view:'',extra:new Map(),followed:new Set(),passes:[],friend:null,cards:[]};fl.G=flipGenres();if(PARTY)return body('<p class="note">Discover is off during a Needle Drop.</p>');
   const pick=k=>{fl.src=k;fl.q=[];fl.view='';fl.n=0;fl.card=null;subs(FROMS,k,pick);flipDraw()};if(ONE)fl.src='you';else subs(FROMS,fl.src,pick);
   if(fl.src==='you'&&(mine.length||taste().length)&&m.mode==='alley'&&!fl.warm){fl.warm=1;warmAlley()}flipDraw()}
 // Up my alley: other albums by artists you own, each saying which record of yours led there.

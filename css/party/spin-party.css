@@ -1,4 +1,4 @@
-/* Spin Party: the shared queue, rules and TV mode. */
+/* Needle Drop: the shared queue, rules and TV mode. */
 #byw:empty{display:none}#byw{margin:6px 0 0;font-weight:700}.big{min-height:64px;font-size:21px;padding:0 28px}
 .spin #strip,.spin #hello,.spin #ready,.spin #sp,.spin #ctl,.spin #ny,.guest #who2{display:none!important}#pbar{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}#pbar[hidden]{display:none}
 .spin .room{grid-template-columns:minmax(0,1.45fr) minmax(340px,1fr);grid-template-areas:"rig side" "now side";grid-template-rows:auto 1fr;gap:18px clamp(20px,3.4vw,52px);align-items:start}.spin #rig{grid-area:rig}.spin #now{grid-area:now}.spin #side{grid-area:side}.spin:not(.guest) #deck{max-width:max(340px,calc((100dvh - 400px)*1.389));margin-left:0}
@@ -7,6 +7,187 @@
 .heads{display:grid;gap:10px;padding:16px;border-radius:6px;background:var(--ink);color:var(--bg)}.heads h3{font-size:20px}.heads .ctl{margin-top:4px}.heads .btn{background:var(--bg);color:var(--ink)}.heads .btn.o{background:none;color:inherit}
 .upn .upnext li{padding:6px;min-height:56px;border-radius:6px}.upn .upnext .none{padding:10px 0}.upn .upnext u{max-width:30%}.grab{flex:none;width:36px;height:44px;font-size:24px;line-height:1;text-align:center;touch-action:none;cursor:grab;opacity:.75}.held{position:relative;z-index:3;background:var(--ink);color:var(--bg);box-shadow:0 8px 24px #0006}.held .grab{cursor:grabbing}.zap{flex:none;width:40px;height:44px;text-align:center;font-weight:700}
 .rules{display:grid;gap:8px;border-top:2px solid currentColor;padding-top:16px}.rules label{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;font-weight:700}.rules select{font:inherit;font-weight:700;min-height:44px;padding:0 10px;border:0;border-radius:4px;background:#fff;color:#111}.rules p{font-size:15px}.hiya{display:grid;gap:12px}.hiya label{font-weight:700}.hiya input,#side .pair input{box-shadow:none}.full{font-weight:700;margin:0;padding:10px 12px;border:2px solid currentColor;border-radius:6px}.tracks button:disabled{opacity:.45;cursor:default}
-.tv{overflow:hidden}.tv .top,.tv footer,.tv+footer,.tv .rules,.tv .heads,.tv #pplay,.tv #pskip,.tv #addp,.tv #pcopy,.tv .grab,.tv .zap,.tv .upnext li:nth-child(n+4){display:none!important}.tv main{height:100dvh;min-height:0;max-width:none;padding:3vh 3vw;grid-template-rows:1fr}.tv .room{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:2vh 4vw;height:100%}.tv.spin #deck{max-width:calc((94vh - 330px)*1.389)}.tv #side{height:100%;align-content:space-between;gap:3vh}.tv #now h1{font-size:clamp(28px,3.4vw,64px)}.tv #now .who{font-size:clamp(20px,1.9vw,34px)}.tv #byw{font-size:clamp(17px,1.4vw,26px)}.tv #side h2{font-size:clamp(24px,2.3vw,44px)}.tv .join{grid-template-columns:minmax(0,1fr);gap:1.6vh;order:2}.tv .join>div:first-child{width:min(100%,42vh)}.tv .join .purl{font-size:clamp(18px,1.95vw,38px);margin:.6vh 0 0!important}.tv .upnext img,.tv .upnext em{width:8vh;height:8vh}.tv .upnext b{font-size:clamp(18px,1.6vw,30px)}.tv .upnext small,.tv .upnext u{font-size:clamp(15px,1.2vw,22px)}.tv .spin .face:has(#cv:not(:empty)){grid-template-columns:120px minmax(0,1fr)}.tv #ptv{position:fixed;right:3vw;top:3vh;min-height:36px;font-size:14px;padding:0 12px;opacity:.6}.tv #ptv:hover,.tv #ptv:focus-visible{opacity:1}.tv #now .k,.tv #pbar{margin:0}
+.tv{overflow:hidden}.tv .top,.tv footer,.tv+footer,.tv .rules,.tv .heads,.tv #addp,.tv #pcopy,.tv .grab,.tv .zap,.tv .upnext li:nth-child(n+4){display:none!important}.tv main{height:100dvh;min-height:0;max-width:none;padding:3vh 3vw;grid-template-rows:1fr}.tv .room{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:2vh 4vw;height:100%}.tv.spin #deck{max-width:calc((94vh - 330px)*1.389)}.tv #side{height:100%;align-content:space-between;gap:3vh}.tv #now h1{font-size:clamp(28px,3.4vw,64px)}.tv #now .who{font-size:clamp(20px,1.9vw,34px)}.tv #byw{font-size:clamp(17px,1.4vw,26px)}.tv #side h2{font-size:clamp(24px,2.3vw,44px)}.tv .join{grid-template-columns:minmax(0,1fr);gap:1.6vh;order:2}.tv .join>div:first-child{width:min(100%,42vh)}.tv .join .purl{font-size:clamp(18px,1.95vw,38px);margin:.6vh 0 0!important}.tv .upnext img,.tv .upnext em{width:8vh;height:8vh}.tv .upnext b{font-size:clamp(18px,1.6vw,30px)}.tv .upnext small,.tv .upnext u{font-size:clamp(15px,1.2vw,22px)}.tv .spin .face:has(#cv:not(:empty)){grid-template-columns:120px minmax(0,1fr)}.tv #ptv{position:fixed;right:3vw;top:3vh;min-height:36px;font-size:14px;padding:0 12px;opacity:.6}.tv #ptv:hover,.tv #ptv:focus-visible{opacity:1}.tv #now .k,.tv #pbar{margin:0}
 @media(max-width:860px){.spin .room,.tv .room{grid-template-columns:minmax(0,1fr);grid-template-areas:"rig" "now" "side";gap:16px}.spin #deck{max-width:none!important}.spin .join{grid-template-columns:130px minmax(0,1fr)}#side .big{width:100%;text-align:center}.spin #now h1{font-size:26px}.spin .face:has(#cv:not(:empty)){grid-template-columns:84px minmax(0,1fr)}.spin #dock:empty{display:none}}
 #swipe{position:absolute;left:50%;top:42%;translate:-50% -50%;z-index:90;width:max-content;pointer-events:none;display:grid;justify-items:center;gap:6px;padding:14px 18px;border-radius:12px;background:#141416e6;color:#fff;white-space:nowrap;animation:hint .35s .5s both}#swipe svg{width:46px;fill:#fff;animation:sway 1.700s ease-in-out .7s 3}#swipe.bye{opacity:0;transition:opacity .3s}@keyframes hint{from{opacity:0}}@keyframes sway{25%{translate:0 -38px}75%{translate:0 38px}}@media(prefers-reduced-motion:reduce){#swipe svg{animation:none}}
+.cnote{display:grid;gap:4px;padding:12px 14px;border-radius:8px;background:#fff;color:#111}
+.cnote b{font-size:15px}.cnote span{font-size:14px;line-height:1.35}.cnote .lk{color:#e8391f;font-weight:700;font-size:14px;justify-self:start}
+#pnone p{margin:0;max-width:56ch}#pnone section{margin-top:28px}#pnone section p+p{margin-top:12px}
+.hcr{margin:10px 0 0;text-align:center}
+.one.spin[data-view=now] #tmode{display:flex}.tv #tmode{display:none!important}
+/* Start screen: the Jam line, three steps, then host and join side by side. */
+#pty .plead{font:400 clamp(22px,3vw,30px)/1.15 "Dela Gothic One","Arial Black",sans-serif;color:#ffcf3f;margin:-4px 0 8px}
+#pty .psteps{margin:22px 0 8px;max-width:560px}
+.pgo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:22px;max-width:760px}
+.pgo section{display:grid;gap:10px;align-content:start;padding:20px;border-radius:8px;box-shadow:inset 0 0 0 2px #ffffff40}
+.pgo h3{margin:0!important}.pgo #startp,.pgo #pcopy2{justify-self:start}.pgo .purl{margin:0;font-weight:600}
+#pty .pneed{max-width:640px;padding:12px 16px;border-radius:8px;background:#ffffff1f;box-shadow:inset 4px 0 0 #ffcf3f}#pty .pneed b{color:#ffcf3f}.pgo #jm{margin:0!important;min-height:0}
+#pty>.fine{margin-top:18px;font-size:14px;opacity:.8}
+@media(max-width:700px){.pgo{grid-template-columns:1fr}}
+/* Needle Drop tabs (ptabs in spin-party.js). One column, tabs on top; TV mode has no tabs and shows everything. */
+#ptabs{display:none}
+.spin:not(.tv) #ptabs{display:flex;gap:4px;width:max-content;max-width:100%;margin:0 auto 8px;padding:4px;border-radius:99px;background:#0000002e;align-self:center}
+#ptabs button{min-height:44px;padding:0 26px;border-radius:99px;font-weight:700;font-size:16px;color:inherit}
+#ptabs [aria-selected=true]{background:#fff;color:#111}
+.spin:not(.tv) .room{grid-template-columns:minmax(0,1fr);grid-template-areas:none;grid-template-rows:none;align-content:start}
+.spin:not(.tv) #rig,.spin:not(.tv) #now,.spin:not(.tv) #side{grid-area:auto}
+.spin:not(.tv)[data-ptab=party] #rig{display:none!important}
+.spin:not(.tv)[data-ptab=record] #side{display:none!important}
+.spin:not(.tv)[data-ptab=party] #now{display:none!important}
+/* TV mode in the redesign: record on the left, the line and the code on the right. */
+.one.tv.spin[data-view=now] .room{display:grid;max-width:none;margin:0;height:100%;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);grid-template-areas:"rig side" "now side";grid-template-rows:auto 1fr;gap:2vh 4vw;align-items:start}
+@media(max-width:860px){.one.tv.spin[data-view=now] .room{grid-template-columns:minmax(0,1fr);grid-template-areas:"rig" "now" "side"}}
+/* Picking at a Needle Drop on the album page: the songs, each with an Add on the right. */
+#recv .rvpick{margin-top:20px;display:grid;gap:10px}
+#recv .rvpick h3{font-size:22px;margin:0 0 8px}
+#recv .rvpick .tracks{max-height:none}
+#recv .rvpick .tracks button{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left}
+#recv .rvpick .tracks button::after{content:"+ Add";flex:none;font-weight:700;font-size:14px;opacity:.75}
+#recv .rvpick .tracks button:disabled::after{content:none}
+#recv .rvpick .landed{display:grid;gap:4px;margin-bottom:12px}
+#recv .rvpick #ask2>.btn{margin:0 8px 8px 0}
+/* The host reads "Invite your friends"; on the TV, guests read "Scan to join". */
+.tv .join .phost{display:none}
+.join p.phost{font-size:15px;margin:2px 0 6px!important;opacity:.9}
+.spin #dock:empty{display:none}
+/* TV mode fills the screen: no side nav, no collapse button. */
+.one.tv{--rail:0px;padding:0!important}.tv #onav,.tv #nowx{display:none!important}
+#recv .rvpick #ask2>.btn{width:auto;display:inline-flex}
+/* A guest's crate grid and album view, in the records drawer. */
+.pbk{min-height:44px;font-weight:700;text-decoration:underline;text-underline-offset:3px;margin-bottom:6px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:18px 14px;margin-top:12px}
+.pgrid button{display:grid;gap:4px;text-align:left;align-content:start}
+.pgrid .wrap{width:100%;aspect-ratio:1}.pgrid img{width:100%;height:100%;object-fit:cover;border-radius:4px}
+.pgrid b{font-size:15px;line-height:1.25}.pgrid span{font-size:14px;opacity:.8}
+.ptalbum .rvh{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:center;margin:6px 0 4px}
+.ptalbum .rvh .wrap,.ptalbum .rvh img{width:120px;height:120px;border-radius:4px;object-fit:cover}
+.ptalbum .rvh b{display:block;font:400 22px/1.15 "Dela Gothic One","Arial Black",sans-serif}.ptalbum .rvh span,.ptalbum .rvh small{display:block;margin-top:4px}
+.ptalbum .rvpick{margin-top:18px;display:grid;gap:10px}.ptalbum .rvpick h3{font-size:22px;margin:0 0 8px}.ptalbum .rvpick .tracks{max-height:none}
+.ptalbum .rvpick .tracks button{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left}
+.ptalbum .rvpick .tracks button::after{content:"+ Add";flex:none;font-weight:700;font-size:14px;opacity:.75}.ptalbum .rvpick .tracks button:disabled::after{content:none}
+.ptalbum .rvpick .landed{display:grid;gap:4px;margin-bottom:12px}.ptalbum #ask2>.btn{margin:0 8px 8px 0}
+.ptcrate,.ptalbum{display:block;padding:4px 24px 40px}.ptcrate h2{font-size:30px;margin:2px 0 4px}
+@media(max-width:620px){.ptcrate,.ptalbum{padding-inline:16px}.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* TV mode is the record screen made big, so its button lives on the Record tab only. */
+.spin:not(.tv)[data-ptab=party] #ptv{display:none!important}
+/* The host's bar on every other page: shows only away from the party screen (and never in TV mode). */
+#pbar2{display:none}
+.one.spin:is([data-view=browse],[data-view=crate]) #pbar2,.one.spin.rvon #pbar2{display:flex;position:fixed;z-index:70;top:10px;left:calc(var(--rail,0px) + 12px);right:12px;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 14px;border-radius:10px;background:#ffcf3f;color:#111;box-shadow:0 6px 20px #0005}
+.one.tv #pbar2{display:none!important}
+#pbar2 span{flex:1 1 240px;display:grid;gap:2px;min-width:0}#pbar2 b{font-size:16px;display:flex;align-items:center;gap:8px}
+#pbar2 b::before{content:"";width:10px;height:10px;border-radius:50%;background:#e8391f;animation:pdot 1.4s ease-in-out infinite}
+@keyframes pdot{50%{opacity:.35}}@media(prefers-reduced-motion:reduce){#pbar2 b::before{animation:none}}
+#pbar2 small{font-size:13px;line-height:1.3}#pbar2 i{display:none}
+#pbar2 .btn{min-height:40px;padding:0 14px;font-size:15px;background:#111;color:#fff;border-color:#111}
+#pbar2 .btn.o{background:none;color:#111;box-shadow:inset 0 0 0 2px #111}
+.one.spin:is([data-view=browse],[data-view=crate]) main,.one.spin.rvon #recv{padding-top:84px}
+@media(max-width:700px){.one.spin:is([data-view=browse],[data-view=crate]) #pbar2,.one.spin.rvon #pbar2{left:8px;right:8px;top:8px}#pbar2 small{display:none}.one.spin:is([data-view=browse],[data-view=crate]) main,.one.spin.rvon #recv{padding-top:110px}}
+/* Record tab: what's on and the buttons first (left on desktop, above the record on a phone), the record beside them. */
+#rnext{display:none}
+.spin:not(.tv)[data-ptab=record] #rnext{display:block;margin-top:14px;border-radius:8px;background:#0000002b;padding:0 14px}
+#rnext summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-weight:700;font-size:17px}
+#rnext .upnext{padding-bottom:12px}
+.one.spin:not(.tv)[data-ptab=record] #now{order:1}.one.spin:not(.tv)[data-ptab=record] #rig{order:2}
+@media(min-width:861px){
+.spin:not(.tv)[data-ptab=record] .room{display:grid;max-width:1180px;grid-template-columns:minmax(260px,.8fr) minmax(0,1.4fr);grid-template-areas:"tabs tabs" "now rig" "info info";gap:16px clamp(20px,3vw,44px);align-items:start}
+.spin:not(.tv)[data-ptab=record] #ptabs{grid-area:tabs}.spin:not(.tv)[data-ptab=record] #now{grid-area:now;padding-top:12px}.spin:not(.tv)[data-ptab=record] #rig{grid-area:rig}
+.one.spin:not(.tv)[data-ptab=record] #deck{max-width:none!important;margin:0}}
+/* At a party the title says what is on, so it shows on phones too. */
+.one.spin #now h1{display:block}
+/* Needle Drop record screen: the album stands big like a sleeve on a shelf, Spotify's player under it (it already shows the song and artist,
+   so ours hide), then who picked it, the controls, Up next and the album's details. The Party tab is setup only. */
+.spin:is(.tv,[data-ptab=record]) #now{display:flex;flex-direction:column}
+.spin:is(.tv,[data-ptab=record]) #now :is(.face,.face>div:not(#cv)){display:contents}
+.spin:is(.tv,[data-ptab=record]) #now>*{order:7}
+.spin:is(.tv,[data-ptab=record]) #now #k{order:0}.spin:is(.tv,[data-ptab=record]) #now #t{order:0}
+.spin:is(.tv,[data-ptab=record]) #now #cv{order:1}.spin:is(.tv,[data-ptab=record]) #now #dock{order:2}.spin:is(.tv,[data-ptab=record]) #now #pv{order:3}
+.spin:is(.tv,[data-ptab=record]) #now #byw{order:4}.spin:is(.tv,[data-ptab=record]) #now #pbar{order:5}.spin:is(.tv,[data-ptab=record]) #now #rnext{order:6}.spin:is(.tv,[data-ptab=record]) #now #info{order:8}
+.spin:has(#dock:not(:empty)) #now :is(#k,#t,#w){display:none!important}
+.spin:is(.tv,[data-ptab=record]) #now #cv{position:relative;align-self:center;width:min(100%,360px);margin:4px 0 22px;padding-bottom:10px}
+.spin:is(.tv,[data-ptab=record]) #now #cv .cov{margin:0;width:100%;height:auto;aspect-ratio:1;box-shadow:0 18px 30px -12px #000a,0 2px 0 #0003}
+.spin:is(.tv,[data-ptab=record]) #now #cv::after{content:"";position:absolute;left:-7%;right:-7%;bottom:0;height:14px;border-radius:3px;background:linear-gradient(#0000004d,#00000026);box-shadow:0 6px 10px -4px #0006}
+.spin:is(.tv,[data-ptab=record]) #now #byw{margin:12px 0 10px;font-size:18px}
+#side .torec{width:100%;margin-top:4px}.tv #side .torec{display:none}
+/* TV mode fits one screen: the album stands left of Spotify's player under the turntable, the line and a smaller code on the right. */
+body.tv.spin #now{display:grid!important;grid-template-columns:min(24vh,230px) minmax(0,1fr);column-gap:2vw;align-content:start;min-height:0;overflow:hidden}
+.tv.spin #now>*,.tv.spin #now .face>div:not(#cv)>*{grid-column:2}
+.tv.spin #now #cv{grid-column:1;grid-row:1/span 6;width:100%;margin:0;align-self:start}
+.tv.spin #now :is(#info,#rnext,#sub,#ny,#hello){display:none!important}
+.tv.spin #now #byw{margin:8px 0 6px}
+.tv #now h1{font-size:clamp(22px,2.2vw,40px)!important}
+.tv #side{overflow:hidden;align-content:start!important}
+.tv .join>div:first-child{width:min(100%,26vh)!important}
+/* Spotify's (or YouTube's) own player has play and pause, so once it's showing the party keeps only Skip. */
+.spin:has(#dock:not(:empty)) #pplay{display:none!important}
+/* The album header from the regular player isn't part of the party: the record screen already shows the album big. */
+.spin #nhd{display:none!important}
+#side .torec{text-align:center;justify-content:center}
+/* End screen: what played, and who picked each one. */
+#recap{margin:0 0 18px;padding:4px 18px 14px;border-radius:10px;background:#0000002b}#recap summary{cursor:pointer;padding:12px 0 6px;font-weight:800;font-size:22px}#recap>p{margin:0 0 10px;font-size:14px}#recap .upnext{margin:0 0 12px}
+@media(max-width:860px){.one[data-view=now] .room>#recap{order:-1}#recap summary{font-size:18px}}
+@media(min-width:861px){.one[data-view=now]:not(.spin) .room:has(>#recap){display:grid;max-width:1180px;grid-template-columns:minmax(0,1.4fr) minmax(280px,.8fr);grid-template-areas:"rig recap" "now recap";gap:16px clamp(20px,3vw,44px);align-items:start}.one[data-view=now] .room>#recap{grid-area:recap;margin:0;max-height:calc(100dvh - 140px);overflow:auto}.one[data-view=now]:not(.spin) .room:has(>#recap) #rig{grid-area:rig}.one[data-view=now]:not(.spin) .room:has(>#recap) #now{grid-area:now}}
+.tv #mini,.tv [aria-label="Back up to the turntable"]{display:none!important}
+.tv.spin #now #pv{order:6}.tv .join .purl{overflow-wrap:anywhere}
+@media(max-width:860px){.spin:not(.tv)[data-ptab=record] #now #cv{width:min(52vw,210px);margin-bottom:16px}}
+/* Party tab setup box: open until saved, then one line with Edit. */
+.psetup{padding:16px 18px;border-radius:10px;background:#0000002b}.psetup h2{margin:0 0 8px;font-size:24px}.psetup p{margin:0 0 12px}.psetup label{display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:700}.psetup select{min-height:44px}.psetup .cnote{margin:12px 0}.psetup #psave{width:100%;text-align:center;justify-content:center;margin-top:6px}
+.pset-sum{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.pset-sum span{flex:1;min-width:0}.psetup:not(.done) .pset-sum,.psetup.done .pset-body{display:none}.psetup.done{padding:12px 18px}
+.tv .psetup{display:none!important}
+/* Record screen: a small code so guests can join from the TV. TV mode shows the big one instead. */
+#rjoin{display:none}.spin:not(.tv)[data-ptab=record] #rjoin{display:flex;align-items:center;gap:14px;padding:12px;border-radius:10px;background:#0000002b}#rjoin>div:first-child{width:96px;flex:0 0 96px;background:#fff;padding:6px;border-radius:6px}#rjoin>div:first-child svg,#rjoin>div:first-child img{width:100%;height:auto;display:block}#rjoin b{display:block;font-size:18px}#rjoin span{font-size:13px;overflow-wrap:anywhere}
+.hsteps{margin:8px 0 10px}.tv .hsteps{display:none}
+
+/* Tabs: Party (host setup), Up next (search box and the line), Record. TV mode shows the line beside the record. */
+.spin:not(.tv)[data-ptab=queue] #rig,.spin:not(.tv)[data-ptab=queue] #now{display:none!important}
+.spin:not(.tv):not(.guest)[data-ptab=queue] #side>:not(#hq),.spin:not(.tv):not(.guest)[data-ptab=party] #side>#hq{display:none!important}
+.spin:not(.tv) #side{max-width:760px;width:100%;justify-self:center}
+.pfind{display:grid;gap:6px;margin:0 0 14px}.pfind label{font-weight:700}.pfind .pair{display:flex;gap:8px}.pfind input{flex:1;min-width:0;min-height:52px;padding:0 14px;border:0;border-radius:6px;font:inherit;font-size:17px;background:#fff;color:#111}.pfind .btn{min-height:52px}
+.tv .pfind,.tv .hcr{display:none!important}
+@media(max-width:520px){#ptabs button{padding:0 16px;font-size:15px}}
+.hsteps .torec{width:auto;margin-top:8px;background:#ffcf3f;color:#111;border:0;padding:0 22px;min-height:52px;font-weight:800;box-shadow:0 3px 0 #0004}.hsteps .torec:hover{filter:brightness(1.06)}
+.spin:not(.tv) .join .purl{font-size:16px;font-weight:700;overflow-wrap:anywhere;margin:2px 0 6px!important}.join .purl #pcopy{min-height:32px;margin-left:8px;font-size:15px}
+
+/* Record tab for everyone: album and title left, record right, the album's details underneath. On a phone: title and album, record, details. */
+@media(max-width:860px){.spin:not(.tv)[data-ptab=record] .room{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"tabs" "now" "rig" "info";gap:16px}.spin:not(.tv)[data-ptab=record] #ptabs{grid-area:tabs}.spin:not(.tv)[data-ptab=record] #now{grid-area:now}.spin:not(.tv)[data-ptab=record] #rig{grid-area:rig}}
+.spin .room>#info{grid-area:info;display:none}.spin:not(.tv)[data-ptab=record] .room>#info{display:block}
+.guest.spin #rig{max-width:none}.guest.spin:not(.tv)[data-ptab=record] #deck{max-width:none!important;margin:0}
+/* Up next: what's next, Add a pick, then the whole line folded. */
+#hq #qnext{padding:14px 16px;border-radius:10px;background:#0000002b;margin-bottom:12px}#hq #qnext .k{margin:0 0 6px;font-weight:700;font-size:14px;opacity:.85}
+.qn1{display:flex;align-items:center;gap:12px}.qn1 img,.qn1 em{width:56px;height:56px;border-radius:4px;object-fit:cover;flex:none;background:#0003}.qn1 b{display:block;font-size:19px}.qn1 small{font-size:14px}.qn0{margin:0}
+#hq #addp{width:100%;justify-content:center;text-align:center;margin-bottom:12px}
+#qall{border-radius:10px;background:#0000002b;padding:0 14px}#qall h3{display:flex;align-items:center;gap:6px;padding:14px 0 8px;font:800 18px/1.2 "Familjen Grotesk",system-ui,sans-serif}#qall .upnext{margin:0 0 10px}
+.tv #hq #qnext,.tv #hq #addp{display:none!important}.tv #qall{background:none;padding:0}
+#in>.pfind{margin:0 0 16px}
+
+/* The host's top row on the record screen: Start the music, Skip, TV mode and the join code, above the album and the record. */
+#rtop{display:none}.spin:not(.tv):not(.guest)[data-ptab=record] #rtop{grid-area:top;display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap}
+#rtop #pbar{margin:0}#rtop #rjoin>div:first-child{width:64px;flex-basis:64px}
+.spin:not(.tv):not(.guest)[data-ptab=record] .room{grid-template-areas:"tabs tabs" "top top" "now rig" "info info"}
+@media(max-width:860px){.spin:not(.tv):not(.guest)[data-ptab=record] .room{grid-template-areas:"tabs" "top" "now" "rig" "info"}#rtop #rjoin{flex:1 1 100%}}
+
+/* The top row also holds Spotify's player. On a computer the album and the record stand the same height (the deck is 1000 by 720). */
+#rtop #dock{flex:1 1 360px;max-width:520px;margin:0}#rtop #rjoin{margin-left:auto}
+@media(min-width:861px){.spin:not(.tv):not(.guest)[data-ptab=record] .room{grid-template-columns:minmax(0,1fr) minmax(0,1.389fr)}
+.spin:not(.tv):not(.guest)[data-ptab=record] #now{padding-top:0}.spin:not(.tv):not(.guest)[data-ptab=record] #now #cv{width:100%;margin:0 0 16px;align-self:stretch}}
+/* TV mode keeps the top row (Spotify's player and the buttons) under the record; the big code is on the right. */
+.one.tv.spin[data-view=now] .room{grid-template-areas:"rig side" "top side" "now side";grid-template-rows:auto auto 1fr}
+.tv.spin:not(.guest) #rtop{grid-area:top;display:flex;align-items:center;gap:1vh 2vw;flex-wrap:wrap}.tv #rtop #rjoin{display:none!important}
+@media(max-width:860px){.one.tv.spin[data-view=now] .room{grid-template-areas:"rig" "top" "now" "side"}}
+/* TV mode on a big screen: album and record side by side, Spotify and Skip under them, the line and the code on the right. */
+@media(min-width:861px){.one.tv.spin[data-view=now] main{--h:min(calc(86vh - 260px),calc((88vw - 420px)/2.39))}
+.one.tv.spin[data-view=now] .room{grid-template-columns:var(--h) calc(var(--h)*1.389) minmax(300px,1fr);grid-template-areas:"now rig side" "top top side";grid-template-rows:auto auto;align-content:center;gap:3vh 3vw;justify-content:start;align-items:start}
+.tv.spin #deck{max-width:none!important;width:100%;margin:0}
+body.tv.spin #now{display:flex!important;flex-direction:column}.tv.spin #now #cv{width:100%!important;margin:0!important}.tv.spin #now #byw{margin:12px 0 0;font-size:clamp(16px,1.2vw,22px)}
+.tv #side{grid-area:side;height:100%;display:flex;flex-direction:column;justify-content:space-between;gap:3vh;overflow:hidden}
+.tv .join{grid-template-columns:min(20vh,170px) minmax(0,1fr);gap:16px;align-items:center}.tv .join>div:first-child{width:100%!important}
+.tv .join h2{font-size:clamp(20px,1.6vw,30px)!important}.tv .join .purl{font-size:clamp(13px,.95vw,17px)!important;font-weight:600;margin:6px 0 0!important}}
+/* Top row order: Spotify and Skip together on the left, then the join code and TV mode on the right. */
+#rtop #pbar{display:contents}#rtop #dock{order:1}#rtop #pskip{order:2}#rtop #rjoin{order:3;margin-left:auto}#rtop #ptv{order:4}
+@media(max-width:860px){#rtop #ptv{order:2}}
+/* TV mode: the preview notice stays on the Record tab, the line reads at a calmer size, and the link sits quietly under the code. */
+.tv.spin #pv{display:none!important}.tv.spin #info,.spin:not(.tv):not([data-ptab=record]) .room>#info{display:none!important}
+.tv .upnext b{font-size:clamp(16px,1.15vw,24px)!important;overflow-wrap:normal}.tv .upnext small,.tv .upnext u{font-size:clamp(13px,.9vw,18px)!important}.tv .upnext img,.tv .upnext em{width:7vh!important;height:7vh!important}
+#side .join .purl,#rjoin span{font-family:"Familjen Grotesk",system-ui,sans-serif}.tv #side .join .purl{overflow-wrap:normal;opacity:.85}
+/* A guest can always leave: the link takes them back to the regular site. */
+#gout{grid-column:1/-1;margin:8px 0 0;text-align:center}#gout .lk{text-decoration:underline;text-underline-offset:3px;font-weight:700;min-height:44px}.tv #gout{display:none}
+@media(min-width:861px){.tv .join{grid-template-columns:minmax(0,1fr)!important;gap:12px}.tv .join>div:first-child{width:min(22vh,200px)!important}}

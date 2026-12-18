@@ -1,7 +1,7 @@
 // Buy or Sell on Discogs: one button, always there, that opens Discogs in a new tab. Every album page, every crate card (Crate Flip too) and under the record that's playing.
 // Records you don't own get Buy on Discogs: the master's sell list when we know the master (every pressing), else that one release's sell page, else a Discogs vinyl marketplace search.
 // Records you own get Sell on Discogs: Discogs' Sell a copy form for your copy's release (sell/post/<release>), else a Discogs search for the album so you can pick your pressing there.
-// It only opens Discogs: nothing is listed, bought or changed here. No affiliate links. Only a Spin Party guest view leaves it out.
+// It only opens Discogs: nothing is listed, bought or changed here. No affiliate links. Only a Needle Drop guest view leaves it out.
 // The link is worked out again on tap, so a master found after the page drew (from the pressings look-up) still counts.
 ICO.buy=SV('<path d="M5 8h14l-1.2 11.5H6.2z"/><path d="M9 10V6.5a3 3 0 0 1 6 0V10"/>');
 ICO.sell=SV('<path d="M3 12.5V4h8.5l9 9-8.5 8.5z"/><circle cx="7.5" cy="8.5" r="1.3"/>');
