@@ -13,15 +13,17 @@ export async function onRequestGet({params,request,env}){const u=new URL(request
   if(parts.length===2&&parts[1]==='card.jpg'){if(!fresh(c))return new Response(null,{status:302,headers:{location:new URL('/img/share.png?v=3',u).href,'cache-control':'no-store'}});
     return new Response(Uint8Array.from(atob(c.img),x=>x.charCodeAt(0)),{headers:{'content-type':'image/jpeg','cache-control':'public, max-age=86400','x-content-type-options':'nosniff'}})}
   const r=await page(env,u);if(!r.ok)return r;let h=await r.text();
-  let priv=!!c?.private;if(!c&&env.DB)try{priv=!!(await env.DB.prepare('SELECT private FROM profiles WHERE name=?').bind(n).first())?.private}catch{}
-  let at=`${HOME}/u/${encodeURIComponent(n)}`,t=`${n} on Going Gold Vinyl`,d=priv?`${n}'s profile is private.`:`See ${n}'s records, what they're spinning, and their latest hauls.`;
-  let s=null;if(!priv&&parts.length>=2&&parts.length<=3)try{s=await Promise.race([shareCard(env,u,n,String(parts[1]),parts[2]),new Promise(ok=>setTimeout(()=>ok(null),8000))])}catch(e){console.log('share card '+n+': '+e.message)}
+  // Someone who hasn't joined: the page is only a lookup of their public Discogs shelf, so search engines are told not to list it.
+  let priv=!!c?.private,joined=!!c||!env.DB;if(!c&&env.DB)try{const p=await env.DB.prepare('SELECT private FROM profiles WHERE name=?').bind(n).first();joined=!!p;priv=!!p?.private}catch{joined=true}
+  let at=`${HOME}/u/${encodeURIComponent(n)}`,t=joined?`${n} on Going Gold Vinyl`:`${n}'s Discogs shelf`,d=priv?`${n}'s profile is private.`:joined?`See ${n}'s records, what they're spinning, and their latest hauls.`:`See ${n}'s records on Going Gold Vinyl, read live from Discogs.`;
+  let s=null;if(joined&&!priv&&parts.length>=2&&parts.length<=3)try{s=await Promise.race([shareCard(env,u,n,String(parts[1]),parts[2]),new Promise(ok=>setTimeout(()=>ok(null),8000))])}catch(e){console.log('share card '+n+': '+e.message)}
   if(s){const q=new URLSearchParams();for(const k of['r','c','m'])if(u.searchParams.get(k))q.set(k,u.searchParams.get(k).slice(0,600));at+=u.pathname.slice(u.pathname.indexOf('/',3)).slice(0,400)+(q.size?'?'+q:'');t=s.t;d=s.d}
   const tag=(p,v)=>{h=h.replace(new RegExp(`(<meta (?:property|name)="${p}" content=")[^"]*`),(_,x)=>x+esc(v))};
   h=h.replace(/<title>[^<]*<\/title>/,()=>`<title>${esc(t)}</title>`).replace(/(<link rel="canonical" href=")[^"]*/,(_,x)=>x+esc(at));
   for(const[p,v]of[['description',d],['og:type',s?.type||'profile'],['og:title',t],['og:description',d],['og:url',at]])tag(p,v);
+  if(!joined)h=h.replace(/<head>/,'<head><meta name="robots" content="noindex">');
   if(s?.img){tag('og:image',s.img);tag('og:image:alt',s.alt);tag('twitter:card','summary');h=h.replace(/<meta property="og:image:(width|height)"[^>]*>/g,'')}
   else if(fresh(c)){tag('og:image',`${u.origin}/u/${encodeURIComponent(n)}/card.jpg?v=${c.at}`);tag('og:image:alt',`${n}'s records on Going Gold Vinyl`)}
   // A spin link opens that record, the same way an album link does.
   if(s?.shared)h=h.replace('</head>',()=>`<script type="application/json" id="shared">${JSON.stringify(s.shared).replace(/</g,'\\u003c')}</script></head>`);
-  return new Response(h,{headers:{'content-type':'text/html; charset=utf-8','cache-control':'public, max-age=300','x-content-type-options':'nosniff'}})}
+  return new Response(h,{headers:{'content-type':'text/html; charset=utf-8','cache-control':'public, max-age=300','x-content-type-options':'nosniff',...!joined&&{'x-robots-tag':'noindex'}}})}
