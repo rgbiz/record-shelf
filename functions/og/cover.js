@@ -1,4 +1,4 @@
-// /og/cover.jpg?u=<album cover>: an album's link-card picture. The square cover sits in the middle of a 1200x630 frame in the
+// /og/cover?u=<album cover>: an album's link-card picture. The square cover sits in the middle of a 1200x630 frame in the
 // site's red, with the logo in the corner, so Slack's small square shows the whole cover and the wide view shows it framed.
 // Cloudflare's image resizing draws it (fit "pad"). If resizing isn't available or fails, the plain cover is used instead.
 // Only covers from Spotify, Apple and Discogs are accepted, so this can't be used to fetch anything else.
@@ -11,4 +11,4 @@ export async function onRequestGet({request}){const u=new URL(request.url),src=(
       return new Response(r.body,{headers:{'content-type':r.headers.get('content-type'),'cache-control':'public, max-age=604800','x-content-type-options':'nosniff','x-cover':'framed'}})}catch(e){console.log('cover frame: '+e.message)}
   return new Response(null,{status:302,headers:{location:src,'cache-control':'public, max-age=3600'}})}
 // The address of an album's framed picture, for its link card.
-export const framed=(u,cover)=>`${u.origin}/og/cover.jpg?u=${encodeURIComponent(cover)}`;
+export const framed=(u,cover)=>`${u.origin}/og/cover?u=${encodeURIComponent(cover)}`;

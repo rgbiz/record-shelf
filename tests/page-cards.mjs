@@ -36,7 +36,7 @@ p=await get('search.js','/search?q=%22%3E%3Cb%3E');ck('search words are made saf
 p=await get('search.js','/search');ck('empty search: the site as is',/Going Gold Vinyl: share/.test(p.title));
 const {SECURITY}=await import('file://'+R+'lib/headers.js');
 for(const[f,path,params]of[['legends.js','/legends'],['grail.js','/grail'],['friends.js','/friends'],['discover.js','/discover'],['crates/[slug].js','/crates/jazz-legends',{slug:'jazz-legends'}],['crates/[slug].js','/crates/mine',{slug:'mine'}],['search.js','/search?q=sade'],['search.js','/search']]){const r=(await get(f,path,params)).r;ck(path+': security headers',Object.entries(SECURITY).every(([k,v])=>r.headers.get(k)===v))}
-{const oc=await fn('og/cover.js');const go=async q=>oc.onRequestGet({request:new Request(O+'/og/cover.jpg?u='+encodeURIComponent(q))});
+{const oc=await fn('og/cover.js');const go=async q=>oc.onRequestGet({request:new Request(O+'/og/cover?u='+encodeURIComponent(q))});
   ck('album frame: only real covers',(await go('https://evil.example/x.jpg')).status===400&&(await go('http://i.scdn.co/image/ab67616d0000b273d6dc0df89fb8efb0146f')).status===400);
   globalThis.fetch=async()=>new Response('nope',{status:502});const r=await go('https://i.scdn.co/image/ab67616d0000b273d6dc0df89fb8efb0146f');
   ck('album frame: plain cover when resizing fails',r.status===302&&r.headers.get('location')==='https://i.scdn.co/image/ab67616d0000b273d6dc0df89fb8efb0146f',r.status);
