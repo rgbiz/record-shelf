@@ -4,8 +4,9 @@
 // Links to something on a public profile (a spin, a haul, the wall, the hunt) get their own words and an album cover (lib/share-cards.js).
 import {cardOf,fresh} from '../api/friends/[[path]].js';
 import {shareCard} from '../../lib/share-cards.js';
+import {SECURITY,secure} from '../../lib/headers.js';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`),HOME='https://goinggoldvinyl.com',NAME=/^[\w.-]{1,40}$/;
-const page=(env,u)=>env.ASSETS.fetch(new URL('/',u));
+const page=async(env,u)=>secure(await env.ASSETS.fetch(new URL('/',u)));
 export async function onRequestGet({params,request,env}){const u=new URL(request.url),parts=[].concat(params.path||[]);let n='';try{n=decodeURIComponent(String(parts[0]||'')).trim().toLowerCase()}catch{}
   if(!NAME.test(n))return page(env,u);
   let c=null;try{if(env.DB)c=await cardOf(env.DB,n)}catch(e){console.log('card '+n+': '+e.message)}
@@ -26,4 +27,4 @@ export async function onRequestGet({params,request,env}){const u=new URL(request
   else if(fresh(c)){tag('og:image',`${u.origin}/u/${encodeURIComponent(n)}/card.jpg?v=${c.at}`);tag('og:image:alt',`${n}'s records on Going Gold Vinyl`)}
   // A spin link opens that record, the same way an album link does.
   if(s?.shared)h=h.replace('</head>',()=>`<script type="application/json" id="shared">${JSON.stringify(s.shared).replace(/</g,'\\u003c')}</script></head>`);
-  return new Response(h,{headers:{'content-type':'text/html; charset=utf-8','cache-control':'public, max-age=300','x-content-type-options':'nosniff',...!joined&&{'x-robots-tag':'noindex'}}})}
+  return new Response(h,{headers:{'content-type':'text/html; charset=utf-8','cache-control':'public, max-age=300',...SECURITY,...!joined&&{'x-robots-tag':'noindex'}}})}
