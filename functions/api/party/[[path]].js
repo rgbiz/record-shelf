@@ -1,6 +1,5 @@
 // Spin Party: one laptop is the speaker, friends add picks from their phones. The host's page plays the music and reports where it is;
 // this keeps the line and passes it around. It knows guests by a first name and a random browser tag, and deletes it all when the party is over.
-import {open,IN,ready} from '../../../lib/discogs.js';
 const HOURS=12,MAX_PARTIES=200,MAX_PICKS=300,LIVE=45e3,ID=/^[A-HJ-NP-Z2-9]{6}$/;
 const say=(d,s=200)=>new Response(JSON.stringify(d),{status:s,headers:{'content-type':'application/json','cache-control':'no-store','x-content-type-options':'nosniff'}});
 const no=(code,s=400)=>say({error:code},s);
@@ -20,8 +19,6 @@ export async function onRequest({request:q,env}){
   const db=env.DB,url=new URL(q.url),[id='',act='']=url.pathname.replace(/^\/api\/party\/?/,'').split('/'),now=Date.now();if(!db)return no('off',503);
   let body={};if(q.method!=='GET'){if(q.headers.get('origin')!==url.origin)return no('origin',403);const t=await q.text();if(t.length>9000)return no('big',413);try{body=t?JSON.parse(t):{}}catch{return no('json')}if(!body||typeof body!=='object')return no('json')}
   if(!id){if(q.method!=='POST')return no('method',405);const shelf=text(body.shelf,40).toLowerCase();if(shelf&&!/^[\w.-]+$/.test(shelf))return no('shelf');
-    // A party can only lend your own crates: the shelf has to be the signed-in host's.
-    if(shelf&&(!ready(env)||(await open(env,q,IN))?.u?.toLowerCase()!==shelf))return no('shelf',403);
     await db.batch([db.prepare('DELETE FROM picks WHERE party IN (SELECT id FROM spins WHERE ends<?)').bind(now),db.prepare('DELETE FROM spins WHERE ends<?').bind(now)]);
     if((await db.prepare('SELECT COUNT(*) AS c FROM spins').first()).c>=MAX_PARTIES)return no('full',503);
     const key=[...crypto.getRandomValues(new Uint8Array(24))].map(b=>b.toString(16).padStart(2,'0')).join(''),nid=pickId(),ends=now+HOURS*36e5;

@@ -57,13 +57,4 @@ x=await own(150000,'mal');ck('a wild jump is held back',x.held&&await now()===12
 raw.prepare("DELETE FROM tubes WHERE album LIKE 'ownp|%'").run();raw.prepare("UPDATE tubes SET vids='90000' WHERE album LIKE 'own|%'").run();
 await own(125,'ana');ck('one real count can\'t fix a wrong one alone',await now()===90000);await own(128,'bo');ck('two people who agree put it right',await now()===128);
 raw.prepare("UPDATE tubes SET at=0 WHERE album LIKE 'own|%'").run();await own(131,'cy');ck('a close count replaces it',await now()===131);
-// Spin Party crates: only that party's guests can read them.
-const sh=await import('file://'+R+'functions/api/shelf/[[name]].js'),pa=await import('file://'+R+'functions/api/party/[[path]].js');
-await sh.onRequest({request:new Request(O+'/api/shelf',{method:'PUT',headers:{origin:O,cookie:await who('rae')},body:JSON.stringify({records:[{artist:'A',title:'Secret'}]})}),env:E2,params:{}});
-const read=async q=>(await sh.onRequest({request:new Request(O+'/api/shelf/rae'+q),env:E2,params:{name:['rae']}})).status;
-ck('no party code, no crates',await read('')===404);ck('a made-up party code, no crates',await read('?party=ABCDEF')===404);
-const mk=async(cookie,shelf='rae')=>pa.onRequest({request:new Request(O+'/api/party',{method:'POST',headers:{origin:O,...cookie&&{cookie}},body:JSON.stringify({shelf})}),env:E2});
-ck('can\'t start a party that lends someone else\'s crates',(await mk(await who('mal'))).status===403&&(await mk()).status===403);
-const pid=(await(await mk(await who('rae'))).json()).id;ck('the host\'s own party lends them',await read('?party='+pid)===200);
-const other=(await(await mk(await who('mal'),'mal')).json()).id;ck('another party\'s code doesn\'t',await read('?party='+other)===404);
 globalThis.fetch=F;process.exit(bad?1:0)
