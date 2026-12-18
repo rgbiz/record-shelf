@@ -174,8 +174,8 @@ body.tv.spin #now{display:grid!important;grid-template-columns:min(24vh,230px) m
 .tv.spin:not(.guest) #rtop{grid-area:top;display:flex;align-items:center;gap:1vh 2vw;flex-wrap:wrap}.tv #rtop #rjoin{display:none!important}
 @media(max-width:860px){.one.tv.spin[data-view=now] .room{grid-template-areas:"rig" "top" "now" "side"}}
 /* TV mode on a big screen: album and record side by side, Spotify and Skip under them, the line and the code on the right. */
-@media(min-width:861px){.one.tv.spin[data-view=now] main{--h:min(calc(86vh - 250px),23vw)}
-.one.tv.spin[data-view=now] .room{grid-template-columns:var(--h) calc(var(--h)*1.389) minmax(300px,1fr);grid-template-areas:"now rig side" "top top side";grid-template-rows:auto 1fr;gap:3vh 3vw;justify-content:start;align-items:start}
+@media(min-width:861px){.one.tv.spin[data-view=now] main{--h:min(calc(86vh - 260px),calc((88vw - 420px)/2.39))}
+.one.tv.spin[data-view=now] .room{grid-template-columns:var(--h) calc(var(--h)*1.389) minmax(300px,1fr);grid-template-areas:"now rig side" "top top side";grid-template-rows:auto auto;align-content:center;gap:3vh 3vw;justify-content:start;align-items:start}
 .tv.spin #deck{max-width:none!important;width:100%;margin:0}
 body.tv.spin #now{display:flex!important;flex-direction:column}.tv.spin #now #cv{width:100%!important;margin:0!important}.tv.spin #now #byw{margin:12px 0 0;font-size:clamp(16px,1.2vw,22px)}
 .tv #side{grid-area:side;height:100%;display:flex;flex-direction:column;justify-content:space-between;gap:3vh;overflow:hidden}
