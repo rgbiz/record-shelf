@@ -20,7 +20,7 @@ function aiInfo(t='',msg=''){let d=$('#aidlg');if(!d){d=document.createElement('
 function aiGo(text){if(!unboxGo(text))return false;$('#aidlg')?.close();return true}
 // The link back: #h= then the list, percent-encoded. Read once and cleared, so a reload doesn't unbox it twice. The address moves to /unsaved so the page's own routing lands there too. A bad % sequence is left as it is rather than losing the whole list.
 const aiDec=s=>{s=s.replace(/\+/g,' ');try{return decodeURIComponent(s)}catch{return s.replace(/(%[0-9a-f]{2})+/gi,m=>{try{return decodeURIComponent(m)}catch{return m}})}};
-function aiHash(){const m=location.hash.match(/^#h=([\s\S]*)/);if(!m||PARTY)return false;history.replaceState(null,'',location.pathname+location.search);const t=aiDec(m[1]);if(aiGo(t)){if(ONE)history.replaceState(null,'','/unsaved'+location.search)}else{enter('unbox');aiInfo(t,"That link didn't come through whole. Check the list below, or ask your AI for the code block and paste it here.")}return true}
+function aiHash(){const m=location.hash.match(/^#h=([\s\S]*)/);if(!m||PARTY)return false;history.replaceState(null,'',location.pathname+location.search);const t=aiDec(m[1]);if(aiGo(t)){if(ONE){if(!routed)PNOTE=fl?.note||'';history.replaceState(null,'','/unsaved'+location.search)}}else{enter('unbox');aiInfo(t,"That link didn't come through whole. Check the list below, or ask your AI for the code block and paste it here.")}return true}
 addEventListener('hashchange',()=>{if(/^#h=/.test(location.hash))aiHash()});
 const aiCopy=()=>navigator.clipboard?.writeText(UPROMPT)||Promise.reject();
 // No clipboard (old browser, no permission): open the prompt in the sheet, selected, ready to copy by hand.
