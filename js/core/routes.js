@@ -19,6 +19,6 @@ function routeIn(){let p=location.pathname.replace(/\/+$/,'')||'/';if(PROF&&p.to
   else if(!b&&hash&&all.has(hash))return recOpen(all.get(hash));
   if(r&&!r.hidden)recClose();if(document.body.dataset.view==='now')oneView('browse');
   if(a==='crates'&&b){const go=crateAt(b);if(go)return go()}
-  const k=PROF&&(RPU[a]||a==='haul'&&'p-activity')||RP[a];if(!PROF)FRTAB=a==='followers'?'followers':'';if(k==='pile'){openPile();if(PNOTE){fl.note=PNOTE;PNOTE='';flipDraw()}return}if(box.open)box.close();enter(k||'crates');oneView('browse');if(k==='search'){const v=new URLSearchParams(location.search).get('q');if(v){$('#q').value=v.slice(0,120);search(true)}}}
+  const k=PROF&&(RPU[a]||a==='haul'&&'p-activity')||RP[a];if(!PROF)FRTAB=a==='followers'?'followers':'';if((k==='party'||k==='listen')&&inParty())return seeQueue();if(k==='pile'){openPile();if(PNOTE){fl.note=PNOTE;PNOTE='';flipDraw()}return}if(box.open)box.close();enter(k||'crates');oneView('browse');if(k==='search'){const v=new URLSearchParams(location.search).get('q');if(v){$('#q').value=v.slice(0,120);search(true)}}}
 if(ONE&&!PARTY){const wrapR=g=>function(...x){const v=g.apply(this,x);routeSoon();return v};enter=wrapR(enter);oneView=wrapR(oneView);oneCrate=wrapR(oneCrate);recOpen=wrapR(recOpen);recClose=wrapR(recClose);openPile=wrapR(openPile);
   addEventListener('popstate',()=>{routing=true;try{routeIn()}finally{requestAnimationFrame(()=>{routeOut();routing=false})}})}
