@@ -16,6 +16,7 @@ let p=await c('GET','u/sam');ck('anyone can see a public profile',p.s===200&&p.h
 ck('only safe covers are kept',p.hauls[0].ps[0].cover===''&&p.hauls[0].ps[1].cover.startsWith('https://is1')&&p.hauls[0].ps[0].k==='want'&&p.hauls[0].ps[1].k==='have',p.hauls);
 ck('you see that you follow them',(await c('GET','u/sam',undefined,'Rob')).following===true);
 ck('only Discogs or Gravatar pictures',avatar('https://secure.gravatar.com/avatar/1')&&avatar('https://i.discogs.com/x/y.jpg')&&!avatar('https://evil.test/a.jpg')&&!avatar('javascript:alert(1)')&&!avatar('https://i.discogs.com.evil.test/a'));
+{const r=n=>Array.from({length:n},(_,i)=>({id:'r'+i})),h=cleanHauls([{ps:[{id:'a'}],cert:['4AD','Blue Note'],cs:[r(3),r(5)]}])[0];ck('a certification needs its five records',h.cert.join()==='Blue Note'&&h.cs.length===1&&h.cs[0].length===5)}
 ck('hauls are capped',cleanHauls(Array(50).fill({ps:[{id:'a'}]})).length===30&&cleanHauls('x').length===0);
 await c('PUT','me',{private:true},'Sam');p=await c('GET','u/sam',undefined,'Rob');ck('a private profile shows only a name and picture',p.private===true&&!p.hauls&&!p.digital&&p.followers===undefined&&p.avatar,p);
 ck('you still see that you follow a private profile',p.following===true&&(await c('GET','u/sam')).following===false);
