@@ -5,7 +5,7 @@ import {open,IN,ready,say,no} from '../../../lib/discogs.js';
 const NAME=/^[\w.-]{1,40}$/,MAXF=500,t=(x,n)=>typeof x==='string'?x.slice(0,n):'',sid=x=>/^[A-Za-z0-9]{22}$/.test(x||'')?x:'';
 const img=x=>/^https:\/\/[\w.-]+\.(scdn\.co|spotifycdn\.com|mzstatic\.com|discogs\.com)\/\S{1,400}$/.test(x||'')?x:'';
 export const avatar=x=>/^https:\/\/([\w-]+\.)*(discogs\.com|gravatar\.com)\/[^\s"'<>]{1,500}$/.test(x||'')?x:'';
-export const cleanHauls=l=>(Array.isArray(l)?l:[]).slice(0,30).filter(h=>h&&typeof h==='object'&&Array.isArray(h.ps)&&h.ps.length).map(h=>({id:t(h.id,40),at:Math.max(0,+h.at||0),src:h.src==='unbox'?'unbox':'pile',ps:h.ps.slice(0,100).filter(p=>p&&typeof p==='object'&&t(p.id,120)).map(p=>({id:t(p.id,120),artist:t(p.artist,200),title:t(p.title,200),year:+p.year||null,cover:img(p.cover),k:p.k==='want'?'want':'have'}))}));
+export const cleanHauls=l=>(Array.isArray(l)?l:[]).slice(0,30).filter(h=>h&&typeof h==='object'&&Array.isArray(h.ps)&&h.ps.length).map(h=>({id:t(h.id,40),at:Math.max(0,+h.at||0),src:h.src==='unbox'?'unbox':'pile',cert:(Array.isArray(h.cert)?h.cert:[]).slice(0,10).map(x=>t(x,80)).filter(Boolean),ps:h.ps.slice(0,100).filter(p=>p&&typeof p==='object'&&t(p.id,120)).map(p=>({id:t(p.id,120),artist:t(p.artist,200),title:t(p.title,200),year:+p.year||null,cover:img(p.cover),k:p.k==='want'?'want':'have',f:p.f==='plat'||p.f==='legend'?p.f:''}))}));
 const row=(db,n)=>db.prepare('SELECT name,avatar,private,hauls FROM profiles WHERE name=?').bind(n).first();
 // What anyone may see of a Digital library: the playlists and the albums from them. Spotify's public album info only.
 async function digi(db,n){const r=await db.prepare('SELECT data FROM digital WHERE name=?').bind(n).first();if(!r)return null;try{const d=JSON.parse(r.data);return{links:(d.links||[]).slice(0,60),crates:(d.crates||[]).slice(0,600),albums:(d.albums||[]).slice(0,300)}}catch{return null}}
@@ -21,6 +21,10 @@ export async function onRequest({request:q,env}){const db=env.DB,u=new URL(q.url
     let hauls=[];try{hauls=p?.hauls?JSON.parse(p.hauls):[]}catch{}
     return say({name:who,avatar:p?.avatar||'',private:priv,self,following:f,followers:n,hauls,digital:await digi(db,who)})}
   if(!me)return no('login',401);
+  // Your Activity feed: your hauls and the hauls of everyone you follow, newest first. Private profiles stay out of other people's feeds.
+  if(what==='feed'&&q.method==='GET'){const l=(await db.prepare('SELECT name,avatar,hauls FROM profiles WHERE name=? OR (private=0 AND name IN (SELECT whom FROM follows WHERE who=?))').bind(me,me).all()).results,out=[];
+    for(const r of l){let h=[];try{h=JSON.parse(r.hauls||'[]')}catch{}for(const x of cleanHauls(h))out.push({...x,who:r.name,avatar:r.avatar||''})}
+    return say({feed:out.sort((a,b)=>b.at-a.at).slice(0,40)})}
   if(what==='me'){
     if(q.method==='GET'){const p=await row(db,me),l=(await db.prepare('SELECT f.whom AS name,COALESCE(p.avatar,\'\') AS avatar,COALESCE(p.private,0) AS private FROM follows f LEFT JOIN profiles p ON p.name=f.whom WHERE f.who=? ORDER BY f.at DESC').bind(me).all()).results;
       return say({name:me,avatar:p?.avatar||'',private:!!p?.private,following:l.map(x=>({name:x.name,avatar:x.avatar,private:!!x.private}))})}
