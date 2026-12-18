@@ -7,16 +7,17 @@ function hereNow(){const p=hereNow0();if(!PROF)return p;if(PRU[room]&&!/^\/(albu
 function hereNow0(){const r=$('#recv'),v=document.body.dataset.view;if(r&&r._a&&document.body.classList.contains('rvon'))return albumPath(r._a);if(v==='now'&&(on||rack))return albumPath(on||rack);if(v==='crate'&&bin?.c)return'/crates/'+crateSlug(bin.c);if(room==='crates'&&!drawer.open)return'/';return'/'+(PR[subNow()==='pile'?'pile':room]||'')}
 function routeOut(){rq=0;if(!ONE||PARTY||location.protocol==='file:'||!routed)return;const p=hereNow();{const r=$('#recv'),a=r&&document.body.classList.contains('rvon')&&r._a,v=document.body.dataset.view,t=a?a.title+' by '+a.artist:v==='now'&&(on||rack)?(on||rack).title+' by '+(on||rack).artist:v==='crate'&&bin?.c?bin.c.name:p==='/'?'':pageTitle();document.title=t?t+' | Going Gold Vinyl':HOMET}const qs=qsNow(p);if(p===location.pathname&&qs===location.search)return;routing?history.replaceState(history.state,'',p+qs):history.pushState({d:(history.state?.d||0)+1},'',p+qs)}
 // The search's words ride along in the address (/search?q=...), so an artist's results can be shared and Back returns to them.
-function qsNow(p){const s=new URLSearchParams(location.search);s.delete('q');const v=p==='/search'&&$('#q')?.value.trim();if(v)s.set('q',v);const t=s.toString();return t?'?'+t:''}
+// A share link's own bits (?r=, ?c=, ?m=) only matter to its link card, so they don't follow you around.
+function qsNow(p){const s=new URLSearchParams(location.search);for(const k of['q','r','c','m'])s.delete(k);const v=p==='/search'&&$('#q')?.value.trim();if(v)s.set('q',v);const t=s.toString();return t?'?'+t:''}
 function routeSoon(){if(!rq)rq=requestAnimationFrame(routeOut)}
 function crateAt(k){for(const c of crates.filter(c=>c.five)){const d=oneLeg(c);if(slug(d.name)===k)return()=>oneCrate(d,cur)}for(const r of RUNS)if(slug(crName(r))===k)return()=>oneCrate(oneRun(r),cur);for(const t of['scarce','odd']){const d=onePlat(t);if(d.l.length&&slug(d.name)===k)return()=>oneCrate(d,cur)}
   for(const c of crates)if(c.have?.length&&slug(c.name)===k)return()=>{enter('crates');openCrate(c.id);oneView('crate')};for(const d of dgCrates())if('digital-'+slug(d.name)===k)return()=>oneCrate(d,cur);return null}
 const albumAt=k=>{try{k=decodeURIComponent(k)}catch{}return all.get(k)||[...all.values()].find(a=>slug(a.artist+' '+a.title)===k||albumPath(a)==='/album/'+k)};
 function routeIn(){let p=location.pathname.replace(/\/+$/,'')||'/';if(PROF&&p.toLowerCase().startsWith(UB.toLowerCase()))p=p.slice(UB.length)||'/';const[,a,b]=p.split('/'),r=$('#recv'),hash=decodeURIComponent(location.hash.slice(1));
-  if((a==='album'||a==='a')&&b){const x=albumAt(b);if(x){if(box.open||document.body.dataset.view!=='browse')oneView('browse');return recOpen(x)}}
+  if((a==='album'||a==='a'||PROF&&a==='spin')&&b){const x=albumAt(b);if(x){if(box.open||document.body.dataset.view!=='browse')oneView('browse');return recOpen(x)}}
   else if(!b&&hash&&all.has(hash))return recOpen(all.get(hash));
   if(r&&!r.hidden)recClose();if(document.body.dataset.view==='now')oneView('browse');
   if(a==='crates'&&b){const go=crateAt(b);if(go)return go()}
-  const k=PROF&&RPU[a]||RP[a];if(k==='pile')return openPile();if(box.open)box.close();enter(k||'crates');oneView('browse');if(k==='search'){const v=new URLSearchParams(location.search).get('q');if(v){$('#q').value=v.slice(0,120);search(true)}}}
+  const k=PROF&&(RPU[a]||a==='haul'&&'p-activity')||RP[a];if(k==='pile')return openPile();if(box.open)box.close();enter(k||'crates');oneView('browse');if(k==='search'){const v=new URLSearchParams(location.search).get('q');if(v){$('#q').value=v.slice(0,120);search(true)}}}
 if(ONE&&!PARTY){const wrapR=g=>function(...x){const v=g.apply(this,x);routeSoon();return v};enter=wrapR(enter);oneView=wrapR(oneView);oneCrate=wrapR(oneCrate);recOpen=wrapR(recOpen);recClose=wrapR(recClose);openPile=wrapR(openPile);
   addEventListener('popstate',()=>{routing=true;try{routeIn()}finally{requestAnimationFrame(()=>{routeOut();routing=false})}})}
