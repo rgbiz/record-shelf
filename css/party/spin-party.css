@@ -52,3 +52,16 @@ body:not(.tv) .join .ptv,.tv .join .phost{display:none}
 /* TV mode fills the screen: no side nav, no collapse button. */
 .one.tv{--rail:0px;padding:0!important}.tv #onav,.tv #nowx,.tv #space{display:none!important}
 #recv .rvpick #ask2>.btn{width:auto;display:inline-flex}
+/* A guest's crate grid and album view, in the records drawer. */
+.pbk{min-height:44px;font-weight:700;text-decoration:underline;text-underline-offset:3px;margin-bottom:6px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:18px 14px;margin-top:12px}
+.pgrid button{display:grid;gap:4px;text-align:left;align-content:start}
+.pgrid .wrap{width:100%;aspect-ratio:1}.pgrid img{width:100%;height:100%;object-fit:cover;border-radius:4px}
+.pgrid b{font-size:15px;line-height:1.25}.pgrid span{font-size:14px;opacity:.8}
+.pal .rvh{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:center;margin:6px 0 4px}
+.pal .rvh .wrap,.pal .rvh img{width:120px;height:120px;border-radius:4px;object-fit:cover}
+.pal .rvh b{display:block;font:400 22px/1.15 "Dela Gothic One","Arial Black",sans-serif}.pal .rvh span,.pal .rvh small{display:block;margin-top:4px}
+.pal .rvpick{margin-top:18px;display:grid;gap:10px}.pal .rvpick h3{font-size:22px;margin:0 0 8px}.pal .rvpick .tracks{max-height:none}
+.pal .rvpick .tracks button{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left}
+.pal .rvpick .tracks button::after{content:"+ Add";flex:none;font-weight:700;font-size:14px;opacity:.75}.pal .rvpick .tracks button:disabled::after{content:none}
+.pal .rvpick .landed{display:grid;gap:4px;margin-bottom:12px}.pal #ask2>.btn{margin:0 8px 8px 0}

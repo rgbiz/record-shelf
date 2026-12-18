@@ -1,6 +1,6 @@
 // Search, open crate, top bar and the strip.
 // Every crate is one to flip through, filed by artist.
-function dig(c,l){l=alpha(l);set=l.map(a=>a.id);bin={c,set};crInit();if(set.length)show(set[0])}
+function dig(c,l){l=alpha(l);if(PARTY&&party)return partyCrate(c,l);set=l.map(a=>a.id);bin={c,set};crInit();if(set.length)show(set[0])}
 function openCrate(id){if(id.startsWith('spot-')){const c=spotBins.find(c=>c.id===id);return c&&dig(c,c.have)}const c=crates.find(c=>c.id===id);room==='store'?aisle(c):dig(c,c.have)}
 // A store crate opens with the legends I don't have, then fills with real stock by that genre's artists.
 async function aisle(c){const shop={...c,five:null,full:false},me=++asked,top=c.five.filter(a=>!a.owned);dig(shop,top);const mineSet=set;
