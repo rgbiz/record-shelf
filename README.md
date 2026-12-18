@@ -20,7 +20,7 @@ Think pulling a holographic Pokémon card and showing it off at lunch, but for r
 - **Show it off.** Everyone gets a profile at `/u/<discogs-name>` with their hauls, what they're spinning, and the runs they've certified gold. Every record has its own link that shares well in Slack and messages.
 - **See what friends spin.** Follow people (one way, like a bookmark). Activity shows hauls, certifications and spins from you and the people you follow. Profiles and spins can be private.
 - **Spin on a turntable or Spotify.** Drop the needle on a record you're playing at home, or listen through Spotify's own player. Nobody connects Spotify.
-- **Chase Legends and runs.** Each genre has five Legends to guide what to get next. Own five records from a label, producer or award list and that run is certified gold. Platinum marks the rarest and strangest pressings: own any copy of an album that has one and it glows.
+- **Chase Legends and runs.** Each genre has five Legends to guide what to get next. Own five records from a label, producer or award list and that run is certified gold. A Grail is the rarest or strangest pressing of an album (a Scarce or Novelty pressing). Albums with a Grail get a rainbow dashed outline; own the Grail pressing itself and it gets the full rainbow aura.
 - **Find your next record.** Flip through Discover crates, or For you (albums from your Spotify playlists you don't own yet). Every album has a page with its songs, and its pressings and credits once you connect Discogs.
 - **Your Discogs stays yours.** Add to your collection or wish list, or take a record off, with one tap. Nothing changes on your Discogs unless you tap.
 - **Coming later.** Spin Party, where your laptop plays and friends add picks from their phones (try it at `/?try=party`), and Radio.
@@ -37,7 +37,7 @@ The front end is one page, `index.html`, with no framework and no npm dependenci
 
 - `data/must-haves.json`: the 27 genres and their five legends each, with the sources behind every pick. `hear` is the name streaming services use when it differs
 - `data/runs.json`: runs. Any five records from one get it certified. A label run counts every record on that label (`label` is a pattern), the others count the albums listed
-- `data/platinum.json`: rare pressings. `kind` is `scarce` (1,000 copies or fewer, or withdrawn) or `odd` (nothing else is like it), and `rare` says why in a few words. `match` is what Discogs calls that pressing, `pressed` is its year
+- `data/platinum.json`: Grail pressings (file name kept). `kind` is `scarce` (Scarce pressing: 1,000 copies or fewer, or withdrawn) or `odd` (Novelty pressing: nothing else is like it), and `rare` says why in a few words. `match` is what Discogs calls that pressing, `pressed` is its year
 - `data/extras.json`: Spotify IDs and covers for some records outside the legends, and colored pressings to show on the turntable, keyed by `Artist|Title`
 - `functions/`, `lib/`: the server parts. Sign in with Discogs, search (Spotify first, then Discogs), album songs and pressings, reading public Spotify playlists, Digital, friends and profiles, share cards, and Spin Parties
 - `schema.sql`: the small D1 database, bound as `DB`. What it keeps:

@@ -26,7 +26,7 @@ export async function onRequestGet({params,request,env}){const u=new URL(request
   // The link can carry Apple's cover, and only Apple's, for when the lookup didn't work.
   const c=u.searchParams.get('c')||'';if(!a.cover&&/^apple-/.test(a.id)&&c.length<300&&/^[\w-]+(\/[\w-]+)+\/[\w-]+(\.[\w-]+)+$/.test(c))a.cover=`https://is1-ssl.mzstatic.com/image/thumb/${c}/600x600bb.jpg`;
   if(!a.cover)a.cover=await Promise.race([coverFor(env,a),new Promise(ok=>setTimeout(()=>ok(''),4500))]);
-  const page=await(await env.ASSETS.fetch(new URL('/',u))).text(),t=a.title?`${a.title} by ${a.artist}`:a.name,d=[a.rare&&`Platinum: ${a.rare.replace(/\.$/,'')}.`,a.why,`Put it on the turntable${a.year?`. Released ${a.year}`:''}.`].filter(Boolean).join(' '),at=`${HOME}/${u.pathname.startsWith('/album/')?'album':'a'}/${encodeURIComponent(key)}`;
+  const page=await(await env.ASSETS.fetch(new URL('/',u))).text(),t=a.title?`${a.title} by ${a.artist}`:a.name,d=[a.rare&&`Grail: ${a.rare.replace(/\.$/,'')}.`,a.why,`Put it on the turntable${a.year?`. Released ${a.year}`:''}.`].filter(Boolean).join(' '),at=`${HOME}/${u.pathname.startsWith('/album/')?'album':'a'}/${encodeURIComponent(key)}`;
   const tag=(h,p,v)=>h.replace(new RegExp(`(<meta (?:property|name)="${p}" content=")[^"]*`),(_,x)=>x+esc(v));let h=page.replace(/<title>[^<]*<\/title>/,()=>`<title>${esc(t)} | Going Gold Vinyl</title>`).replace(/(<link rel="canonical" href=")[^"]*/,(_,x)=>x+esc(at));
   for(const[p,v]of[['description',d],['og:type','music.album'],['og:title',t],['og:description',d],['og:url',at]])h=tag(h,p,v);
   if(a.cover){for(const[p,v]of[['og:image',a.cover],['og:image:alt',`Cover of ${t}`],['twitter:card','summary']])h=tag(h,p,v);h=h.replace(/<meta property="og:image:(width|height)"[^>]*>/g,'')}
