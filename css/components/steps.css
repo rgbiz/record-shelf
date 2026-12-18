@@ -1,0 +1,2 @@
+/* Numbered steps (js/components/steps.js): gold number dots with a bold line and a smaller one. */
+.steps{list-style:none;margin:22px 0 6px;padding:0;display:grid;gap:14px}.steps li{display:flex;gap:12px;align-items:flex-start}.steps i{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#ffcf3f;color:#111;font:700 15px/1 inherit;font-style:normal}.steps span{display:flex;flex-direction:column;gap:2px;font-size:15px;line-height:1.4;opacity:.9}.steps b{font-size:16px;opacity:1}
