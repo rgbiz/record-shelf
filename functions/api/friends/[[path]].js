@@ -8,33 +8,59 @@ export const avatar=x=>/^https:\/\/([\w-]+\.)*(discogs\.com|gravatar\.com)\/[^\s
 // A certification travels with the records behind it, and it takes five of them: one without is dropped.
 const csOf=l=>(Array.isArray(l)?l:[]).slice(0,12).filter(p=>p&&typeof p==='object'&&t(p.id,120)).map(p=>({id:t(p.id,120),artist:t(p.artist,200),title:t(p.title,200),year:+p.year||null,cover:img(p.cover)})),certs=h=>(Array.isArray(h.cert)?h.cert:[]).slice(0,10).map((x,i)=>[t(x,80),csOf(Array.isArray(h.cs)?h.cs[i]:[])]).filter(([n,l])=>n&&new Set(l.map(p=>p.id)).size>=5);
 export const cleanHauls=l=>(Array.isArray(l)?l:[]).slice(0,30).filter(h=>h&&typeof h==='object'&&Array.isArray(h.ps)&&h.ps.length).map(h=>({id:t(h.id,40),at:Math.max(0,+h.at||0),src:h.src==='unbox'?'unbox':'pile',...(c=>({cert:c.map(x=>x[0]),cs:c.map(x=>x[1])}))(certs(h)),ps:h.ps.slice(0,100).filter(p=>p&&typeof p==='object'&&t(p.id,120)).map(p=>({id:t(p.id,120),artist:t(p.artist,200),title:t(p.title,200),year:+p.year||null,cover:img(p.cover),k:p.k==='want'?'want':'have',f:p.f==='plat'||p.f==='legend'?p.f:''}))}));
+// What someone is spinning, on their turntable or in Spotify. Kept apart from the profile row because it changes often.
+// cur and prev are one album each (prev is "last spun"); log is their last 30 spins for Activity. Nothing is kept while sharing is off.
+const SPIN='CREATE TABLE IF NOT EXISTS spinning(name TEXT PRIMARY KEY,share INTEGER NOT NULL DEFAULT 1,cur TEXT,prev TEXT,log TEXT,at INTEGER NOT NULL)';
+let made=false;const spinT=async db=>{if(!made){await db.prepare(SPIN).run();made=true}};
+const alb=a=>a&&typeof a==='object'&&t(a.id,120)?{id:t(a.id,120),artist:t(a.artist,200),title:t(a.title,200),year:+a.year||null,cover:img(a.cover)}:null,js=(x,d)=>{try{return x?JSON.parse(x):d}catch{return d}};
+// Spinning now means a spin heard from in the last 20 minutes. The page checks in every 10 while the record plays.
+const FRESH=20*6e4,one=x=>x&&alb(x.a)?{a:alb(x.a),m:x.m==='vinyl'?'vinyl':'spotify',at:Math.max(0,+x.at||0)}:null;
+export const cleanSpins=l=>(Array.isArray(l)?l:[]).slice(0,30).filter(h=>h&&typeof h==='object'&&Array.isArray(h.ps)).map(h=>({id:t(h.id,60),kind:'spin',m:h.m==='vinyl'?'vinyl':'spotify',at:Math.max(0,+h.at||0),ps:h.ps.slice(0,12).map(alb).filter(Boolean)})).filter(h=>h.ps.length);
+export const spinOf=r=>{if(!r||!r.share)return null;const c=one(js(r.cur,null));return{now:c&&Date.now()-c.at<FRESH?c:null,last:one(js(r.prev,null))}};
+const spinRow=(db,n)=>db.prepare('SELECT name,share,cur,prev,log FROM spinning WHERE name=?').bind(n).first();
 const row=(db,n)=>db.prepare('SELECT name,avatar,private,hauls FROM profiles WHERE name=?').bind(n).first();
 // What anyone may see of a Digital library: the playlists and the albums from them. Spotify's public album info only.
 async function digi(db,n){const r=await db.prepare('SELECT data FROM digital WHERE name=?').bind(n).first();if(!r)return null;try{const d=JSON.parse(r.data);return{links:(d.links||[]).slice(0,60),crates:(d.crates||[]).slice(0,600),albums:(d.albums||[]).slice(0,300)}}catch{return null}}
 export async function onRequest({request:q,env}){const db=env.DB,u=new URL(q.url);if(!db||!ready(env))return no('off',503);
   let what,who;try{[what='',who='']=u.pathname.replace(/^\/api\/friends\/?/,'').split('/').map(decodeURIComponent);who=who.toLowerCase()}catch{return no('name')}
   const from=q.headers.get('sec-fetch-site');if(q.method==='GET'?from&&from!=='same-origin':q.headers.get('origin')!==u.origin&&from!=='same-origin')return no('origin',403);
-  const me=(await open(env,q,IN))?.u?.toLowerCase()||'';
+  const me=(await open(env,q,IN))?.u?.toLowerCase()||'';await spinT(db);
   // Someone's profile. Anyone can look, signed in or not, unless it's private.
   if(what==='u'&&q.method==='GET'){if(!NAME.test(who))return no('name');const p=await row(db,who),self=me===who,priv=!!p?.private,f=me&&!self?!!(await db.prepare('SELECT 1 AS y FROM follows WHERE who=? AND whom=?').bind(me,who).first()):false;
     // A private profile shows only its name and picture, and whether you already follow it (that part is about you, not them).
     if(priv&&!self)return say({name:who,avatar:p.avatar||'',private:true,following:f});
     const n=(await db.prepare('SELECT COUNT(*) AS n FROM follows WHERE whom=?').bind(who).first())?.n||0;
-    let hauls=[];try{hauls=p?.hauls?JSON.parse(p.hauls):[]}catch{}
-    return say({name:who,avatar:p?.avatar||'',private:priv,self,following:f,followers:n,hauls,digital:await digi(db,who)})}
+    let hauls=[];try{hauls=p?.hauls?JSON.parse(p.hauls):[]}catch{}const sr=await spinRow(db,who);
+    return say({name:who,avatar:p?.avatar||'',private:priv,self,following:f,followers:n,hauls,digital:await digi(db,who),spinning:spinOf(sr),spins:sr?.share?cleanSpins(js(sr.log,[])):[],...self&&{spinShare:sr?!!sr.share:true}})}
   if(!me)return no('login',401);
   // Your Activity feed: your hauls and the hauls of everyone you follow, newest first. Private profiles stay out of other people's feeds.
   if(what==='feed'&&q.method==='GET'){const l=(await db.prepare('SELECT name,avatar,hauls FROM profiles WHERE name=? OR (private=0 AND name IN (SELECT whom FROM follows WHERE who=?))').bind(me,me).all()).results,out=[];
     for(const r of l){let h=[];try{h=JSON.parse(r.hauls||'[]')}catch{}for(const x of cleanHauls(h))out.push({...x,who:r.name,avatar:r.avatar||''})}
+    // Spins from the same people, if they share what they're spinning.
+    const sl=(await db.prepare('SELECT s.name AS name,s.log AS log,COALESCE(p.avatar,\'\') AS avatar FROM spinning s LEFT JOIN profiles p ON p.name=s.name WHERE s.share=1 AND (s.name=? OR (COALESCE(p.private,0)=0 AND s.name IN (SELECT whom FROM follows WHERE who=?)))').bind(me,me).all()).results;
+    for(const r of sl)for(const x of cleanSpins(js(r.log,[])))out.push({...x,who:r.name,avatar:r.avatar||''});
     return say({feed:out.sort((a,b)=>b.at-a.at).slice(0,40)})}
   if(what==='me'){
     if(q.method==='GET'){const p=await row(db,me),l=(await db.prepare('SELECT f.whom AS name,COALESCE(p.avatar,\'\') AS avatar,COALESCE(p.private,0) AS private FROM follows f LEFT JOIN profiles p ON p.name=f.whom WHERE f.who=? ORDER BY f.at DESC').bind(me).all()).results;
-      return say({name:me,avatar:p?.avatar||'',private:!!p?.private,following:l.map(x=>({name:x.name,avatar:x.avatar,private:!!x.private}))})}
+      const sr=await spinRow(db,me);return say({name:me,avatar:p?.avatar||'',private:!!p?.private,spinShare:sr?!!sr.share:true,following:l.map(x=>({name:x.name,avatar:x.avatar,private:!!x.private}))})}
     if(q.method==='PUT'){const x=await q.text();if(x.length>400_000)return no('big',413);let b;try{b=JSON.parse(x)}catch{return no('json')}if(!b||typeof b!=='object')return no('json');
       const p=await row(db,me),hs=b.hauls!==undefined?JSON.stringify(cleanHauls(b.hauls)):p?.hauls??null;if(hs&&hs.length>350_000)return no('big',413);
       await db.prepare('INSERT INTO profiles(name,avatar,private,hauls,at) VALUES(?,?,?,?,?) ON CONFLICT(name) DO UPDATE SET avatar=excluded.avatar,private=excluded.private,hauls=excluded.hauls,at=excluded.at')
         .bind(me,b.avatar!==undefined?avatar(b.avatar):p?.avatar||'',b.private!==undefined?(b.private?1:0):p?.private||0,hs,Date.now()).run();return say({ok:true})}
-    if(q.method==='DELETE'){await db.batch([db.prepare('DELETE FROM profiles WHERE name=?').bind(me),db.prepare('DELETE FROM follows WHERE who=?').bind(me)]);return say({ok:true})}}
+    if(q.method==='DELETE'){await db.batch([db.prepare('DELETE FROM profiles WHERE name=?').bind(me),db.prepare('DELETE FROM follows WHERE who=?').bind(me),db.prepare('DELETE FROM spinning WHERE name=?').bind(me)]);return say({ok:true})}}
+  // What you're spinning. now: a record went on (a turntable spin goes in Activity right away). heard: you've stayed with a
+  // Spotify album for a few songs, and every album of one listening session goes in one Activity entry. off: you put it away.
+  if(what==='spin'){const r=await spinRow(db,me),share=r?!!r.share:true,n=Date.now();
+    if(q.method==='PUT'){let b;try{b=JSON.parse(await q.text())}catch{return no('json')}if(!b||typeof b.share!=='boolean')return no('json');
+      // Turning it off clears what was shared, so nothing lingers on your profile or in friends' Activity.
+      await db.prepare('INSERT INTO spinning(name,share,cur,prev,log,at) VALUES(?,?,NULL,NULL,NULL,?) ON CONFLICT(name) DO UPDATE SET share=excluded.share,cur=CASE WHEN excluded.share=1 THEN cur END,prev=CASE WHEN excluded.share=1 THEN prev END,log=CASE WHEN excluded.share=1 THEN log END,at=excluded.at').bind(me,b.share?1:0,n).run();return say({ok:true})}
+    if(q.method==='POST'){const x=await q.text();if(x.length>8000)return no('big',413);let b;try{b=JSON.parse(x)}catch{return no('json')}const a=alb(b?.a),m=b?.m==='vinyl'?'vinyl':'spotify',ev=b?.ev,ss=t(b?.sid,40).replace(/[^\w-]/g,'');
+      if(!['now','heard','off'].includes(ev)||ev!=='off'&&!a)return no('json');if(!share)return say({ok:true,shared:false});
+      let cur=one(js(r?.cur,null)),prev=one(js(r?.prev,null)),log=cleanSpins(js(r?.log,[]));
+      if(ev==='off')cur=null;
+      if(ev==='now'){cur=prev={a,m,at:n};if(m==='vinyl'&&!log.some(h=>h.m==='vinyl'&&h.ps[0]?.id===a.id&&n-h.at<3*36e5))log.unshift({id:'v'+n,kind:'spin',m,at:n,ps:[a]})}
+      if(ev==='heard'&&m==='spotify'){const id='s'+(ss||n);let h=log.find(y=>y.id===id);if(!h){h={id,kind:'spin',m,at:n,ps:[]};log.unshift(h)}if(!h.ps.some(p=>p.id===a.id))h.ps=[a,...h.ps].slice(0,12);h.at=n;log.sort((x,y)=>y.at-x.at)}
+      await db.prepare('INSERT INTO spinning(name,share,cur,prev,log,at) VALUES(?,1,?,?,?,?) ON CONFLICT(name) DO UPDATE SET cur=excluded.cur,prev=excluded.prev,log=excluded.log,at=excluded.at').bind(me,cur?JSON.stringify(cur):null,prev?JSON.stringify(prev):null,JSON.stringify(log.slice(0,30)),n).run();return say({ok:true})}}
   if(what==='follow'){if(!NAME.test(who))return no('name');if(who===me)return no('self');
     if(q.method==='POST'){const n=(await db.prepare('SELECT COUNT(*) AS n FROM follows WHERE who=?').bind(me).first())?.n||0;if(n>=MAXF)return no('many',429);await db.prepare('INSERT OR IGNORE INTO follows(who,whom,at) VALUES(?,?,?)').bind(me,who,Date.now()).run();return say({ok:true})}
     if(q.method==='DELETE'){await db.prepare('DELETE FROM follows WHERE who=? AND whom=?').bind(me,who).run();return say({ok:true})}}
