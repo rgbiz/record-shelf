@@ -20,5 +20,6 @@ export async function onRequestGet({request:q,env}){const u=new URL(q.url),from=
     return say({error,step,status:c},error==='busy'?502:404)}
   const seen=new Map();for(const t of items){const a=t?.track?.album;if(!a?.id||a.album_type==='single'||seen.has(a.id))continue;seen.set(a.id,{spotify:a.id,title:a.name,artist:(a.artists||[]).map(x=>x.name).join(' & '),aid:a.artists?.[0]?.id||'',year:+String(a.release_date||'').slice(0,4)||null,cover:a.images?.[0]?.url||''})}
   const albums=[...seen.values()].slice(0,150),ids=[...new Set(albums.map(a=>a.aid).filter(Boolean))].slice(0,100),genres=new Map();
-  for(let i=0;i<ids.length;i+=50)try{for(const x of(await ask(env,'/artists?ids='+ids.slice(i,i+50).join(','))).artists||[])if(x)genres.set(x.id,x.genres||[])}catch{break}
+  // lite=1 skips the artist genres: the page only wants to know which albums are on the playlist, and it's two fewer calls to Spotify.
+  if(u.searchParams.get('lite')!=='1')for(let i=0;i<ids.length;i+=50)try{for(const x of(await ask(env,'/artists?ids='+ids.slice(i,i+50).join(','))).artists||[])if(x)genres.set(x.id,x.genres||[])}catch{break}
   return say({name,albums:albums.map(({aid,...a})=>({...a,genres:genres.get(aid)||[]}))})}
