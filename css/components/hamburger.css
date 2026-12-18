@@ -1,0 +1,43 @@
+/* The phone menu (js/components/hamburger.js): on small screens the top bar keeps the logo, the name and Turntable or Spotify, and the rest folds into one menu button. */
+.hamb{display:none!important}
+@media(max-width:600px){
+  .top.hb{flex-wrap:nowrap!important;gap:0}
+  .top.hb .rooms>button,.top.hb #who2,.one .top.hb .rooms>button.btn{display:none!important}
+  .top.hb .rooms{flex:none!important;order:1;margin-left:auto!important;gap:0}
+  .top.hb .rooms:not(:has(.lsw:not([hidden]))){display:none}
+  .top.hb .lsw{margin-right:8px}
+  .top.hb .hamb:not([hidden]){display:inline-flex!important;order:3;flex:none;width:44px;height:44px;padding:0;margin-left:8px}
+  .top.hb .rooms:not(:has(.lsw:not([hidden])))~.hamb{margin-left:auto}
+  .top.hb .hamb svg{width:24px;height:24px}
+  .top.hb .logo{min-width:0;flex:0 1 auto}
+  .top.hb .lword{display:inline;margin-left:10px;font-size:clamp(16px,5vw,21px);white-space:nowrap}
+  .top.hb .lshort{display:none}
+}
+/* With Turntable or Spotify showing on a narrow phone, the name shortens to GGV so nothing gets squeezed. */
+@media(max-width:410px){
+  .top.hb:has(.lsw:not([hidden])) .lword{display:none}
+  .top.hb:has(.lsw:not([hidden])) .lshort{display:inline}
+}
+.hmenu{position:fixed;inset:0 0 0 auto;margin:0;width:min(330px,86vw);height:100dvh;max-height:none;max-width:none;padding:0 0 calc(16px + env(safe-area-inset-bottom));border:0;background:#141416;color:#fff;box-shadow:-14px 0 40px #0007;overflow-y:auto;overscroll-behavior:contain}
+.hmenu[open]{display:flex;flex-direction:column}
+.hmenu::backdrop{background:#000b}
+@media(prefers-reduced-motion:no-preference){.hmenu[open]{animation:hmin .22s ease-out}.hmenu[open]::backdrop{animation:hfade .22s ease-out}}
+@keyframes hmin{from{transform:translateX(100%)}}
+@keyframes hfade{from{opacity:0}}
+.hmh{display:flex;align-items:center;gap:12px;padding:calc(16px + env(safe-area-inset-top)) 12px 16px 18px;border-bottom:1px solid #ffffff22}
+.hav{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;overflow:hidden;box-shadow:inset 0 0 0 2px currentColor}
+.hav.in{background:#fff;color:#111;box-shadow:none}
+.hav img{width:100%;height:100%;object-fit:cover}
+.hav b{font:400 21px/1 "Dela Gothic One","Arial Black",sans-serif}
+.hnm{flex:1;min-width:0;line-height:1.3}
+.hnm b{display:block;font-size:19px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hnm small{display:block;font-size:14px;opacity:.75}
+.hx{flex:none;width:44px;height:44px;border:0;border-radius:10px;background:none;color:inherit;display:grid;place-items:center;cursor:pointer;padding:0}
+.hx:hover,.hx:focus-visible{background:#ffffff14}
+.hnav,.hacct{display:grid;padding:8px 0}
+.hacct{border-top:1px solid #ffffff22}
+.hrow{display:flex;align-items:center;gap:16px;width:100%;min-height:54px;padding:0 20px;border:0;border-radius:0;background:none;color:inherit;font:inherit;font-weight:700;font-size:17px;line-height:1.2;text-align:left;text-decoration:none;cursor:pointer}
+.hrow svg{width:24px;height:24px;flex:none}
+.hrow:hover,.hrow:focus-visible{background:#ffffff14;outline:0}
+.hdot{width:24px;height:24px;flex:none}
+.hsign{display:flex;align-items:center;justify-content:center;min-height:50px;padding:0 16px;margin:8px 16px 10px;border-radius:8px;background:#fff;color:#111;text-decoration:none}
