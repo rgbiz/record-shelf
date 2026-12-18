@@ -25,4 +25,25 @@ ck('a picture change keeps private and hauls',(await c('PUT','me',{avatar:'https
 ck('someone who never came by still has a profile',(await c('GET','u/newbie')).s===200);
 ck('unfollow',(await c('DELETE','follow/sam',undefined,'Rob')).ok&&(await c('GET','me',undefined,'Rob')).following.length===0);
 ck('pages on other sites can\'t read profiles',(await onRequest({request:new Request(O+'/api/friends/u/sam',{headers:{'sec-fetch-site':'cross-site'}}),env})).status===403);
+// Spinning now: turntable spins post right away, Spotify listening collapses into one entry a session, and sharing can be turned off.
+{const A={id:'r1',artist:'Ali Farka Touré',title:'Talking Timbuktu',year:1994,cover:'https://i.scdn.co/image/x'},B={id:'r2',artist:'B',title:'Two'},C={id:'r3',artist:'C',title:'Three',cover:'https://evil.test/x.png'};
+  await c('POST','follow/sam',undefined,'Rob');await c('PUT','me',{private:false},'Sam');
+  ck('signed out can\'t post a spin',(await c('POST','spin',{ev:'now',m:'vinyl',a:A})).s===401);
+  ck('a spin needs a record',(await c('POST','spin',{ev:'now',m:'vinyl'},'Sam')).s===400&&(await c('POST','spin',{ev:'dance',a:A},'Sam')).s===400);
+  ck('a turntable spin',(await c('POST','spin',{ev:'now',m:'vinyl',a:A,sid:'s1'},'Sam')).ok);await c('POST','spin',{ev:'now',m:'vinyl',a:A,sid:'s1'},'Sam');
+  let p=await c('GET','u/sam');ck('the profile shows what\'s spinning now',p.spinning?.now?.a.title==='Talking Timbuktu'&&p.spinning.now.m==='vinyl'&&p.spinning.last.a.id==='r1',p.spinning);
+  ck('checking in again doesn\'t post the same spin twice',p.spins.length===1&&p.spins[0].m==='vinyl'&&p.spins[0].ps[0].id==='r1',p.spins);
+  await c('POST','spin',{ev:'now',m:'spotify',a:B,sid:'s1'},'Sam');p=await c('GET','u/sam');ck('Spotify doesn\'t post until you\'ve stayed a while',p.spins.length===1&&p.spinning.now.m==='spotify',p.spins);
+  await c('POST','spin',{ev:'heard',m:'spotify',a:B,sid:'s1'},'Sam');await c('POST','spin',{ev:'heard',m:'spotify',a:C,sid:'s1'},'Sam');await c('POST','spin',{ev:'heard',m:'spotify',a:C,sid:'s1'},'Sam');
+  p=await c('GET','u/sam');const sp=p.spins.find(h=>h.m==='spotify');ck('one Spotify session is one entry',p.spins.length===2&&sp.ps.length===2&&sp.ps[0].cover===''&&sp.ps[1].title==='Two',p.spins);
+  await c('POST','spin',{ev:'heard',m:'spotify',a:A,sid:'s2'},'Sam');ck('a new session is a new entry',(await c('GET','u/sam')).spins.filter(h=>h.m==='spotify').length===2);
+  let f=(await c('GET','feed',undefined,'Rob')).feed;ck('friends see your spins in Activity',f.filter(h=>h.kind==='spin'&&h.who==='sam').length===3,f);
+  ck('put away, it\'s last spun',(await c('POST','spin',{ev:'off'},'Sam')).ok&&(p=await c('GET','u/sam')).spinning.now===null&&p.spinning.last.a.id==='r2',p.spinning);
+  ck('your own profile says sharing is on',(await c('GET','u/sam',undefined,'Sam')).spinShare===true&&(await c('GET','me',undefined,'Sam')).spinShare===true);
+  await c('PUT','me',{private:true},'Sam');ck('a private profile keeps spins out of Activity',!(await c('GET','feed',undefined,'Rob')).feed.some(h=>h.kind==='spin')&&!(await c('GET','u/sam')).spinning);await c('PUT','me',{private:false},'Sam');
+  ck('sharing off',(await c('PUT','spin',{share:false},'Sam')).ok&&(await c('GET','me',undefined,'Sam')).spinShare===false);
+  p=await c('GET','u/sam');ck('sharing off clears what was shared',p.spinning===null&&p.spins.length===0&&!(await c('GET','feed',undefined,'Rob')).feed.some(h=>h.kind==='spin'),p);
+  ck('nothing is kept while sharing is off',(await c('POST','spin',{ev:'now',m:'vinyl',a:A},'Sam')).shared===false&&(await c('GET','u/sam')).spins.length===0);
+  await c('PUT','spin',{share:true},'Sam');ck('sharing back on',(await c('POST','spin',{ev:'now',m:'vinyl',a:B},'Sam')).ok&&(await c('GET','u/sam')).spins.length===1);
+  await c('DELETE','follow/sam',undefined,'Rob')}
 process.exit(bad?1:0);

@@ -14,3 +14,5 @@ CREATE TABLE IF NOT EXISTS digital(name TEXT PRIMARY KEY,data TEXT NOT NULL,at I
 CREATE TABLE IF NOT EXISTS profiles(name TEXT PRIMARY KEY,avatar TEXT NOT NULL DEFAULT '',private INTEGER NOT NULL DEFAULT 0,hauls TEXT,at INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS follows(who TEXT NOT NULL,whom TEXT NOT NULL,at INTEGER NOT NULL,PRIMARY KEY(who,whom));
 CREATE INDEX IF NOT EXISTS follows_whom ON follows(whom);
+-- What someone is spinning now, what they spun last, and their last 30 spins for Activity. The friends API also creates it if it's missing.
+CREATE TABLE IF NOT EXISTS spinning(name TEXT PRIMARY KEY,share INTEGER NOT NULL DEFAULT 1,cur TEXT,prev TEXT,log TEXT,at INTEGER NOT NULL);
