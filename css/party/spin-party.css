@@ -46,7 +46,7 @@
 #recv .rvpick .landed{display:grid;gap:4px;margin-bottom:12px}
 #recv .rvpick #ask2>.btn{margin:0 8px 8px 0}
 /* The host reads "Invite your friends"; on the TV, guests read "Scan to join". */
-body:not(.tv) .join .ptv,.tv .join .phost{display:none}
+.tv .join .phost{display:none}
 .join p.phost{font-size:15px;margin:2px 0 6px!important;opacity:.9}
 .spin #dock:empty{display:none}
 /* TV mode fills the screen: no side nav, no collapse button. */
