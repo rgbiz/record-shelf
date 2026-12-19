@@ -27,3 +27,15 @@ What it can and can't do:
 To switch it off, delete `IDENTITY_URL` in Cloudflare and publish again.
 
 Any other host that runs a standard fetch handler works too: point IDENTITY_URL at wherever `/identity` lives.
+
+## The daily Discogs check
+
+The same helper also runs once a day (10:00 UTC, set in `vercel.json`): for each Going Gold member with a public profile it reads their
+public Discogs collection (newest 100 adds) and wish list, signed out like any visitor, and sends them to the site, which saves them as
+their past Discogs days. So a friend's Discogs adds show in followers' Activity within a day, even if they never open Going Gold.
+
+- Nothing new to set up: it uses the same `IDENTITY_KEY`, and the site's own key check. It never signs in and never writes to Discogs.
+- One Discogs page every 2.5 seconds, four minutes at most a day; whoever's left goes first the next day.
+- The site starts at most one run every 20 hours, so opening `/api/daily` again does nothing.
+- On a preview copy only, `/api/daily?dry=name` shows what Discogs gives for that member, without saving anything.
+- To switch it off, remove the `crons` line from `helper/vercel.json`.

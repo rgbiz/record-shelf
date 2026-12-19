@@ -19,3 +19,6 @@ CREATE TABLE IF NOT EXISTS spinning(name TEXT PRIMARY KEY,share INTEGER NOT NULL
 -- Each public profile's link card: a 1200 by 630 JPEG (base64) that the owner's browser drew, with the picture and design it was drawn from.
 -- The friends API also creates it if it's missing. Deleted when the profile goes private or is deleted.
 CREATE TABLE IF NOT EXISTS cards(name TEXT PRIMARY KEY,img TEXT NOT NULL,avatar TEXT NOT NULL DEFAULT '',v INTEGER NOT NULL,at INTEGER NOT NULL);
+-- Each profile's past Discogs days for Activity (functions/api/friends), and when the daily Discogs check last ran (functions/api/daily).
+CREATE TABLE IF NOT EXISTS pastdays(name TEXT PRIMARY KEY,days TEXT NOT NULL,at INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS jobs(k TEXT PRIMARY KEY,at INTEGER NOT NULL);
