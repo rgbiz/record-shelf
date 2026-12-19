@@ -14,7 +14,7 @@ function world({owned=[],wants=[],plays=[]}={}){
     flipMem:()=>mem,flipKeep:m=>{mem=m},runsOf:()=>[],runName:x=>x.name,gName:g=>crates.find(c=>c.id===g)?.name||'',btWhy:w=>'In '+w[0]+"'s crate",
     fromDigi:d=>{let a=all.get(d.id);if(!a){a={...d,cover:'x'};all.set(d.id,a)}return a},gotIt:a=>!!(a.owned||a.want||mem.pile.some(p=>p.id===a.id)),
     isFlip:()=>true,get:()=>Promise.resolve({}),SAFE:{get:()=>null,set:noop},box:{addEventListener:noop},drawer:{addEventListener:noop},rooms:{flip:noop},addEventListener:noop,document:{}};
-  vm.createContext(ctx);vm.runInContext(src+'\n;this.fyNext=fyNext;this.fyMark=fyMark;this.fyStyles=fyStyles;this.fyNo=fyNo;',ctx);
+  vm.createContext(ctx);vm.runInContext(src+'\n;this.fyNext=fyNext;this.fyMark=fyMark;this.fyStyles=fyStyles;this.fyNo=fyNo;this.fyEra=fyEra;',ctx);
   ctx.fl={from:'foryou',extra:new Map(),G:a=>a.crate||'',recent:[]};ctx.mem=()=>mem;return ctx}
 const deal=(w,n,act)=>{const out=[];for(let i=0;i<n;i++){const m=w.mem(),seen=new Set(m.seen),c=w.fyNext(m,seen,a=>(m.no[norm(a.artist)]||0)>=2);if(!c)break;out.push(c);m.seen.push(c.a.id);if(act)act(c.a,w)}return out};
 
@@ -53,3 +53,8 @@ const deal=(w,n,act)=>{const out=[];for(let i=0;i<n;i++){const m=w.mem(),seen=ne
 {const w=world(),x=w.crates[1].five[0];w.fyNo(x);const m=w.mem();
   t(!deal(w,80).some(c=>c.a===x),'a record marked Not for me is never dealt again');t(m.a[norm(x.artist)]===-3,'and its artist drops by as much as Own it would lift it',m.a[norm(x.artist)]);
   w.fyNo(x,1);t(!(w.mem().rj||[]).includes(x.id)&&(w.mem().a[norm(x.artist)]||0)===0,'taking it back undoes both')}
+// Generations: someone brand new sees several eras up front; someone into the 2010s gets more of them.
+{const w=world(),l=deal(w,10),e=new Set(l.map(c=>w.fyEra(c.a)));t(e.size>=4,'a brand-new explorer sees at least four generations in the first ten',[...e])}
+{const ids=G.flatMap(g=>g.albums).filter(a=>a.year>=2010&&a.year<2020).map(a=>a.id),n=(w,l)=>l.filter(c=>w.fyEra(c.a)==='10s').length;
+  let base=0,into=0;for(let i=0;i<5;i++){const w0=world();base+=n(w0,deal(w0,20));const w1=world({wants:ids.slice(0,4)});into+=n(w1,deal(w1,20))}
+  t(into>base*1.4,'after wanting a few 2010s records, more 2010s records come up',{base,into})}

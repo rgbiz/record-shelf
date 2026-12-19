@@ -26,8 +26,9 @@ const fdPath=()=>{const a=FD?.el?.isConnected&&FD.l[FD.i]?.a;return a?'/discover
 function fdMore(n){if(!FD||FD.l.some(x=>x.end))return[];const got=flipDeal(n).filter(a=>!FD.l.some(x=>x.a===a)).map(a=>({k:++fdKey,a,why:fl.why?.get(a.id)||''}));if(!got.length)got.push({k:++fdKey,end:'out'});FD.l.push(...got);return got}
 
 // Home's page is the feed. Redraws of the Home page leave a feed that's already on screen alone, so the record and its sound keep going.
-function fdDraw(){if(!FD)return fdStart(FY_MODES.includes(fl?.last)&&fl.last!=='friends'?fl.last:'foryou');if(FD.el?.isConnected&&!FD.wait&&FD.el.dataset.m===FD.mode){fdTop();return}
-  body(`<h2 class="sr">Home</h2><div class="fd" id="fd" data-m="${FD.mode}"><div class="fdtop">${fyChips(FD.mode,'fdc')}<div class="fdtb"><span class="fdsv"></span><button class="fdi" data-fdgo="mute"></button><button class="fdi" data-fdgo="help" aria-label="How it works">${ICO.info}</button></div></div>
+// One feed, no crate chips (Rob, Dec 19): For you already blends in the Legends, Grails, runs and, once we know you, friends' picks.
+function fdDraw(){if(!FD)return fdStart('foryou');if(FD.el?.isConnected&&!FD.wait&&FD.el.dataset.m===FD.mode){fdTop();return}
+  body(`<h2 class="sr">Home</h2><div class="fd" id="fd" data-m="${FD.mode}"><div class="fdtop"><div class="fdtb"><span class="fdsv"></span><button class="fdi" data-fdgo="mute"></button></div></div>
     <div class="fdl" id="fdl" tabindex="-1">${FD.wait?`<section class="fds fdmsg"><div class="fdcard"><h3>Looking through your friends' crates</h3><p>For albums with songs on your playlists that you don't own or want yet.</p></div></section>`:FD.l.map(fdSlide).join('')}</div>
     ${sessionStorage.getItem(FD_HINT)?'':`<div class="fdhint" role="note"><b>Swipe up</b> for the next record<br><b>Double-tap</b> the cover to want it<br><b>Tap</b> it for the album</div>`}</div>`,'fdpage');
   FD.el=$('#fd');fdSize();fdBg(FD.el);fdTop();fdWatch();if(FD.i)fdTo(FD.i);if(!FD.wait)setTimeout(()=>fdLand(FD.i,1),60)}

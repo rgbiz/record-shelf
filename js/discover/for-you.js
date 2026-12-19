@@ -15,17 +15,19 @@ const FY_BROAD=new Set(['blues','brass & military',"children's",'classical','ele
 let FY_STY={},fyStyLoad=null;const fyStyGet=()=>fyStyLoad??=get('styles.json').then(x=>{if(x&&typeof x==='object')FY_STY=x}).catch(()=>{});
 const fyStyles=a=>{const l=a?.sty?.length?a.sty:FY_STY[a?.id]||[];return[...new Set(l.filter(s=>typeof s==='string'&&s).map(s=>s.toLowerCase().trim()))].slice(0,12)};
 const fyW=s=>FY_BROAD.has(s)?.3:1;
+// Which generation a record is from (Rob, Dec 19: his wife lives in the Taylor Swift years, he's in punk and hardcore and some classics). Learned like styles.
+const fyEra=a=>{const y=+a?.year;return!y?'':y<1970?'60s':y<1980?'70s':y<1990?'80s':y<2000?'90s':y<2010?'00s':y<2020?'10s':'20s'},FY_ERA={'60s':"the '60s and before",'70s':"the '70s",'80s':"the '80s",'90s':"the '90s",'00s':'the 2000s','10s':'the 2010s','20s':'the 2020s'};
 let FYAUTO=0;const isHome=()=>FY_MODES.includes(fl?.from)&&isFlip();
 // Who we know enough about to go beyond the Legends, runs and Grails: TASTE_MIN records owned or wanted, or a playlist.
 const fyKnown=()=>tasteOK();
 // Your taste, rebuilt at most every couple of seconds while a crate deals: what you own, want, have in Unsaved, play from your playlists, and how you've swiped.
-let fyT=null;function fyTaste(){if(fyT&&Date.now()-fyT.at<2e3)return fyT;const m=flipMem(),G=fl.G,art=new Map(),sty=new Map(),gen=new Map(),run=new Map(),add=(mp,k,v)=>{if(k)mp.set(k,(mp.get(k)||0)+v)};
-  const take=(a,w)=>{add(art,norm(a.artist),w);for(const s of fyStyles(a))add(sty,s,w*fyW(s));add(gen,G(a),w*.5);for(const x of runsOf(a))add(run,x.id,w)};
+let fyT=null;function fyTaste(){if(fyT&&Date.now()-fyT.at<2e3)return fyT;const m=flipMem(),G=fl.G,art=new Map(),sty=new Map(),gen=new Map(),run=new Map(),era=new Map(),add=(mp,k,v)=>{if(k)mp.set(k,(mp.get(k)||0)+v)};
+  const take=(a,w)=>{add(art,norm(a.artist),w);for(const s of fyStyles(a))add(sty,s,w*fyW(s));add(gen,G(a),w*.5);add(era,fyEra(a),w*.5);for(const x of runsOf(a))add(run,x.id,w)};
   for(const a of mine)take(a,1);for(const a of all.values())if(a.want&&!a.owned)take(a,.7);for(const p of m.pile){const a=all.get(p.id);if(a&&!a.owned)take(a,p.kind==='have'?1:.7)}
-  for(const d of dg2().slice(0,600)){add(art,norm(d.artist),.5)}
-  for(const[k,v]of Object.entries(m.a||{}))add(art,k,v*.6);for(const[k,v]of Object.entries(m.s||{}))add(sty,k,v);for(const[k,v]of Object.entries(m.g||{}))add(gen,k,v);for(const[k,v]of Object.entries(m.r||{}))add(run,k,v*.5);
+  for(const d of dg2().slice(0,600)){add(art,norm(d.artist),.5);add(era,fyEra(d),.15)}
+  for(const[k,v]of Object.entries(m.a||{}))add(art,k,v*.6);for(const[k,v]of Object.entries(m.s||{}))add(sty,k,v);for(const[k,v]of Object.entries(m.g||{}))add(gen,k,v);for(const[k,v]of Object.entries(m.r||{}))add(run,k,v*.5);for(const[k,v]of Object.entries(m.e||{}))add(era,k,v);
   const play=new Set(dg2().map(d=>norm(d.artist)+'|'+norm(d.title))),own=new Map();for(const a of mine)if(!own.has(norm(a.artist)))own.set(norm(a.artist),a);const wnt=new Map();for(const a of all.values())if(a.want&&!a.owned&&!wnt.has(norm(a.artist)))wnt.set(norm(a.artist),a);
-  return fyT={at:Date.now(),art,sty,gen,run,play,own,wnt}}
+  return fyT={at:Date.now(),art,sty,gen,run,era,play,own,wnt}}
 // The records a Home crate can deal from.
 // Collector's edition: every Legend and every Grail. For you, for someone new: the same plus every run (the starting point while we learn).
 // For you, once we know you: also more albums by artists you own or want, your playlist albums and what friends own that's on your playlists.
@@ -37,28 +39,31 @@ const fyPassed=(m,id)=>{const t=m.pt?.[id];return!!t&&Date.now()-t<FY_BACK};
 // About one deal in five is a deliberate surprise from a genre you haven't seen lately, so it never gets stuck.
 function fyNext(m,seen,gone){const T=fyTaste(),G=fl.G,mode=fl.from,known=mode==='foryou'&&fyKnown(),recent=fl.recent||(fl.recent=[]),bt=new Map(BT.of===me?BT.l.map(x=>[x.a.id,x.who]):[]);
   const rj=new Set(m.rj||[]),ok=a=>a&&!gotIt(a)&&!rj.has(a.id)&&!seen.has(a.id)&&!fyPassed(m,a.id)&&!gone(a)&&a.cover;// No cover, no deal: Home only shows records with a picture.
-  const L=[...fyPool(mode)].filter(ok);if(!L.length)return null;
+  const L=[...fyPool(mode)].filter(ok);if(!L.length)return null;const eras=fl.eras||(fl.eras=[]),eraNew=[...T.era.values()].reduce((x,v)=>x+Math.abs(v),0)<3;
   if(Math.random()<.2&&recent.length>=3){const fresh=L.filter(a=>!recent.slice(-5).includes(G(a)));if(fresh.length){const a=fresh[Math.floor(Math.random()*fresh.length)],g=G(a);recent.push(g);return{a,why:gName(g)?`Something different: ${gName(g)}`:'Something different'}}}
   let best=null,top=-1e9,why='';for(const a of L){const A=norm(a.artist),g=G(a),st=fyStyles(a),rs=runsOf(a),pl=T.play.has(A+'|'+norm(a.title)),fr=bt.get(a.id);
     let s=(a.category==='crown'?2.5:a.category?2:a.plat?(mode==='collector'?2.5:1.8):a.listed?1.2:1)+Math.random()*1.5;
     s+=1.6*Math.sign(T.art.get(A)||0)*Math.log1p(Math.abs(T.art.get(A)||0));
     let ss=0;for(const x of st){const v=T.sty.get(x)||0;ss+=.8*Math.sign(v)*Math.log1p(Math.abs(v))*fyW(x);const n=m.sp?.[x]||0;if(n>=FY_EASE)ss-=.6*(n-FY_EASE+1)*fyW(x)}s+=Math.max(-4,Math.min(4,ss));
     if(!st.length)s+=.6*Math.log1p(Math.max(0,T.gen.get(g)||0));s+=.8*Math.log1p(Math.max(0,...rs.map(x=>T.run.get(x.id)||0),0));
+    {const e=fyEra(a),v=T.era.get(e)||0,n=m.ep?.[e]||0;if(e){s+=1.2*Math.sign(v)*Math.log1p(Math.abs(v));if(n>=FY_EASE)s-=.5*(n-FY_EASE+1);
+      if(eraNew){if(e===eras[eras.length-1])s-=1;else if(!eras.slice(-5).includes(e))s+=.6}}}// While we don't know your generation yet, the first records spread across them.
     if(pl)s+=2.5;if(fr)s+=pl?4:1.5;if(known&&fl.extra.has(a.id))s+=1;
     const last=recent[recent.length-1];if(g&&g===last)s-=known?2.5:3.5;else if(g&&recent.slice(-3).includes(g))s-=known?1:1.5;
     if(s>top){top=s;best=a}}
-  const a=best,A=norm(a.artist),g=G(a),st=fyStyles(a),pl=T.play.has(A+'|'+norm(a.title)),fr=bt.get(a.id),r=runsOf(a).find(x=>(T.run.get(x.id)||0)>0&&x.albums.some(y=>y.owned)),hs=st.filter(x=>(T.sty.get(x)||0)>.9&&!FY_BROAD.has(x)).sort((x,y)=>T.sty.get(y)-T.sty.get(x))[0];recent.push(g);if(recent.length>12)recent.shift();
-  why=fr?`${btWhy(fr)}, and on your playlists`:pl?'From your playlists':T.own.has(A)?`You have ${T.own.get(A).title}, by the same artist`:T.wnt.has(A)?`You want ${T.wnt.get(A).title}, by the same artist`:fl.extra.get(a.id)||(hs?`Because you dig ${hs}`:r?`On ${runName(r)}, like your ${r.albums.find(y=>y.owned).title}`:a.plat?`A ${GRAIL}: ${a.plat.rare}`:a.category&&gName(g)?`${gName(g)} legend: ${CAT[a.category].replace(/^\S+ /,'')}`:a.category?'A legend':runsOf(a)[0]?`On ${runName(runsOf(a)[0])}`:'Worth a look');
+  const a=best,A=norm(a.artist),g=G(a),st=fyStyles(a),pl=T.play.has(A+'|'+norm(a.title)),fr=bt.get(a.id),r=runsOf(a).find(x=>(T.run.get(x.id)||0)>0&&x.albums.some(y=>y.owned)),hs=st.filter(x=>(T.sty.get(x)||0)>.9&&!FY_BROAD.has(x)).sort((x,y)=>T.sty.get(y)-T.sty.get(x))[0];recent.push(g);if(recent.length>12)recent.shift();eras.push(fyEra(a));if(eras.length>12)eras.shift();const ea=fyEra(a),he=ea&&(T.era.get(ea)||0)>=2;
+  why=fr?`${btWhy(fr)}, and on your playlists`:pl?'From your playlists':T.own.has(A)?`You have ${T.own.get(A).title}, by the same artist`:T.wnt.has(A)?`You want ${T.wnt.get(A).title}, by the same artist`:fl.extra.get(a.id)||(hs?`Because you dig ${hs}`:he&&!a.category&&!a.plat?`More from ${FY_ERA[ea]}`:r?`On ${runName(r)}, like your ${r.albums.find(y=>y.owned).title}`:a.plat?`A ${GRAIL}: ${a.plat.rare}`:a.category&&gName(g)?`${gName(g)} legend: ${CAT[a.category].replace(/^\S+ /,'')}`:a.category?'A legend':runsOf(a)[0]?`On ${runName(runsOf(a)[0])}`:'Worth a look');
   return{a,why}}
 // Swipes in a Home crate, on top of what flipMark already does for artists, genres and runs: styles, and when a pass was made.
 function fyMark(a,k){if(!FY_MODES.includes(fl?.from))return;const m=flipMem();m.s??={};m.sp??={};m.pt??={};
-  if(k==='pass'){m.pt[a.id]=Date.now();for(const s of fyStyles(a))m.sp[s]=(m.sp[s]||0)+1}else{const w=k==='got'?1:.6;for(const s of fyStyles(a)){m.s[s]=(m.s[s]||0)+w*fyW(s);m.sp[s]=0}}
+  const e=fyEra(a);m.e??={};m.ep??={};
+  if(k==='pass'){m.pt[a.id]=Date.now();for(const s of fyStyles(a))m.sp[s]=(m.sp[s]||0)+1;if(e)m.ep[e]=(m.ep[e]||0)+1}else{const w=k==='got'?1:.6;for(const s of fyStyles(a)){m.s[s]=(m.s[s]||0)+w*fyW(s);m.sp[s]=0}if(e){m.e[e]=(m.e[e]||0)+w;m.ep[e]=0}}
   fyPrune(m);flipKeep(m);fyT=null;fyLog(a,k,'d')}
 // Not for me (Rob, Dec 19): a hard no, as strong as Own it is a yes. The artist and the record's styles drop, and that record never comes back.
-function fyNo(a,undo){const m=flipMem(),A=norm(a.artist),d=undo?-1:1;m.s??={};m.rj??=[];m.a[A]=(m.a[A]||0)-3*d;for(const x of fyStyles(a))m.s[x]=(m.s[x]||0)-d*fyW(x);
+function fyNo(a,undo){const m=flipMem(),A=norm(a.artist),d=undo?-1:1;m.s??={};m.rj??=[];m.a[A]=(m.a[A]||0)-3*d;for(const x of fyStyles(a))m.s[x]=(m.s[x]||0)-d*fyW(x);{const e=fyEra(a);if(e){m.e??={};m.e[e]=(m.e[e]||0)-d*.5}}
   if(undo){m.rj=m.rj.filter(x=>x!==a.id);m.seen=m.seen.filter(x=>x!==a.id)}else{m.rj.push(a.id);if(m.rj.length>3000)m.rj.shift();m.seen.push(a.id);fyLog(a,'reject','d')}flipKeep(m);fyT=null}
 // A light like: playing it, putting it on the turntable, or opening its album page. Counted once per record per visit.
-const fyLiked=new Set();function fyLike(a,how){if(!a?.id||PARTY||fyLiked.has(a.id))return;fyLiked.add(a.id);const m=flipMem(),A=norm(a.artist);m.s??={};m.a[A]=(m.a[A]||0)+.5;for(const s of fyStyles(a))m.s[s]=(m.s[s]||0)+.3*fyW(s);flipKeep(m);fyT=null;fyLog(a,how||'like','o')}
+const fyLiked=new Set();function fyLike(a,how){if(!a?.id||PARTY||fyLiked.has(a.id))return;fyLiked.add(a.id);const m=flipMem(),A=norm(a.artist);m.s??={};m.a[A]=(m.a[A]||0)+.5;for(const s of fyStyles(a))m.s[s]=(m.s[s]||0)+.3*fyW(s);{const e=fyEra(a);if(e){m.e??={};m.e[e]=(m.e[e]||0)+.3}}flipKeep(m);fyT=null;fyLog(a,how||'like','o')}
 // Old passes drop out of the seen list once they may come back, and the score lists stay small.
 function fyPrune(m){const now=Date.now();for(const[id,t]of Object.entries(m.pt||{}))if(now-t>FY_BACK){delete m.pt[id];m.seen=m.seen.filter(x=>x!==id)}const ids=Object.keys(m.pt||{});if(ids.length>3000)for(const id of ids.sort((x,y)=>m.pt[x]-m.pt[y]).slice(0,ids.length-3000))delete m.pt[id]}
 // ---------- Swipes saved under an anonymous ID (Rob, Dec 19) ----------
@@ -77,7 +82,7 @@ const fyChipsOK=()=>FY_MODES.filter(k=>k!=='friends'||me&&SOON.friends&&!PARTY);
 const fyChips=(on,attr='fyc')=>`<div class="crf fyc" role="group" aria-label="Which crate">${fyChipsOK().map(k=>`<button data-${attr}="${k}" aria-pressed="${on===k}">${FY_NAME[k]}</button>`).join('')}</div>`;
 // Deal a Home crate and open it on top.
 // Home's crates now open as the full-screen feed (js/discover/feed.js).
-function fyStart(mode){return fdStart(mode)}
+function fyStart(){return fdStart('foryou')}
 // Records with no cover yet look one up on Apple a batch at a time while you flip, so they can join later deals.
 function fyCov(mode,n=0){const l=[...fyPool(mode)].filter(a=>!a.cover&&!a.noArt);if(!l.length||n>8)return;Promise.resolve(fill(l.slice(0,24))).then(()=>setTimeout(()=>isHome()&&fyCov(mode,n+1),4e3),()=>{})}
 // The Home tab's own page, under the crate: the same chips, how it learns, and Unsaved. Entering Home opens the crate right away.
