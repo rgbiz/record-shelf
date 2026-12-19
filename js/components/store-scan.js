@@ -3,22 +3,24 @@
 // The barcode is looked up on Discogs from this browser, signed in, so Own it saves the exact pressing in your hand.
 // Android's browser reads barcodes itself. Browsers without a reader of their own (iPhone Safari) load one copied-in open-source file,
 // Quagga2 1.14.1 (MIT), from /vendor, only when the camera opens. See vendor/README.md.
-const SHOPQ='/vendor/quagga2-1.14.1/quagga.min.js',SHOPK='going-gold.shop',SHOP={on:false,stream:null,t:0,read:null,q:false,prev:'',busy:false,last:'',lastAt:0};
+// From Library, the same camera adds records you already own: each scan goes straight into Unsaved as Own it, the exact pressing, no album page in between.
+const SHOPQ='/vendor/quagga2-1.14.1/quagga.min.js',SHOPK='going-gold.shop',SHOP={mode:'store',on:false,stream:null,t:0,read:null,q:false,prev:'',busy:false,last:'',lastAt:0};
 const SCANI='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7V4h3M18 4h3v3M21 17v3h-3M6 20H3v-3"/><path d="M7 8v8M10 8v8M12.5 8v8M15 8v8M17 8v8"/></svg>';
 const shopMem=()=>{try{return JSON.parse(sessionStorage.getItem(SHOPK))||{list:[]}}catch{return{list:[]}}},shopKeep=m=>{try{sessionStorage.setItem(SHOPK,JSON.stringify(m))}catch{}};
 // The card at the top of the Record store.
+const shelfScanB=()=>`<button class="sb si scb" data-shop="shelf" title="Scan the barcodes on records you own">${SCANI}<b>Scan</b></button>`;
 const shopCard=()=>`<section class="shopc"><span class="shopi">${SCANI}</span><div><b>At a record store?</b><small>Scan a sleeve to hear it, check it, and mark what you buy.</small></div><span class="shopb"><button class="btn" data-shop="go">I'm at a store</button><button class="shopq" data-shop="how" aria-label="How shopping mode works" title="How it works">${ICO.info}</button></span></section>`;
 // How it works: a phone scanning a sleeve, then the four steps.
-function shopHow(){let d=$('#shophow');if(!d){d=document.createElement('dialog');d.id='shophow';d.setAttribute('aria-label','How shopping mode works');document.body.append(d);d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-shop="close"]'))d.close()})}
-  const out=!me||TEST==='out';
+function shopHow(mode=SHOP.on?SHOP.mode:'store'){const sh=mode==='shelf';let d=$('#shophow');if(!d){d=document.createElement('dialog');d.id='shophow';d.setAttribute('aria-label','How shopping mode works');document.body.append(d);d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-shop="close"]'))d.close()})}
+  const out=!me||TEST==='out';// Signed out still scans: picks wait in Unsaved on this device until they sign in.
   d.innerHTML=`<div class="shh"><div class="shdemo" aria-hidden="true"><div class="shph"><div class="shsl"><i class="shbar"></i><i class="shlz"></i></div><div class="shpg"><b></b><i></i><i></i><span>Own it</span></div></div></div>
-    <h3>Shopping mode</h3><p class="shlead">Going Gold in your pocket while you dig.</p>${steps([['Tap I\'m at a store.',' Your camera opens. Point it at the barcode on the back of a sleeve.'],['See what you\'ve got.',' The album opens: play it, read about it, see if it\'s a Legend or a Grail.'],['Own it or Want it.',' Tap Own it on the ones you\'re buying. They wait in Unsaved, nothing is sent yet.'],['Submit after you pay.',' Open Unsaved and tap Submit. They all go to your Discogs in one go, the exact pressings you scanned.']],'shst')}
+    <h3>${sh?'Scan your records':'Shopping mode'}</h3><p class="shlead">${sh?'The quickest way to get your shelf in, the exact pressings.':'Going Gold in your pocket while you dig.'}</p>${sh?steps([['Tap Scan.',' Your camera opens. Point it at the barcode on the back of a record you own.'],['Each scan goes in as Own it.',' It waits in Unsaved, nothing is sent yet. Tap one in the list to see its album.'],['Submit when you\'re done.',' Open Unsaved and tap Submit. They all go to your Discogs in one go, the exact pressings you scanned.']],'shst'):steps([['Tap I\'m at a store.',' Your camera opens. Point it at the barcode on the back of a sleeve.'],['See what you\'ve got.',' The album opens: play it, read about it, see if it\'s a Legend or a Grail.'],['Own it or Want it.',' Tap Own it on the ones you\'re buying. They wait in Unsaved, nothing is sent yet.'],['Submit after you pay.',' Open Unsaved and tap Submit. They all go to your Discogs in one go, the exact pressings you scanned.']],'shst')}
     <p class="shsmall">Barcode won't read? Type the number under it. You can also paste a link to a record you bought online into Search.</p>
-    <div class="ctl">${out?`<a class="btn" href="${esc(signin('/store'))}">Sign in with Discogs</a><button class="btn o" data-shop="close">Not now</button>`:'<button class="btn" data-shop="close">Got it</button>'}</div>${out?'<p class="shsmall">Barcode look-ups come from Discogs, so shopping mode needs you signed in. It\'s free.</p>':''}</div>`;
+    <div class="ctl"><button class="btn" data-shop="close">Got it</button></div>${out?'<p class="shsmall">No account needed to scan. What you mark waits in Unsaved on this device. When you want it on your shelf, sign in with Discogs (it\'s free) and tap Submit.</p>':''}</div>`;
   d.showModal()}
 // The camera screen. It sits under the album page, so closing an album brings you back to scanning.
 function shopUI(){let s=$('#shop');if(s)return s;s=document.createElement('div');s.id='shop';s.hidden=true;s.setAttribute('role','dialog');s.setAttribute('aria-label','Shopping mode');
-  s.innerHTML=`<div class="shtop"><span class="shtl">${SCANI}<b>Shopping</b></span><button class="shqq" data-shop="how" aria-label="How shopping mode works">${ICO.info}</button><button class="btn" data-shop="done">Done</button></div>
+  s.innerHTML=`<div class="shtop"><span class="shtl">${SCANI}<b></b></span><button class="shqq" data-shop="how" aria-label="How shopping mode works">${ICO.info}</button><button class="btn" data-shop="done">Done</button></div>
     <div class="shcam"><video playsinline muted autoplay></video><i class="shbox"></i><i class="shlaser"></i></div>
     <p class="shsay" aria-live="polite"></p>
     <form class="shtype"><input inputmode="numeric" autocomplete="off" enterkeyhint="search" placeholder="Or type the number under the barcode" aria-label="Barcode number"><button class="btn o">Look up</button></form>
@@ -26,17 +28,17 @@ function shopUI(){let s=$('#shop');if(s)return s;s=document.createElement('div')
   document.body.append(s);
   s.querySelector('.shtype').addEventListener('submit',e=>{e.preventDefault();const i=e.target.querySelector('input'),c=i.value.replace(/\D/g,'');if(c.length<8)return shopSay('A record barcode has 12 or 13 digits. Check the number and try again.',1);i.blur();SHOP.last='';shopGot(c,1)});
   return s}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-shop]');if(!b)return;const k=b.dataset.shop;if(k==='go')return shopGo();if(k==='how')return shopHow();if(k==='done')return shopDone();
+document.addEventListener('click',e=>{const b=e.target.closest('[data-shop]');if(!b)return;const k=b.dataset.shop;if(k==='go')return shopGo('store');if(k==='shelf')return shopGo('shelf');if(k==='how')return shopHow();if(k==='done')return shopDone();
   if(k.startsWith('open:')){const x=shopMem().list[+k.slice(5)];if(!x)return;const a=all.get(x.id);if(a)return recOpen(a);albumFrom(x).then(recOpen)}});
 const shopSay=(t,warn)=>{const p=$('#shop .shsay');if(!p)return;p.textContent=t;p.classList.toggle('warn',!!warn)};
-function shopGo(){if(!me||TEST==='out')return shopHow();const s=shopUI();s.hidden=false;document.body.classList.add('shopon');SHOP.on=true;shopDraw();shopSay('Point your camera at the barcode on the back of a sleeve.');shopCam()}
+function shopGo(mode){SHOP.mode=mode;const s=shopUI();s.querySelector('.shtl b').textContent=mode==='shelf'?'Scan your records':'Shopping';s.setAttribute('aria-label',mode==='shelf'?'Scan your records':'Shopping mode');s.hidden=false;document.body.classList.add('shopon');SHOP.on=true;shopDraw();shopSay(mode==='shelf'?'Point your camera at the barcode on a record you own.':'Point your camera at the barcode on the back of a sleeve.');shopCam()}
 function shopStop(){SHOP.on=false;clearTimeout(SHOP.t);SHOP.stream?.getTracks().forEach(t=>t.stop());SHOP.stream=null;const s=$('#shop');if(s){s.hidden=true;s.querySelector('video').srcObject=null}document.body.classList.remove('shopon')}
 // Done: the camera goes off. Anything you marked is waiting in Unsaved, so that's where you land.
 function shopDone(){shopStop();if(shopWaiting())openPile()}
 const shopWaiting=()=>flipMem().pile.filter(p=>!SUB.ids.has(p.id)).length;
 // This visit's scans, newest first, each with what you marked. Tap one to see it again.
 function shopDraw(){const s=$('#shop');if(!s)return;const l=shopMem().list,n=shopWaiting(),st=x=>{const a=all.get(x.id),k=a&&youOwn(a)?'have':flipMem().pile.find(p=>p.id===x.id)?.kind;return k==='have'?'<em class="own">Own it</em>':k==='want'?'<em class="want">Want it</em>':'<em>Looked</em>'};
-  s.querySelector('.shlist').innerHTML=l.length?`<h3>This visit</h3><div class="shrow">${l.map((x,i)=>`<button data-shop="open:${i}">${x.cover?`<img src="${esc(x.cover)}" alt="" loading="lazy">`:'<span class="shnc"></span>'}<b>${esc(x.title)}</b><small>${esc(x.artist)}</small>${st(x)}</button>`).join('')}</div>${n?`<p class="shn">${n} waiting in Unsaved. Tap Done after you pay, then Submit.</p>`:''}`:''}
+  s.querySelector('.shlist').innerHTML=l.length?`<h3>${SHOP.mode==='shelf'?'Scanned':'This visit'}</h3><div class="shrow">${l.map((x,i)=>`<button data-shop="open:${i}">${x.cover?`<img src="${esc(x.cover)}" alt="" loading="lazy">`:'<span class="shnc"></span>'}<b>${esc(x.title)}</b><small>${esc(x.artist)}</small>${st(x)}</button>`).join('')}</div>${n?`<p class="shn">${n} waiting in Unsaved. ${SHOP.mode==='shelf'?'Tap Done, then Submit.':'Tap Done after you pay, then Submit.'}</p>`:''}`:''}
 async function shopCam(){const v=$('#shop video');if(!navigator.mediaDevices?.getUserMedia)return shopSay('This browser can\'t use the camera here. Type the number under the barcode instead.',1);
   try{SHOP.stream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}}})}
   catch(e){$('#shop').classList.add('nocam');return shopSay(e.name==='NotAllowedError'?'The camera is blocked for this site. Allow it in your browser settings, or type the number under the barcode.':'No camera found. Type the number under the barcode instead.',1)}
@@ -56,17 +58,22 @@ function shopLoop(){clearTimeout(SHOP.t);if(!SHOP.on)return;SHOP.t=setTimeout(as
   if(gtinOK(c)){if(!SHOP.q||c===SHOP.prev){SHOP.prev='';return shopGot(c)}SHOP.prev=c}else SHOP.prev='';shopLoop()},SHOP.q?300:220)}
 function shopBeep(){try{navigator.vibrate?.(60)}catch{}try{const x=SHOP.ac||=new(window.AudioContext||window.webkitAudioContext)(),o=x.createOscillator(),g=x.createGain();o.frequency.value=1250;g.gain.setValueAtTime(.12,x.currentTime);g.gain.exponentialRampToValueAtTime(.001,x.currentTime+.12);o.connect(g).connect(x.destination);o.start();o.stop(x.currentTime+.13)}catch{}}
 // Discogs keeps a record's barcode as printed. A UPC can read with an extra 0 in front (as EAN-13), or without it, so both are tried.
-async function shopLook(code){if(TEST&&TEST!=='real')return SHOPDEMO;const tries=[code,...code.length===13&&code[0]==='0'?[code.slice(1)]:code.length===12?['0'+code]:[]];
-  for(const c of tries){const l=(await ds('barcode',{code:c})).results||[];if(!l.length)continue;const r=l.find(r=>(r.format||[]).some(f=>/vinyl/i.test(f)))||l[0];
+// Signed in, this browser asks Discogs itself. Signed out, our server asks for it (functions/api/barcode.js), so scanning needs no account.
+const shopAsk=async c=>{if(me)return(await ds('barcode',{code:c})).results||[];let r;try{r=await fetch('/api/barcode?code='+c)}catch{throw oops('net')}const d=await r.json().catch(()=>({}));if(!r.ok)throw oops(d.error==='busy'?'busy':'discogs');return d.results||[]};
+async function shopLook(code){if(TEST&&TEST!=='real')return SHOPDEMO;const tries=me?[code,...code.length===13&&code[0]==='0'?[code.slice(1)]:code.length===12?['0'+code]:[]]:[code];
+  for(const c of tries){const l=await shopAsk(c);if(!l.length)continue;const r=l.find(r=>(r.format||[]).some(f=>/vinyl/i.test(f)))||l[0];
     return{...dgSplit(r.title),year:r.year||'',cover:/spacer\.gif/.test(r.cover_image||'')?'':r.cover_image||'',rel:r.id,master:r.master_id||0,pname:[r.year,r.country,r.label?.[0]].filter(Boolean).join(' · ')}}return null}
 // Previews only, where there's no Discogs: every barcode is this record, so the screens can be checked.
 const SHOPDEMO={artist:'Refused',title:'The Shape Of Punk To Come',year:'1998',cover:'',rel:0,master:0,pname:''};
 async function shopGot(code,typed){if(!typed&&code===SHOP.last&&Date.now()-SHOP.lastAt<15000){SHOP.lastAt=Date.now();return shopLoop()}
   SHOP.busy=true;if(!typed)shopBeep();shopSay(`Looking up ${code} on Discogs…`);
   try{const r=await shopLook(code);if(!r)return shopSay(`Discogs doesn't know barcode ${code}. Type the album name into Search instead.`,1);
-    const a=await albumFrom(r);a.ustore=1;SHOP.last=code;SHOP.lastAt=Date.now();const m=shopMem();m.list=[{id:a.id,code,artist:a.artist,title:a.title,cover:a.cover||r.cover||'',rel:r.rel,master:r.master,pname:r.pname},...m.list.filter(x=>x.id!==a.id)].slice(0,40);shopKeep(m);
-    shopDraw();shopSay('Point your camera at the next barcode.');const i=$('#shop .shtype input');if(i)i.value='';recOpen(a)}
-  catch(e){shopSay(e.code==='login'?'Your Discogs sign-in ran out. Sign in again to look up barcodes.':e.code==='busy'?'Discogs is busy. Wait a few seconds, then scan again.':'Couldn\'t reach Discogs. Check your signal and scan again.',1)}
+    const a=await albumFrom(r);a.ustore=SHOP.mode;SHOP.last=code;SHOP.lastAt=Date.now();const m=shopMem();m.list=[{id:a.id,code,artist:a.artist,title:a.title,cover:a.cover||r.cover||'',rel:r.rel,master:r.master,pname:r.pname},...m.list.filter(x=>x.id!==a.id)].slice(0,40);shopKeep(m);
+    const i=$('#shop .shtype input');if(i)i.value='';
+    // From Library: straight into Unsaved as Own it. A record already on your shelf is left alone.
+    if(SHOP.mode==='shelf'){const had=youOwn(a)?'own':inPile(a);if(!had||had==='want')pileTog(a,'have');shopDraw();return shopSay(had==='own'?`${a.title} is already on your shelf. Scan the next one.`:`Added ${a.title} as Own it. Scan the next one.`)}
+    shopDraw();shopSay('Point your camera at the next barcode.');recOpen(a)}
+  catch(e){shopSay(e.code==='login'?'Your Discogs sign-in ran out. Sign in again, or sign out to keep scanning.':e.code==='busy'?'Discogs is busy. Wait a few seconds, then scan again.':'Couldn\'t reach Discogs. Check your signal and scan again.',1)}
   finally{SHOP.busy=false;shopLoop()}}
 // Back from an album page: show what was marked on it.
 new MutationObserver(()=>{if(SHOP.on&&!document.body.classList.contains('rvon'))shopDraw()}).observe(document.body,{attributes:true,attributeFilter:['class']});

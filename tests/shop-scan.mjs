@@ -13,11 +13,15 @@ t(!gtinOK('036000291453')&&!gtinOK('12345')&&!gtinOK(''),'a misread or short num
 // Looking a barcode up on a pretend Discogs.
 const dgLine=pick(from,/^const dgArtist=/)+'\n'+pick(from,/^const dgSplit=/);
 const look=scan.match(/async function shopLook[\s\S]*?return null\}/)[0];
-const mk=db=>{const calls=[];const ds=async(op,m)=>{calls.push(m.code);return{results:db[m.code]||[]}};return{calls,fn:new Function('ds','TEST',dgLine+'\nconst SHOPDEMO={};'+look+';return shopLook')(ds,'')}};
+const ask=pick(scan,/^const shopAsk=/);
+const mk=(db,me='rob')=>{const calls=[];const ds=async(op,m)=>{calls.push(m.code);return{results:db[m.code]||[]}};
+  const fetch=async u=>{const c=new URL(u,'https://x').searchParams.get('code');calls.push('server:'+c);return{ok:true,json:async()=>({results:db[c]||[]})}};
+  return{calls,fn:new Function('ds','TEST','me','fetch','oops',dgLine+'\nconst SHOPDEMO={};'+ask+'\n'+look+';return shopLook')(ds,'',me,fetch,c=>Error(c))}};
 {const w=mk({'045778654220':[{id:1,title:'Refused - The Shape Of Punk To Come',format:['CD','Album'],year:'1998'},{id:2,master_id:31,title:'Refused - The Shape Of Punk To Come',format:['Vinyl','LP','Album'],year:'1998',country:'US',label:['Epitaph'],cover_image:'https://i.discogs.com/x.jpg'}]});
   const r=await w.fn('0045778654220');t(r&&r.rel===2&&r.master===31,'a UPC read with an extra 0 in front still finds the record, and the vinyl copy wins over the CD');
   t(r&&r.artist==='Refused'&&r.title==='The Shape Of Punk To Come','artist and title come from the Discogs name');t(r&&r.pname==='1998 · US · Epitaph','the exact pressing is named for Unsaved');t(w.calls.join()==='0045778654220,045778654220','tries the number as read, then without the extra 0')}
 {const w=mk({});t(await w.fn('0045778654220')===null,'a barcode Discogs doesn\'t know says so instead of guessing')}
+{const w=mk({'036000291452':[{id:7,title:'Artist - Album',format:['Vinyl']}]},'');const r=await w.fn('036000291452');t(r&&r.rel===7&&w.calls.join()==='server:036000291452','signed out, the barcode is looked up by our server (which tries the extra 0 itself), no sign-in needed')}
 {const w=mk({'0720642442524':[{id:9,title:'Nirvana (2) - Nevermind*',format:['Vinyl'],cover_image:'https://s.discogs.com/spacer.gif'}]});const r=await w.fn('720642442524');t(r&&r.artist==='Nirvana'&&r.cover==='','a 12-digit UPC also tries with a 0 in front; Discogs\' number suffixes and blank covers are dropped')}
 // Pasted links.
 const pasteSrc=[pick(paste,/^const LJUNK=/),pick(paste,/^const linkWords=/),pick(paste,/^const slugOf=/),paste.match(/function pasteOf[\s\S]*?\n  return\{site,words:linkWords\(name\)\}\}/)[0],pick(paste,/^const looksLink=/)].join('\n');
