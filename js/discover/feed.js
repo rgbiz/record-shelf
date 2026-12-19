@@ -82,5 +82,5 @@ drawer.addEventListener('click',e=>{if(!FD?.el?.contains(e.target))return;fdUnbl
   if(k==='help'){sessionStorage.removeItem(FD_HINT);FD.el.querySelector('.fdhint')?.remove();return FD.el.insertAdjacentHTML('beforeend','<div class="fdhint" role="note"><b>Swipe up</b> for the next record, down to go back<br><b>Double-tap</b> the cover to want it<br><b>Tap</b> it to mute or unmute<br>Nothing goes to Discogs until you save</div>')}
   fdHush();if(k==='pile')return openPile();if(k==='search')return enter('search');if(!a)return;if(k==='spin')return spinIt(a);if(k==='view')return recOpen(a)},true);
 drawer.addEventListener('click',e=>{const h=e.target.closest?.('.fdhint');if(h){sessionStorage.setItem(FD_HINT,'1');h.remove()}});
-document.addEventListener('keydown',e=>{if(!fdLive()||e.target.closest?.('input,textarea,select,dialog[open]')||e.metaKey||e.ctrlKey)return;const k=e.key;
+document.addEventListener('keydown',e=>{if(!fdLive()||e.target.closest?.('input,textarea,select')||box.open||e.metaKey||e.ctrlKey)return;const k=e.key;
   if(k==='ArrowDown'||k==='j'){e.preventDefault();fdGo(1)}else if(k==='ArrowUp'||k==='k'){e.preventDefault();fdGo(-1)}else if(k==='m')fdMute(!fdMuted())});
