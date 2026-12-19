@@ -222,3 +222,41 @@ details p{padding:0 0 22px;color:var(--soft);max-width:40em}
 .sbars i{flex:1;height:3px;border-radius:3px;overflow:hidden;background:color-mix(in srgb,currentColor 24%,transparent)}
 .sbars b{display:block;height:100%;width:0;background:currentColor}.sbars i.done b,.sbars i.cur b{width:100%}
 .sbars i.on b{animation:sfill var(--d,4500ms) linear forwards}@keyframes sfill{to{width:100%}}
+/* Everything in the crate: a small picture on each card, then a line and tags */
+.gc>h3{margin-top:16px}.gc .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}.gc .tags li{padding:6px 11px;border:0;border-radius:999px;background:#ffffff1f;font-size:13.5px;font-weight:700;line-height:1.1;opacity:1}
+.gv{position:relative;height:150px;border-radius:16px;background:var(--cream);overflow:hidden;color:var(--ink)}
+.gv img{display:block;width:100%;height:100%;object-fit:cover}
+/* Dig: covers fanned like a crate, the front one flipping forward */
+.vdig img{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:5px;box-shadow:0 6px 14px #0003}
+.vdig img:nth-child(1){transform:translateX(-78px) rotate(-12deg)}.vdig img:nth-child(2){transform:translateX(-27px) rotate(-4deg)}.vdig img:nth-child(3){transform:translateX(27px) rotate(4deg)}
+.vdig img:nth-child(4){transform:translateX(78px) rotate(12deg);animation:fan 3.2s ease-in-out infinite}
+@keyframes fan{0%,55%,100%{transform:translateX(78px) rotate(12deg)}70%,85%{transform:translateX(78px) translateY(-18px) rotate(20deg)}}
+/* Collect: a run filling up, with one Grail */
+.vcol{display:flex;align-items:center;justify-content:center;gap:8px;padding:0 14px}
+.vcol span{width:58px;height:58px;border-radius:7px;flex:none;position:relative}.vcol span img{border-radius:5px}
+.vcol .gr2{padding:3px;background:conic-gradient(#ff4fa3,#ffcf3f,#27c4f5,#b14bff,#ff4fa3)}
+.vcol .em{border:2.5px dashed #1b1b1e44;animation:fill 3s ease-in-out infinite}
+@keyframes fill{0%,40%{background:transparent;border-color:#1b1b1e44}60%,90%{background:var(--gold);border-color:var(--gold);box-shadow:0 0 18px #ffcf3f99}100%{background:transparent;border-color:#1b1b1e44}}
+/* Show it off: a gold plaque */
+.vwall{display:grid;place-items:center;background:#2a2a2e}
+.plq{width:136px;padding:10px 10px 8px;background:linear-gradient(135deg,#f7e08a,#c9a236 45%,#f3d77a 70%,#b8902a);border-radius:6px;text-align:center;box-shadow:0 8px 20px #0006;color:var(--ink)}
+.plq .pr{width:72px;height:72px;margin:0 auto 6px;border-radius:50%;background:radial-gradient(circle,var(--red) 0 18%,#111 19% 23%,#2b2b30 24% 26%,#111 27% 60%,#2b2b30 61% 63%,#111 64%);animation:spin 4s linear infinite;box-shadow:0 0 0 3px #ffffff55}
+.plq b{display:block;font:400 12px/1 "Dela Gothic One",sans-serif}.plq small{font-size:10.5px;font-weight:700}
+/* Bring them home: covers popping out of a box */
+.vhome .box{position:absolute;left:50%;bottom:-8px;width:150px;height:62px;margin-left:-75px;background:#c99a62;border-radius:4px;box-shadow:inset 0 10px 0 #b3854f}
+.vhome .box i{position:absolute;left:-10px;right:-10px;top:-12px;height:14px;background:#d9aa70;border-radius:3px}
+.vhome .pop img{position:absolute;left:50%;bottom:30px;width:60px;height:60px;border-radius:4px;box-shadow:0 6px 12px #0003;animation:pop 3.6s ease-in-out infinite}
+.vhome .pop img:nth-child(1){margin-left:-80px;--r:-14deg}.vhome .pop img:nth-child(2){margin-left:-30px;--r:0deg;animation-delay:.25s}.vhome .pop img:nth-child(3){margin-left:20px;--r:14deg;animation-delay:.5s}
+@keyframes pop{0%,15%{transform:translateY(60px) rotate(0)}40%,80%{transform:translateY(-4px) rotate(var(--r))}100%{transform:translateY(60px) rotate(0)}}
+/* Listen: a spinning record, the arm and a play bar */
+.vlis .lp{position:absolute;left:50%;top:12px;width:104px;height:104px;margin-left:-62px;border-radius:50%;background:radial-gradient(circle,transparent 0 30%,#111 31% 46%,#2a2a2e 47% 48%,#111 49% 68%,#2a2a2e 69% 70%,#111 71%);animation:spin 3s linear infinite}
+.vlis .lp img{position:absolute;inset:32%;width:36%;height:36%;border-radius:50%}
+.vlis .ta{position:absolute;left:calc(50% + 40px);top:8px;width:5px;height:74px;background:#9a9aa2;border-radius:3px;transform:rotate(24deg);transform-origin:top center}.vlis .ta::before{content:"";position:absolute;top:-6px;left:-5px;width:15px;height:15px;border-radius:50%;background:#5a5a62}
+.vlis .bar{position:absolute;left:18%;right:18%;bottom:14px;height:5px;border-radius:5px;background:#1b1b1e22}.vlis .bar b{display:block;height:100%;width:0;border-radius:5px;background:var(--red);animation:prog 6s linear infinite}
+@keyframes prog{to{width:100%}}
+/* Friends: faces and what they're up to */
+.vfr .av{position:absolute;top:28px;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font:400 20px/1 "Dela Gothic One",sans-serif;color:#fff;box-shadow:0 0 0 3px var(--cream)}
+.vfr .a1{left:calc(50% - 74px);background:#2f6fd6}.vfr .a2{left:calc(50% - 26px);background:var(--red);z-index:1;animation:bob 2.4s ease-in-out infinite}.vfr .a3{left:calc(50% + 22px);background:#3a9a6b}
+.vfr .bub{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);white-space:nowrap;padding:7px 12px;border-radius:999px;background:#fff;font-size:13px;font-weight:700;box-shadow:0 4px 12px #0002;animation:bub 4.8s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px)}}@keyframes bub{0%,10%{opacity:0;transform:translate(-50%,8px)}20%,85%{opacity:1;transform:translate(-50%,0)}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.gv *,.gv *::before{animation:none!important}.vcol .em{background:var(--gold);border-color:var(--gold)}.vhome .pop img{transform:translateY(-4px) rotate(var(--r))}.vlis .bar b{width:40%}}
