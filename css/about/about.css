@@ -209,3 +209,12 @@ details p{padding:0 0 22px;color:var(--soft);max-width:40em}
 .p1{right:4%;transform:rotate(7deg)}.p2{right:17%;bottom:-6px;transform:rotate(-5deg)}
 @media(prefers-reduced-motion:reduce){.tvr{animation:none}}
 @media(prefers-reduced-motion:reduce){.g2 .disc{transform:translateX(54%)}}
+/* Phones: card sections become rows you swipe sideways; the next card peeks in so it's clear there's more */
+@media(max-width:640px){
+  .cards4,.all .grid,.prom{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-inline:calc(-1*clamp(18px,4vw,48px));padding:4px clamp(18px,4vw,48px) 14px;scroll-padding-inline:clamp(18px,4vw,48px);scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+  .cards4::-webkit-scrollbar,.all .grid::-webkit-scrollbar,.prom::-webkit-scrollbar{display:none}
+  .cards4>*,.all .grid>*,.prom>*{flex:0 0 84%;scroll-snap-align:start}
+  .gc.party{display:block}.gc.party .pv{margin-top:18px;height:190px}
+  .swipehint{display:block}.cards4,.prom{margin-top:0}
+}
+.swipehint{display:none;font-size:14px;font-weight:700;opacity:.7;margin:26px 0 10px}.all .swipehint{margin-top:-14px}
