@@ -26,7 +26,7 @@ function fdDraw(){if(!FD)return fdStart(FY_MODES.includes(fl?.last)&&fl.last!=='
   body(`<h2 class="sr">Home</h2><div class="fd" id="fd" data-m="${FD.mode}"><div class="fdtop">${fyChips(FD.mode,'fdc')}<div class="fdtb"><span class="fdsv"></span><button class="fdi" data-fdgo="mute"></button><button class="fdi" data-fdgo="help" aria-label="How it works">${ICO.info}</button></div></div>
     <div class="fdl" id="fdl" tabindex="-1">${FD.wait?`<section class="fds fdmsg"><div class="fdcard"><h3>Looking through your friends' crates</h3><p>For albums with songs on your playlists that you don't own or want yet.</p></div></section>`:FD.l.map(fdSlide).join('')}</div>
     ${sessionStorage.getItem(FD_HINT)?'':`<div class="fdhint" role="note"><b>Swipe up</b> for the next record<br><b>Double-tap</b> the cover to want it<br><b>Tap</b> it to mute</div>`}</div>`,'fdpage');
-  FD.el=$('#fd');fdSize();fdBg(FD.el);fdTop();fdWatch();const s=FD.el.querySelectorAll('.fds')[FD.i];if(s&&FD.i)s.scrollIntoView({block:'start'});if(!FD.wait)setTimeout(()=>fdLand(FD.i,1),60)}
+  FD.el=$('#fd');fdSize();fdBg(FD.el);fdTop();fdWatch();if(FD.i)fdTo(FD.i);if(!FD.wait)setTimeout(()=>fdLand(FD.i,1),60)}
 function fdSlide(x){if(x.end)return fdEndSlide(x);if(x.save)return`<section class="fds fdsave" data-k="${x.k}"><div class="fdcard"><p class="fdbig">${x.save}</p><h3>picks waiting</h3><p>Nothing goes to Discogs until you save.</p>${me?`<button class="btn" data-fdgo="pile">Save to Discogs</button>`:live?`<a class="btn" href="${esc(signin('/?flip=pile'))}">Sign in to keep them</a>`:`<button class="btn" data-fdgo="pile">See your picks</button>`}<p class="fine">Or keep swiping.</p></div></section>`;
   const a=x.a,k=fl.mark?.get(a.id);return`<section class="fds" data-k="${x.k}" data-cov="${esc(a.cover||'')}"><div class="fdbg"></div>
     <div class="fdin"><div class="fdart" data-fdart>${cover(a,'wrap')}<span class="fdburst" aria-hidden="true">${ICO.want}</span><span class="fdnone" hidden>No preview for this one</span></div>
@@ -48,7 +48,9 @@ function fdWatch(){FD.obs?.disconnect();const l=$('#fdl');FD.obs=new Intersectio
 function fdLand(j,first){if(!FD||(!first&&j===FD.i))return;if(j>FD.i){for(let x=FD.i;x<j;x++){const a=FD.l[x]?.a;if(a&&!fl.mark?.has(a.id))flipMark(a,'pass')}sessionStorage.setItem(FD_HINT,'1');FD.el?.querySelector('.fdhint')?.remove()}
   FD.i=j;if(FD.l.length-j<5)fdAdd(fdMore(6));const x=FD.l[j];if(x?.a){fdPlay(x.a);const nx=FD.l.slice(j+1,j+3).filter(y=>y.a);for(const y of nx)fdPrev(y.a)}else fdHush()}
 function fdAdd(got){if(!got.length||!FD.el)return;const l=$('#fdl');l.insertAdjacentHTML('beforeend',got.map(fdSlide).join(''));fdBg(l);got.forEach(x=>{const s=l.querySelector(`[data-k="${x.k}"]`);if(s)FD.obs.observe(s)})}
-function fdGo(d){const s=FD?.el?.querySelectorAll('.fds')[FD.i+d];s?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}
+// Scroll only the feed itself, never the page around it.
+const fdTo=(j,smooth)=>{const l=$('#fdl'),s=l?.querySelectorAll('.fds')[j];if(s)l.scrollTo({top:s.offsetTop-l.firstElementChild.offsetTop,behavior:smooth&&!matchMedia('(prefers-reduced-motion: reduce)').matches?'smooth':'auto'})};
+function fdGo(d){if(FD?.el)fdTo(FD.i+d,1)}
 
 // Sound: Apple's 30-second preview of the album's best-known song. Sound is on, like Reels; the mute button (or a tap on the cover) holds for every record after.
 async function fdPrev(a){if(a.prev!==undefined)return a.prev;try{const h=a.hear||a,ap=await appleOf(a),l=await apple('search?entity=song&limit=25&term='+encodeURIComponent(h.artist+' '+h.title.replace(/\(.*?\)/g,'')));
