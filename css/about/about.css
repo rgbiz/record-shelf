@@ -68,7 +68,7 @@ main{display:flex;flex-direction:column}main>*{order:4}
 
 /* Open source */
 .helps{list-style:none;margin:0;padding:0;display:grid;gap:12px}.helps li{background:#ffffff14;border:1px solid #ffffff33;border-radius:18px;padding:18px 22px;display:grid;gap:4px}.helps b{font-size:19px}.helps span{opacity:.88}
-.helps li.ln{background:none;border:0;padding:6px 4px}.helps li.ln a{font-weight:700;text-underline-offset:4px}
+.helps .hb{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 
 /* Questions */
 .faqb h2{margin-bottom:30px}details{border-top:1.5px solid var(--lip);padding:4px 0}details:last-of-type{border-bottom:1.5px solid var(--lip)}
