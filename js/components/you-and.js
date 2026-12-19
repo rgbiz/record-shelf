@@ -14,8 +14,11 @@ async function yaRows(kind){try{const c=JSON.parse(sessionStorage.getItem(SHELVE
 const yaFake=()=>({have:mine.filter((a,i)=>i%3===0),want:mine.filter((a,i)=>i%4===1),cap:false});
 async function yaLoad(){if(YA.of===me&&YA.st)return;Object.assign(YA,{of:me,st:'busy'});
   try{if(TEST)Object.assign(YA,yaFake());else{const h=await yaRows('records'),w=await yaRows('wants');Object.assign(YA,{have:h.rows,want:w.rows,cap:h.cap||w.cap})}YA.st='ok'}catch(e){YA.st='err';YA.err=e?.code||'discogs'}
-  for(const el of document.querySelectorAll('[data-ya]'))el.outerHTML=youAnd(el.dataset.ya);const s=yaShare(mine,YA.have,YA.want),miss=[...s.common,...s.wants].slice(0,YAN*2).filter(a=>!a.cover);if(miss.length)setTimeout(()=>fill(miss))}
-const yaRow=(t,l)=>l.length?`<div class="yar"><small>${t}</small><div class="yacv">${l.slice(0,YAN).map(a=>`<a class="yac" href="${esc(albumPath(a))}" data-rvo title="${esc(a.title+' · '+a.artist)}">${cover(a,'wrap')}</a>`).join('')}</div></div>`:'';
+  for(const el of document.querySelectorAll('[data-ya]'))el.outerHTML=youAnd(el.dataset.ya);const s=yaShare(mine,YA.have,YA.want),miss=[...s.common,...s.wants].slice(0,YAN*2).filter(a=>!a.cover);if(miss.length)setTimeout(()=>fill(miss));msRedraw()}
+// Each kind is a crate: open it and flip through, the same as any other crate. Common ground is gold, Want it is red.
+const YACR={common:['Common ground','#ffcf3f','#141416'],want:['Want it','#e8391f','#ffffff']};
+const yaCrate=(k,l,n)=>{const[name,bg,ink]=YACR[k];return{id:'ya-'+k,name,sub:`You & ${n}`,bg,ink,l}};
+const yaCrates=(s,n)=>{const t=[['common',s.common],['want',s.wants]].filter(x=>x[1].length);return t.length?`<div class="yacr">${t.map(([k,l])=>crateTile(yaCrate(k,l,n),l,plural(l.length,'record')).replace('data-c="','data-yacr="'+k+'" data-x="')).join('')}</div>`:''};
 // The one spot under the top of a profile.
 function youAnd(n){if(!PROF||PARTY||ownP()||shutP()||!mine.length)return'';const her=esc(n),p=FR.prof||{},nj=p.joined===false;
   if(!me)return live||TEST?`<section class="ya yao" aria-label="See what you and ${her} share"><b>See what you and ${her} share</b><small>Connect Discogs and you'll see the records you both own, and which of ${her}'s are on your wish list.</small><a class="btn yago" href="${esc(signin('/u/'+encodeURIComponent(n)))}">Connect Discogs</a><p class="fine">New to Discogs? You can make a free account on the way. Nothing on Discogs changes.</p></section>`:'';
@@ -23,11 +26,12 @@ function youAnd(n){if(!PROF||PARTY||ownP()||shutP()||!mine.length)return'';const
   if(YA.of!==me||YA.st==='busy'||!YA.st)return box(`<p class="yan yawait">Comparing your shelves…</p>`);
   if(YA.st==='err')return box(`<p class="yas">${esc(YA.err==='login'?DG.login:YA.err==='private'?"Your Discogs collection is private, so there's nothing to compare yet.":DG[YA.err]||DG.discogs)}</p><button type="button" class="lk" data-yaretry>Try again</button>`);
   const s=yaShare(mine,YA.have,YA.want),c=s.common.length,w=s.wants.length,of=YA.cap?' (from the newest 500 on your shelf)':'';
-  return box(`<p class="yan"><b>${c}</b> ${c===1?'record':'records'} in common${of}</p><p class="yas">${w?`${plural(w,'record')} of ${her}'s ${w===1?'is':'are'} on your wish list`:`None of ${her}'s records are on your wish list yet`}</p>${c||w?'':`<p class="yas">Nothing in common yet. Your shelves just go different ways.</p>`}${yaRow('Common ground',s.common)}${yaRow('Want it',s.wants)}`)}
+  return box(`<p class="yan"><b>${c}</b> ${c===1?'record':'records'} in common${of}</p><p class="yas">${w?`${plural(w,'record')} of ${her}'s ${w===1?'is':'are'} on your wish list`:`None of ${her}'s records are on your wish list yet`}</p>${c||w?'':`<p class="yas">Nothing in common yet. Your shelves just go different ways.</p>`}${yaCrates(s,n)}`)}
 // Invite sends your own profile link: whoever opens it lands on your shelf and sees the same strip.
 async function yaInvite(n){const u=location.origin+'/u/'+encodeURIComponent(me),t='My records on Going Gold Vinyl';
   if(matchMedia('(pointer:coarse)').matches&&navigator.share){try{return await navigator.share({title:t,text:n?`See what we share on Going Gold Vinyl.`:t,url:u})}catch(e){if(e.name==='AbortError')return}}
   try{await navigator.clipboard.writeText(u);shToast(n?`Your link is copied. Send it to ${n}.`:'Your link is copied. Send it to a friend.')}catch{shToast(u)}}
-document.addEventListener('click',e=>{const i=e.target.closest('[data-yainv]');if(i){e.stopPropagation();return yaInvite(i.dataset.yainv)}
+document.addEventListener('click',e=>{const c=e.target.closest('[data-yacr]');if(c){e.stopPropagation();const k=c.dataset.yacr,n=c.closest('[data-ya]')?.dataset.ya||guest,s=yaShare(mine,YA.have,YA.want);return oneCrate(yaCrate(k,k==='want'?s.wants:s.common,n))}
+  const i=e.target.closest('[data-yainv]');if(i){e.stopPropagation();return yaInvite(i.dataset.yainv)}
   if(e.target.closest('[data-yaretry]')){YA.st='';for(const el of document.querySelectorAll('[data-ya]'))el.outerHTML=youAnd(el.dataset.ya);return}
   if(e.target.closest('[data-yasee]')){const t=document.querySelector('.ptabs');const b=t?.querySelector('[data-r="crates"]');if(b&&b.getAttribute('aria-pressed')!=='true')b.click();setTimeout(()=>document.querySelector('.ptabs')?.scrollIntoView({behavior:'smooth',block:'start'}),60)}});

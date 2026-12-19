@@ -2,7 +2,7 @@
 // ---------- Crates as cards (one-page home) ----------
 // Every crate is a stack of cards you swipe through, one record at a time, the whole card on screen.
 // Tapping a card opens the record without touching what's playing. Spin it puts it on the turntable.
-// In Crate Flip a swipe also marks it: right, you own it; left, not yours; up, you want it.
+// In Crate Flip a swipe also marks it: right, you own it; left, pass; up, you want it.
 const SV=p=>`<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`,ICO={
   want:SV('<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/>'),have:SV('<path d="M5 12.5l4.5 4.5L19 7.5"/>'),pass:SV('<path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/>'),
   view:SV('<rect x="3" y="5" width="12" height="14" rx="1.5"/><path d="M15 6.6a5.4 5.4 0 0 1 0 10.8"/><circle cx="9" cy="12" r="2"/>'),spin:SV('<path d="M8 5v14l11-7z" class="f"/>'),undo:SV('<path d="M9 7L4 12l5 5"/><path d="M4 12h10a6 6 0 0 1 0 12h-1" transform="translate(0 -6)"/>'),
@@ -12,7 +12,7 @@ const SV=p=>`<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`,ICO={
 // The collections a record belongs to: Grail first (its rainbow mark), then its genre's legends and any runs.
 // why is the popover's second line: why this record is in the collection. Runs have none, since being on the label or by the producer says it.
 function partsOf(a){const has=x=>x.id===a.id,leg=crates.find(c=>c.five&&(c.five.some(has)||a.category&&(a.crate===c.id||a.genre===c.name))),cat=leg&&(leg.five.find(has)||a).category,you=!!me;
-  return[(a.platinum||a.plat)&&{t:'plat',k:'',name:KIND[kindOf(a)]||'Rare pressing',why:a.plat?grName(a.plat):'Your copy: '+a.rare,bg:'#2e2347',ink:'#fff'},leg&&{t:'leg',k:'leg:'+leg.id,name:leg.name+' Legends',sub:[CAT[cat],SAY[cat]].filter(Boolean).join(' · ')||'Genre legends',why:[CAT[cat],(leg.five.find(has)||a).why||SAY[cat]].filter(Boolean).join(' · '),bg:leg.bg,ink:leg.ink,say:you?`${leg.five.filter(x=>x.owned).length} of 5 owned`:'',l:leg.five,five:leg.five,full:leg.full,near:you&&!a.owned&&leg.five.filter(x=>x.owned).length===4&&leg.five.some(has)?`1 away from ${leg.name} gold`:''},
+  return[(a.platinum||a.plat)&&{t:'plat',k:'',name:KIND[kindOf(a)]||'Rare pressing',why:a.plat?grName(a.plat):(elsewhere()?guest+"'s copy: ":'Your copy: ')+a.rare,bg:'#2e2347',ink:'#fff'},leg&&{t:'leg',k:'leg:'+leg.id,name:leg.name+' Legends',sub:[CAT[cat],SAY[cat]].filter(Boolean).join(' · ')||'Genre legends',why:[CAT[cat],(leg.five.find(has)||a).why||SAY[cat]].filter(Boolean).join(' · '),bg:leg.bg,ink:leg.ink,say:you?`${leg.five.filter(x=>x.owned).length} of 5 owned`:'',l:leg.five,five:leg.five,full:leg.full,near:you&&!a.owned&&leg.five.filter(x=>x.owned).length===4&&leg.five.some(has)?`1 away from ${leg.name} gold`:''},
     ...RUNS.filter(x=>x.albums.some(has)).map(x=>({t:x.type,k:'run:'+x.id,name:crName(x),sub:runSub(x),bg:x.bg,ink:'#fff',say:you?`${Math.min(got5(x).length,FIVE)} of ${FIVE} owned`:'',l:x.albums,full:earned(x),near:you&&!a.owned&&got5(x).length===FIVE-1?'1 away from finishing this run':''}))].filter(Boolean)}
 // Collection marks. Each is a button: a tap shows what it is ("Label run: Dischord") and opens that crate. One popover for every place marks appear.
 const MKT={leg:'Genre Legends',label:'Label run',producer:'Producer run',list:'Award list',plat:GRAIL},mkName=p=>(MKT[p.t]||'Collection')+': '+(p.t==='leg'?p.name.replace(/ Legends$/,''):p.name);
