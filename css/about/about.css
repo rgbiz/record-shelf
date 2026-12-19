@@ -47,7 +47,7 @@ main{display:flex;flex-direction:column}main>*{order:4}
 .vcard.gold{background:var(--gold)}.vcard.gold p{color:var(--ink)}.vs .fine{color:var(--soft);opacity:1}
 
 /* Four ways in */
-.cards4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:44px}@media(max-width:1000px){.cards4{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){.cards4{grid-template-columns:1fr}}
+.cards4{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}@media(max-width:1000px){.cards4{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){.cards4{grid-template-columns:1fr}}
 .wcard{background:#ffffff14;border:1px solid #ffffff33;border-radius:22px;padding:26px 24px 28px;display:grid;gap:12px;align-content:start}
 .wcard .num{width:40px;height:40px;border-radius:50%;background:var(--gold);color:var(--ink);display:grid;place-items:center;font:400 18px/1 "Dela Gothic One",sans-serif;margin-bottom:6px}
 .wcard p{opacity:.92}
