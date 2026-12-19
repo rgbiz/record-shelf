@@ -20,7 +20,8 @@ function svDotUI(){const s=typeof saveState==='function'&&ONE&&!PARTY?saveState(
   if(!s){svdShut();SVD.k='';
     // Nothing saving, but records wait in Unsaved: the same record sits still with the count on it, and a tap opens Unsaved.
     const n=typeof pileN==='function'?pileN():0,here=room==='flip'&&fl?.view==='pile'||room==='unbox'||room==='haul';
-    for(const b of L){b.hidden=!n||here;if(b.hidden)continue;b.dataset.k='wait';b.classList.remove('pop','bad');b.querySelector('.svbdg').textContent=n>99?'99+':String(n);b.setAttribute('aria-label',`${plural(n,'record')} unsaved, not on Discogs yet. Tap to review and submit`);b.removeAttribute('aria-expanded')}
+    // A new record waiting makes the icon pop, so it shows the moment a scan or pick lands in Unsaved.
+    const up=n>(SVD.n||0);SVD.n=n;for(const b of L){b.hidden=!n||here;if(b.hidden)continue;b.dataset.k='wait';b.classList.remove('pop','bad');if(up){void b.offsetWidth;b.classList.add('pop')}b.querySelector('.svbdg').textContent=n>99?'99+':String(n);b.setAttribute('aria-label',`${plural(n,'record')} unsaved, not on Discogs yet. Tap to review and submit`);b.removeAttribute('aria-expanded')}
     return svdRing(0)}
   const bdg=s.k==='stalled'||s.k==='login'?'!':s.k==='done'?(s.bad.length?String(s.bad.length):'✓'):'';
   const k=s.k+':'+(s.n||0)+':'+(s.left??'')+':'+(s.bad?.length||0)+':'+(s.ok||0);

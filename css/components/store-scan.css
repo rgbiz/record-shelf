@@ -78,3 +78,16 @@ details.shintro{border-top:1px solid #ffffff22;padding-top:10px}details.shintro 
 
 /* The record icon (save-dot.js) in the scan page's top bar. */
 #shop .shtop .svdot{margin-left:auto;margin-right:2px;color:#fff}#shop .shtop .svdot+.shqq{margin-left:0}
+
+/* The camera screen fits the phone without scrolling (Rob, Dec 19): the camera takes what's left after the words, the number box and a slim strip of this visit's scans. */
+@media(max-width:860px){
+  #shop:not(.res):not(.first){overflow:hidden}
+  #shop:not(.res):not(.first) .shcam{flex:1 1 auto;height:auto;min-height:150px;max-height:none}
+  #shop .shsay{font-size:15px}#shop .shtype{flex:none}#shop .shtype input{min-height:46px}
+  #shop .shlist{flex:none;margin:0}#shop .shlist h3,#shop .shlist .shn{display:none}
+  #shop .shrow{gap:8px;padding-bottom:2px}
+  #shop .shrow button{width:auto;max-width:210px;flex-direction:row;align-items:center;gap:8px;padding:4px 10px 4px 4px;border-radius:8px;background:#ffffff12;color:#fff;border:0}
+  #shop .shrow img,#shop .shrow .shnc{width:44px;height:44px;flex:none}
+  #shop .shrt{display:flex;flex-direction:column;gap:2px;min-width:0;text-align:left}#shop .shrt b{font-size:13px;-webkit-line-clamp:1}#shop .shrt small{display:none}#shop .shrt em{font-size:11px;padding:1px 6px}
+}
+.shrt{display:flex;flex-direction:column;gap:3px}
