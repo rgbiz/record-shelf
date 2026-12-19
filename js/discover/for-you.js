@@ -46,7 +46,15 @@ function fyFreshAdd(l,chart){const cut=Date.now()-3*365*864e5,who=new Set(FY_FRE
   for(const x of l){if(!x?.collectionId||!x.artworkUrl100||!x.collectionName||!x.artistName)continue;const g=String(x.primaryGenreName||'').toLowerCase(),A=norm(String(x.artistName).split(/ & |, | feat\. /)[0]);
     if(!(Date.parse(x.releaseDate||'')>cut)||FY_NOPE.test(g)||FY_JUNK.test(x.collectionName)||A==='various artists'||who.has(A))continue;who.add(A);
     const a=stock(x);if(a.owned)continue;a.fresh=chart||1;if(FY_AG[g])a.fg=FY_AG[g];FY_FRESH.push(a)}}
-function fyFreshGet(){if(PARTY||fyFreshAt)return;fyFreshAt=1;
+// Critics' new-album picks (Rob, Dec 19): Pitchfork's latest reviews and Bandcamp's Album of the Day (functions/api/picks.js).
+// They come as artist and title only; the cover lookup (fyCov) finds each one on Apple Music, and one it can't find never shows.
+function fyPick(x){const k=norm(x.artist)+'|'+bare(x.title),had=idx.get(k);if(had)return had;let h=0;const id='pk-'+k;if(all.has(id))return all.get(id);for(const ch of id)h=(h*31+ch.charCodeAt(0))>>>0;
+  const c=PAL[h%PAL.length],a={id,artist:x.artist,title:x.title,year:+String(x.date).slice(0,4)||new Date().getFullYear(),bg:c[0],ink:c[1],owned:false,spotify:'',cover:'',pressing:BLACK,shop:true};all.set(id,a);return a}
+function fyPicksGet(){fetch('/api/picks').then(r=>r.ok?r.json():null).then(d=>{if(!d?.albums?.length)return;const who=new Set(FY_FRESH.map(a=>norm(a.artist)));
+  const l=[];for(const x of d.albums){if(!x?.artist||!x?.title||who.has(norm(x.artist)))continue;const a=fyPick(x);if(a.owned)continue;who.add(norm(x.artist));a.fresh=a.fresh||'critic';a.pick=x.src==='bandcamp'?'bandcamp':'pitchfork';FY_FRESH.push(a);l.push(a)}
+  // Their covers are looked up first, a batch now and the rest a little later, so Apple isn't asked too much at once.
+  Promise.resolve(fill(l.slice(0,24))).then(()=>setTimeout(()=>fill(l.slice(24)),8e3),()=>{})}).catch(()=>{})}
+function fyFreshGet(){if(PARTY||fyFreshAt)return;fyFreshAt=1;fyPicksGet();
   fetch('/api/fresh').then(r=>r.ok?r.json():null).then(d=>{if(d?.albums?.length)fyFreshAdd(d.albums)}).catch(()=>{fyFreshAt=0});
   Promise.all(FY_GCH.map(g=>fetch(`https://itunes.apple.com/us/rss/topalbums/limit=25/genre=${g}/json`).then(r=>r.ok?r.json():null).catch(()=>null))).then(ds=>{
     const L=ds.map(d=>[].concat(d?.feed?.entry||[]).map(x=>{const v=y=>y?.label,img=[].concat(x?.['im:image']||[]).pop();
@@ -72,7 +80,7 @@ function fyNext(m,seen,gone){const T=fyTaste(),G=fl.G,mode=fl.from,known=mode===
     const last=recent[recent.length-1];if(g&&g===last)s-=known?2.5:3.5;else if(g&&recent.slice(-3).includes(g))s-=known?1:1.5;
     if(s>top){top=s;best=a}}
   const a=best,A=norm(a.artist),g=G(a),st=fyStyles(a),pl=T.play.has(A+'|'+norm(a.title)),fr=bt.get(a.id),r=runsOf(a).find(x=>(T.run.get(x.id)||0)>0&&x.albums.some(y=>y.owned)),hs=st.filter(x=>(T.sty.get(x)||0)>.9&&!FY_BROAD.has(x)).sort((x,y)=>T.sty.get(y)-T.sty.get(x))[0];recent.push(g);if(recent.length>12)recent.shift();eras.push(fyEra(a));if(eras.length>12)eras.shift();const ea=fyEra(a),he=ea&&(T.era.get(ea)||0)>=2;
-  why=fr?`${btWhy(fr)}, and on your playlists`:pl?'From your playlists':T.own.has(A)?`You have ${T.own.get(A).title}, by the same artist`:T.wnt.has(A)?`You want ${T.wnt.get(A).title}, by the same artist`:fl.extra.get(a.id)||(hs?`Because you dig ${hs}`:a.fresh==='genre'&&a.genre?`New in ${a.genre} on Apple Music`:a.fresh?'New and popular on Apple Music':he&&!a.category&&!a.plat?`More from ${FY_ERA[ea]}`:r?`On ${runName(r)}, like your ${r.albums.find(y=>y.owned).title}`:a.plat?`A ${GRAIL}: ${a.plat.rare}`:a.category&&gName(g)?`${gName(g)} legend: ${CAT[a.category].replace(/^\S+ /,'')}`:a.category?'A legend':runsOf(a)[0]?`On ${runName(runsOf(a)[0])}`:'Worth a look');
+  why=fr?`${btWhy(fr)}, and on your playlists`:pl?'From your playlists':T.own.has(A)?`You have ${T.own.get(A).title}, by the same artist`:T.wnt.has(A)?`You want ${T.wnt.get(A).title}, by the same artist`:fl.extra.get(a.id)||(hs?`Because you dig ${hs}`:a.pick==='bandcamp'?'Bandcamp’s Album of the Day':a.pick==='pitchfork'?'New, and just reviewed by Pitchfork':a.fresh==='genre'&&a.genre?`New in ${a.genre} on Apple Music`:a.fresh?'New and popular on Apple Music':he&&!a.category&&!a.plat?`More from ${FY_ERA[ea]}`:r?`On ${runName(r)}, like your ${r.albums.find(y=>y.owned).title}`:a.plat?`A ${GRAIL}: ${a.plat.rare}`:a.category&&gName(g)?`${gName(g)} legend: ${CAT[a.category].replace(/^\S+ /,'')}`:a.category?'A legend':runsOf(a)[0]?`On ${runName(runsOf(a)[0])}`:'Worth a look');
   return{a,why}}
 // Swipes in a Home crate, on top of what flipMark already does for artists, genres and runs: styles, and when a pass was made.
 // A skip after you listened (10s with sound) or opened the album means "like it, just not this record on vinyl" (Rob, Dec 19):
