@@ -45,7 +45,7 @@ main{display:flex;flex-direction:column}main>*{order:4}
 /* The idea */
 .vs{display:grid;gap:14px}.vcard{background:#fff;border-radius:20px;padding:24px 26px;box-shadow:0 1px 0 var(--lip)}.vcard b{font:400 22px/1.15 "Dela Gothic One","Arial Black",sans-serif;display:block;margin-bottom:8px}.vcard p{color:var(--soft)}
 /* The idea: one Grail up top shows what a holographic-card record looks like (Rob, Dec 19) */
-.grst.idgr{display:block;padding:0 0 22px}.idgr .egr{width:min(100%,380px);margin:0 auto}.idgr .slv{width:56%;margin-left:9%}.idgr figcaption{font-size:16px}
+.idw{display:grid;grid-template-columns:1fr 1fr;grid-template-areas:"t g" "c g";column-gap:clamp(32px,5vw,80px);row-gap:28px;align-items:center}.idw .itxt{grid-area:t;align-self:end}.idw .idgr{grid-area:g}.idw .vpair{grid-area:c;align-self:start;display:grid;grid-template-columns:1fr 1fr;gap:14px}.idw .vpair .vcard{padding:20px 22px}.idw .vpair .vcard b{font-size:19px}@media(max-width:860px){.idw{grid-template-columns:1fr;grid-template-areas:"t" "g" "c";row-gap:20px}}@media(max-width:520px){.idw .vpair{grid-template-columns:1fr}}.grst.idgr{display:block;padding:0}.idgr .egr{width:min(100%,470px);margin:0 auto}.idgr .slv{width:58%;margin-left:6%}.idgr figcaption{font-size:16px}.egr .disc .flyrec{filter:drop-shadow(0 5px 12px #0002)}.cofl{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.cofl .slsh{transform-origin:100px 100px;animation:slosh 3.6s ease-in-out infinite alternate}.cofl .wv{animation:wave 2.2s linear infinite}.cofl .w2{animation-duration:3.4s;animation-direction:reverse}.cofl .bb{animation:cbub 3.2s ease-in infinite var(--dl);opacity:0}.cofl .sp{animation:drift 5s ease-in-out infinite alternate}.cofl *{animation-play-state:paused}.grst.live .cofl *{animation-play-state:running}@keyframes slosh{from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}@keyframes wave{to{transform:translateX(-25px)}}@keyframes cbub{0%{transform:translateY(0);opacity:0}20%{opacity:.9}100%{transform:translateY(-34px);opacity:0}}@keyframes drift{to{transform:translate(4px,-3px)}}@media(prefers-reduced-motion:reduce){.cofl *{animation:none!important}.cofl .bb{opacity:.6}}
 .vcard.gold{background:var(--gold)}.vcard.gold p{color:var(--ink)}.vs .fine{color:var(--soft);opacity:1}
 
 /* Four ways in */
@@ -191,69 +191,78 @@ details p{padding:0 0 22px;color:var(--soft);max-width:40em}
 /* Exact pressing: the back of a sleeve, a scanner frame finds the barcode, a laser sweeps, and the exact pressing lands */
 /* Discover feed: a phone playing records full screen. A preview plays, a double-tap wants it, a swipe up brings the next */
 /* Dig at the record store: a phone scans a sleeve, then the album's scan page opens with the pressing, marks and the clip in the mini player */
-.scst{display:grid;place-items:center}
-.sph{container-type:size;color:#fff}
-.sph .scam{position:absolute;inset:0;background:radial-gradient(circle at 50% 40%,#3a332b,#121110)}
-.sph .ptr{position:absolute;left:0;right:0;top:7%;text-align:center;font-size:4.2cqw;font-weight:700;opacity:.8}
-.sph .slv{position:absolute;left:12%;top:17%;width:76%;aspect-ratio:1;background:#fbf8f1;border-radius:3cqw;padding:8%;display:flex;flex-direction:column;gap:4%;color:var(--ink);box-shadow:0 3cqw 8cqw #0008}
-.sph .slv b{font:400 6.4cqw/1.1 "Dela Gothic One",sans-serif}.sph .slv span{font-size:4.4cqw;color:var(--soft);margin-top:-3%}
-.sph .slv>i{display:block;height:2cqw;border-radius:1cqw;background:#0000001a}.sph .slv>i:nth-of-type(2){width:80%}.sph .slv>i:nth-of-type(3){width:55%}
-.sph .bc{margin-top:auto;align-self:flex-end;width:46%;aspect-ratio:2/1;background:repeating-linear-gradient(90deg,#111 0 2px,transparent 2px 4px,#111 4px 5px,transparent 5px 8px,#111 8px 11px,transparent 11px 12px)}
-.sph .slv small{align-self:flex-end;font-size:3.4cqw;letter-spacing:.12em;color:var(--soft);margin-top:-3%}
-.sph .vfr{position:absolute;left:46%;top:41%;width:38%;aspect-ratio:1.35;opacity:0;transform:scale(1.4);transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .3s}
-.sph .vfr>i{position:absolute;width:24%;height:30%;border:.9cqw solid #ff2d1a}.sph .vfr>i:nth-child(1){left:0;top:0;border-right:0;border-bottom:0}.sph .vfr>i:nth-child(2){right:0;top:0;border-left:0;border-bottom:0}.sph .vfr>i:nth-child(3){left:0;bottom:0;border-right:0;border-top:0}.sph .vfr>i:nth-child(4){right:0;bottom:0;border-left:0;border-top:0}
-.sph .laser{position:absolute;left:8%;right:8%;top:50%;height:.6cqw;background:#ff2d1a;box-shadow:0 0 2.4cqw .6cqw #ff2d1a99;opacity:0}
-.sph .res{position:absolute;inset:0;overflow:hidden;background:#111;transform:translateY(100%);transition:transform .6s cubic-bezier(.6,.05,.2,1)}
-.sph .res .bg{position:absolute;inset:-20%;width:140%;height:140%;object-fit:cover;filter:blur(22px) brightness(.4)}
-.sph .rtop{position:absolute;left:6%;top:4.5%;font-size:3.8cqw;font-weight:700;opacity:.75}
-.sph .res .cv{position:absolute;left:21%;top:10%;width:58%;aspect-ratio:1;border-radius:2cqw;box-shadow:0 3cqw 8cqw #0009}
-.sph .ti{position:absolute;left:7%;right:7%;top:46%;margin:0;font-size:4cqw;line-height:1.3;opacity:.85}.sph .ti b{display:block;font:400 6.2cqw/1.15 "Dela Gothic One",sans-serif;opacity:1}
-.sph .mk{position:absolute;left:7%;top:55.5%;padding:.8cqw 2.6cqw;border-radius:9cqw;background:var(--gold);color:var(--ink);font-size:3.4cqw;font-weight:700}
-.sph .pinfo{position:absolute;left:7%;right:7%;top:61.5%;margin:0;padding:2.4cqw 3cqw;border-radius:3cqw;background:#ffffff14;font-size:3.4cqw;line-height:1.35;opacity:.95}.sph .pinfo b{display:block;font-size:3cqw;letter-spacing:.08em;text-transform:uppercase;opacity:.6}.sph .pinfo small{display:block;margin-top:.6cqw;color:var(--gold);font-weight:700;font-size:3.3cqw}
-.sph .ch{position:absolute;left:7%;right:7%;top:75%;margin:0;display:grid;grid-template-columns:repeat(3,1fr);border-radius:9cqw;box-shadow:inset 0 0 0 .4cqw #ffffff55;overflow:hidden;font-size:3.4cqw;font-weight:700;text-align:center}
-.sph .ch b,.sph .ch em{padding:1.8cqw 0;font-style:normal;transition:background .3s,color .3s}.sph .ch b{background:#fff;color:var(--ink)}
-.sph .sa{position:absolute;left:7%;right:7%;top:83%;padding:1.8cqw 0;border-radius:9cqw;background:var(--red);text-align:center;font-size:3.6cqw;font-weight:700}
-.sph .smini{position:absolute;left:4%;right:4%;bottom:2.5%;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:0 2.4cqw;padding:1.8cqw 2.4cqw 2.6cqw;border-radius:3cqw;background:#1f1e1c;box-shadow:0 0 0 .3cqw #ffffff22;font-size:3cqw;opacity:0;transform:translateY(40%);transition:opacity .4s,transform .4s}
-.sph .sd{width:7cqw;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#e8391f 0 22%,#111 24%);box-shadow:0 0 0 .3cqw #ffffff33;animation:spin 2.4s linear infinite paused}
-.sph .st{line-height:1.25;opacity:.8}.sph .st b{display:block;opacity:1;font-size:3.4cqw}
-.sph .sp{display:grid;place-items:center;width:7.4cqw;aspect-ratio:1;border-radius:50%;background:#fff;color:var(--ink);font-size:3.2cqw;transition:transform .3s}
-.sph .sbar{grid-column:1/-1;margin-top:1.6cqw;height:.7cqw;border-radius:1cqw;background:#ffffff33;overflow:hidden}.sph .sbar i{display:block;height:100%;width:0;background:#fff}
-.sph .tip{position:absolute;right:4%;bottom:15%;padding:1.8cqw 3cqw;border-radius:2.4cqw;background:#fff;color:var(--ink);font-size:3.4cqw;font-weight:700;opacity:0;transform:translateY(20%);transition:opacity .35s,transform .35s;box-shadow:0 2cqw 5cqw #0006}
-.sph .tip::after{content:"";position:absolute;right:5.5cqw;bottom:-1.6cqw;border:1.8cqw solid transparent;border-bottom:0;border-top-color:#fff}
-.scst .beep{top:7%;right:6%;background:var(--ink);color:#fff;box-shadow:none}.scst .synced{top:7%;right:6%;background:var(--gold)}
+.scst,.rlst{display:grid;place-items:center}
+/* Demos 1 and 2 draw the app's own screens: Home's feed and the scan page, sized off the phone's width (cqw). */
+.aph{position:relative;height:90%;aspect-ratio:9/16;border-radius:28px;background:#141416;box-shadow:0 0 0 6px #1b1b1e,0 18px 40px #0005;overflow:hidden;container-type:size;color:#fff}
+.aph svg{display:block;width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.aph svg.fi{fill:currentColor;stroke:none}
+.atop{position:absolute;left:0;right:0;top:0;height:8%;z-index:4;display:flex;align-items:center;gap:2.6cqw;padding:0 4cqw;background:var(--red)}
+.atop img{width:7cqw;height:7cqw}.atop>b{font:400 4.6cqw/1 "Dela Gothic One",sans-serif;margin-right:auto;white-space:nowrap}
+.ham{width:8.5cqw;height:8.5cqw;border:.45cqw solid #fff;border-radius:1cqw;display:grid;align-content:center;gap:1cqw;padding:0 1.9cqw}.ham i{height:.45cqw;background:#fff;border-radius:1cqw}
+.arec{position:relative;width:8cqw;height:8cqw;border-radius:50%;background:radial-gradient(circle,#ffd24a 0 24%,#1b1b1e 26% 60%,#2e2e33 62%);box-shadow:0 0 0 .4cqw #ffffff3a;opacity:0;transform:scale(.3);transition:opacity .3s,transform .45s cubic-bezier(.3,1.6,.5,1)}
+.arec b{position:absolute;right:-1.6cqw;top:-1.6cqw;min-width:4.6cqw;height:4.6cqw;border-radius:3cqw;background:var(--gold);color:var(--ink);font-size:3cqw;font-weight:800;display:grid;place-items:center}.arec b::after{content:"1"}
+.atop.dk{background:#141416}.atop.dk>b{font:800 4.4cqw/1 inherit;font-family:inherit}
+.sclogo{width:6cqw;height:5cqw;background:repeating-linear-gradient(90deg,var(--gold) 0 .6cqw,transparent .6cqw 1.3cqw);box-shadow:0 0 0 .5cqw #141416 inset}
+.ainf{width:6.6cqw;height:6.6cqw}.adone{padding:1.8cqw 3.8cqw;border-radius:1.6cqw;background:var(--gold);color:var(--ink);font-size:3.6cqw;font-weight:800}
+.afeed{position:absolute;left:0;right:0;top:8%;height:72%;overflow:hidden;background:#141416}
+.atrk{position:absolute;left:0;right:0;top:0;height:300%;transition:transform .7s cubic-bezier(.6,.05,.2,1)}.asl{position:relative;height:33.3334%;overflow:hidden}
+.abg{position:absolute;inset:-20%;width:140%;height:140%;object-fit:cover;filter:blur(20px) brightness(.5)}
+.acv{position:absolute;left:4%;top:5cqw;width:78cqw;aspect-ratio:1;border-radius:1.4cqw;box-shadow:0 1.8cqw 0 -.7cqw #444448,0 3.4cqw 0 -1.5cqw #2e2e32,0 4cqw 8cqw #0009}.acv img{display:block;width:100%;height:100%;object-fit:cover;border-radius:1.4cqw}
+.cinf{position:absolute;right:2.6cqw;top:2.6cqw;width:8.4cqw;height:8.4cqw;border-radius:50%;background:#000000a0;padding:1.6cqw;transition:transform .3s,background .3s}
+.ameta{position:absolute;left:4%;right:21%;top:90cqw;margin:0;font-size:3.6cqw;font-weight:700;line-height:1.35;opacity:.92}
+.ameta b{display:block;font:400 6.4cqw/1.1 "Dela Gothic One",sans-serif;margin-bottom:.8cqw}
+.abdg{display:block;width:6.6cqw;height:6.6cqw;border-radius:50%;background:var(--b);padding:1.3cqw;margin:1.6cqw 0;color:#fff}
+.ameta small{display:block;font-size:3.1cqw;font-weight:600;line-height:1.35}.ameta em{display:block;margin-top:1.4cqw;font-style:normal;font-size:2.8cqw;opacity:.75}
+.arb{position:absolute;right:2.6%;top:62cqw;z-index:2;list-style:none;margin:0;padding:0;display:grid;gap:2cqw;justify-items:center}
+.arb li{display:grid;justify-items:center;gap:.8cqw;font-size:2.5cqw;font-weight:700;white-space:nowrap}
+.arb i{display:block;width:10.5cqw;height:10.5cqw;border-radius:50%;background:#000000a8;padding:2.7cqw;transition:background .3s,color .3s,transform .3s}
+.atap,.aburst{position:absolute;left:43%;top:44cqw;transform:translate(-50%,-50%)}.atap{width:13cqw;height:13cqw}
+.atap i{position:absolute;inset:0;border-radius:50%;border:.7cqw solid #fff;opacity:0}
+.aburst{width:26cqw;height:26cqw;color:var(--gold);opacity:0;transform:translate(-50%,-50%) scale(.2);filter:drop-shadow(0 1cqw 3cqw #0008)}
+.anote{position:absolute;right:2.6cqw;top:2.6cqw;z-index:3;width:60cqw;padding:2.6cqw 3.2cqw;border-radius:2.4cqw;background:#fff;color:var(--ink);font-size:3.1cqw;line-height:1.35;box-shadow:0 2cqw 5cqw #0006;opacity:0;transform:translateY(-12%);transition:opacity .35s,transform .35s}
+.anote::before{content:"";position:absolute;right:15cqw;top:-1.8cqw;border:1.9cqw solid transparent;border-top:0;border-bottom-color:#fff}
+.aswipe{position:absolute;left:50%;top:104cqw;width:10cqw;height:10cqw;border-radius:50%;background:#ffffffd0;box-shadow:0 0 0 2.4cqw #ffffff33;opacity:0;transform:translateX(-50%)}
+.amini{position:absolute;left:0;right:0;top:80%;height:8%;z-index:3;display:flex;align-items:center;gap:3cqw;padding:0 4cqw;background:var(--red);transition:transform .45s,opacity .45s}
+.ad{flex:none;width:9.5cqw;height:9.5cqw;border-radius:50%;background:radial-gradient(circle,#e0218a 0 20%,#111 22% 62%,#2a2a2e 64%);animation:spin 2.4s linear infinite paused}
+.amt{flex:1;height:8.4cqw;overflow:hidden}.amtr{display:block;transition:transform .6s}.amtr>span{display:block;height:8.4cqw;font-size:3cqw;line-height:1.35;opacity:.85;white-space:nowrap}.amtr b{display:block;font-size:3.9cqw;opacity:1}
+.apb{position:relative;flex:none;width:9.5cqw;height:9.5cqw;border-radius:50%;background:#fff;color:var(--ink);transition:transform .3s}.apb svg{position:absolute;left:2.4cqw;top:2.4cqw;width:4.7cqw;height:4.7cqw;transition:opacity .2s}.apb .pa{opacity:0}
+.atabs{position:absolute;left:0;right:0;top:88%;bottom:0;z-index:3;display:grid;grid-template-columns:repeat(5,1fr);align-items:center;background:#141416;font-size:2.3cqw;font-weight:700;color:#ffffff8c}
+.atabs span{display:grid;justify-items:center;gap:.9cqw;white-space:nowrap}.atabs svg{width:5.6cqw;height:5.6cqw}.atabs .on{color:#fff}
+@keyframes atap{0%{opacity:.9;transform:scale(.4)}100%{opacity:0;transform:scale(1.5)}}
+@keyframes aburst{30%{opacity:1;transform:translate(-50%,-50%) scale(1.15)}70%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.3)}}
+@keyframes aswipe{0%{opacity:0;transform:translate(-50%,0)}25%{opacity:1}100%{opacity:0;transform:translate(-50%,-42cqw)}}
+@keyframes apop{50%{transform:scale(1.18)}}
+.rlst.on1 .ad,.scst.on4 .ad{animation-play-state:running}.rlst.on1 .apb .pl,.scst.on4 .apb .pl{opacity:0}.rlst.on1 .apb .pa,.scst.on4 .apb .pa{opacity:1}
+.rlst.on2 .atap i{animation:atap .45s ease-out}.rlst.on2 .atap i+i{animation-delay:.22s}.rlst.on2 .aburst{animation:aburst .9s ease-out .35s forwards}
+.rlst.on2 .arb .w i{background:var(--gold);color:var(--ink);transform:scale(1.1)}.rlst.on2 .arec,.scst.on3 .arec{opacity:1;transform:none}
+.rlst.on3 .anote{opacity:1;transform:none}
+.rlst.on4 .anote{opacity:0;transform:translateY(-12%)}.rlst.on4 .aswipe{animation:aswipe .85s ease-out}
+.rlst.on5 .atrk{transform:translateY(-33.3334%)}.rlst.on5 .amtr{transform:translateY(-8.4cqw)}.rlst.on5 .arb .w i{background:#000000a8;color:#fff;transform:none}
+.rlst.on6 .arb .o i{background:var(--gold);color:var(--ink);transform:scale(1.1)}.rlst.on6 .arec b{animation:apop .45s ease-out}.rlst.on6 .arec b::after{content:"2"}
+.rlst.on7 .atrk{transform:translateY(-66.6668%)}.rlst.on7 .amtr{transform:translateY(-16.8cqw)}.rlst.on7 .arb .o i{background:#000000a8;color:#fff;transform:none}
+.acam{position:absolute;left:0;right:0;top:8%;bottom:12%;background:radial-gradient(circle at 50% 40%,#3a332b,#121110)}
+.acam .slv{position:absolute;left:12%;top:12%;width:76%;aspect-ratio:1;background:#fbf8f1;border-radius:3cqw;padding:8%;display:flex;flex-direction:column;gap:4%;color:var(--ink);box-shadow:0 3cqw 8cqw #0008}
+.acam .slv b{font:400 6.4cqw/1.1 "Dela Gothic One",sans-serif}.acam .slv span{font-size:4.4cqw;color:var(--soft);margin-top:-3%}
+.acam .slv>i{display:block;height:2cqw;border-radius:1cqw;background:#0000001a}.acam .slv>i:nth-of-type(2){width:80%}.acam .slv>i:nth-of-type(3){width:55%}
+.acam .bc{margin-top:auto;align-self:flex-end;width:46%;aspect-ratio:2/1;background:repeating-linear-gradient(90deg,#111 0 2px,transparent 2px 4px,#111 4px 5px,transparent 5px 8px,#111 8px 11px,transparent 11px 12px)}
+.acam .slv small{align-self:flex-end;font-size:3.4cqw;letter-spacing:.12em;color:var(--soft);margin-top:-3%}
+.acam .vfr{position:absolute;left:46%;top:38%;width:38%;aspect-ratio:1.35;opacity:0;transform:scale(1.4);transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .3s}
+.acam .vfr>i{position:absolute;width:24%;height:30%;border:.9cqw solid var(--gold)}.acam .vfr>i:nth-child(1){left:0;top:0;border-right:0;border-bottom:0}.acam .vfr>i:nth-child(2){right:0;top:0;border-left:0;border-bottom:0}.acam .vfr>i:nth-child(3){left:0;bottom:0;border-right:0;border-top:0}.acam .vfr>i:nth-child(4){right:0;bottom:0;border-left:0;border-top:0}
+.acam .laser{position:absolute;left:8%;right:8%;top:50%;height:.6cqw;background:#ff2d1a;box-shadow:0 0 2.4cqw .6cqw #ff2d1a99;opacity:0}
+.abeep{position:absolute;left:50%;bottom:8%;transform:translate(-50%,30%);padding:1.6cqw 4cqw;border-radius:5cqw;background:var(--gold);color:var(--ink);font-size:3.4cqw;font-weight:800;opacity:0;transition:opacity .25s,transform .25s}
+@keyframes alaser{0%{top:15%}100%{top:85%}}
+.ares{position:absolute;left:0;right:0;top:8%;height:72%;z-index:2;background:#141416;transform:translateY(110%);transition:transform .6s cubic-bezier(.6,.05,.2,1)}
+.scp .afeed{top:0;height:80%}.scp .acv{width:64cqw;top:4cqw}.scp .ameta{top:73cqw}.scp .ameta b{font-size:5.8cqw}.scp .abdg{margin:1.2cqw 0}.scp .ameta em{opacity:0;transition:opacity .4s}.scp .arb{top:36cqw}
+.scp .arb .o i{background:#2a9d55}.nwant{display:none}
+.aacts{position:absolute;left:0;right:0;bottom:0;height:20%;display:grid;align-content:center;justify-items:center;gap:2.2cqw;padding:0 4cqw}
+.atip{padding:1.4cqw 3.2cqw;border-radius:5cqw;background:var(--gold);color:var(--ink);font-size:2.7cqw;font-weight:800;white-space:nowrap;transition:opacity .3s}
+.a2b{display:grid;grid-template-columns:1fr 1fr;gap:2.4cqw;width:100%}.anext,.asave{padding:2.7cqw 0;border-radius:1.6cqw;text-align:center;font-size:3.3cqw;font-weight:800}.anext{background:var(--gold);color:var(--ink)}.asave{box-shadow:inset 0 0 0 .5cqw #fff}
+.scp .amini{opacity:0;transform:translateY(100%)}
 .scst.on1 .vfr{opacity:1;transform:none}
-.scst.on2 .laser{opacity:1;animation:sweep .75s ease-in-out 2 alternate}
-.scst.on3 .beep{opacity:1;transform:none}.scst.on3 .res{transform:none}.scst.on3 .smini{opacity:1;transform:none}
-.scst.on4 .beep{opacity:0}.scst.on4 .tip{opacity:1;transform:none}.scst.on4 .sp{transform:scale(1.15)}
-.scst.on5 .tip{opacity:0}.scst.on5 .sp{transform:none}.scst.on5 .sd{animation-play-state:running}.scst.on5 .sbar i{width:70%;transition:width 4.4s linear}
-.scst.on6 .synced{opacity:1;transform:none}.scst.on6 .ch b{animation:pop .5s ease-out}@keyframes pop{50%{transform:scale(1.08)}}
-.rlst{display:grid;place-items:center}
-.rph{position:relative;height:90%;aspect-ratio:9/16;border-radius:28px;background:#111;box-shadow:0 0 0 6px #1b1b1e,0 18px 40px #0005;overflow:hidden}
-.rph .trk{position:absolute;inset:0 0 auto;height:300%;transition:transform .7s cubic-bezier(.6,.05,.2,1)}
-.rph .sl{position:relative;height:33.3334%;overflow:hidden}
-.rph .sl .bg{position:absolute;inset:-20%;width:140%;height:140%;object-fit:cover;filter:blur(22px) brightness(.45);transform:scale(1.1)}
-.rph .sl .cv{position:absolute;left:7%;top:10%;width:70%;aspect-ratio:1;border-radius:6px;box-shadow:0 10px 26px #0008}
-.rph .meta{position:absolute;left:7%;right:27%;top:57%;margin:0;color:#fff;font-size:clamp(10px,1vw,13px);line-height:1.3;opacity:.85}
-.rph .meta b{display:block;font:400 clamp(13px,1.35vw,17px)/1.15 "Dela Gothic One",sans-serif;opacity:1;margin-bottom:2px}
-.rph .meta small{display:block;margin-top:4px;opacity:.8}
-.rph .rbt{list-style:none;margin:0;padding:0;position:absolute;right:4%;top:38%;display:grid;gap:6px;justify-items:center}
-.rph .rbt li{display:grid;justify-items:center;gap:2px;color:#fff;font-size:clamp(7px,.7vw,9px);font-weight:700;white-space:nowrap}
-.rph .rbt i{display:grid;place-items:center;width:clamp(22px,2.3vw,30px);aspect-ratio:1;border-radius:50%;background:#000a;font-style:normal;font-size:clamp(11px,1.1vw,14px);transition:background .3s,color .3s,transform .3s}
-.rph .burst{position:absolute;left:42%;top:30%;font-size:clamp(46px,5vw,72px);color:var(--gold);transform:translate(-50%,-50%) scale(.2);opacity:0;text-shadow:0 4px 18px #0007;pointer-events:none}
-.rph .rmini{position:absolute;left:4%;right:4%;bottom:3.5%;display:grid;grid-template-columns:auto 1fr;gap:3px 8px;align-items:center;padding:7px 9px;border-radius:10px;background:var(--red);color:#fff;font-size:clamp(8px,.8vw,11px);font-weight:700}
-.rph .rd{grid-row:span 2;width:clamp(16px,1.6vw,22px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#e8391f 0 22%,#111 24%);animation:spin 2.4s linear infinite paused}
-.rph .rp{height:3px;border-radius:3px;background:#ffffff55;overflow:hidden}.rph .rp i{display:block;height:100%;width:0;background:#fff}
-.rph .rsv{left:50%;top:6%;transform:translate(-50%,0) scale(.4);font-size:clamp(9px,.9vw,12px);padding:6px 11px;background:var(--gold)}
-.rlst.on1 .rd,.rlst.on4 .rd{animation-play-state:running}
-.rlst.on1 .rp i{width:62%;transition:width 2.6s linear}
-.rlst.on2 .burst{animation:burst .9s ease-out forwards}@keyframes burst{30%{opacity:1;transform:translate(-50%,-50%) scale(1.15)}70%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.3)}}
-.rlst.on2 .rbt .w i{background:var(--gold);color:var(--ink);transform:scale(1.12)}
-.rlst.on2 .rsv{opacity:1;transform:translate(-50%,0)}
-.rlst.on3 .rsv{opacity:0}.rlst.on3 .rbt .w i{background:#000a;color:#fff;transform:none}
-.rlst.on3 .trk{transform:translateY(-33.3334%)}.rlst.on3 .rp i{width:0;transition:none}
-.rlst.on4 .rp i{width:48%;transition:width 1.6s linear}
-.rlst.on5 .rbt .o i{background:var(--gold);color:var(--ink);transform:scale(1.12)}
-.rlst.on6 .trk{transform:translateY(-66.6668%)}.rlst.on6 .rbt .o i{background:#000a;color:#fff;transform:none}.rlst.on6 .rp i{width:0;transition:none}
+.scst.on2 .laser{opacity:1;animation:alaser .7s ease-in-out 2 alternate}.scst.on2 .abeep{opacity:1;transform:translate(-50%,0)}
+.scst.on3 .ares{transform:none}.scst.on3 .amini{opacity:1;transform:none}
+.scst.on4 .atip{opacity:0}.scst.on4 .ameta em{opacity:.75}.scst.on4 .apb{transform:scale(1.12)}
+.scst.on5 .apb{transform:none}.scst.on5 .arb .o i{background:#000000a8}.scst.on5 .arb .w i{background:var(--gold);color:var(--ink);transform:scale(1.1)}.scst.on5 .nown{display:none}.scst.on5 .nwant{display:inline}
+.scst.on6 .anext{animation:apop .45s ease-out}.scst.on6 .arb .w i{transform:none}
 /* Scan card: Own it / Want it switch under the found record */
 @media(max-width:860px){.stage{aspect-ratio:1/1}.hstage{aspect-ratio:1/1}.ttst,.fdst,.unst,.scst,.rlst{aspect-ratio:1/1}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.stage *,.stage *::before{transition:none!important;animation:none!important}.js .rv{opacity:1;transform:none;transition:none}}
@@ -289,7 +298,6 @@ details p{padding:0 0 22px;color:var(--soft);max-width:40em}
   .feats .fcopy p{font-size:15px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
   .feats .two{grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;align-items:stretch}.feats .fcopy .two p{margin:0;padding:10px 12px;font-size:14px;line-height:1.4;display:block;-webkit-line-clamp:unset;overflow:visible}.feats .two b{margin-bottom:2px}.feats .fcopy{order:0;padding:0 6px}.feats .games,.feats .dirs{display:none}.feats .fcopy p{font-size:16px}.feats .fn{display:none}
   .feats .crhost{pointer-events:none}.how .sbars{margin-top:-10px;scroll-margin-top:12px}
-  .rph .rbt{top:24%;gap:2px}
   @media(min-height:760px){.feats .fcopy p{-webkit-line-clamp:7}}
   .gc.party{display:block}.gc.party .pv{margin-top:18px;height:190px}
   .cards4,.prom{margin-top:0}
