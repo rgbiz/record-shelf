@@ -79,8 +79,6 @@ if(!still&&'IntersectionObserver'in window){const els=document.querySelectorAll(
 {const url='https://goinggoldvinyl.com/about',title='Going Gold Vinyl: your records deserve an audience',msg='Check out Going Gold: flip through your records like a crate, show off your rarest pressings and see what friends spin. Free and built on Discogs.\n'+url;
   document.querySelectorAll('[data-share]').forEach(b=>{if(!navigator.share&&!navigator.clipboard)return;b.hidden=false;const lab=b.querySelector('span')||b,was=lab.textContent;
     b.onclick=async()=>{try{if(navigator.share)await navigator.share({title,text:msg});else{await navigator.clipboard.writeText(msg);lab.textContent='Copied';setTimeout(()=>lab.textContent=was,2200)}}catch{}}})}
-})();
-
 // Phones: the card rows play like stories. Each card shows for a few seconds, then the row slides on; a touch stops it for good
 // and the bars just show where you are.
 if(!still&&matchMedia('(max-width:640px)').matches&&'IntersectionObserver'in window)document.querySelectorAll('.cards4,.all .grid,.prom').forEach(row=>{
@@ -94,3 +92,4 @@ if(!still&&matchMedia('(max-width:640px)').matches&&'IntersectionObserver'in win
   ['pointerdown','touchstart','wheel'].forEach(e=>row.addEventListener(e,stop,{passive:true}));
   row.addEventListener('scroll',()=>{if(auto)return;const x=row.scrollLeft,k=cards.reduce((a,c,n)=>Math.abs(c.offsetLeft-cards[0].offsetLeft-x)<Math.abs(cards[a].offsetLeft-cards[0].offsetLeft-x)?n:a,0);if(k!==i){i=k;paint()}},{passive:true});
   new IntersectionObserver(es=>es.forEach(e=>{seen=e.isIntersecting;if(seen){paint();next()}else{clearTimeout(t);paint()}}),{threshold:.5}).observe(row);paint()});
+})();
