@@ -9,7 +9,7 @@ function sign2(a){if(PARTY||hosting){if(location.hash)history.replaceState(null,
 document.addEventListener('click',async e=>{const b=e.target.closest?.('[data-share]');if(!b)return;const a=b.dataset.share==='cur'?all.get(cur):b.dataset.share==='rv'?$('#recv')?._a:(on||rack);if(!a)return;const art=/^https:\/\/[\w-]+\.mzstatic\.com\/image\/thumb\/([\w\/.-]+)\/\d+x\d+\w*\.\w+$/.exec(COVERS.get(a.id)||a.cover||'')?.[1],c=!a.listed&&art?'c='+art:'',url=linkOf(a);
   if(b.dataset.share==='on'&&a===on&&me&&!PARTY&&ONE&&FR.me&&!FR.me.private){const v=spinM()==='vinyl',q=[v&&'m=vinyl',c].filter(Boolean).join('&');return shareOut(`${location.origin}/u/${encodeURIComponent(me)}/spin/${url.split('/album/')[1]}${q?'?'+q:''}`,{title:`Spinning ${a.title} by ${a.artist}`,text:`${v?'On my turntable':'Spinning'}: ${a.title} by ${a.artist}`,b})}
   shareOut(url+(c?'?'+c:''),{title:`${a.title} by ${a.artist}`,b})});
-async function load(a,as){if(inParty())return;just=as||null;if(said&&said===partyBye){said='';partyBye='';spUI()}
+async function load(a,as){if(inParty())return;if(a&&navigator.userActivation?.isActive)fyLike(a,'spin');just=as||null;if(said&&said===partyBye){said='';partyBye='';spUI()}
   // Once a session, before the first record: which player is it going to be?
   if(asking()){pend=a;box.open&&box.close();drawer.open&&drawer.close();if(on)await away();pend=a;
     // The record you picked goes on the platter while the question is up, so a restored one never looks stuck there.

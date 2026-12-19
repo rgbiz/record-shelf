@@ -1,0 +1,64 @@
+// Checks Home's For you picking (js/discover/for-you.js) in plain Node, no browser: who sees what in their first flips,
+// that swipes steer it, that passes never come back and a style only eases off after several passes.
+import fs from 'node:fs';import vm from 'node:vm';
+const dir=new URL('.',import.meta.url).pathname,src=fs.readFileSync(dir+'../js/discover/for-you.js','utf8'),G=JSON.parse(fs.readFileSync(dir+'../data/must-haves.json','utf8'));
+const t=(ok,m,x='')=>console.log(`${ok?'ok':'FAIL'} ${m}`,ok?'':JSON.stringify(x));
+const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim().replace(/^the /,'');
+function world({owned=[],wants=[],plays=[]}={}){
+  const all=new Map(),crates=[];for(const g of G){const five=g.albums.map(a=>({...a,crate:g.id,listed:true,cover:'x'}));five.forEach(a=>all.set(a.id,a));crates.push({id:g.id,name:g.name,five})}
+  const mine=[];for(const[id,sty]of owned){const a=all.get(id)||{id,artist:id,title:id,cover:'x'};a.owned=true;a.sty=sty;all.set(id,a);mine.push(a)}for(const id of wants){const a=all.get(id);a.want=true}
+  let mem={a:{},g:{},r:{},no:{},seen:[],pile:[],mode:'foryou'};const noop=()=>{};
+  const ctx={console,Math,Date,Object,Set,Map,Array,String,Number,JSON,Promise,setTimeout:noop,clearTimeout:noop,crypto:globalThis.crypto,
+    all,crates,mine,FINDS:[],RUNS:[],me:'',live:false,TEST:'',PARTY:'',SOON:{friends:true},GRAIL:'Grail',CAT:{crown:'👑 The crown',blueprint:'📐 Blueprint',gateway:'🚪 Gateway',cult:'🕯 Cult',modern:'✨ Modern'},
+    BT:{of:'x',l:[]},norm,dg2:()=>plays,taste:()=>[],tasteOK:()=>mine.length+wants.length>=10||plays.length>0,plOK:()=>plays.length>0,
+    flipMem:()=>mem,flipKeep:m=>{mem=m},runsOf:()=>[],runName:x=>x.name,gName:g=>crates.find(c=>c.id===g)?.name||'',btWhy:w=>'In '+w[0]+"'s crate",
+    fromDigi:d=>{let a=all.get(d.id);if(!a){a={...d,cover:'x'};all.set(d.id,a)}return a},gotIt:a=>!!(a.owned||a.want||mem.pile.some(p=>p.id===a.id)),
+    isFlip:()=>true,get:()=>Promise.resolve({}),SAFE:{get:()=>null,set:noop},box:{addEventListener:noop},drawer:{addEventListener:noop},rooms:{flip:noop},addEventListener:noop,document:{}};
+  vm.createContext(ctx);vm.runInContext(src+'\n;this.fyNext=fyNext;this.fyMark=fyMark;this.fyStyles=fyStyles;this.fyNo=fyNo;this.fyEra=fyEra;this.fyNewShare=fyNewShare;',ctx);
+  ctx.fl={from:'foryou',extra:new Map(),G:a=>a.crate||'',recent:[]};ctx.mem=()=>mem;return ctx}
+const deal=(w,n,act)=>{const out=[];for(let i=0;i<n;i++){const m=w.mem(),seen=new Set(m.seen),c=w.fyNext(m,seen,a=>(m.no[norm(a.artist)]||0)>=2);if(!c)break;out.push(c);m.seen.push(c.a.id);if(act)act(c.a,w)}return out};
+
+// Someone brand new: ten flips, never the same genre twice in a row, and every card says why it's there.
+{const w=world(),l=deal(w,10),g=l.map(c=>c.a.crate);
+  t(l.length===10,'a brand-new explorer gets ten records from the Legends',l.length);
+  t(g.every((x,i)=>i===0||x!==g[i-1]),'no two flips in a row from the same genre',g);
+  t(new Set(g).size>=7,'the first ten spread across at least seven genres',[...new Set(g)]);
+  t(l.every(c=>c.why&&c.why!=='undefined'),'every card says why it was dealt',l.map(c=>c.why))}
+
+// Swipes steer it: want two hip-hop records and hip-hop comes up more after.
+{let more=0,base=0;for(let r=0;r<30;r++){const w=world(),hip=G.find(g=>/hip/i.test(g.id));const m=w.mem();for(const a of hip.albums.slice(0,2)){m.pile.push({id:a.id,kind:'want'});m.a[norm(a.artist)]=3;m.g[hip.id]=1}more+=deal(w,12).filter(c=>c.a.crate===hip.id).length;base+=deal(world(),12).filter(c=>c.a.crate===hip.id).length}
+  t(more>base,'after wanting hip-hop records, hip-hop comes up more often',{more,base})}
+
+// Passed records never come back, even in a fresh deal.
+{const w=world(),first=deal(w,5,(a,w)=>w.fyMark(a,'pass')),m=w.mem();m.seen=[];const again=deal(w,40);
+  t(!again.some(c=>first.some(f=>f.a.id===c.a.id)),'a record you passed is never dealt again',again.map(c=>c.a.id))}
+
+// A style only eases off after five passes in a row in it; one want starts the count again.
+{const w=world(),m=w.mem();m.s={};m.sp={};const a={id:'x',artist:'Y',title:'Z',sty:['Street Punk']};w.fl.from='foryou';
+  for(let i=0;i<4;i++)w.fyMark(a,'pass');t(w.mem().sp['street punk']===4,'four passes are only counted, not yet an ease-off',w.mem().sp);
+  w.fyMark(a,'want');t(w.mem().sp['street punk']===0&&w.mem().s['street punk']>0,'one want in that style starts the count again and pushes it up',w.mem())}
+
+// Someone we know: their own records' styles steer it, and their playlist albums come in beyond the Legends.
+{const own=[...Array(10)].map((_,i)=>['own'+i,['Post-Hardcore','Emo']]),w=world({owned:own,plays:[{id:'p1',artist:'From Autumn to Ashes',title:'Too Bad You\'re Beautiful',sty:['Post-Hardcore','Screamo']}]}),l=deal(w,15);
+  t(l.some(c=>c.a.id==='p1'),'a known collector gets albums from their playlists, beyond the Legends',l.map(c=>c.a.id));
+  const p=l.find(c=>c.a.id==='p1');t(p&&/playlist/i.test(p.why),'and the card says it came from their playlists',p?.why)}
+
+// Collector's edition sticks to the Legends and Grails, even for someone we know.
+{const w=world({plays:[{id:'p1',artist:'A',title:'B'}]});w.fl.from='collector';const l=deal(w,30);
+  t(l.every(c=>c.a.listed),"Collector's edition deals only Legends and Grails",l.filter(c=>!c.a.listed).map(c=>c.a.id))}
+// A record with no cover never gets dealt in Home.
+{const w=world();const bare=w.crates[0].five[0];delete bare.cover;const l=deal(w,60);
+  t(!l.some(c=>c.a===bare),'a record with no cover is never dealt')}
+// Not for me: that record never comes back, and the artist drops hard (as hard as Own it lifts).
+{const w=world(),x=w.crates[1].five[0];w.fyNo(x);const m=w.mem();
+  t(!deal(w,80).some(c=>c.a===x),'a record marked Not for me is never dealt again');t(m.a[norm(x.artist)]===-3,'and its artist drops by as much as Own it would lift it',m.a[norm(x.artist)]);
+  w.fyNo(x,1);t(!(w.mem().rj||[]).includes(x.id)&&(w.mem().a[norm(x.artist)]||0)===0,'taking it back undoes both')}
+// Generations: someone brand new sees several eras up front; someone into the 2010s gets more of them.
+{const w=world(),l=deal(w,10),e=new Set(l.map(c=>w.fyEra(c.a)));t(e.size>=4,'a brand-new explorer sees at least four generations in the first ten',[...e])}
+{const ids=G.flatMap(g=>g.albums).filter(a=>a.year>=2010&&a.year<2020).map(a=>a.id),n=(w,l)=>l.filter(c=>w.fyEra(c.a)==='10s').length;
+  let base=0,into=0;for(let i=0;i<5;i++){const w0=world();base+=n(w0,deal(w0,20));const w1=world({wants:ids.slice(0,4)});into+=n(w1,deal(w1,20))}
+  t(into>base*1.4,'after wanting a few 2010s records, more 2010s records come up',{base,into})}
+// New music: 1 in 4 to start, more for someone who wants new records more often than old ones, less for someone who keeps skipping them.
+{const w=world();t(Math.abs(w.fyNewShare({})-.25)<1e-9,'new music starts at 1 in 4',w.fyNewShare({}));
+  const fan=w.fyNewShare({fs:{nn:20,nw:8,on:40,ow:4}}),skip=w.fyNewShare({fs:{nn:30,nw:0,on:40,ow:8}});
+  t(fan>.45,'someone who wants new records more often gets more of them',fan);t(skip<=.13,'someone who skips new records gets 1 in 8',skip)}

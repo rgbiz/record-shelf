@@ -29,11 +29,13 @@ export async function cardAlbum(env,u,key){const a=await find(env,u,key).catch((
   // The link can carry Apple's cover, and only Apple's, for when the lookup didn't work.
   const c=u.searchParams.get('c')||'';if(!a.cover&&/^apple-/.test(a.id)&&c.length<300&&/^[\w-]+(\/[\w-]+)+\/[\w-]+(\.[\w-]+)+$/.test(c))a.cover=`https://is1-ssl.mzstatic.com/image/thumb/${c}/600x600bb.jpg`;
   if(!a.cover)a.cover=await Promise.race([coverFor(env,a),new Promise(ok=>setTimeout(()=>ok(''),4500))]);return a}
-export async function onRequestGet({params,request,env}){const u=new URL(request.url);let key='';try{key=decodeURIComponent(String(params.key)).slice(0,300)}catch{}
+export const onRequestGet=c=>albumPage(c,'album');
+// via 'discover': the same record as a /discover/<album> link from Home's feed. Its card says where it was found; search engines still get the one /album/ page.
+export async function albumPage({params,request,env},via){const u=new URL(request.url);let key='';try{key=decodeURIComponent(String(params.key)).slice(0,300)}catch{}
   const a=await cardAlbum(env,u,key);if(!a)return new Response(null,{status:302,headers:{location:new URL('/',u).href,'cache-control':'no-store'}});
-  const page=await(await env.ASSETS.fetch(new URL('/',u))).text(),t=a.title?`${a.title} by ${a.artist}`:a.name,d=[a.rare&&`Grail: ${a.rare.replace(/\.$/,'')}.`,a.why,`Put it on the turntable${a.year?`. Released ${a.year}`:''}.`].filter(Boolean).join(' '),at=`${HOME}/album/${encodeURIComponent(key)}`;// Older /a/ links point search engines at the /album/ address, so one record is one page to them.
+  const page=await(await env.ASSETS.fetch(new URL('/',u))).text(),t=a.title?`${a.title} by ${a.artist}`:a.name,d=[a.rare&&`Grail: ${a.rare.replace(/\.$/,'')}.`,a.why,via==='discover'?`Found digging on Going Gold Vinyl${a.year?`. Released ${a.year}`:''}.`:`Put it on the turntable${a.year?`. Released ${a.year}`:''}.`].filter(Boolean).join(' '),at=`${HOME}/album/${encodeURIComponent(key)}`;// Older /a/ links point search engines at the /album/ address, so one record is one page to them.
   const tag=(h,p,v)=>h.replace(new RegExp(`(<meta (?:property|name)="${p}" content=")[^"]*`),(_,x)=>x+esc(v));let h=page.replace(/<title>[^<]*<\/title>/,()=>`<title>${esc(t)} | Going Gold Vinyl</title>`).replace(/(<link rel="canonical" href=")[^"]*/,(_,x)=>x+esc(at));
-  for(const[p,v]of[['description',d],['og:type','music.album'],['og:title',t],['og:description',d],['og:url',at]])h=tag(h,p,v);
+  const og=via==='discover'?`${HOME}/discover/${encodeURIComponent(key)}`:at;for(const[p,v]of[['description',d],['og:type','music.album'],['og:title',t],['og:description',d],['og:url',og]])h=tag(h,p,v);
   if(a.cover){for(const[p,v]of[['og:image',framed(u,a.cover)],['og:image:alt',`Cover of ${t}`],['twitter:card','summary_large_image']])h=tag(h,p,v);h=h.replace(/<meta property="og:image:(width|height)"[^>]*>/g,'')}
   h=withLd(h,albumLd(a,at,a.why||''));
   h=h.replace('</head>',()=>`<script type="application/json" id="shared">${JSON.stringify(a).replace(/</g,'\\u003c')}</script></head>`);
