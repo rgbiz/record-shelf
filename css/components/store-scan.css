@@ -29,7 +29,7 @@ body.shopon{overflow:hidden}
 #plink{margin:0 0 16px;padding:10px 14px;border-radius:8px;background:#0000002e;font-weight:700;max-width:760px}#plink.warn{background:#ffcf3f;color:#111}
 /* The Unbox / Scan row, the same on Library, Record store and Search */
 .qrow.scr.pad{padding:0 24px}
-@media(max-width:860px){.qrow.scr.pad{padding-inline:16px}}
+@media(max-width:860px){.qrow.scr.pad{padding-inline:0}}
 @media(max-width:860px){.qrow.scr.srch{padding-inline:0}.qrow.scr.srch .qbt{flex:none}.qrow.scr.srch .qbt>*{flex:none;width:auto}.qrow.scr.srch .qbt>.sb{padding:0 22px}}
 
 /* The scan page's own steps, shown until the first scan (Rob, Dec 19: no ⓘ, the page explains itself) */
