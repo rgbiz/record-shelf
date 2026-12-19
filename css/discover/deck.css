@@ -29,5 +29,5 @@
 @keyframes dhs{0%,100%{transform:translateY(26px)}50%{transform:translateY(-26px)}}
 #dkdemo{position:absolute;inset:0;z-index:80;background:#141416f7;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:18px;text-align:left;transition:opacity .22s}#dkdemo.bye{opacity:0}#dkdemo .btn{background:#fff;color:#111;min-width:180px;justify-content:center}
 /* Home's crate: the three chips sit on their own row above the crate (js/discover/for-you.js). */
-.one #sleeve .bar .fyrow{order:-1;flex:1 0 100%;display:flex;justify-content:center}.fyrow .crf,.fyh .crf{grid-auto-columns:auto}.fyh .crf{margin:4px 0 14px}.fyh .fyg{margin:14px 0 6px}
+.one #sleeve .bar .fyrow{order:-1;flex:1 0 100%;display:flex;justify-content:center}.fyrow .crf,.fyh .crf{grid-auto-columns:auto}.fyh>.crf{margin:4px 0 14px 24px}.fyh>.fyg{margin:14px 0 6px 24px}@media(max-width:860px){.fyh>.crf,.fyh>.fyg{margin-left:16px}}
 @media(max-width:420px){.fyrow .crf{order:0;flex:0 1 auto}.fyrow .crf button{padding:0 10px;font-size:12.5px}}
