@@ -39,7 +39,7 @@ function fyNext(m,seen,gone){const T=fyTaste(),G=fl.G,mode=fl.from,known=mode===
   const L=[...fyPool(mode)].filter(ok);if(!L.length)return null;
   if(Math.random()<.2&&recent.length>=3){const fresh=L.filter(a=>!recent.slice(-5).includes(G(a)));if(fresh.length){const a=fresh[Math.floor(Math.random()*fresh.length)],g=G(a);recent.push(g);return{a,why:gName(g)?`Something different: ${gName(g)}`:'Something different'}}}
   let best=null,top=-1e9,why='';for(const a of L){const A=norm(a.artist),g=G(a),st=fyStyles(a),rs=runsOf(a),pl=T.play.has(A+'|'+norm(a.title)),fr=bt.get(a.id);
-    let s=(a.category==='crown'?2.5:a.category?2:a.plat?1.8:a.listed?1.2:1)+Math.random()*1.5;
+    let s=(a.category==='crown'?2.5:a.category?2:a.plat?(mode==='collector'?2.5:1.8):a.listed?1.2:1)+Math.random()*1.5;
     s+=1.6*Math.sign(T.art.get(A)||0)*Math.log1p(Math.abs(T.art.get(A)||0));
     let ss=0;for(const x of st){ss+=.8*Math.log1p(Math.max(0,T.sty.get(x)||0))*fyW(x);const n=m.sp?.[x]||0;if(n>=FY_EASE)ss-=.6*(n-FY_EASE+1)*fyW(x)}s+=Math.max(-4,Math.min(4,ss));
     if(!st.length)s+=.6*Math.log1p(Math.max(0,T.gen.get(g)||0));s+=.8*Math.log1p(Math.max(0,...rs.map(x=>T.run.get(x.id)||0),0));
@@ -78,12 +78,13 @@ function fyStart(mode){if(!fl)flipRoom();fyStyGet();if(mode==='friends'){fl.pick
   if(mode==='foryou'&&me&&plOK()&&SOON.friends&&!fl.btw){fl.btw=1;setTimeout(()=>btLoad()?.catch?.(()=>{}),8e3)}
   fl.deck={k:'x',l:flipDeal(12)};if(!fl.deck.l.length){fl.deck=null;fl.last=mode;return flipDraw()}fl.last=mode;flipOpen()}
 // The Home tab's own page, under the crate: the same chips, how it learns, and Unsaved. Entering Home opens the crate right away.
-function fyHome(pile){if(FYAUTO){FYAUTO=0;setTimeout(()=>{if(room==='flip'&&fl&&!fl.pick&&!fl.view&&!box.open){fyOpen();if(box.open)flipDraw()}})}const last=FY_MODES.includes(fl.last)?fl.last:FY_MODES.includes(flipMem().mode)&&flipMem().mode!=='friends'?flipMem().mode:'foryou',open=isHome()&&box.open,known=fyKnown();
+// Each visit starts on For you; a chip you tap holds for the rest of the visit.
+function fyHome(pile){if(FYAUTO){FYAUTO=0;setTimeout(()=>{if(room==='flip'&&fl&&!fl.pick&&!fl.view&&!box.open){fyOpen();if(box.open)flipDraw()}})}const last=FY_MODES.includes(fl.last)&&fl.last!=='friends'?fl.last:'foryou',open=isHome()&&box.open,known=fyKnown();
   const say=known?'It deals from everything: your playlists, more by artists you own, friends\' crates, Legends, runs and Grails. Every swipe sharpens it.':'It starts with the Legends, runs and Grails, one genre at a time, and learns from every swipe. Sign in with Discogs or add a playlist and it knows you from the first flip.';
   body(`<h2 class="sr">Home</h2><div class="flc fyh">${fyChips(open?fl.from:'','fyh')}<p class="note">Swipe left for the ones you want, right for the ones you own, down to pass. It never deals a record you already own or want.</p><p class="note fwhy">${say}</p>${open?'':`<div class="fyg"><button class="btn" data-fyh="${last}">Start flipping ${esc(FY_NAME[last])}</button></div>`}${pile}</div>`)}
 
-// Coming back to Home picks up the crate where you left it; the first time, it deals the chip you used last (For you to start).
-function fyOpen(){const o=oneLast,m=flipMem(),last=FY_MODES.includes(fl.last)?fl.last:m.mode==='collector'?'collector':'foryou';
+// Coming back to Home picks up the crate where you left it; otherwise it deals For you (or the chip you tapped earlier this visit).
+function fyOpen(){const o=oneLast,last=FY_MODES.includes(fl.last)&&fl.last!=='friends'?fl.last:'foryou';
   if(o&&o.bin?.c?.flip&&FY_MODES.includes(fl.from)&&o.set?.length&&all.get(o.id)&&!gotIt(all.get(o.id))){bin=o.bin;set=o.set;return show(o.id)}fyStart(last)}
 // When a Home crate runs out of records to deal.
 function fyEnd(){const n=pileN(),mode=fl.from,other=mode==='foryou'?'collector':'foryou',again=()=>{fl.deck={k:'x',l:flipDeal(12)};if(!fl.deck.l.length){fl.deck=null;return dkSay(`That's everything ${FY_NAME[mode]} has right now`,'You\'ve flipped every record it can deal. Try the other crate, or search for anything.',[...n?[['Review and submit','',openPile]]:[],[`Flip ${FY_NAME[other]}`,n?'o':'',()=>fyStart(other)],['Search','o',()=>{box.close();enter('search')}]])}flipOpen()};
