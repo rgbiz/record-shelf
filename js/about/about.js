@@ -6,7 +6,7 @@ const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 document.documentElement.classList.add('js');
 
 // Steps: how long each one holds, in milliseconds. The last one holds before the story starts again.
-const PLANS={unbox:[600,1300,1000,1400,1700,1600,2800],gold:[600,550,550,550,550,700,900,3000],feed:[500,1300,1300,1300,3400],deck:[600,1300,900,4200]};
+const PLANS={unbox:[600,1300,1000,1400,1700,1600,2800],gold:[600,550,550,550,550,700,900,3000],feed:[500,1300,1300,1300,3400],deck:[600,1300,900,4200],party:[700,1200,800,900,1300,3200]};
 
 function stepper(el,plan){let i=0,t=0,run=false;const n=plan.length;
   const show=k=>{for(let j=1;j<n;j++)el.classList.toggle('on'+j,j<=k)};
