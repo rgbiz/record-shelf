@@ -49,3 +49,5 @@ body.shopon{overflow:hidden}
 .shcam{flex:none}
 /* Under the camera the steps fold into one line */
 details.shintro{border-top:1px solid #ffffff22;padding-top:10px}details.shintro summary{cursor:pointer;font-weight:700;opacity:.8;list-style:none}details.shintro summary::-webkit-details-marker{display:none}details.shintro summary::after{content:" ›"}details.shintro[open] summary::after{content:" ⌄"}
+/* ⓘ next to Done brings How it works back */
+.shqq{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;margin-left:auto;background:none;border:0;color:#fff;cursor:pointer;flex:none}.shqq svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}.shqq:hover{background:#ffffff14}
