@@ -260,3 +260,4 @@ details p{padding:0 0 22px;color:var(--soft);max-width:40em}
 .vfr .bub{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);white-space:nowrap;padding:7px 12px;border-radius:999px;background:#fff;font-size:13px;font-weight:700;box-shadow:0 4px 12px #0002;animation:bub 4.8s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-6px)}}@keyframes bub{0%,10%{opacity:0;transform:translate(-50%,8px)}20%,85%{opacity:1;transform:translate(-50%,0)}100%{opacity:0}}
 @media(prefers-reduced-motion:reduce){.gv *,.gv *::before{animation:none!important}.vcol .em{background:var(--gold);border-color:var(--gold)}.vhome .pop img{transform:translateY(-4px) rotate(var(--r))}.vlis .bar b{width:40%}}
+.party .tags li{background:#1b1b1e1a;color:var(--ink)}
