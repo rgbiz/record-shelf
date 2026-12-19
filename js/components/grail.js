@@ -1,8 +1,10 @@
 // The Grail popover and the swap sheet.
 // Grail. The rainbow mark's popover, the Learn more sheet, Which copy do I have?, the swap and the pressing picker. One sheet (#gdlg) carries them all.
 // Discogs owner counts: Discogs blocks our server, so a signed-in visitor's browser counts and the site keeps the number for everyone, with its date.
-const OWN={};let ownAt=0;const ownKey=a=>a?.plat?.key||'';
-async function ownLoad(){if(!API||ownAt)return;ownAt=1;const d=await fetch('/api/discogs/owners').then(r=>r.ok?r.json():{}).catch(()=>({}));Object.assign(OWN,d.owners||{});gRedo()}
+const OWN={};let ownAt=null;const ownKey=a=>a?.plat?.key||'';
+function ownLoad(){if(!API)return Promise.resolve();return ownAt||=fetch('/api/discogs/owners').then(r=>r.ok?r.json():{}).catch(()=>({})).then(d=>{Object.assign(OWN,d.owners||{});gRedo()})}
+// Opening the Grail page signed in counts every scarce Grail still missing a number (or older than a week), one every few seconds so Discogs doesn't turn us away.
+async function ownAll(){if(!me||TEST||ownAll.on)return;ownAll.on=1;await ownLoad();for(const a of FINDS.filter(a=>a.plat?.kind==='scarce')){const o=OWN[ownKey(a)];if(o&&Date.now()-o.at<7*864e5)continue;await ownCount(a);await wait(4000)}}
 const ownOf=a=>{const o=OWN[ownKey(a)];if(o)return o;if(TEST&&a?.plat){const n=[...a.id].reduce((s,c)=>s*31+c.charCodeAt(0)>>>0,7)%480+60;return{n,at:Date.now(),sample:true}}return null};
 const grailV=(a,v)=>!!a?.plat&&!!v&&(v.g||isPlat(a,{id:v.id,format:v.format,tags:v.format,label:v.label,cat:v.cat,year:v.year}));
 async function gVers(a){if(Array.isArray(a.pv))return a.pv;try{if(TEST)throw 0;a.pv=await pressings(a)}catch(e){if(!TEST)throw e;a.pvs=true;a.pv=[...SAMPLEV,...a.plat?[{id:9001,year:String(a.plat.pressed||''),country:'',label:'',cat:'',format:'Vinyl, LP, '+a.plat.pressing.name,g:true}]:[]]}return a.pv}
@@ -14,8 +16,8 @@ const gOwn=a=>{const o=ownOf(a);return o?{b:`${o.n.toLocaleString()} on Discogs 
 // Scarce means 1,000 copies or fewer (FEW). Our list gives the pressed count in words ("400 made", "About 25 known"); some only say "A few known".
 const gMade=t=>{t=String(t||'');const v=/survived|left/i.test(t)?'survived':/known|confirmed|exist/i.test(t)?'known to exist':'pressed',r=t.match(/(\d[\d,]*)\s*or\s*(\d[\d,]*)/),m=t.match(/(\d[\d,]*)/);
   if(/test press/i.test(t))return{n:'A few',l:'test copies made'};if(r)return{n:r[1]+'–'+r[2],l:v};if(m)return{n:(/about|around/i.test(t)?'~':/under|fewer|less/i.test(t)?'<':'')+m[1],l:v};if(/handful|few/i.test(t))return{n:/handful/i.test(t)?'A handful':'A few',l:v};return{n:'?',l:'pressed, nobody kept count'}};
-// A mispress or misprint on your own shelf says what's off about it, from Discogs (rareNote). Test pressings say so too.
-const gMis=a=>/mispr/i.test(a?.rare||''),gOff=a=>!a?.rare||a.plat?'':a.rnote?gRow('!',gMis(a)?"What's off about it":'About this copy',a.rnote):gMis(a)?gRow('!',"What's off about it",`Discogs lists it as a ${a.rare.toLowerCase()} but doesn't say what's off.`):'';
+// A mispress or misprint you own is not a Grail: one plain line on its page says so, and what's off if Discogs tells us (Rob, Dec 19).
+const gMisLine=a=>a?.owned&&a.mis?`<p class="iwhy imis">Your copy is a ${a.mis.toLowerCase()}. ${esc(a.rnote||"Discogs doesn't say what's off.")}</p>`:'';
 const gScarce=a=>a?.plat?a.plat.kind==='scarce':kindOf(a)==='scarce';
 function gStats(a){if(!gScarce(a))return'';const m=gMade(a.plat?a.plat.rare:a.rare),o=a.plat?ownOf(a):null;
   return`<div class="gstw" data-gst="${esc(a.id)}"><div class="gstat"><span><b>${esc(m.n)}</b><small>${esc(m.l)}</small></span>${a.plat?`<span><b>${o?o.n.toLocaleString():'–'}</b><small>${o?'own one on Discogs':me&&live?'Discogs owners: counting now':'Discogs owners: not counted yet'}</small></span>`:''}</div><p class="gcut">Scarce means ${FEW.toLocaleString()} copies or fewer.${o?` Owners as of ${gDay(o.at)}${o.sample?' (test sample)':''}.`:a.plat&&!(me&&live)?' Counted the first time a Discogs member opens it.':''}</p></div>`}
@@ -26,7 +28,7 @@ const gRow=(i,t,s,c='')=>`<div class="mkr"><span class="dbg ${c}" aria-hidden="t
 function grailPop(a){const p=a.plat,k=kindOf(a),mine=a.platinum,o=gOwn(a),chk=a.owned&&!mine&&editable();if(p)ownCount(a);
   return((on||rack)?.id===a.id?gRow('✦','Why it glows',`Every ${GRAIL} album gets the rainbow while it spins, whichever copy you play.`,'gst'):'')
   +gRow(ICO.plat,`${GRAIL} · ${KIND[k]||'Rare pressing'}`,p?(mine?'Your copy: ':`The ${GRAIL} copy: `)+grName(p):'Your copy: '+a.rare,'grail')
-  +(gScarce(a)?gStats(a)+(p?.why?`<p class="gwhy1">${esc(p.why)}</p>`:''):p?gRow('#',p.rare,p.why)+gRow('👥',o.b,o.s):gOff(a))
+  +(gScarce(a)?gStats(a)+(p?.why?`<p class="gwhy1">${esc(p.why)}</p>`:''):p?gRow('#',p.rare,p.why)+gRow('👥',o.b,o.s):'')
   +(p&&a.owned&&!mine?gRow('●',gYour(a),'Not the '+GRAIL+' copy, for now'):'')
   +(p?`<button type="button" class="lk" data-gx="${chk?'check':'learn'}">${chk?'Which copy do I have?':'Learn more'}</button>`:'')}
 // The sheet. G holds what it shows: learn, check, pick or confirm.
