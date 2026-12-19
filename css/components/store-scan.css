@@ -60,7 +60,7 @@ details.shintro{border-top:1px solid #ffffff22;padding-top:10px}details.shintro 
 .shmark{display:inline-flex;align-self:flex-start;border:2px solid #fff;border-radius:999px;overflow:hidden}.shmark button{background:none;border:0;color:#fff;font:inherit;font-weight:700;padding:8px 18px;cursor:pointer}.shmark button[aria-pressed=true]{background:#fff;color:#111}
 .shnote{margin:0;font-size:14px;opacity:.85;line-height:1.45}.shacts{display:grid;grid-template-columns:1fr 1fr;gap:10px}.shacts .btn{display:flex;align-items:center;justify-content:center;gap:8px;text-align:center;min-height:48px;margin:0}.shacts .btn svg{width:18px;height:18px}.shacts .shnext{grid-column:1/-1;background:#ffcf3f;border-color:#ffcf3f;color:#111}.shacts .shrev{grid-column:1/-1}
 /* The scan page (Rob, Dec 19): like a record in Home. Big cover that plays a clip, marks, pressing, Own it / Want it / Don't save, songs, pinned buttons. */
-#shop{padding-bottom:calc(var(--shb,0px) + 16px)}
+#shop{padding-bottom:var(--shb,0px)}#shop:not(.res){padding-bottom:calc(var(--shb,0px) + 16px)}
 #shop .shmark button{padding:8px 14px}
 .shalb{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px}.shalb h3{margin:6px 0 0;font-size:22px;line-height:1.2}.shby{margin:0;opacity:.8}.shps{margin:0;font-size:13px;opacity:.75}
 .shart{position:relative;width:min(78vw,340px);aspect-ratio:1;padding:0;border:0;border-radius:10px;overflow:hidden;background:#222;cursor:pointer;box-shadow:0 10px 30px #0008}.shart img,.shart .cov{width:100%;height:100%;object-fit:cover;display:block}
@@ -70,7 +70,7 @@ details.shintro{border-top:1px solid #ffffff22;padding-top:10px}details.shintro 
 .shalb .dcp{justify-content:center}
 #shop.res .shmark{align-self:center}#shop.res .shnote{text-align:center}
 .shsongs h3{margin:6px 0 4px;font-size:15px}.shsongs .itl{margin:0;padding-left:22px}.shsongs .itl li{display:flex;justify-content:space-between;gap:10px;padding:3px 0;font-size:14px}.shsongs .itot{margin:0 0 4px;font-size:13px;opacity:.75}
-#shop.res .shfirst{display:none}#shop.res .shacts{position:sticky;bottom:0;z-index:2;margin:0 -18px;padding:14px 18px 12px;background:linear-gradient(transparent,#141416 30%)}
+#shop.res .shfirst{display:none}#shop.res .shacts{position:sticky;bottom:0;z-index:2;margin:0 -18px;padding:14px 18px 16px;background:linear-gradient(transparent,#141416 30%)}
 #shop{max-width:none}#shop .shres{width:100%;max-width:640px;margin:0 auto;display:none;flex-direction:column;gap:14px}#shop.res .shres{display:flex}
 .fpile button.fth{border:0;padding:0;background:none;cursor:pointer}.fsct{border:0;padding:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
 @media (max-width:380px){#shop .shmark button{padding:8px 10px;font-size:14px}}
