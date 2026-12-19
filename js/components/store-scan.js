@@ -35,7 +35,7 @@ function shopStop(){SHOP.on=false;clearTimeout(SHOP.t);SHOP.stream?.getTracks().
 function shopDone(){shopStop();if(shopWaiting())openPile()}
 const shopWaiting=()=>flipMem().pile.filter(p=>!SUB.ids.has(p.id)).length;
 // This visit's scans, newest first, each with what you marked. Tap one to see it again.
-function shopDraw(){const s=$('#shop');if(!s)return;const l=shopMem().list,n=shopWaiting(),st=x=>{const a=all.get(x.id),k=a&&(youOwn(a)?'have':inPile(a));return k==='have'?'<em class="own">Own it</em>':k==='want'?'<em class="want">Want it</em>':'<em>Looked</em>'};
+function shopDraw(){const s=$('#shop');if(!s)return;const l=shopMem().list,n=shopWaiting(),st=x=>{const a=all.get(x.id),k=a&&youOwn(a)?'have':flipMem().pile.find(p=>p.id===x.id)?.kind;return k==='have'?'<em class="own">Own it</em>':k==='want'?'<em class="want">Want it</em>':'<em>Looked</em>'};
   s.querySelector('.shlist').innerHTML=l.length?`<h3>This visit</h3><div class="shrow">${l.map((x,i)=>`<button data-shop="open:${i}">${x.cover?`<img src="${esc(x.cover)}" alt="" loading="lazy">`:'<span class="shnc"></span>'}<b>${esc(x.title)}</b><small>${esc(x.artist)}</small>${st(x)}</button>`).join('')}</div>${n?`<p class="shn">${n} waiting in Unsaved. Tap Done after you pay, then Submit.</p>`:''}`:''}
 async function shopCam(){const v=$('#shop video');if(!navigator.mediaDevices?.getUserMedia)return shopSay('This browser can\'t use the camera here. Type the number under the barcode instead.',1);
   try{SHOP.stream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}}})}
