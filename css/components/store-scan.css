@@ -5,8 +5,8 @@
 .shopb{display:flex;align-items:center;gap:6px;flex:none}.shopc .btn{white-space:nowrap}
 .shopq,.shqq{display:grid;place-items:center;width:40px;height:40px;border-radius:50%}.shopq svg,.shqq svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}.shopq:hover,.shqq:hover{background:#ffffff22}
 /* How it works */
-#shophow{border:0;border-radius:14px;padding:0;width:min(460px,calc(100vw - 28px));max-height:calc(100dvh - 28px);background:#141416;color:#fff}#shophow::backdrop{background:#000a}
-.shh{padding:22px 24px 24px}.shh h3{font-size:26px;margin-top:16px}.shlead{margin:6px 0 0;opacity:.85}.shsmall{font-size:14px;opacity:.75;margin:14px 0 0}.shh .ctl{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.shh .btn{background:#ffcf3f;color:#111}.shh .btn.o{background:none;color:#fff}
+#shophow{position:fixed;inset:0;margin:auto;height:fit-content;overflow-y:auto;border:0;border-radius:14px;padding:0;width:min(460px,calc(100vw - 28px));max-height:calc(100dvh - 28px);background:#141416;color:#fff}#shophow::backdrop{background:#000a}
+.shh{padding:22px 24px 24px}.shh h3{font-size:26px;margin-top:16px}.shlead{margin:6px 0 0;opacity:.85}.shsmall{font-size:14px;opacity:.75;margin:14px 0 0}.shh .ctl{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.shh .btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;background:#ffcf3f;color:#111}.shh .btn.o{background:none;color:#fff}
 .shh .steps{margin-top:16px}
 /* The little film: a phone scans a sleeve's barcode, then the album page pops up with Own it. */
 .shdemo{height:150px;display:grid;place-items:center;border-radius:10px;background:radial-gradient(circle at 50% 40%,#2b2b31,#141416)}
@@ -23,7 +23,7 @@
 @keyframes shown{0%,66%{background:#fff;color:#111}72%,92%{background:#ffcf3f;color:#111}}
 @media(prefers-reduced-motion:reduce){.shlz,.shsl,.shpg,.shpg span{animation:none}.shpg{transform:none}}
 /* The camera screen, under the album page so closing an album goes back to scanning. */
-#shop{position:fixed;inset:0;z-index:56;background:#141416;color:#fff;overflow-y:auto;overscroll-behavior:contain;padding:max(14px,env(safe-area-inset-top)) 18px calc(var(--mini,0px) + 24px);display:flex;flex-direction:column;gap:12px}
+#shop{position:fixed;inset:0;left:var(--rail,0px);z-index:56;background:#141416;color:#fff;overflow-y:auto;overscroll-behavior:contain;padding:max(14px,env(safe-area-inset-top)) 18px calc(var(--mini,0px) + 24px);display:flex;flex-direction:column;gap:12px}
 body.shopon{overflow:hidden}
 .shtop{display:flex;align-items:center;gap:8px;max-width:640px;width:100%;margin:0 auto}.shtl{display:flex;align-items:center;gap:8px;flex:1;font-size:19px}.shtl svg{color:#ffcf3f}.shtop .btn{background:#ffcf3f;color:#111;min-height:42px}
 .shcam{position:relative;width:100%;max-width:640px;margin:0 auto;aspect-ratio:4/3;max-height:52dvh;border-radius:12px;overflow:hidden;background:#000}
