@@ -6,7 +6,7 @@ const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 document.documentElement.classList.add('js');
 
 // Steps: how long each one holds, in milliseconds. The last one holds before the story starts again.
-const PLANS={unbox:[600,1300,600,1700,2600],gold:[600,550,550,550,550,700,900,3000],feed:[500,1300,1300,1300,3400],deck:[600,1300,900,4200]};
+const PLANS={unbox:[700,1100,1400,1700,1600,2800],gold:[600,550,550,550,550,700,900,3000],feed:[500,1300,1300,1300,3400],deck:[600,1300,900,4200]};
 
 function stepper(el,plan){let i=0,t=0,run=false;const n=plan.length;
   const show=k=>{for(let j=1;j<n;j++)el.classList.toggle('on'+j,j<=k)};
@@ -64,8 +64,6 @@ else if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>e
 else demos.forEach(d=>d.start());
 document.addEventListener('visibilitychange',()=>{if(document.hidden)demos.forEach(d=>d.stop())});
 
-// The unbox scan line travels the height of the shelf.
-const sh=document.querySelector('.unst .shelf');if(sh){const set=()=>sh.parentElement.style.setProperty('--sh',sh.offsetHeight+'px');set();addEventListener('resize',set)}
 
 // Sections ease in as they scroll into view.
 if(!still&&'IntersectionObserver'in window){const els=document.querySelectorAll('.hcopy,.idea .wrap>*,.ways h2,.wcard,.how h2,.fcopy,.also>div,.prom>div,.build .wrap>*,.faqb .wrap>*,.end .wrap');
