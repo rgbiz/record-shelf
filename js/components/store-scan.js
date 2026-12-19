@@ -133,7 +133,9 @@ function shopCred(){const a=SHOP.cur,c=$('#shop .shcred');if(!a||!c)return;const
 clipHost({live:()=>!!SHOP.on&&!SHOP.spun&&!!$('#shop')?.classList.contains('res'),rec:()=>SHOP.cur,open:a=>recOpen(a),play:()=>{const au=clipAudio();au.muted=false;au.play().catch(()=>{})},resize:()=>requestAnimationFrame(shopBottom)});
 for(const ev of['play','pause'])clipAudio().addEventListener(ev,()=>shopCred());
 // Playing the album in the real player (Spotify, from its album page) stops the clip, and the mini player follows the song you played until the next scan.
-{const f=load;load=function(...x){if(SHOP.on){shopHush();SHOP.spun=true}return f.apply(this,x)}}
+{const f=load;load=function(...x){if(SHOP.on){shopHush();SHOP.spun=true;const m=$('#mini');if(m)delete m.dataset.a;$('#shop .shtip')?.remove()}return f.apply(this,x)}}
+// Once the song is playing, the mini player's tap goes to the turntable, so the scanner steps aside for it.
+document.addEventListener('click',e=>{if(SHOP.on&&SHOP.spun&&e.target.closest?.('#mini')&&!e.target.closest('.mpl'))shopStop()},true);
 // One tap on the cover opens the album page; two taps want it (Home's gesture).
 function shopArt(){const a=SHOP.cur;if(!a)return;if(SHOP.tap&&Date.now()-SHOP.tap<300){clearTimeout(SHOP.tapT);SHOP.tap=0;if(inPile(a)!=='want')pileTog(a,'want');shopDraw();shopShow(a);const b=$('#shop .fdburst');b?.classList.remove('on');void b?.offsetWidth;b?.classList.add('on');return}
   SHOP.tap=Date.now();SHOP.tapT=setTimeout(()=>{SHOP.tap=0;recOpen(a)},300)}
