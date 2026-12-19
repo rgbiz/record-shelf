@@ -16,7 +16,7 @@ function swWhat(a,k){const p=inPile(a),w=youWant(a);
 const swWid=a=>youWant(a)?+((elsewhere()?YA.want.find(r=>keys(r).some(k=>keys(a).includes(k)))?.id:a.wid||(a.dg?.kind==='want'&&a.dg.rel?.id))||0):0;
 const swUnw=(a,wid)=>{if(!wid)return;const m=flipMem(),e=m.pile.find(p=>p.id===a.id&&p.kind==='have');if(e){e.unw=wid;a.unw=wid;flipKeep(m)}};
 // Puts a record in Unsaved as owned or wanted. It never takes one out (the buttons' pileTog does that).
-function swPut(a,k){const kind=k==='got'?'have':'want',wid=kind==='have'?swWid(a):0,m=flipMem();m.pile=m.pile.filter(p=>p.id!==a.id);m.pile.push(keep1(a,kind));flipKeep(m);swUnw(a,wid)}
+function swPut(a,k){const kind=k==='got'?'have':'want',wid=kind==='have'?swWid(a):0,m=flipMem();m.pile=m.pile.filter(p=>p.id!==a.id);m.pile.push(keep1(a,kind));flipKeep(m);swUnw(a,wid);if(!isFlip())fyLog(a,k,'o')}
 // A short note under the crate, gone after a moment.
 function swSay(t){if(!t)return;let n=box.querySelector('#swnote');if(!n){n=document.createElement('p');n.id='swnote';n.setAttribute('role','status');box.append(n)}n.textContent=t;n.classList.remove('bye');n.classList.add('on');clearTimeout(swSay.t);swSay.t=setTimeout(()=>n.classList.add('bye'),2400)}
 // Left or right in any crate but Discover: mark it, then flip on to the next record.
