@@ -23,7 +23,7 @@
 .fdpl,.fdtap{font-family:inherit;font-weight:700;font-size:14px;line-height:1;padding:10px 14px;border-radius:99px;background:#0006;color:#fff;cursor:pointer;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}.fdpl.gs{background:#e6b422;color:#111}.fdpl b{margin-left:6px;display:inline-block}.fdpl.gs b{animation:fypop .45s ease-out}
 .fdtap{background:#fff;color:#111}
 .fdi{width:38px;height:38px;display:grid;place-items:center;border-radius:50%;background:#0006;color:#fff;cursor:pointer;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}.fdi svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.fdhint{position:absolute;left:50%;bottom:110px;translate:-50% 0;z-index:4;background:#000c;color:#fff;padding:14px 18px;border-radius:14px;text-align:center;line-height:1.6;font-size:14px;cursor:pointer;width:max-content;max-width:86%}
+.fdhint{position:absolute;left:50%;top:64px;translate:-50% 0;z-index:4;background:#000c;color:#fff;padding:14px 18px;border-radius:14px;text-align:center;line-height:1.6;font-size:14px;cursor:pointer;width:max-content;max-width:86%}
 .fdmsg,.fdsave{background:#1c1c1c}.fdsave{background:#e6b422}
 .fdcard{position:relative;z-index:1;background:#fff;color:#111;border-radius:18px;padding:28px 24px;max-width:360px;text-align:center}.fdcard h3{margin:0 0 8px}.fdcard p{margin:0 0 14px}.fdcard .ctl{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 .fdbig{font-size:64px;font-weight:800;line-height:1;margin:0 0 4px!important}.fdcard .fine{margin:12px 0 0;opacity:.7}
