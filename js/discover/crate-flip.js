@@ -69,7 +69,7 @@ const flipSheet=c=>`<div class="fsheet"><p class="fwhy">${esc(c.why)}</p><p clas
 const SUB={run:false,ids:new Set(),pct:0,say:''};
 // Hauls: every send to Discogs becomes a haul you can open again. The pile is only what hasn't been sent.
 // Hauls made in a preview test mode stay in that mode, so they never reach your real profile or count toward your real wall.
-const HAULK='going-gold.hauls'+(TEST?'.test-'+TEST:''),hauls=()=>SAFE.get(HAULK)||[],haulsKeep=l=>{SAFE.set(HAULK,l.slice(0,30));pileUI();profSync()},haulSave=h=>{const L=hauls(),i=L.findIndex(x=>x.id===h.id);if(i>=0)L[i]=h;else L.unshift(h);haulsKeep(L)};
+const HAULK='going-gold.hauls'+(TEST?'.test-'+TEST:''),hauls=()=>SAFE.get(HAULK)||[],haulsKeep=l=>{SAFE.set(HAULK,haulsCap(l));pileUI();profSync()},haulsCap=l=>{let n=0;return l.filter(h=>h&&(h.st==='send'||++n<=30))},haulSave=h=>{const L=hauls(),i=L.findIndex(x=>x.id===h.id);if(i>=0)L[i]=h;else L.unshift(h);haulsKeep(L)};
 {const b=SAFE.get('going-gold.bell');if(b?.ps){SAFE.set(HAULK,[{id:'h'+Date.now().toString(36),at:Date.now(),src:'pile',ps:b.ps,kind:b.kind||{},fail:b.fail||0,st:'in',seen:false},...hauls()]);SAFE.set('going-gold.bell',null)}}
 // The pile's count and a new or sending haul show on their own tabs, so the header stays clear.
 function tabBadges(){if(!ONE)return;try{const n=pileN(),H=hauls(),nw=H.filter(h=>!h.seen&&h.st==='in').length,hot=SUB.run||nw;for(const b of document.querySelectorAll('#tabs [data-r=pile],#onav .os [data-r=pile]')){b.querySelector('.pbn')?.remove();if(n)b.insertAdjacentHTML('beforeend',`<b class="pbn tb">${n>99?'99+':n}</b>`);b.setAttribute('aria-label',n?`Unsaved, ${n} not submitted yet`:'Unsaved')}
