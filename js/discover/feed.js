@@ -9,9 +9,10 @@ const FD_REC=SV('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5.5"/
 let FD=null,fdKey=0,FD_SEED=null;
 const fdMuted=()=>!!SAFE.get(FD_MUTE);
 // Pausing the mini player holds, like mute (Rob, Dec 19): the next records stay paused until you press play again. Kept for this visit.
-const FD_HOLD='going-gold.feed-paused',fdHeld=()=>{try{return sessionStorage.getItem(FD_HOLD)==='1'}catch{return false}},fdHold=on=>{try{on?sessionStorage.setItem(FD_HOLD,'1'):sessionStorage.removeItem(FD_HOLD)}catch{}};
+// The clip itself, the pause that holds and the mini player live in js/components/clip-player.js, shared with any page that plays one record's preview.
+const fdHeld=clipHeld,fdHold=clipHold;
 const fdLive=()=>!!(FD?.el?.isConnected&&room==='flip'&&!document.hidden);
-const fdAu=()=>{if(!FD.au){FD.au=Object.assign(new Audio(),{loop:true,preload:'auto'});for(const ev of['play','pause','volumechange'])FD.au.addEventListener(ev,()=>oneMini())}return FD.au};
+const fdAu=()=>FD.au=clipAudio();
 function fdHush(){if(FD?.au){FD.au.pause();FD.tok=(FD.tok||0)+1}}
 
 // Start a feed for one of Home's crates. For you and Collector's edition deal from the picker; Borrowed Tastes looks through friends' crates first.
@@ -68,8 +69,7 @@ function fdGo(d){if(FD?.el)fdTo(FD.i+d,1)}
 // One you were sent a link to stays where it is.
 function fdSink(y){fyNoPrev(y.a);if(!FD||y.sunk||y.seed)return;const j=FD.l.indexOf(y);if(j<=FD.i+0||j<0)return;y.sunk=1;const to=Math.min(FD.l.length-1,j+4);if(to<=j)return;
   FD.l.splice(j,1);FD.l.splice(to,0,y);const el=FD.el.querySelector(`[data-k="${y.k}"]`),after=FD.el.querySelector(`[data-k="${FD.l[to-1].k}"]`);if(el&&after)after.after(el)}
-async function fdPrev(a){if(a.prev!==undefined)return a.prev;try{const h=a.hear||a,ap=await appleOf(a),l=await apple('search?entity=song&limit=25&term='+encodeURIComponent(h.artist+' '+h.title.replace(/\(.*?\)/g,'')));
-    const t=l.find(t=>t.previewUrl&&ap&&t.collectionId==ap)||l.find(t=>t.previewUrl&&by(h,t.artistName)&&titled(h,t.collectionName.replace(/ - (Single|EP)$/,'')));a.prev=t?.previewUrl||'';const u=t?.collectionViewUrl||t?.trackViewUrl||'';if(/^https:\/\/music\.apple\.com\//.test(u))a.prevAt=u.split('?')[0]}catch{return''}return a.prev}
+const fdPrev=clipFind;
 async function fdPlay(a){const tok=FD.tok=(FD.tok||0)+1,au=fdAu();au.pause();fdPill(0);const url=await fdPrev(a);if(!FD||tok!==FD.tok||!fdLive())return;
   const s=FD.el.querySelector(`.fds[data-k="${FD.l[FD.i]?.k}"]`);s?.querySelector('.fdnone')?.toggleAttribute('hidden',!!url);const am=s?.querySelector('.fdam');if(am&&a.prevAt){am.href=a.prevAt;am.hidden=false}if(!url)return oneMini();
   if(au.src!==url){au.src=url}au.currentTime=0;au.muted=fdMuted();if(fdHeld())return oneMini();au.play().catch(()=>{au.muted=true;FD.blocked=1;au.play().catch(()=>{});fdTapOnce()})}
@@ -132,13 +132,6 @@ document.addEventListener('keydown',e=>{if(!fdLive()||e.target.closest?.('input,
 // Share a record from the feed: the link opens Home on that record, and its card shows the cover, title and artist.
 function fdShare(a,b){const art=/^https:\/\/[\w-]+\.mzstatic\.com\/image\/thumb\/([\w\/.-]+)\/\d+x\d+\w*\.\w+$/.exec(COVERS.get(a.id)||a.cover||'')?.[1],c=!a.listed&&art?'?c='+art:'';
   shareOut(location.origin+'/discover/'+linkOf(a).split('/album/')[1]+c,{title:`${a.title} by ${a.artist}`,text:`Found this digging on Going Gold Vinyl: ${a.title} by ${a.artist}`,b})}
-// The mini player at the bottom runs the feed's preview while you're in Home: play and pause the clip, tap the bar for the album page.
-// In Home it always shows the record on screen, never the turntable or Spotify. A record Apple has no preview for shows "No preview" and no play button.
-const fdMiniOn=()=>fdLive()&&!!FD.l[FD.i]?.a;
-function fdMini(){const m=$('#mini'),a=FD.l[FD.i].a,has=!!a.prev&&FD.au?.src===a.prev,pl=has&&!FD.au.paused&&!FD.au.muted;m.dataset.fd='1';m.setAttribute('aria-label','Open the album page');m.toggleAttribute('data-on',true);$('#tmini')?.removeAttribute('data-on');
-  const np=has?'y':a.prev===''?'n':'?';if(m.dataset.a!==a.id||m.dataset.np!==np){m.dataset.a=a.id;m.dataset.np=np;m.querySelector('.md').innerHTML=disc(a.pressing,lab(a),'mini-'+a.id,'',inked(a));m.querySelector('b').textContent=a.title;m.querySelector('small').textContent=a.artist+(has?' · preview':a.prev===''?' · no preview':'')}
-  const q=m.querySelector('.mpl');q.hidden=!has;q.setAttribute('aria-label',pl?'Pause the preview':'Play the preview');q.innerHTML=pl?'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
-  m.classList.toggle('spin',pl&&!still);document.body.style.setProperty('--mini',m.offsetHeight+'px');requestAnimationFrame(fdSize)}
-// Caught on the way down, before the mini player's own buttons (which would start Spotify). The bar is built after this file loads.
-document.addEventListener('click',e=>{const m=e.target.closest?.('#mini');if(!m?.dataset.fd||!fdMiniOn())return;e.preventDefault();e.stopImmediatePropagation();const a=FD.l[FD.i].a;
-  if(!e.target.closest('.mpl')||!a.prev)return recOpen(a);if(FD.blocked&&!fdHeld()){fdUnblock();return oneMini()}const au=FD.au;if(au.paused||au.muted){fdHold(0);FD.blocked=0;fdPill(0);if(fdMuted())fdMute(false);au.muted=false;au.play().catch(()=>{})}else{fdHold(1);au.pause()}oneMini()},true);
+// The mini player shows Home's record on screen (clip-player.js): play and pause run the clip, a tap on the bar opens the album page.
+clipHost({live:()=>fdLive(),rec:()=>FD?.l[FD.i]?.a,open:a=>recOpen(a),blocked:()=>!!FD?.blocked,unblock:fdUnblock,resize:()=>requestAnimationFrame(fdSize),
+  play:()=>{const au=fdAu();FD.blocked=0;fdPill(0);if(fdMuted())fdMute(false);au.muted=false;au.play().catch(()=>{})}});
