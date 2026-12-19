@@ -13,7 +13,7 @@
 .fdnone{position:absolute;left:50%;bottom:10px;translate:-50% 0;font-size:12px;font-weight:700;background:#000b;padding:5px 10px;border-radius:99px;white-space:nowrap}
 .fdmeta{margin-top:24px}.fdmeta h3{margin:0;font-size:clamp(20px,3.2vh,28px);line-height:1.15}.fdmeta h3 .lk{color:inherit;font:inherit;text-decoration:none;text-align:left;padding:0}.fdmeta>p{margin:4px 0 0;font-weight:600;opacity:.85}
 .fdmeta .dcp{margin-top:10px;justify-content:flex-start}.fdwhy{font-size:13px;opacity:.75;margin-top:8px!important}
-.fdr{position:absolute;right:8px;bottom:30px;z-index:2;display:flex;flex-direction:column;gap:16px}
+.fdr{position:absolute;right:8px;bottom:56px;z-index:2;display:flex;flex-direction:column;gap:16px}
 .fdb{display:flex;flex-direction:column;align-items:center;gap:5px;color:#fff;background:none;font-family:inherit;font-weight:700;font-size:11px;line-height:1;cursor:pointer;padding:0}
 .fdb svg{width:26px;height:26px;padding:12px;box-sizing:content-box;border-radius:50%;background:#0007;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:background .15s,transform .15s}.fdb svg .f{fill:currentColor;stroke:none}
 .fdb:active svg{transform:scale(.9)}.fdb.wt[aria-pressed=true] svg{background:#e6b422;color:#111;fill:currentColor}.fdb.own[aria-pressed=true] svg{background:#22a861}
