@@ -47,17 +47,15 @@
 /* Phone crate view hides the top bar, so the icon moves to the end of the Back row. */
 @media(max-width:860px){.one[data-view=crate] #space .svdot.sp:not([hidden]){display:inline-grid!important;order:3;margin-left:auto}}
 /* The panel. */
-#svpanel{position:fixed;z-index:90;width:min(360px,calc(100vw - 20px));padding:14px 16px 16px;border-radius:16px;background:#141416;color:#fff;box-shadow:0 14px 40px #0008,0 0 0 1px #ffffff1a;font-size:14px}
+#svpanel{position:fixed;z-index:90;width:min(360px,calc(100vw - 20px));padding:16px 16px 16px;border-radius:16px;background:#141416;color:#fff;box-shadow:0 14px 40px #0008,0 0 0 1px #ffffff1a;font-size:14px}
 #svpanel[hidden]{display:none}
 #svpanel::before{content:"";position:absolute;top:-7px;left:calc(var(--tip,50%) - 7px);width:14px;height:14px;background:#141416;transform:rotate(45deg);box-shadow:-1px -1px 0 #ffffff1a}
 @media(prefers-reduced-motion:no-preference){#svpanel:not([hidden]){animation:svpin .16s ease-out;transform-origin:var(--tip,50%) 0}}
 @keyframes svpin{from{opacity:0;transform:scale(.94) translateY(-4px)}}
-#svpanel .svph{display:flex;align-items:center;justify-content:space-between;margin:-4px -8px 8px 0}
-#svpanel .svph b{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;opacity:.6}
-#svpanel .svfold{width:36px;height:36px;border:0;border-radius:50%;background:none;color:#fff;font-size:16px;cursor:pointer}
+#svpanel .svfold{position:absolute;top:8px;right:8px;width:36px;height:36px;border:0;border-radius:50%;background:none;color:#fff;font-size:16px;cursor:pointer}
 #svpanel .svfold:hover{background:#ffffff14}
 #svpanel .svpb{display:grid;gap:14px}
-#svpanel .svt{display:grid;gap:4px;min-width:0}
+#svpanel .svt{display:grid;gap:4px;min-width:0;padding-right:30px}
 #svpanel .svt b{font-weight:800;font-size:15px;line-height:1.3}
 #svpanel .svt small{font-size:13px;opacity:.75;line-height:1.4}
 #svpanel .svb{display:block;height:6px;border-radius:99px;background:#ffffff22;overflow:hidden;margin-top:6px}

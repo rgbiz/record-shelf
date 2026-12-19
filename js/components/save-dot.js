@@ -23,7 +23,7 @@ function svDotUI(){const s=typeof saveState==='function'&&ONE&&!PARTY?saveState(
   if(ok&&SVD.open)return svdShut();
   if(SVD.open&&SVD.k!==k){const p=$('#svpanel');if(p){p.innerHTML=svdPanel(s);svdPlace()}}SVD.k=k}
 function svdRing(pct){for(const r of document.querySelectorAll('[data-svring]'))r.style.strokeDasharray=`${Math.max(0,Math.min(100,pct))} 100`}
-function svdPanel(s){return`<div class="svph"><b>Saving to Discogs</b><button type="button" class="svfold" data-svfold aria-label="Fold it back">✕</button></div><div class="svpb">${svBarHTML(s).replace(/<button class="svx"[^>]*>✕<\/button>/,'<button class="lk" data-sv="x">Clear</button>')}</div>`}
+function svdPanel(s){return`<button type="button" class="svfold" data-svfold aria-label="Fold it back">✕</button><div class="svpb">${svBarHTML(s).replace(/<button class="svx"[^>]*>✕<\/button>/,'<button class="lk" data-sv="x">Clear</button>')}</div>`}
 // The panel hangs under whichever icon you tapped, kept inside the screen.
 function svdPlace(){const p=$('#svpanel'),b=SVD.from;if(!p||!b)return;const r=b.getBoundingClientRect(),w=p.offsetWidth,x=Math.max(10,Math.min(innerWidth-w-10,r.right-w));p.style.left=x+'px';p.style.top=(r.bottom+10)+'px';p.style.setProperty('--tip',Math.max(16,Math.min(w-16,r.left+r.width/2-x))+'px')}
 function svdOpen(b){const s=saveState();if(!s)return;let p=$('#svpanel');if(!p){p=document.createElement('div');p.id='svpanel';p.setAttribute('role','dialog');p.setAttribute('aria-label','Saving to Discogs');document.body.append(p)}
