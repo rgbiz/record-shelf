@@ -110,7 +110,7 @@ document.addEventListener('click',e=>{if(e.target.closest?.('.shopt a[href^="/au
 
 // The card after a scan: what it is, Own or Want (Own to start), and where to go next. Nothing goes to Discogs until Submit in Unsaved.
 function shopShow(a,demo='',had=''){const s=$('#shop');if(!s)return;SHOP.cur=a;s.classList.add('res');const k=youOwn(a)?'own':inPile(a),n=shopWaiting(),cov=a.cover?`<img src="${esc(a.cover)}" alt="">`:'<span class="shnc"></span>';
-  const note=k==='own'?'This one is already on your shelf.':had==='have'?'Already waiting in Unsaved.':k==='want'?'Added to Unsaved as Want it.':'Added to Unsaved as Own it.';
+  const note=k==='own'?'This one is already on your shelf.':had==='have'?'Already waiting in Unsaved.':`In Unsaved as ${k==='want'?'Want it':'Own it'}.`;
   s.querySelector('.shres').innerHTML=`<div class="shcard">${cov}<div><b>${esc(a.title)}</b><span>${esc(a.artist)}${a.year?' · '+a.year:''}</span>${a.uname?`<small>${esc(a.uname)}</small>`:''}</div></div>
     ${k==='own'?'':`<div class="shmark" role="group" aria-label="Own it or want it"><button data-shop="mark:have" aria-pressed="${k==='have'}">Own it</button><button data-shop="mark:want" aria-pressed="${k==='want'}">Want it</button></div>`}
     <p class="shnote">${esc(demo)}${note} You can change it before you save.</p>
