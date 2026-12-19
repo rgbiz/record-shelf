@@ -76,9 +76,8 @@ if(!still&&'IntersectionObserver'in window){const els=document.querySelectorAll(
 
 // Share this page with a ready-made message. The link goes inside the message itself, because some share targets on iPhone keep
 // only the text when the link is passed separately. Without a share sheet, the message and link are copied.
-{const url='https://goinggoldvinyl.com/',title='Going Gold Vinyl: your records deserve an audience',msg='Check out Going Gold: flip through your records like a crate, show off your rarest pressings and see what friends spin. Free and built on Discogs.\n'+url;
-  document.querySelectorAll('[data-share]').forEach(b=>{if(!navigator.share&&!navigator.clipboard)return;b.hidden=false;const lab=b.querySelector('span')||b,was=lab.textContent;
-    b.onclick=async()=>{try{if(navigator.share)await navigator.share({title,text:msg});else{await navigator.clipboard.writeText(msg);lab.textContent='Copied';setTimeout(()=>lab.textContent=was,2200)}}catch{}}})}
+{const url='https://goinggoldvinyl.com/',title='Going Gold Vinyl: your records deserve an audience',text='Check out Going Gold: flip through your records like a crate, show off your rarest pressings and see what friends spin. Free and built on Discogs.';
+  document.querySelectorAll('[data-share]').forEach(b=>{b.hidden=false;b.onclick=()=>shareMenu(b,{url,title,text})})}
 // Phones: the card rows play like stories. Each card shows for a few seconds, then the row slides on; a touch stops it for good
 // and the bars just show where you are.
 if(!still&&matchMedia('(max-width:640px)').matches&&'IntersectionObserver'in window)document.querySelectorAll('.cards4,.all .grid,.prom,.feats').forEach(row=>{

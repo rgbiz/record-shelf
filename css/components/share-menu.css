@@ -1,0 +1,5 @@
+/* Share menu on computers: a small card under the Share button */
+.shmenu{position:fixed;z-index:60;min-width:200px;padding:6px;border-radius:14px;background:#fff;color:var(--ink);box-shadow:0 0 0 1px #0000001a,0 14px 34px #0000003d;display:grid}
+.shmenu[hidden]{display:none}
+.shmenu a,.shmenu button{display:block;width:100%;text-align:left;padding:10px 12px;border:0;border-radius:9px;background:none;color:inherit;font:600 15px/1.2 "Familjen Grotesk",system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.shmenu a:hover,.shmenu button:hover,.shmenu a:focus-visible,.shmenu button:focus-visible{background:#f1ede4;outline:none}
