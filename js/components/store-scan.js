@@ -14,8 +14,8 @@ const scanB=mode=>`<button class="sb si scb" data-shop="${mode==='shelf'?'shelf'
 const shelfScanB=()=>scanB('shelf');
 const scanHowB=mode=>`<button class="shopq" data-shop="how" data-shm="${mode}" aria-label="How scanning works" title="How it works">${ICO.info}</button>`;
 // The row of buttons: Unbox with AI (its own page), Scan, and how scanning works. Search leaves Unbox out.
-const scanRow=(mode,ai=true,lead='')=>`<div class="qrow scr">${lead}<div class="qbt">${ai?aiPageBtn():''}${scanB(mode)}${scanHowB(mode)}</div></div>`;
-const shopCard=()=>scanRow('store');
+const scanRow=(mode,ai=true,lead='',pad=false)=>`<div class="qrow scr${pad?' pad':''}">${lead}<div class="qbt">${ai?aiPageBtn():''}${scanB(mode)}${scanHowB(mode)}</div></div>`;
+const shopCard=()=>scanRow('store',true,'',true);
 // How it works: a phone scanning a sleeve, then the four steps.
 function shopHow(mode=SHOP.on?SHOP.mode:'store'){const sh=mode==='shelf';let d=$('#shophow');if(!d){d=document.createElement('dialog');d.id='shophow';d.setAttribute('aria-label','How shopping mode works');document.body.append(d);d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-shop="close"]'))d.close()})}
   const out=!me||TEST==='out';// Signed out still scans: picks wait in Unsaved on this device until they sign in.

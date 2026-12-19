@@ -48,3 +48,4 @@ body.shopon{overflow:hidden}
 /* The Unbox / Scan / how-it-works row, the same on Library, Record store and Search */
 .qrow.scr .shopq{flex:none;color:inherit}
 @media(max-width:700px){.qrow.scr .qbt>.shopq{flex:none;width:44px}}
+.qrow.scr.pad{padding:0 24px}
