@@ -110,5 +110,6 @@ function fdMini(){const m=$('#mini'),a=FD.l[FD.i].a,pl=!FD.au.paused&&!FD.au.mut
   if(m.dataset.a!==a.id){m.dataset.a=a.id;m.querySelector('.md').innerHTML=disc(a.pressing,lab(a),'mini-'+a.id,'',inked(a));m.querySelector('b').textContent=a.title;m.querySelector('small').textContent=a.artist+' · preview'}
   const q=m.querySelector('.mpl');q.setAttribute('aria-label',pl?'Pause the preview':'Play the preview');q.innerHTML=pl?'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
   m.classList.toggle('spin',pl&&!still);document.body.style.setProperty('--mini',m.offsetHeight+'px');requestAnimationFrame(fdSize)}
-$('#mini').addEventListener('click',e=>{const m=$('#mini');if(!m.dataset.fd||!fdMiniOn())return;e.preventDefault();e.stopImmediatePropagation();const a=FD.l[FD.i].a;
+// Caught on the way down, before the mini player's own buttons (which would start Spotify). The bar is built after this file loads.
+document.addEventListener('click',e=>{const m=e.target.closest?.('#mini');if(!m?.dataset.fd||!fdMiniOn())return;e.preventDefault();e.stopImmediatePropagation();const a=FD.l[FD.i].a;
   if(!e.target.closest('.mpl'))return recOpen(a);fdUnblock();const au=FD.au;if(au.paused||au.muted){if(fdMuted())fdMute(false);else{au.muted=false;au.play().catch(()=>{})}}else au.pause();oneMini()},true);
