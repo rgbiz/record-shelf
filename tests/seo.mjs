@@ -20,7 +20,7 @@ ck('robots.txt never blocks link-card pictures or public pages',!/Disallow: \/(o
 
 // sitemap.xml
 ({t}=await text('sitemap.xml.js',LIVE+'/sitemap.xml'));const locs=[...t.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1].replace(/&amp;/g,'&'));
-ck('sitemap is valid-looking XML with the main pages',t.startsWith('<?xml')&&['/','/legends','/grail','/discover','/friends','/unbox'].every(p=>locs.includes(LIVE+p)),locs.slice(0,8));
+ck('sitemap is valid-looking XML with the main pages',t.startsWith('<?xml')&&['/','/about','/legends','/grail','/discover','/friends','/unbox'].every(p=>locs.includes(LIVE+p)),locs.slice(0,8));
 ck('every address is on goinggoldvinyl.com and listed once',locs.every(l=>l.startsWith(LIVE+'/'))&&new Set(locs).size===locs.length);
 ck('public profiles in, private ones out',locs.includes(LIVE+'/u/rae.digs')&&!locs.some(l=>l.includes('quiet.one')),locs.filter(l=>l.includes('/u/')));
 const al=await fn('a/[key].js'),albums=locs.filter(l=>l.includes('/album/'));let miss=[];
