@@ -31,8 +31,11 @@ let fyT=null;function fyTaste(){if(fyT&&Date.now()-fyT.at<2e3)return fyT;const m
 // The records a Home crate can deal from.
 // Collector's edition: every Legend and every Grail. For you, for someone new: the same plus every run (the starting point while we learn).
 // For you, once we know you: also more albums by artists you own or want, your playlist albums and what friends own that's on your playlists.
-function fyPool(mode){const p=new Set([...crates.filter(c=>c.five).flatMap(c=>c.five),...FINDS]);if(mode==='collector')return p;for(const x of RUNS)for(const a of x.albums)p.add(a);
+function fyPool(mode){const p=new Set([...crates.filter(c=>c.five).flatMap(c=>c.five),...FINDS]);if(mode==='collector')return p;for(const x of RUNS)for(const a of x.albums)p.add(a);for(const a of FY_FRESH)p.add(a);
   if(fyKnown()){for(const id of fl.extra.keys()){const a=all.get(id);if(a)p.add(a)}for(const d of dg2())p.add(fromDigi(d));if(BT.of===me)for(const x of BT.l)p.add(x.a)}return p}
+// New and popular (Rob, Dec 19): Apple Music's most played albums from the last three years, with no genre taking over (functions/api/fresh.js).
+// Mixed in for everyone, so the feed isn't all classics, and new artists you've never heard get a look. Loaded once a visit.
+let FY_FRESH=[],fyFreshAt=0;function fyFreshGet(){if(PARTY||fyFreshAt)return;fyFreshAt=1;fetch('/api/fresh').then(r=>r.ok?r.json():null).then(d=>{if(!d?.albums?.length)return;FY_FRESH=d.albums.filter(x=>x.artworkUrl100).map(x=>{const a=stock(x);a.fresh=true;return a})}).catch(()=>{fyFreshAt=0})}
 // A record you passed in Home stays out for FY_BACK days.
 const fyPassed=(m,id)=>{const t=m.pt?.[id];return!!t&&Date.now()-t<FY_BACK};
 // The next record for a Home crate: whatever's queued (more by an artist you just marked), else the best score, with a little luck.
@@ -42,7 +45,7 @@ function fyNext(m,seen,gone){const T=fyTaste(),G=fl.G,mode=fl.from,known=mode===
   const L=[...fyPool(mode)].filter(ok);if(!L.length)return null;const eras=fl.eras||(fl.eras=[]),eraNew=[...T.era.values()].reduce((x,v)=>x+Math.abs(v),0)<3;
   if(Math.random()<.2&&recent.length>=3){const fresh=L.filter(a=>!recent.slice(-5).includes(G(a)));if(fresh.length){const a=fresh[Math.floor(Math.random()*fresh.length)],g=G(a);recent.push(g);return{a,why:gName(g)?`Something different: ${gName(g)}`:'Something different'}}}
   let best=null,top=-1e9,why='';for(const a of L){const A=norm(a.artist),g=G(a),st=fyStyles(a),rs=runsOf(a),pl=T.play.has(A+'|'+norm(a.title)),fr=bt.get(a.id);
-    let s=(a.category==='crown'?2.5:a.category?2:a.plat?(mode==='collector'?2.5:1.8):a.listed?1.2:1)+Math.random()*1.5;
+    let s=(a.category==='crown'?2.5:a.category?2:a.plat?(mode==='collector'?2.5:1.8):a.fresh?1.7:a.listed?1.2:1)+Math.random()*1.5;if(a.fresh&&!T.art.has(A))s+=.3;
     s+=1.6*Math.sign(T.art.get(A)||0)*Math.log1p(Math.abs(T.art.get(A)||0));
     let ss=0;for(const x of st){const v=T.sty.get(x)||0;ss+=.8*Math.sign(v)*Math.log1p(Math.abs(v))*fyW(x);const n=m.sp?.[x]||0;if(n>=FY_EASE)ss-=.6*(n-FY_EASE+1)*fyW(x)}s+=Math.max(-4,Math.min(4,ss));
     if(!st.length)s+=.6*Math.log1p(Math.max(0,T.gen.get(g)||0));s+=.8*Math.log1p(Math.max(0,...rs.map(x=>T.run.get(x.id)||0),0));
@@ -52,7 +55,7 @@ function fyNext(m,seen,gone){const T=fyTaste(),G=fl.G,mode=fl.from,known=mode===
     const last=recent[recent.length-1];if(g&&g===last)s-=known?2.5:3.5;else if(g&&recent.slice(-3).includes(g))s-=known?1:1.5;
     if(s>top){top=s;best=a}}
   const a=best,A=norm(a.artist),g=G(a),st=fyStyles(a),pl=T.play.has(A+'|'+norm(a.title)),fr=bt.get(a.id),r=runsOf(a).find(x=>(T.run.get(x.id)||0)>0&&x.albums.some(y=>y.owned)),hs=st.filter(x=>(T.sty.get(x)||0)>.9&&!FY_BROAD.has(x)).sort((x,y)=>T.sty.get(y)-T.sty.get(x))[0];recent.push(g);if(recent.length>12)recent.shift();eras.push(fyEra(a));if(eras.length>12)eras.shift();const ea=fyEra(a),he=ea&&(T.era.get(ea)||0)>=2;
-  why=fr?`${btWhy(fr)}, and on your playlists`:pl?'From your playlists':T.own.has(A)?`You have ${T.own.get(A).title}, by the same artist`:T.wnt.has(A)?`You want ${T.wnt.get(A).title}, by the same artist`:fl.extra.get(a.id)||(hs?`Because you dig ${hs}`:he&&!a.category&&!a.plat?`More from ${FY_ERA[ea]}`:r?`On ${runName(r)}, like your ${r.albums.find(y=>y.owned).title}`:a.plat?`A ${GRAIL}: ${a.plat.rare}`:a.category&&gName(g)?`${gName(g)} legend: ${CAT[a.category].replace(/^\S+ /,'')}`:a.category?'A legend':runsOf(a)[0]?`On ${runName(runsOf(a)[0])}`:'Worth a look');
+  why=fr?`${btWhy(fr)}, and on your playlists`:pl?'From your playlists':T.own.has(A)?`You have ${T.own.get(A).title}, by the same artist`:T.wnt.has(A)?`You want ${T.wnt.get(A).title}, by the same artist`:fl.extra.get(a.id)||(hs?`Because you dig ${hs}`:a.fresh?'New and popular on Apple Music':he&&!a.category&&!a.plat?`More from ${FY_ERA[ea]}`:r?`On ${runName(r)}, like your ${r.albums.find(y=>y.owned).title}`:a.plat?`A ${GRAIL}: ${a.plat.rare}`:a.category&&gName(g)?`${gName(g)} legend: ${CAT[a.category].replace(/^\S+ /,'')}`:a.category?'A legend':runsOf(a)[0]?`On ${runName(runsOf(a)[0])}`:'Worth a look');
   return{a,why}}
 // Swipes in a Home crate, on top of what flipMark already does for artists, genres and runs: styles, and when a pass was made.
 function fyMark(a,k){if(!FY_MODES.includes(fl?.from))return;const m=flipMem();m.s??={};m.sp??={};m.pt??={};

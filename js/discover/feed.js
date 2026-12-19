@@ -15,7 +15,7 @@ const fdAu=()=>{if(!FD.au){FD.au=Object.assign(new Audio(),{loop:true,preload:'a
 function fdHush(){if(FD?.au){FD.au.pause();FD.tok=(FD.tok||0)+1}}
 
 // Start a feed for one of Home's crates. For you and Collector's edition deal from the picker; Borrowed Tastes looks through friends' crates first.
-async function fdStart(mode){if(!fl)flipRoom();fyStyGet();fdHush();const m=flipMem();if(mode!=='friends'){m.mode=mode;flipKeep(m)}
+async function fdStart(mode){if(!fl)flipRoom();fyStyGet();fyFreshGet();fdHush();const m=flipMem();if(mode!=='friends'){m.mode=mode;flipKeep(m)}
   const au=FD?.au,picks=FD?.picks||0;FD={mode,l:[],i:0,picks,au,el:null};fl.last=mode;
   Object.assign(fl,{pick:'',view:'',from:mode==='friends'?'':mode,src:'you',q:[],card:null,deck:null,recent:[],cap:1e9});fl.why??=new Map();
   if(mode==='friends'){FD.wait=1;fdDraw();await btLoad();if(FD?.mode!=='friends')return;FD.wait=0;if(BT.st==='ok')fl.from='friends';else FD.l.push({k:++fdKey,end:BT.st})}
@@ -32,7 +32,7 @@ function fdMore(n){if(!FD||FD.l.some(x=>x.end))return[];const got=flipDeal(n).fi
 // Home's page is the feed. Redraws of the Home page leave a feed that's already on screen alone, so the record and its sound keep going.
 // One feed, no crate chips (Rob, Dec 19): For you already blends in the Legends, Grails, runs and, once we know you, friends' picks.
 function fdDraw(){if(!FD)return fdStart('foryou');if(FD.el?.isConnected&&!FD.wait&&FD.el.dataset.m===FD.mode){fdTop();return}
-  body(`<h2 class="sr">Home</h2><div class="fd" id="fd" data-m="${FD.mode}"><div class="fdtop"><div class="fdtb"><span class="fdsv"></span></div></div>
+  body(`<h2 class="sr">Home</h2><div class="fd" id="fd" data-m="${FD.mode}">
     <div class="fdl" id="fdl" tabindex="-1">${FD.wait?`<section class="fds fdmsg"><div class="fdcard"><h3>Looking through your friends' crates</h3><p>For albums with songs on your playlists that you don't own or want yet.</p></div></section>`:FD.l.map(fdSlide).join('')}</div>
     ${sessionStorage.getItem(FD_HINT)?'':`<div class="fdhint" role="note"><b>Swipe up</b> for the next record<br><b>Double-tap</b> the cover to want it<br><b>Tap</b> it for the album</div>`}</div>`,'fdpage');
   FD.el=$('#fd');fdSize();fdBg(FD.el);fdTop();fdWatch();if(FD.i)fdTo(FD.i);if(!FD.wait)setTimeout(()=>fdLand(FD.i,1),60)}
@@ -48,7 +48,8 @@ function fdBg(r){r.querySelectorAll('.fds[data-cov]:not(.bgd)').forEach(s=>{s.cl
 // The feed fills whatever's left of the screen between the top bar and the tab bar.
 function fdSize(){const l=$('#fdl');if(!l)return;const bot=[...document.querySelectorAll('nav[aria-label="Browse"],#mini[data-on]')].map(e=>e.getBoundingClientRect()).filter(b=>b.height&&b.top>innerHeight/2).reduce((m,b)=>Math.max(m,innerHeight-b.top),0);const h=Math.max(360,innerHeight-l.getBoundingClientRect().top-bot);l.style.height=h+'px';l.style.setProperty('--h',h+'px')}
 addEventListener('resize',()=>fdLive()&&fdSize());
-function fdTop(){if(!FD?.el)return;const n=pileN(),s=FD.el.querySelector('.fdsv');if(s)s.innerHTML=`<button class="fdpl${n?' gs':''}" data-fdgo="pile">${FD_REC}${n?`${me?'Save to Discogs':'Save your picks'} <b>${n}</b>`:'Unsaved'}</button>`;if(typeof svDotUI==='function')svDotUI();
+// Saving lives in one place: the record icon in the top bar (save-dot.js), the same as every other page. Home has no save button of its own (Rob, Dec 19).
+function fdTop(){if(!FD?.el)return;if(typeof svDotUI==='function')svDotUI();
   const m=FD.el.querySelector('[data-fdgo="mute"]');if(m){const off=fdMuted();m.innerHTML=off?FD_SND.off:FD_SND.on;m.setAttribute('aria-label',off?'Turn sound on':'Mute');m.setAttribute('aria-pressed',off)}
   FD.el.querySelectorAll('[data-fdc]').forEach(b=>b.closest('.fdtop')&&b.setAttribute('aria-pressed',b.dataset.fdc===FD.mode))}
 
@@ -85,10 +86,21 @@ function fdMark(j,k){const x=FD.l[j],a=x?.a;if(!a)return;let m=flipMem(),was=fl.
   if(k==='no'){if(was&&was!=='pass'){m.pile=m.pile.filter(p=>p.id!==a.id);flipKeep(m);FD.picks=Math.max(0,FD.picks-1)}(fl.mark??=new Map()).set(a.id,'no');fyNo(a);return fdPress(x,a,k)}
   if(was===k){fl.mark.delete(a.id);m.pile=m.pile.filter(p=>p.id!==a.id);flipKeep(m);FD.picks=Math.max(0,FD.picks-1)}
   else if(was&&was!=='pass'){fl.mark.set(a.id,k);m.pile=m.pile.filter(p=>p.id!==a.id);m.pile.push(keep1(a,k==='got'?'have':'want'));flipKeep(m);fyLog(a,k,'d')}
-  else{flipMark(a,k);FD.picks++;if(FD.picks%FD_SAVE===0&&!FD.l.slice(j+1,j+4).some(y=>y.save)){const s={k:++fdKey,save:pileN()};FD.l.splice(j+1,0,s);const el=FD.el.querySelector(`[data-k="${x.k}"]`);el?.insertAdjacentHTML('afterend',fdSlide(s));const n=FD.el.querySelector(`[data-k="${s.k}"]`);if(n)FD.obs.observe(n)}}
+  else{flipMark(a,k);FD.picks++;setTimeout(fdCoach,80);if(FD.picks%FD_SAVE===0&&!FD.l.slice(j+1,j+4).some(y=>y.save)){const s={k:++fdKey,save:pileN()};FD.l.splice(j+1,0,s);const el=FD.el.querySelector(`[data-k="${x.k}"]`);el?.insertAdjacentHTML('afterend',fdSlide(s));const n=FD.el.querySelector(`[data-k="${s.k}"]`);if(n)FD.obs.observe(n)}}
   fdPress(x,a,k)}
 function fdPress(x,a,k){const j=FD.l.indexOf(x),s=FD.el.querySelector(`[data-k="${x.k}"]`),now=fl.mark?.get(a.id);s?.querySelectorAll('[data-fdgo="want"],[data-fdgo="got"],[data-fdgo="no"]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.fdgo===now));fdTop();
   if(now===k){clearTimeout(FD.adv);FD.adv=setTimeout(()=>FD?.i===j&&fdGo(1),650)}}
+// The first Own or Want shows where picks go, right there on the page: a small note under the top bar's record icon, which pulses.
+// Shown once: signed out, once a visit (this tab); signed in, once ever. Whichever comes first, Own or Want, uses it up.
+const FD_COACH='going-gold.coach-save';
+function fdCoach(){const st=me?localStorage:sessionStorage;try{if(st.getItem(FD_COACH))return;st.setItem(FD_COACH,'1')}catch{return}
+  const d=[...document.querySelectorAll('[data-svdot]')].find(x=>!x.hidden&&x.offsetParent);if(!d)return;
+  $('#fdcoach')?.remove();const p=document.createElement('div');p.id='fdcoach';p.setAttribute('role','status');
+  p.innerHTML=`<b>Your picks wait here.</b> ${me?'Tap the record to save them to Discogs.':'Tap the record to sign in with Discogs and keep them.'}<button type="button" class="lk" data-fdcoach>Got it</button>`;
+  document.body.append(p);const r=d.getBoundingClientRect(),w=p.offsetWidth,x=Math.max(10,Math.min(innerWidth-w-10,r.left+r.width/2-w/2));
+  p.style.left=x+'px';p.style.top=(r.bottom+10)+'px';p.style.setProperty('--tip',Math.max(16,Math.min(w-16,r.left+r.width/2-x))+'px');
+  d.classList.add('coach');const end=()=>{clearTimeout(t);p.classList.add('out');d.classList.remove('coach');setTimeout(()=>p.remove(),250);document.removeEventListener('pointerdown',off,true)};
+  const off=e=>{if(!p.contains(e.target)||e.target.closest('[data-fdcoach]'))end()},t=setTimeout(end,7000);setTimeout(()=>document.addEventListener('pointerdown',off,true),300)}
 function fdBurst(j){const s=FD.el.querySelector(`[data-k="${FD.l[j]?.k}"] .fdburst`);if(!s)return;s.classList.remove('on');void s.offsetWidth;s.classList.add('on')}
 
 drawer.addEventListener('click',e=>{if(!FD?.el?.contains(e.target))return;fdUnblock();const c=e.target.closest('[data-fdc]');if(c){e.preventDefault();e.stopPropagation();if(c.dataset.fdc!==FD.mode||FD.l.some(x=>x.end))fdStart(c.dataset.fdc);return}
