@@ -1,28 +1,10 @@
 /* Shopping mode (js/components/store-scan.js): the card on the Record store, how it works, and the camera screen. Pasted links in Search (js/search/paste-link.js). */
 .shopi{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#ffcf3f;color:#111}.shopi svg,.shtl svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
-.shopq,.shqq{display:grid;place-items:center;width:40px;height:40px;border-radius:50%}.shopq svg,.shqq svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}.shopq:hover,.shqq:hover{background:#ffffff22}
 /* Library's Scan button, beside Unbox with AI */
 .qrow .sb.scb svg,.sb.scb svg{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round}
 /* Signed-out Library: Unbox with AI and Scan as small buttons under the sign-in */
 .hero1 .qrow.hq{margin:16px 0 0;padding-top:14px;border-top:1px solid rgba(255,255,255,.12)}
 /* How it works */
-#shophow{position:fixed;inset:0;margin:auto;height:fit-content;overflow-y:auto;border:0;border-radius:14px;padding:0;width:min(460px,calc(100vw - 28px));max-height:calc(100dvh - 28px);background:#141416;color:#fff}#shophow::backdrop{background:#000a}
-.shh{padding:22px 24px 24px}.shh h3{font-size:26px;margin-top:16px}.shlead{margin:6px 0 0;opacity:.85}.shsmall{font-size:14px;opacity:.75;margin:14px 0 0}.shh .ctl{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.shh .btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;background:#ffcf3f;color:#111}.shh .btn.o{background:none;color:#fff}
-.shh .steps{margin-top:16px}
-/* The little film: a phone scans a sleeve's barcode, then the album page pops up with Own it. */
-.shdemo{height:150px;display:grid;place-items:center;border-radius:10px;background:radial-gradient(circle at 50% 40%,#2b2b31,#141416)}
-.shph{position:relative;width:96px;height:140px;border-radius:16px;border:3px solid #fff;overflow:hidden;background:#0c0c0e}
-.shsl{position:absolute;inset:10px;border-radius:4px;background:#e8391f;display:grid;place-items:center;animation:shsl 4.5s infinite}
-.shbar{width:52px;height:30px;background:repeating-linear-gradient(90deg,#111 0 2px,#fff 2px 4px,#111 4px 5px,#fff 5px 8px);border:3px solid #fff}
-.shlz{position:absolute;left:8px;right:8px;height:2px;background:#ff3b3b;box-shadow:0 0 8px #ff3b3b;top:38%;animation:shlz 4.5s infinite}
-.shpg{position:absolute;inset:0;background:#141416;padding:12px 10px;display:flex;flex-direction:column;gap:6px;transform:translateY(100%);animation:shpg 4.5s infinite}
-.shpg b{display:block;height:44px;border-radius:4px;background:linear-gradient(135deg,#ffcf3f,#e8391f)}.shpg i{display:block;height:6px;border-radius:3px;background:#ffffff44}.shpg i+i{width:60%}
-.shpg span{margin-top:auto;align-self:flex-start;font-size:10px;font-weight:700;padding:4px 7px;border-radius:3px;background:#fff;color:#111;animation:shown 4.5s infinite}
-@keyframes shlz{0%,8%{top:30%;opacity:1}22%{top:62%}36%{top:30%}42%,100%{opacity:0}}
-@keyframes shsl{0%,40%{transform:none}48%,100%{transform:scale(.92)}}
-@keyframes shpg{0%,42%{transform:translateY(100%)}52%,92%{transform:none}100%{transform:translateY(100%)}}
-@keyframes shown{0%,66%{background:#fff;color:#111}72%,92%{background:#ffcf3f;color:#111}}
-@media(prefers-reduced-motion:reduce){.shlz,.shsl,.shpg,.shpg span{animation:none}.shpg{transform:none}}
 /* The camera screen, under the album page so closing an album goes back to scanning. */
 #shop{position:fixed;inset:0;left:var(--rail,0px);z-index:56;background:#141416;color:#fff;overflow-y:auto;overscroll-behavior:contain;padding:max(14px,env(safe-area-inset-top)) 18px calc(var(--mini,0px) + 24px);display:flex;flex-direction:column;gap:12px}
 body.shopon{overflow:hidden}
@@ -45,9 +27,10 @@ body.shopon{overflow:hidden}
 @media(max-width:860px){.shcam{aspect-ratio:3/4;max-height:46dvh}}
 /* A pasted link: one line above the results. */
 #plink{margin:0 0 16px;padding:10px 14px;border-radius:8px;background:#0000002e;font-weight:700;max-width:760px}#plink.warn{background:#ffcf3f;color:#111}
-/* The Unbox / Scan / how-it-works row, the same on Library, Record store and Search */
-.qrow.scr .shopq{flex:none;color:inherit}
-@media(max-width:700px){.qrow.scr .qbt>.shopq{flex:none;width:44px}}
+/* The Unbox / Scan row, the same on Library, Record store and Search */
 .qrow.scr.pad{padding:0 24px}
 @media(max-width:860px){.qrow.scr.pad{padding-inline:16px}}
 @media(max-width:860px){.qrow.scr.srch{padding-inline:0}.qrow.scr.srch .qbt{flex:none}.qrow.scr.srch .qbt>*{flex:none;width:auto}.qrow.scr.srch .qbt>.sb{padding:0 22px}}
+
+/* The scan page's own steps, shown until the first scan (Rob, Dec 19: no ⓘ, the page explains itself) */
+.shintro .steps{margin-top:6px}.shintro .shsmall{font-size:14px;opacity:.75;margin:12px 0 0;line-height:1.45}
