@@ -16,6 +16,8 @@ function recDraw(){const r=$('#recv'),a=r?._a;if(!a)return;const p=inPile(a),her
 // From Home it has one button, Play full album, which takes you to the turntable (Spotify in the bar). Back in Home, the album stops and previews take over.
 // Everywhere else Play is the full album, as before.
 const recClip=a=>{const h=typeof clipNow==='function'&&clipNow();return h&&h.rec()===a?h:null};
+function recClose(){const r=$('#recv');if(!r||r.hidden)return;if(recBack){const x=recBack;recBack=null;setTimeout(()=>certify(x,true),still?0:200)}r.classList.remove('in');document.body.classList.remove('rvon');setTimeout(()=>{if(!r.classList.contains('in'))r.hidden=true},still?0:260)}
+function spinIt(a){recClose();if(on?.id===a.id){oneView('now');return oneTop()}load(a);setTimeout(()=>{if(document.body.dataset.view!=='now')oneView('now');oneTop()},30)}
 // The cool info: Grail, the pressing to hunt for, the songs, its pressings and credits, and every collection it's in. Each collection opens its crate.
 // Under the player the songs are left out: Spotify's player already lists them there.
 // A pressing links to Discogs: your own copy's release, the Grail pressing's release when we know it, or else a Discogs search for that pressing.
