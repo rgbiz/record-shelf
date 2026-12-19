@@ -33,3 +33,5 @@
 .fd .crf button{font-family:inherit;font-weight:700;font-size:13px;text-align:center}
 @media(max-width:600px){#in.fdpage{padding:0!important;margin:0!important}}
 @media(min-width:861px){.fdtop{justify-content:flex-start;padding:14px 16px}}
+/* The feed starts right under the top bar: no empty drawer header above it. */
+.one #drawer:has(#in.fdpage) .dh{display:none}.one #drawer:has(#in.fdpage){background:transparent}
