@@ -39,3 +39,7 @@ body.shopon{overflow:hidden}
 .qrow.scr .scrw{display:flex;flex-direction:column;gap:6px;flex:none}.qrow.scr .scrl{font-size:13px;font-weight:700;opacity:.75}
 @media(max-width:700px){.qrow.scr .scrw{flex:1 1 100%}}
 .qrow.scr.srch{margin-bottom:22px}
+/* Record store's own search bar, above the crates */
+.stq{padding:0 24px 18px;max-width:760px}.stq input{width:100%;font:inherit;font-size:17px;padding:13px 16px;border:0;border-radius:4px;background:#fff;color:#111}
+.sres{padding-top:0}
+@media(max-width:860px){.stq{padding:0 0 16px}}
