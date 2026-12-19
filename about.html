@@ -1,18 +1,20 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>About Going Gold Vinyl: your records deserve an audience</title>
-<link rel="canonical" href="https://goinggoldvinyl.com/about">
+<html lang="en"><head><meta charset="utf-8"><title>Going Gold Vinyl: your records deserve an audience</title>
+<link rel="canonical" href="https://goinggoldvinyl.com/">
 <script>/* Old addresses and plain http carry on at the new one. */
-{const h=location.hostname,o='goinggoldvinyl.com';if(h==='rgbiz.github.io'||h==='goinggoldrecords.pages.dev'||h==='www.'+o||h===o&&location.protocol==='http:')location.replace('https://'+o+'/about'+location.hash)}</script>
+{const h=location.hostname,o='goinggoldvinyl.com';if(h==='rgbiz.github.io'||h==='goinggoldrecords.pages.dev'||h==='www.'+o||h===o&&location.protocol==='http:')location.replace('https://'+o+location.pathname+location.hash)}
+/* At the plain domain, people who've used the app on this browser before go straight to it; /about always shows this page. */
+if(location.pathname==='/'){let b=false;try{b=Object.keys(localStorage).some(k=>k.startsWith('going-gold.'))}catch{}const x=location.hash.slice(1);if(b||x&&!/^(idea|ways|how|all|promises|build|faq)$/.test(x))location.replace('/library'+location.hash)}</script>
 <meta name="description" content="Going Gold Vinyl turns your record collection into crates you flip through, a shelf you show off, and friends to dig with. Built on Discogs. Free, no ads, open source.">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#e8391f">
 <link rel="icon" href="/img/icon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/img/icon-180.png">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Going Gold Vinyl"><meta property="og:title" content="Going Gold Vinyl: your records deserve an audience"><meta property="og:description" content="Flip through your collection like a crate, show off your rarest pressings, and see what friends spin. Built on Discogs. Free, no ads, open source."><meta property="og:url" content="https://goinggoldvinyl.com/about"><meta property="og:image" content="https://goinggoldvinyl.com/img/about-card.png?v=1"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Going Gold Vinyl: a gold record lifting out of a crate, with the words Your records deserve an audience"><meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://goinggoldvinyl.com/#site","name":"Going Gold Vinyl","alternateName":"GGV","url":"https://goinggoldvinyl.com/","inLanguage":"en"},{"@type":"AboutPage","@id":"https://goinggoldvinyl.com/about#page","url":"https://goinggoldvinyl.com/about","name":"About Going Gold Vinyl","description":"What Going Gold Vinyl is, what you can do with it, and how to help build it.","isPartOf":{"@id":"https://goinggoldvinyl.com/#site"}}]}</script>
+<meta property="og:type" content="website"><meta property="og:site_name" content="Going Gold Vinyl"><meta property="og:title" content="Going Gold Vinyl: your records deserve an audience"><meta property="og:description" content="Flip through your collection like a crate, show off your rarest pressings, and see what friends spin. Built on Discogs. Free, no ads, open source."><meta property="og:url" content="https://goinggoldvinyl.com/"><meta property="og:image" content="https://goinggoldvinyl.com/img/about-card.png?v=1"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Going Gold Vinyl: a gold record lifting out of a crate, with the words Your records deserve an audience"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://goinggoldvinyl.com/#site","name":"Going Gold Vinyl","alternateName":"GGV","url":"https://goinggoldvinyl.com/","inLanguage":"en"},{"@type":"AboutPage","@id":"https://goinggoldvinyl.com/#page","url":"https://goinggoldvinyl.com/","name":"About Going Gold Vinyl","description":"What Going Gold Vinyl is, what you can do with it, and how to help build it.","isPartOf":{"@id":"https://goinggoldvinyl.com/#site"}}]}</script>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Familjen+Grotesk:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="/css/about/about.css">
 </head><body class="ab">
-<header class="abar"><a class="logo" href="/" aria-label="Going Gold Vinyl home"><img src="/img/icon.svg" alt="" width="34" height="34"><span>Going Gold Vinyl</span></a><button class="shr" type="button" data-share hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.5M7.5 8 12 3.5 16.5 8M5 12v7.5h14V12"/></svg><span>Share</span></button></header>
+<header class="abar"><a class="logo" href="/about" aria-label="Going Gold Vinyl"><img src="/img/icon.svg" alt="" width="34" height="34"><span>Going Gold Vinyl</span></a><span class="hbtn"><a class="hb2 ghost" href="/library">Explore</a><a class="hb2" href="/library?signin"><span class="lg">Sign in with Discogs</span><span class="sm">Sign in</span></a><button class="shr" type="button" data-share hidden aria-label="Share this page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.5M7.5 8 12 3.5 16.5 8M5 12v7.5h14V12"/></svg><span>Share</span></button></span></header>
 
 <main>
 <section class="hero">
@@ -21,6 +23,7 @@
     <h1>Your records deserve an audience.</h1>
     <p class="lede">Going Gold turns your record collection into something you can flip through, show off and share. Follow friends, see what they spin, and find your next record through people you trust.</p>
     <p class="fine">Free. No ads. Built on Discogs.</p>
+    <div class="ctas"><a class="cta" href="/library?signin">Sign in with Discogs</a><a class="cta ghost" href="/library">Explore</a></div>
   </div>
   <div class="stage hstage" data-demo="crate" aria-hidden="true">
     <div class="crhost" data-crate="Your crate" data-mode="flip" data-covers="387a29c90de3b2398c29c34f 57df7ce0eac715cf70e519a7 27cc8b0ed297111f53009772 8ac778cc7d88779f74d33311 b36949bee43217351961ffbc 32a7d87248d1b75463483df5 d9a71c225d94b8cb6638bb91 e79dc1438d650f426b5e99a7 2127e0afac383fb73d533a7d db216ca805faf5fe35df4ee6"><img src="https://i.scdn.co/image/ab67616d00001e02387a29c90de3b2398c29c34f" alt="" width="300" height="300"></div>
@@ -194,12 +197,12 @@
   <div class="wrap center">
     <h2>Pull up a crate.</h2>
     <p class="big">Your shelf is one sign-in away.</p>
-    <div class="ctas"><a class="cta" href="/">Open Going Gold</a><button class="cta ghost" type="button" data-share hidden>Share this page</button></div>
+    <div class="ctas"><a class="cta" href="/library?signin">Sign in with Discogs</a><a class="cta ghost" href="/library">Explore</a><button class="cta ghost" type="button" data-share hidden>Share this page</button></div>
   </div>
 </section>
 </main>
 
-<footer class="afoot"><p>Data provided by <a href="https://www.discogs.com" target="_blank" rel="noopener">Discogs</a>. This application uses Discogs' API but is not affiliated with, sponsored or endorsed by Discogs. 'Discogs' is a trademark of Zink Media, LLC. Albums play through Spotify's own player.</p><p><a href="/">Going Gold Vinyl</a> · <a href="https://github.com/rgbiz/record-shelf" target="_blank" rel="noopener">GitHub</a></p></footer>
+<footer class="afoot"><p>Data provided by <a href="https://www.discogs.com" target="_blank" rel="noopener">Discogs</a>. This application uses Discogs' API but is not affiliated with, sponsored or endorsed by Discogs. 'Discogs' is a trademark of Zink Media, LLC. Albums play through Spotify's own player.</p><p><a href="/library">Open Going Gold</a> · <a href="https://github.com/rgbiz/record-shelf" target="_blank" rel="noopener">GitHub</a></p></footer>
 <script src="/js/components/crate-motion.js" defer></script>
 <script src="/js/about/about.js" defer></script>
 </body></html>

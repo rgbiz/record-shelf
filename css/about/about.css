@@ -261,3 +261,8 @@ details p{padding:0 0 22px;color:var(--soft);max-width:40em}
 @keyframes bob{50%{transform:translateY(-6px)}}@keyframes bub{0%,10%{opacity:0;transform:translate(-50%,8px)}20%,85%{opacity:1;transform:translate(-50%,0)}100%{opacity:0}}
 @media(prefers-reduced-motion:reduce){.gv *,.gv *::before{animation:none!important}.vcol .em{background:var(--gold);border-color:var(--gold)}.vhome .pop img{transform:translateY(-4px) rotate(var(--r))}.vlis .bar b{width:40%}}
 .party .tags li{background:#1b1b1e1a;color:var(--ink)}
+/* Header buttons: Explore, Sign in and Share, always in reach */
+.hbtn{display:flex;align-items:center;gap:8px}.hb2{display:inline-flex;align-items:center;height:40px;padding:0 16px;border-radius:999px;background:#fff;color:var(--ink);font:700 15px/1 "Familjen Grotesk",system-ui,sans-serif;text-decoration:none;white-space:nowrap}
+.hb2.ghost{background:none;color:#fff;box-shadow:inset 0 0 0 1.5px #ffffffaa}.hb2 .sm{display:none}
+.shr{background:none;color:#fff;box-shadow:inset 0 0 0 1.5px #ffffffaa}
+@media(max-width:760px){.logo span{display:none}.hb2 .lg{display:none}.hb2 .sm{display:inline}.shr{width:40px;padding:0;justify-content:center}.shr span{display:none}.hb2{padding:0 14px}}

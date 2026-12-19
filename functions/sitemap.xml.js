@@ -7,7 +7,7 @@ import {norm,slug} from './a/[key].js';
 const json=async(env,u,f)=>{try{return await(await env.ASSETS.fetch(new URL(`/data/${f}.json`,u))).json()}catch{return[]}};
 const xml=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'})[c]);
 export async function paths(env,u){const[G,RN,PT]=await Promise.all(['must-haves','runs','platinum'].map(f=>json(env,u,f)));
-  const out=['/','/about','/legends','/grail','/discover','/friends','/unbox'],seen=new Set(),add=p=>{if(!seen.has(p)){seen.add(p);out.push(p)}};out.forEach(p=>seen.add(p));
+  const out=['/','/legends','/grail','/discover','/friends','/unbox'],seen=new Set(),add=p=>{if(!seen.has(p)){seen.add(p);out.push(p)}};out.forEach(p=>seen.add(p));
   for(const g of G)add('/crates/'+encodeURIComponent(slug(g.name+' Legends')));
   for(const r of RN)add('/crates/'+encodeURIComponent(slug(r.name)));
   add('/crates/scarce-pressings');add('/crates/novelty-pressings');
