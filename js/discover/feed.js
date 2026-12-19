@@ -71,6 +71,10 @@ async function fdPlay(a){const tok=FD.tok=(FD.tok||0)+1,au=fdAu();au.pause();fdP
   if(au.src!==url){au.src=url}au.currentTime=0;au.muted=fdMuted();if(fdHeld())return oneMini();au.play().catch(()=>{au.muted=true;FD.blocked=1;au.play().catch(()=>{});fdTapOnce()})}
 // "Tap for sound" shows once a visit (Rob, Dec 19). It goes away on a tap or when you move on, and any tap or key on the page turns the sound on,
 // since the browser only lets a page play sound after you've touched it. Scrolling alone doesn't count for the browser, so a scroll just keeps the clip quiet.
+// Home's feed is the only thing that scrolls in Home. If anything nudges the page around it (focus coming back from the album page,
+// the space bar, the mini player growing), put the page back, so the top bar and the cover never slide out of view.
+addEventListener('scroll',e=>{if(!fdLive()||!FD?.el)return;const t=e.target;if(t===document||t===document.documentElement||t===document.body){if(scrollY)scrollTo(0,0);return}
+  if(t instanceof Element&&t!==FD.el.querySelector('#fdl')&&t.contains(FD.el)&&t.scrollTop)t.scrollTop=0},{capture:true,passive:true});
 const FD_TAP='going-gold.feed-tap';function fdTapOnce(){try{if(sessionStorage.getItem(FD_TAP))return;sessionStorage.setItem(FD_TAP,'1')}catch{}fdPill(1)}
 for(const ev of['pointerdown','pointerup','keydown'])document.addEventListener(ev,e=>{if(!FD?.blocked||!fdLive()||fdHeld()||e.target.closest?.('#mini'))return;fdUnblock()},true);
 // Phones won't play sound until you touch the screen, so a big prompt sits over the record until you do (Rob: the small button was easy to miss).
