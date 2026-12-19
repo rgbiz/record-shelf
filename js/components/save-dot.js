@@ -17,7 +17,7 @@ const svdLabel=s=>s.k==='run'?`Saving to Discogs, ${s.d} of ${s.n}. Tap to see p
 function svDotUI(){const s=typeof saveState==='function'&&ONE&&!PARTY?saveState():null,L=svdHosts(),ok=s?.k==='done'&&!s.bad.length;
   if(!s){svdShut();SVD.k='';
     // Nothing saving, but records wait in Unsaved: the same record sits still with the count on it, and a tap opens Unsaved.
-    const n=typeof pileN==='function'?pileN():0,here=room==='flip'&&fl?.view==='pile'||room==='unbox'||room==='haul';
+    const n=typeof pileN==='function'?pileN():0,here=room==='flip'&&fl?.view==='pile'||room==='unbox'||room==='haul'||typeof fdLive==='function'&&fdLive();// Home has its own save button with the count.
     for(const b of L){b.hidden=!n||here;if(b.hidden)continue;b.dataset.k='wait';b.classList.remove('pop','bad');b.querySelector('.svbdg').textContent=n>99?'99+':String(n);b.setAttribute('aria-label',`${plural(n,'record')} unsaved, not on Discogs yet. Tap to review and submit`);b.removeAttribute('aria-expanded')}
     return svdRing(0)}
   const bdg=s.k==='stalled'||s.k==='login'?'!':s.k==='done'?(s.bad.length?String(s.bad.length):'✓'):'';

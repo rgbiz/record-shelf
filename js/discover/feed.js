@@ -4,6 +4,8 @@
 // Every FD_SAVE picks, one card in the stream offers to save them; flip past it and it's gone.
 const FD_MUTE='going-gold.feed-muted',FD_HINT='going-gold.feed-hint',FD_SAVE=8;
 const FD_SND={on:SV('<path d="M4 9.5v5h3.5L12 18V6L7.5 9.5z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/>'),off:SV('<path d="M4 9.5v5h3.5L12 18V6L7.5 9.5z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/>')};
+// The same record that stands for Unsaved everywhere else; in Home it sits in the save button and the top bar's copy steps aside.
+const FD_REC=SV('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5.5"/><circle cx="12" cy="12" r="1.6"/>');
 let FD=null,fdKey=0,FD_SEED=null;
 const fdMuted=()=>!!SAFE.get(FD_MUTE);
 // Pausing the mini player holds, like mute (Rob, Dec 19): the next records stay paused until you press play again. Kept for this visit.
@@ -30,7 +32,7 @@ function fdMore(n){if(!FD||FD.l.some(x=>x.end))return[];const got=flipDeal(n).fi
 // Home's page is the feed. Redraws of the Home page leave a feed that's already on screen alone, so the record and its sound keep going.
 // One feed, no crate chips (Rob, Dec 19): For you already blends in the Legends, Grails, runs and, once we know you, friends' picks.
 function fdDraw(){if(!FD)return fdStart('foryou');if(FD.el?.isConnected&&!FD.wait&&FD.el.dataset.m===FD.mode){fdTop();return}
-  body(`<h2 class="sr">Home</h2><div class="fd" id="fd" data-m="${FD.mode}"><div class="fdtop"><div class="fdtb"><span class="fdsv"></span><button class="fdi" data-fdgo="mute"></button></div></div>
+  body(`<h2 class="sr">Home</h2><div class="fd" id="fd" data-m="${FD.mode}"><div class="fdtop"><div class="fdtb"><span class="fdsv"></span></div></div>
     <div class="fdl" id="fdl" tabindex="-1">${FD.wait?`<section class="fds fdmsg"><div class="fdcard"><h3>Looking through your friends' crates</h3><p>For albums with songs on your playlists that you don't own or want yet.</p></div></section>`:FD.l.map(fdSlide).join('')}</div>
     ${sessionStorage.getItem(FD_HINT)?'':`<div class="fdhint" role="note"><b>Swipe up</b> for the next record<br><b>Double-tap</b> the cover to want it<br><b>Tap</b> it for the album</div>`}</div>`,'fdpage');
   FD.el=$('#fd');fdSize();fdBg(FD.el);fdTop();fdWatch();if(FD.i)fdTo(FD.i);if(!FD.wait)setTimeout(()=>fdLand(FD.i,1),60)}
@@ -46,7 +48,7 @@ function fdBg(r){r.querySelectorAll('.fds[data-cov]:not(.bgd)').forEach(s=>{s.cl
 // The feed fills whatever's left of the screen between the top bar and the tab bar.
 function fdSize(){const l=$('#fdl');if(!l)return;const bot=[...document.querySelectorAll('nav[aria-label="Browse"],#mini[data-on]')].map(e=>e.getBoundingClientRect()).filter(b=>b.height&&b.top>innerHeight/2).reduce((m,b)=>Math.max(m,innerHeight-b.top),0);const h=Math.max(360,innerHeight-l.getBoundingClientRect().top-bot);l.style.height=h+'px';l.style.setProperty('--h',h+'px')}
 addEventListener('resize',()=>fdLive()&&fdSize());
-function fdTop(){if(!FD?.el)return;const n=pileN(),s=FD.el.querySelector('.fdsv');if(s)s.innerHTML=`<button class="fdpl${n?' gs':''}" data-fdgo="pile">${n?`${me?'Save to Discogs':'Save your picks'} <b>${n}</b>`:'Unsaved'}</button>`;
+function fdTop(){if(!FD?.el)return;const n=pileN(),s=FD.el.querySelector('.fdsv');if(s)s.innerHTML=`<button class="fdpl${n?' gs':''}" data-fdgo="pile">${FD_REC}${n?`${me?'Save to Discogs':'Save your picks'} <b>${n}</b>`:'Unsaved'}</button>`;if(typeof svDotUI==='function')svDotUI();
   const m=FD.el.querySelector('[data-fdgo="mute"]');if(m){const off=fdMuted();m.innerHTML=off?FD_SND.off:FD_SND.on;m.setAttribute('aria-label',off?'Turn sound on':'Mute');m.setAttribute('aria-pressed',off)}
   FD.el.querySelectorAll('[data-fdc]').forEach(b=>b.closest('.fdtop')&&b.setAttribute('aria-pressed',b.dataset.fdc===FD.mode))}
 
@@ -75,7 +77,7 @@ function fdUnblock(){if(!FD?.blocked)return;FD.blocked=0;fdPill(0);if(FD.au&&!fd
 function fdMute(off){SAFE.set(FD_MUTE,off?1:null);if(FD?.au){FD.au.muted=off;if(!off&&FD.au.paused&&FD.au.src&&!fdHeld())FD.au.play().catch(()=>{})}fdPill(0);fdTop()}
 document.addEventListener('visibilitychange',()=>{if(!FD?.au)return;if(document.hidden)FD.au.pause();else if(fdLive()&&FD.au.src&&!fdHeld())FD.au.play().catch(()=>{})});
 // Leaving Home stops the preview.
-new MutationObserver(()=>{if(FD?.au&&!FD.au.paused&&!fdLive())fdHush()}).observe($('#in'),{childList:true});
+new MutationObserver(()=>{if(FD?.au&&!FD.au.paused&&!fdLive())fdHush();if(typeof svDotUI==='function')svDotUI()}).observe($('#in'),{childList:true});
 
 // Want it and Own it. Tapping the lit one again takes it back off. A mark moves on to the next record, the way a crate flip does.
 function fdMark(j,k){const x=FD.l[j],a=x?.a;if(!a)return;let m=flipMem(),was=fl.mark?.get(a.id);
