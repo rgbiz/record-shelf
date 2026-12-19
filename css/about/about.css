@@ -214,8 +214,8 @@ details p{padding:0 0 22px;color:var(--soft);max-width:40em}
   .cards4,.all .grid,.prom,.feats{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;align-items:flex-start;gap:12px;margin-inline:calc(-1*clamp(18px,4vw,48px));padding:4px clamp(18px,4vw,48px) 14px;scroll-padding-inline:clamp(18px,4vw,48px);scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
   .cards4::-webkit-scrollbar,.all .grid::-webkit-scrollbar,.prom::-webkit-scrollbar,.feats::-webkit-scrollbar{display:none}
   .cards4>*,.all .grid>*,.prom>*,.feats>*{flex:0 0 84%;scroll-snap-align:start}
-  .feats>.feat{margin:0;display:flex;flex-direction:column;gap:18px;padding:14px 14px 22px;border-radius:24px;background:#ffffff0d;border:1px solid #ffffff1f}
-  .feats .stage{order:-1}.feats .fcopy{order:0;padding:0 6px}.feats .games,.feats .dirs{display:none}.feats .fcopy p{font-size:16px}.feats .fn{display:none}
+  .feats>.feat{margin:0;display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:18px;padding:14px 14px 22px;border-radius:24px;background:#ffffff0d;border:1px solid #ffffff1f}
+  .feats .stage{order:-1;width:100%;flex:none;aspect-ratio:1/1}.feats .fcopy{order:0;padding:0 6px}.feats .games,.feats .dirs{display:none}.feats .fcopy p{font-size:16px}.feats .fn{display:none}
   .feats .crhost{pointer-events:none}.how .sbars{margin-top:-10px}
   .gc.party{display:block}.gc.party .pv{margin-top:18px;height:190px}
   .cards4,.prom{margin-top:0}
