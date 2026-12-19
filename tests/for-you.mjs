@@ -35,8 +35,8 @@ const deal=(w,n,act)=>{const out=[];for(let i=0;i<n;i++){const m=w.mem(),seen=ne
 
 // A style only eases off after five passes in a row in it; one want starts the count again.
 {const w=world(),m=w.mem();m.s={};m.sp={};const a={id:'x',artist:'Y',title:'Z',sty:['Street Punk']};w.fl.from='foryou';
-  for(let i=0;i<4;i++)w.fyMark(a,'pass');t(w.mem().sp['Street Punk']===4,'four passes are only counted, not yet an ease-off',w.mem().sp);
-  w.fyMark(a,'want');t(w.mem().sp['Street Punk']===0&&w.mem().s['Street Punk']>0,'one want in that style starts the count again and pushes it up',w.mem())}
+  for(let i=0;i<4;i++)w.fyMark(a,'pass');t(w.mem().sp['street punk']===4,'four passes are only counted, not yet an ease-off',w.mem().sp);
+  w.fyMark(a,'want');t(w.mem().sp['street punk']===0&&w.mem().s['street punk']>0,'one want in that style starts the count again and pushes it up',w.mem())}
 
 // Someone we know: their own records' styles steer it, and their playlist albums come in beyond the Legends.
 {const own=[...Array(10)].map((_,i)=>['own'+i,['Post-Hardcore','Emo']]),w=world({owned:own,plays:[{id:'p1',artist:'From Autumn to Ashes',title:'Too Bad You\'re Beautiful',sty:['Post-Hardcore','Screamo']}]}),l=deal(w,15);

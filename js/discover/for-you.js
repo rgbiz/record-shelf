@@ -9,10 +9,11 @@
 // A record you pass never comes back in Home, except after FY_BACK days, since taste changes. Flip back in the same sitting and it's still there.
 const FY_EASE=5,FY_BACK=180*864e5,FY_MODES=['foryou','collector','friends'];
 // Discogs' broad genres (Rock, Electronic...) say much less than its styles (Post-Hardcore, Street Punk...), so they count for less.
-const FY_BROAD=new Set(['Blues','Brass & Military',"Children's",'Classical','Electronic','Folk, World, & Country','Funk / Soul','Hip Hop','Jazz','Latin','Non-Music','Pop','Reggae','Rock','Stage & Screen']);
+// Names are kept in lower case, so Discogs' "Post-Hardcore" and MusicBrainz's "post-hardcore" are the same style.
+const FY_BROAD=new Set(['blues','brass & military',"children's",'classical','electronic','folk, world, & country','funk / soul','hip hop','jazz','latin','non-music','pop','reggae','rock','stage & screen','soul','funk','country','folk','metal','punk','dance','instrumental']);
 // Styles for the records in our own lists come from data/styles.json once it exists (keyed by album id); your own records bring Discogs' styles with them.
 let FY_STY={},fyStyLoad=null;const fyStyGet=()=>fyStyLoad??=get('styles.json').then(x=>{if(x&&typeof x==='object')FY_STY=x}).catch(()=>{});
-const fyStyles=a=>{const l=a?.sty?.length?a.sty:FY_STY[a?.id]||[];return l.filter(s=>typeof s==='string'&&s).slice(0,12)};
+const fyStyles=a=>{const l=a?.sty?.length?a.sty:FY_STY[a?.id]||[];return[...new Set(l.filter(s=>typeof s==='string'&&s).map(s=>s.toLowerCase().trim()))].slice(0,12)};
 const fyW=s=>FY_BROAD.has(s)?.3:1;
 let FYAUTO=0;const isHome=()=>FY_MODES.includes(fl?.from)&&isFlip();
 // Who we know enough about to go beyond the Legends, runs and Grails: TASTE_MIN records owned or wanted, or a playlist.
@@ -97,4 +98,4 @@ drawer.addEventListener('click',e=>{const b=e.target.closest('[data-fyh]');if(!b
 // Closing the crate leaves Home's own page showing, with a button to start flipping again.
 box.addEventListener('close',()=>{if(ONE&&room==='flip'&&fl&&!fl.pick&&!fl.view)setTimeout(()=>{if(!box.open&&room==='flip')flipDraw()})});
 // What Home has learned, for the Taste profile: the styles you dig most, and a way to start over.
-const fyTop=(n=8)=>Object.entries(flipMem().s||{}).filter(([s,v])=>v>.5&&!FY_BROAD.has(s)).sort((a,b)=>b[1]-a[1]).slice(0,n).map(x=>x[0]);
+const fyTop=(n=8)=>Object.entries(flipMem().s||{}).filter(([s,v])=>v>.5&&!FY_BROAD.has(s)).sort((a,b)=>b[1]-a[1]).slice(0,n).map(x=>x[0].replace(/(^|[\s-])\p{L}/gu,c=>c.toUpperCase()));
