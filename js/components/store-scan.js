@@ -20,7 +20,7 @@ function shopHow(mode=SHOP.on?SHOP.mode:'store'){const sh=mode==='shelf';let d=$
   d.showModal()}
 // The camera screen. It sits under the album page, so closing an album brings you back to scanning.
 function shopUI(){let s=$('#shop');if(s)return s;s=document.createElement('div');s.id='shop';s.hidden=true;s.setAttribute('role','dialog');s.setAttribute('aria-label','Shopping mode');
-  s.innerHTML=`<div class="shtop"><span class="shtl">${SCANI}<b></b></span><button class="shqq" data-shop="how" aria-label="How shopping mode works">${ICO.info}</button><button class="btn" data-shop="done">Done</button></div>
+  s.innerHTML=`<div class="shtop"><span class="shtl">${SCANI}<b></b></span><button class="shqq" data-shop="how" aria-label="How it works">${ICO.info}</button><button class="btn" data-shop="done">Done</button></div>
     <div class="shcam"><video playsinline muted autoplay></video><i class="shbox"></i><i class="shlaser"></i></div>
     <p class="shsay" aria-live="polite"></p>
     <form class="shtype"><input inputmode="numeric" autocomplete="off" enterkeyhint="search" placeholder="Or type the number under the barcode" aria-label="Barcode number"><button class="btn o">Look up</button></form>
@@ -71,7 +71,7 @@ async function shopGot(code,typed){if(!typed&&code===SHOP.last&&Date.now()-SHOP.
     const a=await albumFrom(r);a.ustore=SHOP.mode;SHOP.last=code;SHOP.lastAt=Date.now();const m=shopMem();m.list=[{id:a.id,code,artist:a.artist,title:a.title,cover:a.cover||r.cover||'',rel:r.rel,master:r.master,pname:r.pname},...m.list.filter(x=>x.id!==a.id)].slice(0,40);shopKeep(m);
     const i=$('#shop .shtype input');if(i)i.value='';
     // From Library: straight into Unsaved as Own it. A record already on your shelf is left alone.
-    if(SHOP.mode==='shelf'){const had=youOwn(a)?'own':inPile(a);if(!had||had==='want')pileTog(a,'have');shopDraw();return shopSay(had==='own'?`${a.title} is already on your shelf. Scan the next one.`:`Added ${a.title} as Own it. Scan the next one.`)}
+    if(SHOP.mode==='shelf'){const had=youOwn(a)?'own':inPile(a);if(!had||had==='want')pileTog(a,'have');shopDraw();return shopSay(had==='own'?`${a.title} is already on your shelf. Scan the next one.`:had==='have'?`${a.title} is already waiting in Unsaved. Scan the next one.`:`Added ${a.title} as Own it. Scan the next one.`)}
     shopDraw();shopSay('Point your camera at the next barcode.');recOpen(a)}
   catch(e){shopSay(e.code==='login'?'Your Discogs sign-in ran out. Sign in again, or sign out to keep scanning.':e.code==='busy'?'Discogs is busy. Wait a few seconds, then scan again.':'Couldn\'t reach Discogs. Check your signal and scan again.',1)}
   finally{SHOP.busy=false;shopLoop()}}
