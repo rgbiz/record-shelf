@@ -9,7 +9,7 @@ const svdIcon='<svg viewBox="0 0 40 40" aria-hidden="true"><circle class="svr0" 
 // The two places the icon can sit: the top bar (before your account button) and, for a phone's crate view, the Back row.
 function svdHosts(){const top=$('.top'),sp=$('#space');
   if(top&&!top.querySelector('.svdot'))top.querySelector('#who2')?.insertAdjacentHTML('beforebegin',`<button type="button" class="svdot" data-svdot hidden>${svdIcon}</button>`);
-  if(sp&&!sp.querySelector('.svdot'))sp.insertAdjacentHTML('beforeend',`<button type="button" class="svdot sp" data-svdot hidden>${svdIcon}</button>`);
+  if(sp&&!sp.querySelector('.svdot'))(sp.querySelector('#cwhere')||sp.lastElementChild)?.insertAdjacentHTML('afterend',`<button type="button" class="svdot sp" data-svdot hidden>${svdIcon}</button>`);
   return[...document.querySelectorAll('[data-svdot]')]}
 const svdLabel=s=>s.k==='run'?`Saving to Discogs, ${s.d} of ${s.n}. Tap to see progress`:s.k==='other'?'Saving to Discogs in another tab':s.k==='login'?`${plural(s.left,'record')} still to save. Tap to finish`:s.k==='stalled'?`Your save didn't finish. Tap to finish it`:s.bad?.length?`${s.bad.length} didn't save. Tap to see why`:`${plural(s.ok,'record')} saved to Discogs. Tap to open your haul`;
 // Called from pbarUI every time the save moves on. The panel only redraws when something changes, so a button never moves under your finger.

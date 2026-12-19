@@ -45,7 +45,7 @@
   .top.hb .svdot:not([hidden])~.hamb{margin-left:6px!important}
 }
 /* Phone crate view hides the top bar, so the icon moves to the end of the Back row. */
-@media(max-width:860px){.one[data-view=crate] #space .svdot.sp:not([hidden]){display:inline-grid!important;order:3;margin-left:auto}}
+@media(max-width:860px){.one[data-view=crate] #space .svdot.sp:not([hidden]){display:inline-grid!important;margin-left:auto}}
 /* The panel. */
 #svpanel{position:fixed;z-index:90;width:min(360px,calc(100vw - 20px));padding:16px 16px 16px;border-radius:16px;background:#141416;color:#fff;box-shadow:0 14px 40px #0008,0 0 0 1px #ffffff1a;font-size:14px}
 #svpanel[hidden]{display:none}
