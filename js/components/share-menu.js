@@ -23,7 +23,7 @@ window.shareMenu=async function(b,{url,title='',text=''}){
   const body=text?text+' '+url:url;
   const row=(k,label,href)=>href?`<a role="menuitem" target="_blank" rel="noopener" href="${href}"><i>${ICON[k]}</i>${label}</a>`:`<button type="button" role="menuitem" data-k="${k}"><i>${ICON[k]}</i><span>${label}</span></button>`;
   menu.innerHTML='<p class="shh"><b>Share</b>Send Going Gold to a friend.</p>'+
-    row('copy','Copy link')+
+    row('copy',text?'Copy message and link':'Copy link')+
     `<a role="menuitem" href="mailto:?subject=${e(title)}&body=${e(text?text+'\n\n'+url:url)}"><i>${ICON.email}</i>Email</a>`+
     row('facebook','Facebook','https://www.facebook.com/sharer/sharer.php?u='+e(url))+
     row('whatsapp','WhatsApp','https://wa.me/?text='+e(body))+
@@ -33,7 +33,7 @@ window.shareMenu=async function(b,{url,title='',text=''}){
     row('threads','Threads','https://www.threads.net/intent/post?text='+e(body))+
     row('reddit','Reddit','https://www.reddit.com/submit?url='+e(url)+'&title='+e(title));
   const cp=menu.querySelector('[data-k=copy]'),cl=cp.querySelector('span');
-  cp.onclick=async()=>{try{await navigator.clipboard.writeText(url);cl.textContent='Link copied'}catch{cl.textContent='Could not copy'}setTimeout(close,1100)};
+  cp.onclick=async()=>{try{await navigator.clipboard.writeText(text?text+'\n'+url:url);cl.textContent='Copied'}catch{cl.textContent='Could not copy'}setTimeout(close,1100)};
   menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setTimeout(close,50)));
   from=b;b.setAttribute('aria-haspopup','menu');b.setAttribute('aria-expanded','true');menu.hidden=false;
   const r=b.getBoundingClientRect(),w=menu.offsetWidth,h=menu.offsetHeight;
