@@ -50,14 +50,15 @@ await env.DB.prepare('UPDATE jobs SET at=0').run();w=await call('who',{});ck('so
 s=await call('days',{name:'sam',status:403});feed=await f('GET','feed',undefined,'rob');ck('a private Discogs collection clears their days',s.private&&!feed.feed.some(x=>x.who==='sam'&&x.src==='discogs'),feed.feed);
 
 // The helper's side, with a pretend Discogs and the site above: reads, paces, sends, and stops on a private collection.
-{const F=globalThis.fetch,asked=[];await env.DB.prepare('UPDATE jobs SET at=0').run();
-  globalThis.fetch=async(u,o={})=>{u=String(u);if(u.startsWith(O+'/api/daily/'))return daily.onRequest({request:new Request(u,o),env});asked.push(u);
+{const F=globalThis.fetch,asked=[],DK={key:'ck',secret:'cs'},auth=[];await env.DB.prepare('UPDATE jobs SET at=0').run();
+  globalThis.fetch=async(u,o={})=>{u=String(u);if(u.startsWith(O+'/api/daily/'))return daily.onRequest({request:new Request(u,o),env});asked.push(u);auth.push(o.headers?.Authorization);
     if(u.includes('/kim/collection'))return new Response(JSON.stringify({pagination:{pages:1},releases:[item(40,'Kim Band','Kim Record',1)]}));if(u.includes('/kim/wants'))return new Response(JSON.stringify({pagination:{pages:1},wants:[]}));
     if(u.includes('/rob/collection'))return new Response('{}',{status:403});return new Response('{}',{status:404})};
-  const r=await(await helper.daily(new Request('https://h.test/api/daily'),KEY,'production',O)).json();
+  const r=await(await helper.daily(new Request('https://h.test/api/daily'),KEY,'production',O,DK)).json();
   ck('a run saves public collections and clears private ones',r.saved===1&&r.private===1,r);
   ck('only Discogs\' signed-out pages are read',asked.every(u=>u.startsWith('https://api.discogs.com/users/')&&!/oauth|token/.test(u)),asked);
+  ck('Discogs is read with the daily check\'s own app keys',auth.every(a=>a==='Discogs key=ck, secret=cs'),auth);
   ck('the friend\'s day lands in the database',JSON.parse((await env.DB.prepare('SELECT days FROM pastdays WHERE name=?').bind('kim').first()).days)[0].ps[0].title==='Kim Record');
-  const again=await(await helper.daily(new Request('https://h.test/api/daily'),KEY,'production',O)).json();ck('calling it again the same day does nothing',again.again===true,again);
-  ck('production has no dry look',(await helper.daily(new Request('https://h.test/api/daily?dry=kim'),KEY,'production',O).then(r=>r.json())).dry!==true);globalThis.fetch=F}
+  const again=await(await helper.daily(new Request('https://h.test/api/daily'),KEY,'production',O,DK)).json();ck('calling it again the same day does nothing',again.again===true,again);
+  ck('production has no dry look',(await helper.daily(new Request('https://h.test/api/daily?dry=kim'),KEY,'production',O,DK).then(r=>r.json())).dry!==true);ck('no app keys, no run',(await helper.daily(new Request('https://h.test/api/daily'),KEY,'production',O,{})).status===503);globalThis.fetch=F}
 process.exit(bad?1:0);
