@@ -9,7 +9,7 @@
 // and a record with no preview shows "no preview" with no play button. It never falls back to the turntable or Spotify.
 const CLIP_HOLD='going-gold.feed-paused',clipHeld=()=>{try{return sessionStorage.getItem(CLIP_HOLD)==='1'}catch{return false}},clipHold=on=>{try{on?sessionStorage.setItem(CLIP_HOLD,'1'):sessionStorage.removeItem(CLIP_HOLD)}catch{}};
 const CLIP={au:null,hosts:[]};
-function clipAudio(){if(!CLIP.au){CLIP.au=Object.assign(new Audio(),{loop:true,preload:'auto'});for(const ev of['play','pause','volumechange'])CLIP.au.addEventListener(ev,()=>{oneMini();if(typeof recClipUI==='function')recClipUI()});
+function clipAudio(){if(!CLIP.au){CLIP.au=Object.assign(new Audio(),{loop:true,preload:'auto'});for(const ev of['play','pause','volumechange'])CLIP.au.addEventListener(ev,()=>oneMini());
     // Never two things playing at once (Rob, Dec 19): a clip starting pauses the album playing in Spotify, and Spotify starting pauses the clip (turntable.js).
     CLIP.au.addEventListener('play',()=>{if(playing&&!CLIP.au.muted)music?.x?.pause()})}return CLIP.au}
 async function clipFind(a){if(a.prev!==undefined)return a.prev;try{const h=a.hear||a,ap=await appleOf(a),l=await apple('search?entity=song&limit=25&term='+encodeURIComponent(h.artist+' '+h.title.replace(/\(.*?\)/g,'')));

@@ -130,7 +130,7 @@ function shopHush(){CLIP.au?.pause()}
 function shopCred(){const a=SHOP.cur,c=$('#shop .shcred');if(!a||!c)return;const pl=CLIP.au&&!CLIP.au.paused&&CLIP.au.src===a.prev;if(pl){c.dataset.on='1';try{sessionStorage.setItem('going-gold.scantip','1')}catch{}$('#shop .shtip')?.remove()}
   if(a.prevAt)c.href=a.prevAt;c.hidden=!(a.prevAt&&c.dataset.on)}
 // The scan page is a clip host: while it shows, the mini player runs its record's preview, and tapping the bar opens the album page, as in Home.
-clipHost({live:()=>!!SHOP.on&&!!$('#shop')?.classList.contains('res'),rec:()=>SHOP.cur,open:a=>recOpen(a),play:()=>{const au=clipAudio();au.muted=false;au.play().catch(()=>{})},resize:()=>requestAnimationFrame(shopBottom)});
+clipHost({scan:1,live:()=>!!SHOP.on&&!!$('#shop')?.classList.contains('res'),rec:()=>SHOP.cur,open:a=>recOpen(a),play:()=>{const au=clipAudio();au.muted=false;au.play().catch(()=>{})},resize:()=>requestAnimationFrame(shopBottom)});
 for(const ev of['play','pause'])clipAudio().addEventListener(ev,()=>shopCred());
 // Playing the album in the real player (Spotify, from its album page) stops the clip. As in Home, the mini player keeps showing the scanned record: play runs its clip, a tap opens its album page, never the turntable.
 {const f=load;load=function(...x){if(SHOP.on)shopHush();return f.apply(this,x)}}
