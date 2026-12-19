@@ -4,8 +4,8 @@
 // Swipes wait in a pile. Nothing reaches Discogs until you look the pile over and tap to add it, and then it's the main vinyl pressing, no questions.
 const FLIP='going-gold.flip',ROUND=10,WORD=['No','One','Two','Three','Four','Five'],FROMS=[['you','For you'],['runs','Runs'],['want','Wish list'],['friend',"A friend's crate"]];let fl=null;
 const flipMem=()=>({a:{},g:{},r:{},no:{},seen:[],pile:[],mode:'alley',...SAFE.get(FLIP)}),flipKeep=m=>{m.seen=m.seen.slice(-800);SAFE.set(FLIP,m);pileUI()};
-// Records the old Discogs matching turned down (names like "(Deluxe Edition)" broke its search) lose that note once, so Submit gives them a fresh try.
-{const k='going-gold.match2';if(!SAFE.get(k)){const m=SAFE.get(FLIP);if(m?.pile?.some(p=>p.err==='none'||p.err==='novinyl')){m.pile.forEach(p=>{if(p.err==='none'||p.err==='novinyl')delete p.err});SAFE.set(FLIP,m)}SAFE.set(k,1)}}
+// Records an older Discogs matching turned down (names with brackets broke its search) lose that note once, so Submit gives them a fresh try.
+{const k='going-gold.match3';if(!SAFE.get(k)){const m=SAFE.get(FLIP);if(m?.pile?.some(p=>p.err==='none'||p.err==='novinyl')){m.pile.forEach(p=>{if(p.err==='none'||p.err==='novinyl')delete p.err});SAFE.set(FLIP,m)}SAFE.set(k,1)}}
 // A pile outlives a sign-in, so it keeps what's needed to show each record again.
 const piled=p=>{let a=all.get(p.id);if(!a){const c=PAL[[...p.id].reduce((n,z)=>(n*31+z.charCodeAt(0))>>>0,7)%PAL.length];a={id:p.id,artist:p.artist,title:p.title,year:p.year||null,cover:p.cover||'',appleId:p.appleId,bg:c[0],ink:c[1],owned:false,spotify:'',pressing:BLACK,shop:true};all.set(a.id,a)}if(p.ucat)a.ucat??=p.ucat;if(p.urel)a.urel??=p.urel;if(p.umaster)a.umaster??=p.umaster;if(p.upick)a.upick??=true;if(p.unw&&p.kind==='have')a.unw??=p.unw;return a};
 const runsOf=a=>RUNS.filter(x=>x.albums.includes(a)),runName=x=>x.type==='producer'?`${x.name}'s run`:x.type==='label'?`the ${x.name} run`:x.name;
