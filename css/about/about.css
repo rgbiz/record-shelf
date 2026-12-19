@@ -2,7 +2,7 @@
    link previews and search engines read it without running the app. Same colors and type as the site. */
 :root{--red:#e8391f;--cream:#f1ede4;--lip:#d8d1c2;--gold:#ffcf3f;--ink:#1b1b1e;--soft:#5d5a54}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
-html{background:var(--red);scroll-behavior:smooth;scroll-padding-top:66px;overflow-x:clip}
+html{background:var(--red);scroll-behavior:smooth;scroll-padding-top:126px;overflow-x:clip}
 body.ab{margin:0;color:#fff;background:var(--red);font:18px/1.5 "Familjen Grotesk",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 h1,h2,h3{font-family:"Dela Gothic One","Arial Black",sans-serif;font-weight:400;line-height:1.02;margin:0;text-wrap:balance}
 h1{font-size:clamp(46px,6.6vw,92px);letter-spacing:-.01em}h2{font-size:clamp(34px,4.4vw,60px)}h3{font-size:clamp(21px,1.9vw,26px);line-height:1.1}
@@ -10,12 +10,13 @@ p{margin:0}a{color:inherit}:focus-visible{outline:3px solid currentColor;outline
 img{display:block;max-width:100%;height:auto}
 
 /* Top bar: just the logo, which goes to the site. */
-.abar{display:flex;align-items:center;padding:16px clamp(18px,4vw,48px) 0}
+.abar{position:sticky;top:0;z-index:31;height:62px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 clamp(18px,4vw,48px);background:color-mix(in srgb,var(--red) 90%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.shr{display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 16px;border-radius:999px;border:0;background:#fff;color:var(--ink);font:700 15px/1 inherit;font-family:inherit;cursor:pointer}.shr[hidden]{display:none}.shr svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:400 22px/1 "Dela Gothic One","Arial Black",sans-serif}.logo img{width:34px;height:34px}
 
 /* Section tabs: stick to the top as you scroll, and show where you are. */
 main{display:flex;flex-direction:column}main>*{order:4}
-.tabs{position:sticky;top:0;z-index:30;order:2;background:color-mix(in srgb,var(--red) 90%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid #ffffff26}
+.tabs{position:sticky;top:62px;z-index:30;order:2;background:color-mix(in srgb,var(--red) 90%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid #ffffff26}
 .tabrow{display:flex;gap:8px;max-width:1320px;margin:0 auto;padding:10px clamp(18px,4vw,48px);overflow-x:auto;scrollbar-width:none;scroll-behavior:smooth}.tabrow::-webkit-scrollbar{display:none}
 .tabrow a{flex:none;display:inline-flex;align-items:center;min-height:42px;padding:0 18px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none;box-shadow:inset 0 0 0 1.5px #ffffff66;transition:background .2s,color .2s,box-shadow .2s}
 .tabrow a:hover{box-shadow:inset 0 0 0 1.5px #fff}.tabrow a.on{background:#fff;color:var(--ink);box-shadow:none}

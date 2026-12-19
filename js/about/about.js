@@ -74,7 +74,9 @@ if(!still&&'IntersectionObserver'in window){const els=document.querySelectorAll(
   const mark=()=>{const y=innerHeight*.35;let on=null;for(const s of secs)if(s.getBoundingClientRect().top<y)on=s;if(on===cur)return;cur=on;tabs.forEach(a=>{const it=on&&a.getAttribute('href')==='#'+on.id;a.classList.toggle('on',!!it);if(it)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');if(it&&row.scrollWidth>row.clientWidth)row.scrollTo({left:a.offsetLeft-row.clientWidth/2+a.offsetWidth/2,behavior:still?'auto':'smooth'})})};
   addEventListener('scroll',()=>requestAnimationFrame(mark),{passive:true});mark()}
 
-// Share this page with a ready-made message: the phone's share sheet, or the message and link copied.
-const b=document.querySelector('[data-share]');if(b&&(navigator.share||navigator.clipboard)){b.hidden=false;const url='https://goinggoldvinyl.com/about',title='Going Gold Vinyl: your records deserve an audience',text='Check out Going Gold: flip through your records like a crate, show off your rarest pressings and see what friends spin. Free and built on Discogs.';
-  b.onclick=async()=>{try{if(navigator.share)await navigator.share({title,text,url});else{await navigator.clipboard.writeText(text+' '+url);b.textContent='Copied, ready to paste';setTimeout(()=>b.textContent='Share this page',2200)}}catch{}}}
+// Share this page with a ready-made message. The link goes inside the message itself, because some share targets on iPhone keep
+// only the text when the link is passed separately. Without a share sheet, the message and link are copied.
+{const url='https://goinggoldvinyl.com/about',title='Going Gold Vinyl: your records deserve an audience',msg='Check out Going Gold: flip through your records like a crate, show off your rarest pressings and see what friends spin. Free and built on Discogs.\n'+url;
+  document.querySelectorAll('[data-share]').forEach(b=>{if(!navigator.share&&!navigator.clipboard)return;b.hidden=false;const lab=b.querySelector('span')||b,was=lab.textContent;
+    b.onclick=async()=>{try{if(navigator.share)await navigator.share({title,text:msg});else{await navigator.clipboard.writeText(msg);lab.textContent='Copied';setTimeout(()=>lab.textContent=was,2200)}}catch{}}})}
 })();
