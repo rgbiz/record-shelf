@@ -1,9 +1,5 @@
 /* Shopping mode (js/components/store-scan.js): the card on the Record store, how it works, and the camera screen. Pasted links in Search (js/search/paste-link.js). */
-.shopc{display:flex;align-items:center;gap:12px;margin:0 24px 22px;max-width:760px}
-.shopgo{flex:1;display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:10px;background:#0000002e;box-shadow:inset 0 0 0 2px #ffcf3f00;transition:box-shadow .15s,background .15s}.shopgo:hover{background:#00000045;box-shadow:inset 0 0 0 2px #ffcf3f}
-.shopgo>span:last-child{display:flex;flex-direction:column;gap:2px}.shopgo b{font-size:18px}.shopgo small{font-size:15px;opacity:.88;line-height:1.35}
 .shopi{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#ffcf3f;color:#111}.shopi svg,.shtl svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
-.shopb{display:flex;align-items:center;gap:6px;flex:none}.shopc .btn{white-space:nowrap}
 .shopq,.shqq{display:grid;place-items:center;width:40px;height:40px;border-radius:50%}.shopq svg,.shqq svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}.shopq:hover,.shqq:hover{background:#ffffff22}
 /* Library's Scan button, beside Unbox with AI */
 .qrow .sb.scb svg,.sb.scb svg{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round}
@@ -46,6 +42,9 @@ body.shopon{overflow:hidden}
 .shrow b{font-size:14px;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.shrow small{font-size:13px;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .shrow em{font-style:normal;font-size:12px;font-weight:700;align-self:flex-start;padding:2px 7px;border-radius:3px;background:#ffffff22}.shrow em.own{background:#ffcf3f;color:#111}.shrow em.want{background:#fff;color:#111}
 .shn{margin:12px 0 0;font-size:15px;opacity:.9}
-@media(max-width:860px){.shopc{margin:0 16px 18px;flex-wrap:wrap}.shopgo{flex:1 1 100%}.shopb{width:100%}.shcam{aspect-ratio:3/4;max-height:46dvh}}
+@media(max-width:860px){.shcam{aspect-ratio:3/4;max-height:46dvh}}
 /* A pasted link: one line above the results. */
 #plink{margin:0 0 16px;padding:10px 14px;border-radius:8px;background:#0000002e;font-weight:700;max-width:760px}#plink.warn{background:#ffcf3f;color:#111}
+/* The Unbox / Scan / how-it-works row, the same on Library, Record store and Search */
+.qrow.scr .shopq{flex:none;color:inherit}
+@media(max-width:700px){.qrow.scr .qbt>.shopq{flex:none;width:44px}}

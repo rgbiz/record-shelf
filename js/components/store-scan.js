@@ -8,9 +8,14 @@ const SHOPQ='/vendor/quagga2-1.14.1/quagga.min.js',SHOPK='going-gold.shop',SHOP=
 const SCANI='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7V4h3M18 4h3v3M21 17v3h-3M6 20H3v-3"/><path d="M7 8v8M10 8v8M12.5 8v8M15 8v8M17 8v8"/></svg>';
 const shopMem=()=>{try{return JSON.parse(sessionStorage.getItem(SHOPK))||{list:[]}}catch{return{list:[]}}},shopKeep=m=>{try{sessionStorage.setItem(SHOPK,JSON.stringify(m))}catch{}};
 // The card at the top of the Record store.
-const shelfScanB=()=>`<button class="sb si scb" data-shop="shelf" title="Scan the barcodes on records you own">${SCANI}<b>Scan</b></button>`;
-// The card at the top of the Record store: the whole left side is the scan button (in a shop, or just home from one), with Unbox with AI beside it as the other way in.
-const shopCard=()=>`<section class="shopc"><button class="shopgo" data-shop="go"><span class="shopi">${SCANI}</span><span><b>Scan records</b><small>In a record store or just home from one: scan a sleeve to hear it, check it and mark it.</small></span></button><span class="shopb">${aiPageBtn()}<button class="shopq" data-shop="how" aria-label="How scanning works" title="How it works">${ICO.info}</button></span></section>`;
+// One Scan button everywhere (Rob, Dec 19: same buttons in Library, Record store and Search).
+// From Library it adds each record you scan as Own it; from the Record store and Search each scan opens the album page to decide.
+const scanB=mode=>`<button class="sb si scb" data-shop="${mode==='shelf'?'shelf':'go'}" title="${mode==='shelf'?'Scan the barcodes on records you own':'Scan a barcode to open the album'}">${SCANI}<b>Scan</b></button>`;
+const shelfScanB=()=>scanB('shelf');
+const scanHowB=mode=>`<button class="shopq" data-shop="how" data-shm="${mode}" aria-label="How scanning works" title="How it works">${ICO.info}</button>`;
+// The row of buttons: Unbox with AI (its own page), Scan, and how scanning works. Search leaves Unbox out.
+const scanRow=(mode,ai=true,lead='')=>`<div class="qrow scr">${lead}<div class="qbt">${ai?aiPageBtn():''}${scanB(mode)}${scanHowB(mode)}</div></div>`;
+const shopCard=()=>scanRow('store');
 // How it works: a phone scanning a sleeve, then the four steps.
 function shopHow(mode=SHOP.on?SHOP.mode:'store'){const sh=mode==='shelf';let d=$('#shophow');if(!d){d=document.createElement('dialog');d.id='shophow';d.setAttribute('aria-label','How shopping mode works');document.body.append(d);d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-shop="close"]'))d.close()})}
   const out=!me||TEST==='out';// Signed out still scans: picks wait in Unsaved on this device until they sign in.
@@ -29,7 +34,7 @@ function shopUI(){let s=$('#shop');if(s)return s;s=document.createElement('div')
   document.body.append(s);
   s.querySelector('.shtype').addEventListener('submit',e=>{e.preventDefault();const i=e.target.querySelector('input'),c=i.value.replace(/\D/g,'');if(c.length<8)return shopSay('A record barcode has 12 or 13 digits. Check the number and try again.',1);i.blur();SHOP.last='';shopGot(c,1)});
   return s}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-shop]');if(!b)return;const k=b.dataset.shop;if(k==='go')return shopGo('store');if(k==='shelf')return shopGo('shelf');if(k==='how')return shopHow();if(k==='done')return shopDone();
+document.addEventListener('click',e=>{const b=e.target.closest('[data-shop]');if(!b)return;const k=b.dataset.shop;if(k==='go')return shopGo('store');if(k==='shelf')return shopGo('shelf');if(k==='how')return shopHow(b.dataset.shm||undefined);if(k==='done')return shopDone();
   if(k.startsWith('open:')){const x=shopMem().list[+k.slice(5)];if(!x)return;const a=all.get(x.id);if(a)return recOpen(a);albumFrom(x).then(recOpen)}});
 const shopSay=(t,warn)=>{const p=$('#shop .shsay');if(!p)return;p.textContent=t;p.classList.toggle('warn',!!warn)};
 function shopGo(mode){SHOP.mode=mode;setTimeout(()=>typeof routeSoon==='function'&&routeSoon());const s=shopUI();s.querySelector('.shtl b').textContent=mode==='shelf'?'Scan your records':'Scan records';s.setAttribute('aria-label',mode==='shelf'?'Scan your records':'Scan records');s.hidden=false;document.body.classList.add('shopon');SHOP.on=true;shopDraw();shopSay(mode==='shelf'?'Point your camera at the barcode on a record you own.':'Point your camera at the barcode on the back of a sleeve.');shopCam()}
