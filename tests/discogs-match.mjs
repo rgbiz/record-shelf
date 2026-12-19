@@ -1,0 +1,48 @@
+// Checks finding albums on Discogs (js/discogs/match.js) against a pretend Discogs. Runs in plain Node, no browser.
+// Streaming names with "(Deluxe Edition)" and the like still find the album, an album page that comes back with no vinyl doesn't sink a record
+// Discogs has on vinyl, "(Taylor's Version)" stays its own album, and a name that truly isn't there still says so.
+import fs from 'node:fs';
+const read=f=>fs.readFileSync(new URL('../'+f,import.meta.url),'utf8');
+const t=(ok,m)=>console.log(`${ok?'ok':'FAIL'} ${m}`);
+const line=(f,re)=>read(f).split('\n').find(l=>re.test(l));
+const helpers=line('js/core/records.js',/^const norm=/)+'\n'+line('js/player/catalog.js',/^const bare=/)+'\n';
+const byM=read('js/hauls/unbox.js').match(/async function byMaster[\s\S]*?\n(?=async function byCat)/)[0],byC=read('js/hauls/unbox.js').match(/async function byCat[\s\S]*?\}\]\}\n/)[0];
+const src=helpers+read('js/discogs/match.js')+'\n'+byM+byC;
+const words=s=>String(s).toLowerCase().normalize('NFKD').replace(/[^\p{L}\p{N}]+/gu,' ').trim().split(' ').filter(Boolean);
+const has=(hay,needle)=>{const h=new Set(words(hay));return words(needle).every(w=>h.has(w))};
+// A tiny Discogs: masters with their vinyl versions, and releases. Search needs every word, like the real one.
+function world({masters=[],releases=[]}){const calls=[];
+  const ds=async(op,m)=>{calls.push({op,...m});
+    if(op==='find'){if(m.release){const l=releases.filter(r=>r.vinyl!==false&&(m.wide?has(r.artist+' '+r.title,m.artist+' '+m.title):has(r.artist,m.artist)&&has(r.title,m.title)));return{results:l.map(r=>({id:r.id,title:r.artist+' - '+r.title,year:r.year,country:'US',label:[r.label||'Label'],catno:'X1',format:['Vinyl','LP']}))}}
+      const l=masters.filter(x=>m.wide?has(x.artist+' '+x.title,m.artist+' '+m.title):has(x.artist,m.artist)&&has(x.title,m.title));return{results:l.map(x=>({id:x.id,title:x.artist+' - '+x.title}))}}
+    if(op==='versions'){const x=masters.find(x=>x.id===m.id);if(!x)throw oops('none');return{versions:(x.vinyl||[]).map(v=>({id:v.id,released:v.year,format:'LP, Album',label:'L',country:'US',catno:'C'}))}}
+    if(op==='master'){const x=masters.find(x=>x.id===m.id);if(!x)throw oops('none');return{id:x.id,title:x.title,artists:[{name:x.artist}],main_release:x.main}}
+    throw oops('discogs')};
+  const oops=c=>Object.assign(Error(c),{code:c});
+  const api=new Function('ds','oops',src+';return{pressings,discogsLook,byMaster,mxCut}')(ds,oops);return{api,calls}}
+const code=async p=>{try{await p;return'ok'}catch(e){return e.code}};
+
+{const w=world({masters:[{id:10,artist:'Refused',title:'The Shape Of Punk To Come (A Chimerical Bombination In 12 Bursts)',main:102,vinyl:[{id:101,year:'1998'},{id:102,year:'1998'}]}]});
+  const l=await w.api.pressings({artist:'Refused',title:'The Shape Of Punk To Come (Deluxe Edition)'});
+  t(l[0]?.id===102&&l.length===2,'"(Deluxe Edition)" finds the album and its vinyl, main pressing first');}
+{const w=world({masters:[{id:20,artist:'Senses Fail',title:'Still Searching',main:201,vinyl:[{id:201,year:'2006'}]}]});
+  const l=await w.api.pressings({artist:'Senses Fail',title:'Still Searching (Deluxe Version)'});t(l[0]?.id===201,'"(Deluxe Version)" finds the album');}
+{const w=world({masters:[{id:30,artist:'Blink-182',title:'Enema Of The State',main:0,vinyl:[]},{id:31,artist:'Blink-182',title:'Enema Of The State',main:311,vinyl:[{id:311,year:'1999'},{id:312,year:'2014'}]}]});
+  const l=await w.api.pressings({artist:'blink-182',title:'Enema Of The State'});t(l[0]?.id===311,'the first album page has no vinyl: the next matching album with vinyl is used');}
+{const w=world({masters:[{id:40,artist:'Blink-182',title:'Enema Of The State',main:0,vinyl:[]}],releases:[{id:402,artist:'Blink-182',title:'Enema Of The State',year:'2014'},{id:401,artist:'Blink-182',title:'Enema Of The State',year:'1999'}]});
+  const l=await w.api.pressings({artist:'blink-182',title:'Enema Of The State'});t(l[0]?.id===401&&l.length===2,'no album page with vinyl, but vinyl releases exist: they are used, earliest first');}
+{const w=world({masters:[{id:50,artist:'The Beatles',title:'Abbey Road',main:501,vinyl:[{id:501,year:'1969'}]}]});
+  const l=await w.api.pressings({artist:'The Beatles',title:'Abbey Road - 2019 Remaster'});t(l[0]?.id===501,'" - 2019 Remaster" finds the album');}
+{const w=world({masters:[{id:60,artist:'Taylor Swift',title:'Red',main:601,vinyl:[{id:601,year:'2012'}]},{id:61,artist:'Taylor Swift',title:"Red (Taylor's Version)",main:611,vinyl:[{id:611,year:'2021'}]}]});
+  const l=await w.api.pressings({artist:'Taylor Swift',title:"Red (Taylor's Version)"});t(l[0]?.id===611,'"(Taylor\'s Version)" stays its own album, not the 2012 one');}
+{const w=world({masters:[{id:70,artist:'Phoebe Bridgers',title:'Punisher',main:701,vinyl:[{id:701,year:'2020'}]}]});
+  const l=await w.api.pressings({artist:'Phoebe Bridgers',title:'Punisher'});t(l[0]?.id===701&&w.calls.length===3,'a plain name still takes just 3 Discogs calls');}
+{const w=world({masters:[]});t(await code(w.api.pressings({artist:'Nobody',title:'Nothing (Deluxe)'}))==='none','an album Discogs doesn\'t have still says "couldn\'t find"');}
+{const w=world({masters:[{id:80,artist:'Some Band',title:'Tape Only',main:0,vinyl:[]}]});t(await code(w.api.pressings({artist:'Some Band',title:'Tape Only'}))==='novinyl','an album with no vinyl anywhere still says so');}
+{const w=world({masters:[{id:90,artist:'Some Band',title:'Album',vinyl:[]},{id:91,artist:'Some Band',title:'Album',vinyl:[]},{id:92,artist:'Some Band',title:'Album',vinyl:[]},{id:93,artist:'Some Band',title:'Album',vinyl:[]},{id:94,artist:'Some Band',title:'Album',vinyl:[]}]});
+  await code(w.api.pressings({artist:'Some Band',title:'Album'}));t(w.calls.filter(c=>c.op==='versions').length<=4,'a miss opens at most 4 album pages');}
+{const w=world({masters:[{id:30,artist:'Blink-182',title:'Dude Ranch',main:301,vinyl:[{id:301,year:'1997'}]},{id:31,artist:'Blink-182',title:'Enema Of The State',main:311,vinyl:[{id:311,year:'1999'}]}]});
+  const l=await w.api.byMaster({artist:'blink-182',title:'Enema Of The State',umaster:30});t(l[0]?.id===311,'an AI master number for a different album by the same artist is ignored');}
+{const w=world({releases:[{id:1,artist:'Senses Fail',title:'Still Searching',year:'2006'},{id:2,artist:'Senses Fail',title:'Still Searching',year:'2021'},{id:3,artist:'Other',title:'Still Searching',year:'2010'}]});
+  const l=await w.api.discogsLook({artist:'Senses Fail',title:'Still Searching (Deluxe Version)'});t(l[0]?.by==='Senses Fail'&&l.some(x=>x.id===2)&&l[0].name==='Still Searching','search results for picking by hand put this artist first');}
+{const {api}=world({});t(api.mxCut('The Shape Of Punk To Come (Deluxe Edition)')==='The Shape Of Punk To Come'&&api.mxCut('Hybrid Theory [20th Anniversary Edition]')==='Hybrid Theory'&&api.mxCut("Speak Now (Taylor's Version)")==="Speak Now (Taylor's Version)",'name cleanup takes off editions and keeps real names');}
