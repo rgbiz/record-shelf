@@ -6,6 +6,8 @@ const FD_MUTE='going-gold.feed-muted',FD_HINT='going-gold.feed-hint',FD_SAVE=8;
 const FD_SND={on:SV('<path d="M4 9.5v5h3.5L12 18V6L7.5 9.5z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/>'),off:SV('<path d="M4 9.5v5h3.5L12 18V6L7.5 9.5z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/>')};
 let FD=null,fdKey=0,FD_SEED=null;
 const fdMuted=()=>!!SAFE.get(FD_MUTE);
+// Pausing the mini player holds, like mute (Rob, Dec 19): the next records stay paused until you press play again. Kept for this visit.
+const FD_HOLD='going-gold.feed-paused',fdHeld=()=>{try{return sessionStorage.getItem(FD_HOLD)==='1'}catch{return false}},fdHold=on=>{try{on?sessionStorage.setItem(FD_HOLD,'1'):sessionStorage.removeItem(FD_HOLD)}catch{}};
 const fdLive=()=>!!(FD?.el?.isConnected&&room==='flip'&&!document.hidden);
 const fdAu=()=>{if(!FD.au){FD.au=Object.assign(new Audio(),{loop:true,preload:'auto'});for(const ev of['play','pause','volumechange'])FD.au.addEventListener(ev,()=>oneMini())}return FD.au};
 function fdHush(){if(FD?.au){FD.au.pause();FD.tok=(FD.tok||0)+1}}
@@ -63,15 +65,15 @@ async function fdPrev(a){if(a.prev!==undefined)return a.prev;try{const h=a.hear|
     const t=l.find(t=>t.previewUrl&&ap&&t.collectionId==ap)||l.find(t=>t.previewUrl&&by(h,t.artistName)&&titled(h,t.collectionName.replace(/ - (Single|EP)$/,'')));a.prev=t?.previewUrl||'';const u=t?.collectionViewUrl||t?.trackViewUrl||'';if(/^https:\/\/music\.apple\.com\//.test(u))a.prevAt=u.split('?')[0]}catch{return''}return a.prev}
 async function fdPlay(a){const tok=FD.tok=(FD.tok||0)+1,au=fdAu();au.pause();const url=await fdPrev(a);if(!FD||tok!==FD.tok||!fdLive())return;
   const s=FD.el.querySelector(`.fds[data-k="${FD.l[FD.i]?.k}"]`);s?.querySelector('.fdnone')?.toggleAttribute('hidden',!!url);const am=s?.querySelector('.fdam');if(am&&a.prevAt){am.href=a.prevAt;am.hidden=false}if(!url)return oneMini();
-  if(au.src!==url){au.src=url}au.currentTime=0;au.muted=fdMuted();au.play().catch(()=>{au.muted=true;FD.blocked=1;au.play().catch(()=>{});fdPill(1)})}
+  if(au.src!==url){au.src=url}au.currentTime=0;au.muted=fdMuted();if(fdHeld())return oneMini();au.play().catch(()=>{au.muted=true;FD.blocked=1;au.play().catch(()=>{});fdPill(1)})}
 // Phones won't play sound until you touch the screen, so a big prompt sits over the record until you do (Rob: the small button was easy to miss).
 function fdPill(on){const t=FD?.el;if(!t)return;let p=t.querySelector('.fdtap');if(on&&!p&&!fdMuted())t.insertAdjacentHTML('beforeend',`<button class="fdtap" data-fdgo="sound">${FD_SND.off}<span>Tap for sound</span></button>`);else if(!on)p?.remove()}
 // Listening is a signal too (Rob, Dec 19): 10 seconds of a record's preview with the sound on counts as a light like, the same as playing it.
 function fdHear(a){FD.hearT=setTimeout(()=>{const au=FD?.au;if(FD.l[FD.i]?.a===a&&fdLive()&&au&&!au.paused&&!au.muted)fyLike(a,'hear')},10e3)}
 // The first touch anywhere in the feed lets the browser play sound.
-function fdUnblock(){if(!FD?.blocked)return;FD.blocked=0;fdPill(0);if(FD.au&&!fdMuted()){FD.au.muted=false;FD.au.play().catch(()=>{})}}
-function fdMute(off){SAFE.set(FD_MUTE,off?1:null);if(FD?.au){FD.au.muted=off;if(!off&&FD.au.paused&&FD.au.src)FD.au.play().catch(()=>{})}fdPill(0);fdTop()}
-document.addEventListener('visibilitychange',()=>{if(!FD?.au)return;if(document.hidden)FD.au.pause();else if(fdLive()&&FD.au.src)FD.au.play().catch(()=>{})});
+function fdUnblock(){if(!FD?.blocked)return;FD.blocked=0;fdPill(0);if(FD.au&&!fdMuted()&&!fdHeld()){FD.au.muted=false;FD.au.play().catch(()=>{})}}
+function fdMute(off){SAFE.set(FD_MUTE,off?1:null);if(FD?.au){FD.au.muted=off;if(!off&&FD.au.paused&&FD.au.src&&!fdHeld())FD.au.play().catch(()=>{})}fdPill(0);fdTop()}
+document.addEventListener('visibilitychange',()=>{if(!FD?.au)return;if(document.hidden)FD.au.pause();else if(fdLive()&&FD.au.src&&!fdHeld())FD.au.play().catch(()=>{})});
 // Leaving Home stops the preview.
 new MutationObserver(()=>{if(FD?.au&&!FD.au.paused&&!fdLive())fdHush()}).observe($('#in'),{childList:true});
 
@@ -112,4 +114,4 @@ function fdMini(){const m=$('#mini'),a=FD.l[FD.i].a,pl=!FD.au.paused&&!FD.au.mut
   m.classList.toggle('spin',pl&&!still);document.body.style.setProperty('--mini',m.offsetHeight+'px');requestAnimationFrame(fdSize)}
 // Caught on the way down, before the mini player's own buttons (which would start Spotify). The bar is built after this file loads.
 document.addEventListener('click',e=>{const m=e.target.closest?.('#mini');if(!m?.dataset.fd||!fdMiniOn())return;e.preventDefault();e.stopImmediatePropagation();const a=FD.l[FD.i].a;
-  if(!e.target.closest('.mpl'))return recOpen(a);if(FD.blocked){fdUnblock();return oneMini()}const au=FD.au;if(au.paused||au.muted){if(fdMuted())fdMute(false);else{au.muted=false;au.play().catch(()=>{})}}else au.pause();oneMini()},true);
+  if(!e.target.closest('.mpl'))return recOpen(a);if(FD.blocked&&!fdHeld()){fdUnblock();return oneMini()}const au=FD.au;if(au.paused||au.muted){fdHold(0);FD.blocked=0;fdPill(0);if(fdMuted())fdMute(false);au.muted=false;au.play().catch(()=>{})}else{fdHold(1);au.pause()}oneMini()},true);
