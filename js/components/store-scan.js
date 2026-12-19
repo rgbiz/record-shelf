@@ -134,6 +134,8 @@ clipHost({live:()=>!!SHOP.on&&!!$('#shop')?.classList.contains('res'),rec:()=>SH
 for(const ev of['play','pause'])clipAudio().addEventListener(ev,()=>shopCred());
 // Playing the album in the real player (Spotify, from its album page) stops the clip. As in Home, the mini player keeps showing the scanned record: play runs its clip, a tap opens its album page, never the turntable.
 {const f=load;load=function(...x){if(SHOP.on)shopHush();return f.apply(this,x)}}
+// Play the full album from a scanned record's page: the turntable opens, so the scanner closes (what you marked stays in Unsaved).
+{const f=spinIt;spinIt=function(a){if(SHOP.on)shopStop();return f(a)}}
 // One tap on the cover opens the album page; two taps want it (Home's gesture).
 function shopArt(){const a=SHOP.cur;if(!a)return;if(SHOP.tap&&Date.now()-SHOP.tap<300){clearTimeout(SHOP.tapT);SHOP.tap=0;if(inPile(a)!=='want')pileTog(a,'want');shopDraw();shopShow(a);const b=$('#shop .fdburst');b?.classList.remove('on');void b?.offsetWidth;b?.classList.add('on');return}
   SHOP.tap=Date.now();SHOP.tapT=setTimeout(()=>{SHOP.tap=0;recOpen(a)},300)}

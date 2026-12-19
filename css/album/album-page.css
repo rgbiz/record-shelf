@@ -23,3 +23,4 @@ a.art1{color:inherit;text-decoration:underline;text-decoration-thickness:1px;tex
 @media(max-width:860px){#recv{padding-bottom:calc(var(--mini,0px) + 90px)}.dk{padding:2px 8px}.dka{gap:9px}.dib.nav{display:none}}
 /* With the "records unsaved" bar showing, the Dig button sits above it instead of under it. */
 
+.rvfull button{background:none;border:0;padding:0;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}

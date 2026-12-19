@@ -10,8 +10,15 @@ function recDraw(){const r=$('#recv'),a=r?._a;if(!a)return;const p=inPile(a),her
   // At a Needle Drop the album page is for picking: the record's header, then its songs, each one a tap to add to the line.
   if(inParty()){r.querySelector('.rvin').innerHTML=`<div class="rvh">${cover(a,'wrap')}<div><b>${esc(a.title)}</b><span>${esc(a.artist)}</span><small>${esc([a.year,String(a.label||'').split('|')[0]].filter(Boolean).join(' · '))}</small></div></div><div class="rvpick"></div>`;return askUI(a,r.querySelector('.rvpick'))}
   r.querySelector('.rvin').innerHTML=`<div class="rvh">${cover(a,'wrap')}<div><b>${esc(a.title)}</b><span>${artLink(a)}</span><small>${esc([a.year,String(a.label||'').split('|')[0]].filter(Boolean).join(' · '))}</small>${shelfLine(a)}</div>${shareB('rv')}</div>
-    <div class="rva"><button class="btn rvs" data-rv="spin" aria-label="${here?'Playing now':'Play'}" title="${here?'Playing now':'Play'}">${ICO.spin}</button>${ownWant(a)}${buyBtn(a)}</div>
-    ${on&&!here?`<p class="rvn">${esc(on.title)} is on the turntable. Play swaps the record.</p>`:''}${infoHTML(a)}`;trackFill(a);if(me)pressFill(r,a,1)}
+    <div class="rva">${recClip(a)?recClipB(a):`<button class="btn rvs" data-rv="spin" aria-label="${here?'Playing now':'Play'}" title="${here?'Playing now':'Play'}">${ICO.spin}</button>`}${ownWant(a)}${buyBtn(a)}</div>
+    ${recClip(a)?`<p class="rvn rvfull">${a.prev===''?'No preview for this one. ':''}<button type="button" data-rv="full">Play the full album on the turntable</button></p>`:on&&!here?`<p class="rvn">${esc(on.title)} is on the turntable. Play swaps the record.</p>`:''}${infoHTML(a)}`;trackFill(a);if(me)pressFill(r,a,1)}
+// Opened from Home or a scan (Rob, Dec 19): Play is the record's 30-second preview in the bottom bar, the same clip that page plays, so nothing hidden starts on the turntable.
+// The full album is its own plain choice under the buttons. Everywhere else Play is the full album, as before.
+const recClip=a=>{const h=typeof clipNow==='function'&&clipNow();return h&&h.rec()===a?h:null};
+const recClipOn=a=>!!(CLIP.au&&!CLIP.au.paused&&!CLIP.au.muted&&a.prev&&CLIP.au.src===a.prev);
+const recClipB=a=>a.prev===''?`<button class="btn rvs" disabled aria-label="No preview" title="No preview">${ICO.spin}</button>`:`<button class="btn rvs" data-rv="clip" aria-label="${recClipOn(a)?'Pause the preview':'Play the preview'}" title="${recClipOn(a)?'Pause the preview':'Play the preview'}">${recClipOn(a)?CLIP_ICO.pause:ICO.spin}</button>`;
+function recClipUI(){const r=$('#recv'),a=r?._a,b=r?.querySelector('.rvs[data-rv="clip"]');if(!a||r.hidden||!b)return;b.outerHTML=recClipB(a)}
+async function recClipGo(a){if(a.prev===undefined){await clipFind(a);recDraw()}if(!a.prev||!recClip(a))return;const au=clipAudio();if(au.src!==a.prev&&!recClipOn(a)){au.pause();au.src=a.prev}$('#mini .mpl')?.click()}
 function recClose(){const r=$('#recv');if(!r||r.hidden)return;if(recBack){const x=recBack;recBack=null;setTimeout(()=>certify(x,true),still?0:200)}r.classList.remove('in');document.body.classList.remove('rvon');setTimeout(()=>{if(!r.classList.contains('in'))r.hidden=true},still?0:260)}
 function spinIt(a){recClose();if(on?.id===a.id){oneView('now');return oneTop()}load(a);setTimeout(()=>{if(document.body.dataset.view!=='now')oneView('now');oneTop()},30)}
 // The cool info: Grail, the pressing to hunt for, the songs, its pressings and credits, and every collection it's in. Each collection opens its crate.
@@ -76,4 +83,4 @@ const ipGo=(k,a)=>{const[t,id]=k.split(':');recClose();if(t==='leg'){const c=cra
 if(ONE){document.body.insertAdjacentHTML('beforeend',`<section id="recv" aria-label="Record" hidden><div class="rvb"><button class="rvx" aria-label="Close the record">${ICO.down}</button></div><div class="rvin"></div></section>`);
   const r=$('#recv');r.querySelector('.rvx').onclick=()=>recClose();// Looked up when tapped, so the page address follows (routes.js wraps recClose).addEventListener('keydown',e=>{if(e.key==='Escape'&&!r.hidden)recClose()});
   r.addEventListener('click',e=>{const a=r._a,b=e.target.closest('[data-rv],[data-ip]');if(!b||!a)return;if(b.dataset.ip)return ipGo(b.dataset.ip,a);const k=b.dataset.rv;
-    if(k==='spin')return spinIt(a);if(k==='unown'||k==='unwant')return dropAsk(a,k==='unown'?'have':'want');if(k==='want'&&youWant(a))return;pileTog(a,k);recDraw();if(box.open&&cur===a.id)show(a.id,true)})}
+    if(k==='spin')return spinIt(a);if(k==='clip')return recClipGo(a);if(k==='full'){CLIP.au?.pause();return spinIt(a)}if(k==='unown'||k==='unwant')return dropAsk(a,k==='unown'?'have':'want');if(k==='want'&&youWant(a))return;pileTog(a,k);recDraw();if(box.open&&cur===a.id)show(a.id,true)})}
