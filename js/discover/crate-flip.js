@@ -10,7 +10,7 @@ const flipMem=()=>({a:{},g:{},r:{},no:{},seen:[],pile:[],mode:'alley',...SAFE.ge
 const piled=p=>{let a=all.get(p.id);if(!a){const c=PAL[[...p.id].reduce((n,z)=>(n*31+z.charCodeAt(0))>>>0,7)%PAL.length];a={id:p.id,artist:p.artist,title:p.title,year:p.year||null,cover:p.cover||'',appleId:p.appleId,bg:c[0],ink:c[1],owned:false,spotify:'',pressing:BLACK,shop:true};all.set(a.id,a)}if(p.ucat)a.ucat??=p.ucat;if(p.urel)a.urel??=p.urel;if(p.umaster)a.umaster??=p.umaster;if(p.upick)a.upick??=true;if(p.unw&&p.kind==='have')a.unw??=p.unw;return a};
 const runsOf=a=>RUNS.filter(x=>x.albums.includes(a)),runName=x=>x.type==='producer'?`${x.name}'s run`:x.type==='label'?`the ${x.name} run`:x.name;
 function flipGenres(){const m=new Map(),by=new Map();for(const c of crates)if(c.five)for(const a of c.five)m.set(a.id,c.id);for(const a of all.values()){const g=a.crate&&a.crate!=='odds'?a.crate:m.get(a.id);if(g&&!by.has(norm(a.artist)))by.set(norm(a.artist),g)}
-  return a=>m.get(a.id)||(a.crate&&a.crate!=='odds'?a.crate:'')||by.get(norm(a.artist))||(a.genre?'apple:'+norm(a.genre):'')}
+  return a=>m.get(a.id)||(a.crate&&a.crate!=='odds'?a.crate:'')||by.get(norm(a.artist))||a.fg||(a.genre?'apple:'+norm(a.genre):'')}
 const gName=g=>crates.find(c=>c.id===g)?.name||'';
 // An artist's albums from Apple, best-known first. Singles and tributes stay out.
 // An artist's studio albums: find the artist on Apple, then list their albums, one per title, skipping

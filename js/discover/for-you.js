@@ -35,7 +35,24 @@ function fyPool(mode){const p=new Set([...crates.filter(c=>c.five).flatMap(c=>c.
   if(fyKnown()){for(const id of fl.extra.keys()){const a=all.get(id);if(a)p.add(a)}for(const d of dg2())p.add(fromDigi(d));if(BT.of===me)for(const x of BT.l)p.add(x.a)}return p}
 // New and popular (Rob, Dec 19): Apple Music's most played albums from the last three years, with no genre taking over (functions/api/fresh.js).
 // Mixed in for everyone, so the feed isn't all classics, and new artists you've never heard get a look. Loaded once a visit.
-let FY_FRESH=[],fyFreshAt=0;function fyFreshGet(){if(PARTY||fyFreshAt)return;fyFreshAt=1;fetch('/api/fresh').then(r=>r.ok?r.json():null).then(d=>{if(!d?.albums?.length)return;FY_FRESH=d.albums.filter(x=>x.artworkUrl100).map(x=>{const a=stock(x);a.fresh=true;return a})}).catch(()=>{fyFreshAt=0})}
+let FY_FRESH=[],fyFreshAt=0;
+// Apple's genre charts (punk, metal, alternative and more) are read by the page itself, because Apple turns away our server for these.
+// Same rules as the server: last three years, one album per artist, no holiday, kids' or sleep albums.
+const FY_GCH=[20,21,1006,1153,1004,7,15,11,2,24],FY_JUNK=/\b(sleep|rain sounds|white noise|lullab\w*|christmas|xmas|merry|holiday|karaoke|relaxing|meditation)\b/i,
+  FY_NOPE=/^(holiday|christmas|children's music|fitness & workout|spoken word|comedy|karaoke|instrumental)$/i;
+// Apple's genre names, matched to the site's genres, so a new punk record counts with the punk you own and want.
+const FY_AG={punk:'punk',metal:'metal','hard rock':'metal',alternative:'indie','indie rock':'indie',rock:'classic-rock',electronic:'techno',dance:'house',house:'house','r&b/soul':'soul',soul:'soul','hip-hop/rap':'hip-hop','hip-hop':'hip-hop',rap:'hip-hop',jazz:'jazz',blues:'blues',reggae:'reggae',country:'country',pop:'pop','k-pop':'pop',latin:'latin','singer/songwriter':'folk',folk:'folk',soundtrack:'stage-screen',afrobeats:'african','african':'african',ambient:'ambient',classical:'classical'};
+function fyFreshAdd(l,chart){const cut=Date.now()-3*365*864e5,who=new Set(FY_FRESH.map(a=>norm(a.artist)));
+  for(const x of l){if(!x?.collectionId||!x.artworkUrl100||!x.collectionName||!x.artistName)continue;const g=String(x.primaryGenreName||'').toLowerCase(),A=norm(String(x.artistName).split(/ & |, | feat\. /)[0]);
+    if(!(Date.parse(x.releaseDate||'')>cut)||FY_NOPE.test(g)||FY_JUNK.test(x.collectionName)||A==='various artists'||who.has(A))continue;who.add(A);
+    const a=stock(x);if(a.owned)continue;a.fresh=chart||1;if(FY_AG[g])a.fg=FY_AG[g];FY_FRESH.push(a)}}
+function fyFreshGet(){if(PARTY||fyFreshAt)return;fyFreshAt=1;
+  fetch('/api/fresh').then(r=>r.ok?r.json():null).then(d=>{if(d?.albums?.length)fyFreshAdd(d.albums)}).catch(()=>{fyFreshAt=0});
+  Promise.all(FY_GCH.map(g=>fetch(`https://itunes.apple.com/us/rss/topalbums/limit=25/genre=${g}/json`).then(r=>r.ok?r.json():null).catch(()=>null))).then(ds=>{
+    const L=ds.map(d=>[].concat(d?.feed?.entry||[]).map(x=>{const v=y=>y?.label,img=[].concat(x?.['im:image']||[]).pop();
+      return{collectionId:+x?.id?.attributes?.['im:id']||0,collectionName:v(x?.['im:name']),artistName:v(x?.['im:artist']),releaseDate:v(x?.['im:releaseDate']),primaryGenreName:x?.category?.attributes?.label||'',artworkUrl100:/^https:\/\/[\w-]+\.mzstatic\.com\//.test(v(img)||'')?v(img).replace(/\/\d+x\d+bb\./,'/100x100bb.'):''}}));
+    // Each genre's best few go in before any genre's tenth.
+    const most=Math.max(0,...L.map(x=>x.length)),flat=[];for(let i=0;i<most;i++)for(const x of L)if(x[i])flat.push(x[i]);fyFreshAdd(flat,'genre')})}
 // A record you passed in Home stays out for FY_BACK days.
 const fyPassed=(m,id)=>{const t=m.pt?.[id];return!!t&&Date.now()-t<FY_BACK};
 // The next record for a Home crate: whatever's queued (more by an artist you just marked), else the best score, with a little luck.
@@ -55,12 +72,14 @@ function fyNext(m,seen,gone){const T=fyTaste(),G=fl.G,mode=fl.from,known=mode===
     const last=recent[recent.length-1];if(g&&g===last)s-=known?2.5:3.5;else if(g&&recent.slice(-3).includes(g))s-=known?1:1.5;
     if(s>top){top=s;best=a}}
   const a=best,A=norm(a.artist),g=G(a),st=fyStyles(a),pl=T.play.has(A+'|'+norm(a.title)),fr=bt.get(a.id),r=runsOf(a).find(x=>(T.run.get(x.id)||0)>0&&x.albums.some(y=>y.owned)),hs=st.filter(x=>(T.sty.get(x)||0)>.9&&!FY_BROAD.has(x)).sort((x,y)=>T.sty.get(y)-T.sty.get(x))[0];recent.push(g);if(recent.length>12)recent.shift();eras.push(fyEra(a));if(eras.length>12)eras.shift();const ea=fyEra(a),he=ea&&(T.era.get(ea)||0)>=2;
-  why=fr?`${btWhy(fr)}, and on your playlists`:pl?'From your playlists':T.own.has(A)?`You have ${T.own.get(A).title}, by the same artist`:T.wnt.has(A)?`You want ${T.wnt.get(A).title}, by the same artist`:fl.extra.get(a.id)||(hs?`Because you dig ${hs}`:a.fresh?'New and popular on Apple Music':he&&!a.category&&!a.plat?`More from ${FY_ERA[ea]}`:r?`On ${runName(r)}, like your ${r.albums.find(y=>y.owned).title}`:a.plat?`A ${GRAIL}: ${a.plat.rare}`:a.category&&gName(g)?`${gName(g)} legend: ${CAT[a.category].replace(/^\S+ /,'')}`:a.category?'A legend':runsOf(a)[0]?`On ${runName(runsOf(a)[0])}`:'Worth a look');
+  why=fr?`${btWhy(fr)}, and on your playlists`:pl?'From your playlists':T.own.has(A)?`You have ${T.own.get(A).title}, by the same artist`:T.wnt.has(A)?`You want ${T.wnt.get(A).title}, by the same artist`:fl.extra.get(a.id)||(hs?`Because you dig ${hs}`:a.fresh==='genre'&&a.genre?`New in ${a.genre} on Apple Music`:a.fresh?'New and popular on Apple Music':he&&!a.category&&!a.plat?`More from ${FY_ERA[ea]}`:r?`On ${runName(r)}, like your ${r.albums.find(y=>y.owned).title}`:a.plat?`A ${GRAIL}: ${a.plat.rare}`:a.category&&gName(g)?`${gName(g)} legend: ${CAT[a.category].replace(/^\S+ /,'')}`:a.category?'A legend':runsOf(a)[0]?`On ${runName(runsOf(a)[0])}`:'Worth a look');
   return{a,why}}
 // Swipes in a Home crate, on top of what flipMark already does for artists, genres and runs: styles, and when a pass was made.
+// A skip after you listened (10s with sound) or opened the album means "like it, just not this record on vinyl" (Rob, Dec 19):
+// it only hides that record for a while, and counts nothing against its style or era. The artist never drops on a skip.
 function fyMark(a,k){if(!FY_MODES.includes(fl?.from))return;const m=flipMem();m.s??={};m.sp??={};m.pt??={};
   const e=fyEra(a);m.e??={};m.ep??={};
-  if(k==='pass'){m.pt[a.id]=Date.now();for(const s of fyStyles(a))m.sp[s]=(m.sp[s]||0)+1;if(e)m.ep[e]=(m.ep[e]||0)+1}else{const w=k==='got'?1:.6;for(const s of fyStyles(a)){m.s[s]=(m.s[s]||0)+w*fyW(s);m.sp[s]=0}if(e){m.e[e]=(m.e[e]||0)+w;m.ep[e]=0}}
+  if(k==='pass'){m.pt[a.id]=Date.now();if(!fyLiked.has(a.id)){for(const s of fyStyles(a))m.sp[s]=(m.sp[s]||0)+1;if(e)m.ep[e]=(m.ep[e]||0)+1}}else{const w=k==='got'?1:.6;for(const s of fyStyles(a)){m.s[s]=(m.s[s]||0)+w*fyW(s);m.sp[s]=0}if(e){m.e[e]=(m.e[e]||0)+w;m.ep[e]=0}}
   fyPrune(m);flipKeep(m);fyT=null;fyLog(a,k,'d')}
 // Not for me (Rob, Dec 19): a hard no, as strong as Own it is a yes. The artist and the record's styles drop, and that record never comes back.
 function fyNo(a,undo){const m=flipMem(),A=norm(a.artist),d=undo?-1:1;m.s??={};m.rj??=[];m.a[A]=(m.a[A]||0)-3*d;for(const x of fyStyles(a))m.s[x]=(m.s[x]||0)-d*fyW(x);{const e=fyEra(a);if(e){m.e??={};m.e[e]=(m.e[e]||0)-d*.5}}
