@@ -32,7 +32,7 @@ async function svLoop(id){let h=svHaul(id);if(!h||h.st!=='send')return;if(!me||h
   SUB.run=false;SUB.say='';if(stop){SVQ.stop=stop;svDraw(id);return}svEnd(id)}
 // One record. Returns {s:'ok'}, {s:'bad',why} or {stop} when the sign-in ran out (the rest wait for the next sign-in).
 async function svOne(id,p,a){const kind=p.kind==='want'?'want':'have',there=()=>kind==='have'?a.owned:a.want;
-  if(TEST){await wait(900);if(SVFAIL&&hauls().find(h=>h.id===id)?.ps[1]?.id===p.id)return{s:'bad',why:'novinyl'};kind==='have'?platIn(Object.assign(a,{owned:true}),p.grail):a.want=true;svSettle(a);return{s:'ok'}}
+  if(TEST){await wait(2500);if(SVFAIL&&hauls().find(h=>h.id===id)?.ps[1]?.id===p.id)return{s:'bad',why:'novinyl'};kind==='have'?platIn(Object.assign(a,{owned:true}),p.grail):a.want=true;svSettle(a);return{s:'ok'}}
   // Already on Discogs (the shelf you loaded shows it): nothing to send.
   if(!p.s&&there())return{s:'ok'};
   let busy=0,net=0;for(;;){
