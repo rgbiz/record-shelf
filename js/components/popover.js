@@ -2,7 +2,7 @@
 // ---------- Crates as cards (one-page home) ----------
 // Every crate is a stack of cards you swipe through, one record at a time, the whole card on screen.
 // Tapping a card opens the record without touching what's playing. Spin it puts it on the turntable.
-// In Crate Flip a swipe also marks it: right, you own it; left, not yours; up, you want it.
+// In Crate Flip a swipe also marks it: right, you own it; left, pass; up, you want it.
 const SV=p=>`<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`,ICO={
   want:SV('<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/>'),have:SV('<path d="M5 12.5l4.5 4.5L19 7.5"/>'),pass:SV('<path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/>'),
   view:SV('<rect x="3" y="5" width="12" height="14" rx="1.5"/><path d="M15 6.6a5.4 5.4 0 0 1 0 10.8"/><circle cx="9" cy="12" r="2"/>'),spin:SV('<path d="M8 5v14l11-7z" class="f"/>'),undo:SV('<path d="M9 7L4 12l5 5"/><path d="M4 12h10a6 6 0 0 1 0 12h-1" transform="translate(0 -6)"/>'),
