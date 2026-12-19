@@ -211,14 +211,14 @@ details p{padding:0 0 22px;color:var(--soft);max-width:40em}
 @media(prefers-reduced-motion:reduce){.g2 .disc{transform:translateX(54%)}}
 /* Phones: card sections become rows you swipe sideways; the next card peeks in so it's clear there's more */
 @media(max-width:640px){
-  .cards4,.all .grid,.prom{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-inline:calc(-1*clamp(18px,4vw,48px));padding:4px clamp(18px,4vw,48px) 14px;scroll-padding-inline:clamp(18px,4vw,48px);scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+  .cards4,.all .grid,.prom{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;align-items:flex-start;gap:12px;margin-inline:calc(-1*clamp(18px,4vw,48px));padding:4px clamp(18px,4vw,48px) 14px;scroll-padding-inline:clamp(18px,4vw,48px);scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
   .cards4::-webkit-scrollbar,.all .grid::-webkit-scrollbar,.prom::-webkit-scrollbar{display:none}
   .cards4>*,.all .grid>*,.prom>*{flex:0 0 84%;scroll-snap-align:start}
   .gc.party{display:block}.gc.party .pv{margin-top:18px;height:190px}
-  .sbars{display:flex}.cards4,.prom{margin-top:0}
+  .cards4,.prom{margin-top:0}
 }
 /* Story bars over each swipe row: the row plays on its own until someone touches it */
-.sbars{display:none;gap:5px;margin:26px 0 12px}.all .sbars{margin-top:-14px}
+.sbars{display:none;gap:5px;margin:26px 0 12px}.all .sbars{margin-top:-14px}@media(max-width:640px){.sbars{display:flex}}
 .sbars i{flex:1;height:3px;border-radius:3px;overflow:hidden;background:color-mix(in srgb,currentColor 24%,transparent)}
 .sbars b{display:block;height:100%;width:0;background:currentColor}.sbars i.done b,.sbars i.cur b{width:100%}
 .sbars i.on b{animation:sfill var(--d,4500ms) linear forwards}@keyframes sfill{to{width:100%}}
@@ -233,7 +233,7 @@ details p{padding:0 0 22px;color:var(--soft);max-width:40em}
 @keyframes fan{0%,55%,100%{transform:translateX(78px) rotate(12deg)}70%,85%{transform:translateX(78px) translateY(-18px) rotate(20deg)}}
 /* Collect: a run filling up, with one Grail */
 .vcol{display:flex;align-items:center;justify-content:center;gap:8px;padding:0 14px}
-.vcol span{width:58px;height:58px;border-radius:7px;flex:none;position:relative}.vcol span img{border-radius:5px}
+.vcol span{width:min(58px,16%);aspect-ratio:1;height:auto;border-radius:7px;flex:none;position:relative}.vcol span img{border-radius:5px}
 .vcol .gr2{padding:3px;background:conic-gradient(#ff4fa3,#ffcf3f,#27c4f5,#b14bff,#ff4fa3)}
 .vcol .em{border:2.5px dashed #1b1b1e44;animation:fill 3s ease-in-out infinite}
 @keyframes fill{0%,40%{background:transparent;border-color:#1b1b1e44}60%,90%{background:var(--gold);border-color:var(--gold);box-shadow:0 0 18px #ffcf3f99}100%{background:transparent;border-color:#1b1b1e44}}
