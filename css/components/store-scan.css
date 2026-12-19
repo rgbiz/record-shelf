@@ -45,7 +45,7 @@ body.shopon{overflow:hidden}
 @media(max-width:860px){.stq{padding:0 16px 16px}}
 /* First visit: how it works fills the scan screen until Start scanning */
 #shop .shfirst{display:none}#shop.first .shfirst{display:block;padding-top:8px}#shop.first .shcam,#shop.first .shsay,#shop.first .shtype,#shop.first .shlist{display:none}
-.shstart{margin-top:20px;width:100%;max-width:360px}
+.shstart{margin-top:20px;width:100%;max-width:360px;background:#ffcf3f;border-color:#ffcf3f;color:#111;justify-content:center;text-align:center}
 .shcam{flex:none}
 /* Under the camera the steps fold into one line */
 details.shintro{border-top:1px solid #ffffff22;padding-top:10px}details.shintro summary{cursor:pointer;font-weight:700;opacity:.8;list-style:none}details.shintro summary::-webkit-details-marker{display:none}details.shintro summary::after{content:" ›"}details.shintro[open] summary::after{content:" ⌄"}
