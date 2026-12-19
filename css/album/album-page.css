@@ -22,4 +22,4 @@ a.art1{color:inherit;text-decoration:underline;text-decoration-thickness:1px;tex
 .one .flc>:is(.fbk,.fq,.fsrc,.fbot){margin-inline:16px;box-sizing:border-box}.one .flc .fbot{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:14px}.one .flc .fbot small{opacity:.75}.fsrc button{display:grid;gap:3px;text-align:left;padding:16px 18px;border-radius:12px;background:#ffffff14;color:inherit;font:inherit;cursor:pointer}.fsrc b{font-size:19px}.fsrc span{opacity:.8}
 @media(max-width:860px){#recv{padding-bottom:calc(var(--mini,0px) + 90px)}.dk{padding:2px 8px}.dka{gap:9px}.dib.nav{display:none}}
 /* With the "records unsaved" bar showing, the Dig button sits above it instead of under it. */
-body.pbon .ggo{bottom:calc(var(--mini,0px) + 140px + env(safe-area-inset-bottom))}@media(min-width:861px){body.pbon .ggo{bottom:calc(var(--mini,0px) + 84px)}}
+
