@@ -34,7 +34,7 @@ Still worth a second look: Garbage's two albums (the band is credited, and Butch
 - **Needle Drop.** Built and hidden. Open `/?try=party` to try it. It needs one real test first: a laptop, a friend's phone and three songs. Check that each song starts by itself and that full songs play, not previews.
 - **Radio.** Stations that play from YouTube, with everyone hearing about the same thing at once.
 - **Community runs.** The Hauls feed (Activity) and following friends are built.
-- **Borrowed Tastes, a friends crate in Discover.** Replaces Surprise me (Rob, December 17, 2026). It pulls albums from your friends' crates when songs from them are on your Spotify playlists and the album isn't in your own crate or wants. It's built and hidden behind `SOON.friends` in `js/core/settings.js`; following friends has shipped, so what's left is to write the matching and turn it on. Until then Discover has two crates: For you and the Legends mix.
+- **Borrowed Tastes, a friends crate in Discover.** Replaces Surprise me (Rob, December 17, 2026). Built December 19, 2026 (`js/discover/borrowed.js`): your browser reads the crates of up to 12 friends you follow (newest 300 records each) from Discogs, keeps the albums that are on your Spotify playlists and that you don't own or want, and deals the most-owned first. Each card says whose crate it came from. Friends with a private Discogs crate are skipped and counted. Discover now has three crates: For you, Borrowed Tastes and the Legends mix.
 - **Google sign-in.** Low priority.
 - **A paid Backstage tier.** Much later, just an idea for now.
 - **Covers.** 16 Platinum records only have a photo on Discogs, which shows it to signed-in visitors only.

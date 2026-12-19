@@ -14,7 +14,7 @@ async function yaRows(kind){try{const c=JSON.parse(sessionStorage.getItem(SHELVE
 const yaFake=()=>({have:mine.filter((a,i)=>i%3===0),want:mine.filter((a,i)=>i%4===1),cap:false});
 async function yaLoad(){if(YA.of===me&&YA.st)return;Object.assign(YA,{of:me,st:'busy'});
   try{if(TEST)Object.assign(YA,yaFake());else{const h=await yaRows('records'),w=await yaRows('wants');Object.assign(YA,{have:h.rows,want:w.rows,cap:h.cap||w.cap})}YA.st='ok'}catch(e){YA.st='err';YA.err=e?.code||'discogs'}
-  for(const el of document.querySelectorAll('[data-ya]'))el.outerHTML=youAnd(el.dataset.ya);const s=yaShare(mine,YA.have,YA.want),miss=[...s.common,...s.wants].slice(0,YAN*2).filter(a=>!a.cover);if(miss.length)setTimeout(()=>fill(miss))}
+  for(const el of document.querySelectorAll('[data-ya]'))el.outerHTML=youAnd(el.dataset.ya);const s=yaShare(mine,YA.have,YA.want),miss=[...s.common,...s.wants].slice(0,YAN*2).filter(a=>!a.cover);if(miss.length)setTimeout(()=>fill(miss));msRedraw()}
 // Each kind is a crate: open it and flip through, the same as any other crate. Common ground is gold, Want it is red.
 const YACR={common:['Common ground','#ffcf3f','#141416'],want:['Want it','#e8391f','#ffffff']};
 const yaCrate=(k,l,n)=>{const[name,bg,ink]=YACR[k];return{id:'ya-'+k,name,sub:`You & ${n}`,bg,ink,l}};
