@@ -13,6 +13,8 @@ const svOtherTab=h=>!!h&&SUB.run!==h.id&&SVQ.mine!==h.id&&Date.now()-(h.beat||0)
 // Writes one record's progress into the stored haul without touching anything else on it (its "still in the box" list can change meanwhile).
 function svMark(id,pid,ch){const L=hauls(),h=L.find(x=>x.id===id);if(!h)return;const p=h.ps.find(x=>x.id===pid);if(p)Object.assign(p,ch);h.beat=Date.now();SAFE.set(HAULK,L.slice(0,30))}
 const svBeat=id=>{const L=hauls(),h=L.find(x=>x.id===id);if(h){h.beat=Date.now();SAFE.set(HAULK,L.slice(0,30))}};
+// Redrawing the shelf after a save must never stop the save itself.
+const svSettle=a=>{try{settle(a)}catch(e){console.warn(e)}},there0=(p,a)=>p.kind==='want'?!!a.want:!!a.owned;
 const svClean=p=>{const q={...p};for(const k of['s','rel','why','err'])delete q[k];return q};
 // How far along: records done (saved or turned down) out of all of them.
 const svCount=h=>{const n=h.ps.length,d=h.ps.filter(p=>p.s==='ok'||p.s==='bad').length;return{n,d,left:n-d}};
@@ -25,19 +27,19 @@ async function svLoop(id){let h=svHaul(id);if(!h||h.st!=='send')return;if(!me||h
   SUB.run=id;SVQ.mine=id;SUB.say='';SVQ.last=null;svMark(id,'',{});{const L=hauls(),x=L.find(y=>y.id===id);if(x&&!x.who){x.who=me;SAFE.set(HAULK,L)}}
   const t=setInterval(()=>svBeat(id),SVBEAT);let stop='';
   try{for(const p0 of h.ps){h=svHaul(id)||h;const p=h.ps.find(x=>x.id===p0.id);if(!p||p.s==='ok'||p.s==='bad')continue;const a=piled(p);SUB.say=`Saving ${a.title}`;svDraw(id);
-      const r=await svOne(id,p,a);if(r.stop){stop=r.stop;break}svMark(id,p.id,r.s==='ok'?{s:'ok'}:{s:'bad',why:r.why})}}
+      let r;try{r=await svOne(id,p,a)}catch(e){console.error('save',e);r=there0(p,a)?{s:'ok'}:{s:'bad',why:'discogs'}}if(r.stop){stop=r.stop;break}svMark(id,p.id,r.s==='ok'?{s:'ok'}:{s:'bad',why:r.why})}}
   finally{clearInterval(t)}
   SUB.run=false;SUB.say='';if(stop){SVQ.stop=stop;svDraw(id);return}svEnd(id)}
 // One record. Returns {s:'ok'}, {s:'bad',why} or {stop} when the sign-in ran out (the rest wait for the next sign-in).
 async function svOne(id,p,a){const kind=p.kind==='want'?'want':'have',there=()=>kind==='have'?a.owned:a.want;
-  if(TEST){await wait(900);if(SVFAIL&&hauls().find(h=>h.id===id)?.ps[1]?.id===p.id)return{s:'bad',why:'novinyl'};kind==='have'?platIn(Object.assign(a,{owned:true}),p.grail):a.want=true;settle(a);return{s:'ok'}}
+  if(TEST){await wait(900);if(SVFAIL&&hauls().find(h=>h.id===id)?.ps[1]?.id===p.id)return{s:'bad',why:'novinyl'};kind==='have'?platIn(Object.assign(a,{owned:true}),p.grail):a.want=true;svSettle(a);return{s:'ok'}}
   // Already on Discogs (the shelf you loaded shows it): nothing to send.
   if(!p.s&&there())return{s:'ok'};
   let busy=0,net=0;for(;;){
     // It was sent before the page closed or the connection dropped, so Discogs may already have it. Check before sending it again.
-    if(p.s==='go'&&p.rel&&kind==='have'){try{const d=await ds('copies',{id:p.rel});if(d.releases?.length){a.owned=true;a.dg={kind,rel:{id:p.rel},instance:d.releases[0].instance_id};a.rids=[...new Set([...(a.rids||[]),p.rel])];platIn(a,p.grail);settle(a);return{s:'ok'}}}catch(e){const c=e.code;if(c==='login'||c==='private')return{stop:'login'};if(c==='busy'&&busy++<4){await svPause(id,60);continue}if(c==='net'&&net++<3){await wait(4000*net);continue}if(c!=='none')return{s:'bad',why:c}}}
+    if(p.s==='go'&&p.rel&&kind==='have'){try{const d=await ds('copies',{id:p.rel});if(d.releases?.length){a.owned=true;a.dg={kind,rel:{id:p.rel},instance:d.releases[0].instance_id};a.rids=[...new Set([...(a.rids||[]),p.rel])];platIn(a,p.grail);svSettle(a);return{s:'ok'}}}catch(e){const c=e.code;if(c==='login'||c==='private')return{stop:'login'};if(c==='busy'&&busy++<4){await svPause(id,60);continue}if(c==='net'&&net++<3){await wait(4000*net);continue}if(c!=='none')return{s:'bad',why:c}}}
     let rel;try{a.vers??=a.urel&&(a.upick||!a.umaster)?[{id:a.urel,year:'',country:'',label:'',cat:a.ucat||'',format:'Vinyl'}]:a.umaster?await byMaster(a):a.ucat?await byCat(a):await pressings(a);rel=a.vers.find(v=>/vinyl|\blp\b/i.test(v.format))||a.vers[0]}catch(e){a.dg={err:e.code}}
-    if(rel){p.s='go';p.rel=rel.id;svMark(id,p.id,{s:'go',rel:rel.id});a.dg=null;await add(a,kind,rel);if(a.dg?.kind===kind&&!a.dg.err&&there()){if(kind==='have')platIn(a,p.grail);return{s:'ok'}}}
+    if(rel){p.s='go';p.rel=rel.id;svMark(id,p.id,{s:'go',rel:rel.id});a.dg=null;await add(a,kind,rel);if(there()){if(kind==='have')platIn(a,p.grail);return{s:'ok'}}}
     const c=a.dg?.err||'discogs';if(c==='login'||c==='private')return{stop:'login'};
     if(c==='busy'&&busy++<4){await svPause(id,60);continue}
     if(c==='net'&&net++<3){await wait(4000*net);continue}
