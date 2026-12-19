@@ -35,3 +35,7 @@ body.shopon{overflow:hidden}
 /* The scan page's own steps, shown until the first scan (Rob, Dec 19: no ⓘ, the page explains itself) */
 .shintro .steps{margin-top:6px}.shintro .shsmall{font-size:14px;opacity:.75;margin:12px 0 0;line-height:1.45}
 .ubpaste .lk,.shintro .lk{text-decoration:underline;text-underline-offset:2px;font-weight:700;color:inherit;background:none;border:0;padding:0;font-size:inherit;cursor:pointer}
+/* "Add records to your library" above Snap a photo and Scan barcode */
+.qrow.scr .scrw{display:flex;flex-direction:column;gap:6px;flex:none}.qrow.scr .scrl{font-size:13px;font-weight:700;opacity:.75}
+@media(max-width:700px){.qrow.scr .scrw{flex:1 1 100%}}
+.qrow.scr.srch{margin-bottom:22px}

@@ -13,7 +13,7 @@ const shopMem=()=>{try{return JSON.parse(sessionStorage.getItem(SHOPK))||{list:[
 const scanB=mode=>`<button class="sb si scb" data-shop="${mode==='shelf'?'shelf':'go'}" title="${mode==='shelf'?'Scan the barcodes on records you own':'Scan a barcode to open the album'}">${SCANI}<b>Scan barcode</b></button>`;
 const shelfScanB=()=>scanB('shelf');
 // The row of buttons: Snap a photo and Scan barcode, each its own page that explains itself. Search leaves Snap a photo out.
-const scanRow=(mode,ai=true,lead='',pad='')=>`<div class="qrow scr${pad?' '+pad:''}">${lead}<div class="qbt">${ai?aiPageBtn():''}${scanB(mode)}</div></div>`;
+const scanRow=(mode,ai=true,lead='',pad='')=>`<div class="qrow scr${pad?' '+pad:''}">${lead}<div class="scrw"><span class="scrl">Add records to your library</span><div class="qbt">${ai?aiPageBtn():''}${scanB(mode)}</div></div></div>`;
 const shopCard=()=>scanRow('store',true,'','pad');
 // How it works: a phone scanning a sleeve, then the four steps.
 // The scan page's steps, shown under the camera until the first scan. The camera is already open, so they start at pointing it.
