@@ -1,7 +1,7 @@
 // Unbox: add a new haul, match pressings, activity.
 // Unboxing: your own AI reads photos of your records and sends the list back. The records land in Unsaved, the same place swiped records wait, so you check and submit them the usual way. Nothing goes on Discogs until you tap Submit.
 NAVI.discover=NAVI.browse;const SBI={unbox:'<path d="M3 9h18v11.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 20.5z"/><path d="M3 9l2.5-5h13L21 9M12 4v5M9.5 13h5"/>',digital:'<path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/>'},sbi=k=>`<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${SBI[k]||NAVI[k]}</svg>`,sbBtn=(r,ic,t,line)=>`<button class="sb si" data-r="${r}">${sbi(ic)}<b>${t}</b><small>${line}</small></button>`;
-// TOPB: the top of your Library, one short row with your counts (if any), Snap a photo (the Unbox page) and Scan barcode, so the crates start high up.
+// TOPB: the top of your Library, one short row with your counts (if any), Snap your shelf (the Unbox page) and Scan barcode, so the crates start high up.
 // Discover isn't a button here any more (Rob, Dec 19): the For you crate is the first crate in your Library.
 const DSB=sbBtn('flip','discover','Discover','Flip through crates and find records worth owning'),TOPB=(lead='')=>PARTY||PROF?'':`${scanRow('shelf',true,lead)}`;
 const UPRESS="Each record goes on as the most standard pressing of the album unless you tap its pressing button and pick yours. You can change it later on the record page or on Discogs.";

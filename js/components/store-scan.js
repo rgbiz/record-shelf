@@ -12,14 +12,14 @@ const shopMem=()=>{try{return JSON.parse(sessionStorage.getItem(SHOPK))||{list:[
 // From Library it adds each record you scan as Own it; from the Record store and Search each scan opens the album page to decide.
 const scanB=mode=>`<button class="sb si scb" data-shop="${mode==='shelf'?'shelf':'go'}" title="${mode==='shelf'?'Scan the barcodes on records you own':'Scan a barcode to open the album'}">${SCANI}<b>Scan barcode</b></button>`;
 const shelfScanB=()=>scanB('shelf');
-// The row of buttons: Snap a photo and Scan barcode, each its own page that explains itself. Search leaves Snap a photo out.
+// The row of buttons: Snap your shelf and Scan barcode, each its own page that explains itself. Search leaves Snap your shelf out.
 const scanRow=(mode,ai=true,lead='',pad='')=>`<div class="qrow scr${pad?' '+pad:''}">${lead}<div class="scrw"><span class="scrl">Add records to your library</span><div class="qbt">${ai?aiPageBtn():''}${scanB(mode)}</div></div></div>`;
 const shopCard=()=>scanRow('store',true,'','pad');
 // How it works: a phone scanning a sleeve, then the four steps.
 // The scan page's steps, shown under the camera until the first scan. The camera is already open, so they start at pointing it.
 function shopIntro(){const sh=SHOP.mode==='shelf',out=!me||TEST==='out';
   return `<div class="shintro"><h3>How it works</h3>${sh?steps([['Point your camera at the barcode.',' It\'s on the back of a record you own. You\'ll hear a beep when it reads.'],['Each scan goes in as Own it.',' It waits in Unsaved, nothing is sent yet.'],['Tap Done, then Submit.',' They all go to your Discogs in one go, the exact pressings you scanned.']],'shst'):steps([['Point your camera at the barcode.',' It\'s on the back of the sleeve. You\'ll hear a beep when it reads.'],['See what you\'ve got.',' The album opens: play it, read about it, see if it\'s a Legend or a Grail.'],['Own it or Want it.',' Tap Own it on the ones you\'re buying or just bought. They wait in Unsaved, nothing is sent yet.'],['Tap Done, then Submit.',' They all go to your Discogs in one go, the exact pressings you scanned.']],'shst')}
-    <p class="shsmall">Got a stack or a whole shelf? <button type="button" class="lk" data-shop="photo">Snap a photo instead</button>. Barcode won't read? Type the number under it. Bought one online? Paste its link into Search.${out?' No account needed to scan: what you mark waits on this device until you sign in with Discogs (it\'s free) and tap Submit.':''}</p></div>`}
+    <p class="shsmall">Got a stack or a whole shelf? <button type="button" class="lk" data-shop="photo">Snap your shelf instead</button>. Barcode won't read? Type the number under it. Bought one online? Paste its link into Search.${out?' No account needed to scan: what you mark waits on this device until you sign in with Discogs (it\'s free) and tap Submit.':''}</p></div>`}
 // The camera screen. It sits under the album page, so closing an album brings you back to scanning.
 function shopUI(){let s=$('#shop');if(s)return s;s=document.createElement('div');s.id='shop';s.hidden=true;s.setAttribute('role','dialog');s.setAttribute('aria-label','Shopping mode');
   s.innerHTML=`<div class="shtop"><span class="shtl">${SCANI}<b></b></span><button class="btn" data-shop="done">Done</button></div>
