@@ -34,3 +34,4 @@ body.shopon{overflow:hidden}
 
 /* The scan page's own steps, shown until the first scan (Rob, Dec 19: no ⓘ, the page explains itself) */
 .shintro .steps{margin-top:6px}.shintro .shsmall{font-size:14px;opacity:.75;margin:12px 0 0;line-height:1.45}
+.ubpaste .lk,.shintro .lk{text-decoration:underline;text-underline-offset:2px;font-weight:700;color:inherit;background:none;border:0;padding:0;font-size:inherit;cursor:pointer}
