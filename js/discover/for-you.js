@@ -68,8 +68,11 @@ const fyPassed=(m,id)=>{const t=m.pt?.[id];return!!t&&Date.now()-t<FY_BACK};
 function fyNext(m,seen,gone){const T=fyTaste(),G=fl.G,mode=fl.from,known=mode==='foryou'&&fyKnown(),recent=fl.recent||(fl.recent=[]),bt=new Map(BT.of===me?BT.l.map(x=>[x.a.id,x.who]):[]);
   const rj=new Set(m.rj||[]),ok=a=>a&&!gotIt(a)&&!rj.has(a.id)&&!seen.has(a.id)&&!fyPassed(m,a.id)&&!gone(a)&&a.cover;// No cover, no deal: Home only shows records with a picture.
   const L=[...fyPool(mode)].filter(ok);if(!L.length)return null;const eras=fl.eras||(fl.eras=[]),eraNew=[...T.era.values()].reduce((x,v)=>x+Math.abs(v),0)<3;
-  if(Math.random()<.2&&recent.length>=3){const fresh=L.filter(a=>!recent.slice(-5).includes(G(a)));if(fresh.length){const a=fresh[Math.floor(Math.random()*fresh.length)],g=G(a);recent.push(g);return{a,why:gName(g)?`Something different: ${gName(g)}`:'Something different'}}}
-  let best=null,top=-1e9,why='';for(const a of L){const A=norm(a.artist),g=G(a),st=fyStyles(a),rs=runsOf(a),pl=T.play.has(A+'|'+norm(a.title)),fr=bt.get(a.id);
+  // New music gets its own slot (Rob, Dec 19: a good mix of new and old): every 4th record comes from the new albums (Apple's charts and the critics' picks),
+  // the one that best fits your taste. Otherwise they compete with everything else.
+  const slot=(fl.dn=(fl.dn||0)+1)%4===0,NEW=slot?L.filter(a=>a.fresh):[],P=NEW.length?NEW:L;
+  if(!NEW.length&&Math.random()<.2&&recent.length>=3){const fresh=L.filter(a=>!recent.slice(-5).includes(G(a)));if(fresh.length){const a=fresh[Math.floor(Math.random()*fresh.length)],g=G(a);recent.push(g);return{a,why:gName(g)?`Something different: ${gName(g)}`:'Something different'}}}
+  let best=null,top=-1e9,why='';for(const a of P){const A=norm(a.artist),g=G(a),st=fyStyles(a),rs=runsOf(a),pl=T.play.has(A+'|'+norm(a.title)),fr=bt.get(a.id);
     let s=(a.category==='crown'?2.5:a.category?2:a.plat?(mode==='collector'?2.5:1.8):a.fresh?1.7:a.listed?1.2:1)+Math.random()*1.5;if(a.fresh&&!T.art.has(A))s+=.3;
     s+=1.6*Math.sign(T.art.get(A)||0)*Math.log1p(Math.abs(T.art.get(A)||0));
     let ss=0;for(const x of st){const v=T.sty.get(x)||0;ss+=.8*Math.sign(v)*Math.log1p(Math.abs(v))*fyW(x);const n=m.sp?.[x]||0;if(n>=FY_EASE)ss-=.6*(n-FY_EASE+1)*fyW(x)}s+=Math.max(-4,Math.min(4,ss));
