@@ -6,16 +6,12 @@
 .ya .yawait{opacity:.75}
 .ya .yas{margin:4px 0 0;font-size:14px;opacity:.8}
 .ya .lk{margin-top:8px}
-.yar{margin-top:14px}
-/* The rows are Activity's rows (actRow): same cards, arrows and swipe. Here they run out to the box's edges. */
-.ya .colr{padding:0}.ya .cnav{top:calc(50% - 22px)}
-.ya .colrow{padding:6px 20px 4px;margin-inline:-20px;scroll-padding-inline:20px;align-items:start}
-.ya .colrow .rec{scroll-snap-align:start}.ya .rec .ttl{font-size:14px}.ya .rec .by{font-size:13px}.ya .rec .cov{margin-bottom:12px}.ya .rec .seal{display:none}.ya .cov .tx small{display:none}
-.yam{margin:4px 0 0;font-size:13px;opacity:.65}.yar>small{display:block;margin-bottom:6px;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;opacity:.75}
+/* The two crates, Common ground and Want it: the same crate tiles as everywhere else, kept small. */
+.yacr{display:grid;grid-template-columns:repeat(2,minmax(0,190px));gap:18px;margin-top:16px;align-items:end}.yacr .crate small{color:#fff;font-size:14px}
 .yab{display:flex;gap:10px;margin-top:12px;max-width:900px}.yab .btn{flex:1 1 0;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-align:center}
 .yaf{margin:8px 0 0;font-size:13px;opacity:.7;text-align:center;max-width:900px}
 .yao{display:flex;flex-direction:column;gap:6px;margin:0 0 22px;border:2px dashed #ffcf3f;background:#1f1f23}
 .yao b{font-size:1.15rem}.yao small{font-size:14px;line-height:1.4;opacity:.8}
 .yao .yago{align-self:flex-start;display:inline-flex;align-items:center;justify-content:center;padding:12px 22px;line-height:1.2;margin-top:8px;background:#ffcf3f;color:#141416;text-decoration:none}
 .yao .fine{margin:0;font-size:13px;opacity:.65}
-@media(max-width:700px){.ya .colrow{grid-auto-columns:36vw}[data-ya],.yao{margin-left:12px;margin-right:12px}.yao .yago{align-self:stretch;text-align:center}.yab{flex-direction:column}.yab .btn{flex:none}}
+@media(max-width:700px){.yacr{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}[data-ya],.yao{margin-left:12px;margin-right:12px}.yao .yago{align-self:stretch;text-align:center}.yab{flex-direction:column}.yab .btn{flex:none}}
