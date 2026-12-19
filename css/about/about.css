@@ -136,8 +136,9 @@ details p{padding:0 0 22px;color:var(--soft);max-width:40em}
 .ring{position:relative;padding:7px;border-radius:14px;overflow:hidden;width:100%}.ring img{position:relative;z-index:1;width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px}
 .ring::before{content:"";position:absolute;inset:-60%;background:conic-gradient(#ff4fa3,#ffcf3f,#27c4f5,#b14bff,#ff4fa3);animation:spin 5s linear infinite;animation-play-state:paused}
 .g1 .ring::before{-webkit-mask:repeating-conic-gradient(#000 0 5deg,transparent 5deg 9deg);mask:repeating-conic-gradient(#000 0 5deg,transparent 5deg 9deg)}
-.g2 .ring{box-shadow:0 0 34px 6px #ff4fa355,0 0 60px 10px #27c4f544;animation:aura 3s ease-in-out infinite alternate;animation-play-state:paused}
+.g2 .ring{border-radius:50%;padding:8px;box-shadow:0 0 34px 6px #ff4fa355,0 0 60px 10px #27c4f544;animation:aura 3s ease-in-out infinite alternate;animation-play-state:paused}
 .grst.live .ring::before,.grst.live .g2 .ring{animation-play-state:running}
+.flyrec{position:relative;z-index:1;display:block;width:100%;height:auto;border-radius:50%;animation:spin 14s linear infinite;animation-play-state:paused}.grst.live .flyrec{animation-play-state:running}
 @keyframes spin{to{transform:rotate(1turn)}}@keyframes aura{to{box-shadow:0 0 44px 10px #b14bff55,0 0 70px 14px #ffcf3f44}}
 
 /* Friends feed: new activity rolls in at the top */
