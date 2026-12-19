@@ -12,20 +12,23 @@ t(gtinOK('036000291452')&&gtinOK('0036000291452')&&gtinOK('4006381333931')&&gtin
 t(!gtinOK('036000291453')&&!gtinOK('12345')&&!gtinOK(''),'a misread or short number is thrown away');
 // Looking a barcode up on a pretend Discogs.
 const dgLine=pick(from,/^const dgArtist=/)+'\n'+pick(from,/^const dgSplit=/);
-const look=scan.match(/async function shopLook[\s\S]*?return null\}/)[0];
-const ask=pick(scan,/^const shopAsk=/);
-const mk=(db,me='rob',test='')=>{const calls=[];const ds=async(op,m)=>{calls.push(m.code);return{results:db[m.code]||[]}};
-  const fetch=async u=>{const c=new URL(u,'https://x').searchParams.get('code');calls.push('server:'+c);return{ok:true,json:async()=>({results:db[c]||[]})}};
+const look=scan.match(/const bcTries=[\s\S]*?return null\}/)[0],ask='';
+const mk=(db,me='rob',test='',mbdb={})=>{const calls=[];const ds=async(op,m)=>{calls.push(m.code);return{results:db[m.code]||[]}};
+  const fetch=async u=>{const x=new URL(u,'https://x');if(x.hostname==='musicbrainz.org'){const c=x.searchParams.get('query').replace('barcode:','');calls.push('mb:'+c);return{ok:true,status:200,json:async()=>({releases:mbdb[c]||[]})}}const c=x.searchParams.get('code');calls.push('server:'+c);return{ok:true,json:async()=>({results:db[c]||[]})}};
   return{calls,fn:new Function('ds','TEST','me','fetch','oops',dgLine+'\nconst SHOPDEMO={demo:0};'+ask+'\n'+look+';return shopLook')(ds,test,me,fetch,c=>Error(c))}};
 {const w=mk({'045778654220':[{id:1,title:'Refused - The Shape Of Punk To Come',format:['CD','Album'],year:'1998'},{id:2,master_id:31,title:'Refused - The Shape Of Punk To Come',format:['Vinyl','LP','Album'],year:'1998',country:'US',label:['Epitaph'],cover_image:'https://i.discogs.com/x.jpg'}]});
   const r=await w.fn('0045778654220');t(r&&r.rel===2&&r.master===31,'a UPC read with an extra 0 in front still finds the record, and the vinyl copy wins over the CD');
   t(r&&r.artist==='Refused'&&r.title==='The Shape Of Punk To Come','artist and title come from the Discogs name');t(r&&r.pname==='1998 · US · Epitaph','the exact pressing is named for Unsaved');t(w.calls.join()==='0045778654220,045778654220','tries the number as read, then without the extra 0')}
 
 // Test modes on the preview: real lookups through our server, a sample album only when Discogs can't be reached.
-{const w=mk({'045778654220':[{id:5,title:'Refused - The Shape Of Punk To Come',format:['Vinyl'],year:'1998'}]},'tester','crates');const r=await w.fn('045778654220');t(r&&r.rel===5&&!r.demo&&w.calls.join()==='server:045778654220','test mode looks the barcode up for real through our server')}
+{const w=mk({'045778654220':[{id:5,title:'Refused - The Shape Of Punk To Come',format:['Vinyl'],year:'1998'}]},'tester','crates');const r=await w.fn('045778654220');t(r&&r.rel===5&&!r.demo&&w.calls.join()==='mb:045778654220,mb:0045778654220,server:045778654220','test mode tries the free lookup, then our server')}
 {const w=mk({},'tester','crates');const f=w.fn;const r=await new Function('f','return f')(f)('1');t(r===null,'test mode with no match says Discogs doesn\'t know it')}
+
+// Signed out: MusicBrainz from the visitor's own browser, and the barcode rides along for Submit.
+{const w=mk({},'','',{'602445790067':[{title:'The Shape Of Punk To Come',date:'2010-06-01',country:'US','artist-credit':[{name:'Refused'}],media:[{format:'12" Vinyl'}],'label-info':[{label:{name:'Epitaph'}}]}]});const r=await w.fn('602445790067');t(r&&r.artist==='Refused'&&r.title==='The Shape Of Punk To Come'&&r.year==='2010'&&!r.rel&&r.ubc==='602445790067'&&w.calls.join()==='mb:602445790067','signed out: MusicBrainz names the album, no Discogs pressing yet, barcode kept for Submit')}
+{const w=mk({},'','',{'0602445790067':[{title:'X','artist-credit':[{name:'A',joinphrase:' & '},{name:'B'}]}]});const r=await w.fn('602445790067');t(r&&r.artist==='A & B'&&w.calls.join()==='mb:602445790067,mb:0602445790067','signed out: tries the barcode with an extra 0 too, and joins two artists')}
 {const w=mk({});t(await w.fn('0045778654220')===null,'a barcode Discogs doesn\'t know says so instead of guessing')}
-{const w=mk({'036000291452':[{id:7,title:'Artist - Album',format:['Vinyl']}]},'');const r=await w.fn('036000291452');t(r&&r.rel===7&&w.calls.join()==='server:036000291452','signed out, the barcode is looked up by our server (which tries the extra 0 itself), no sign-in needed')}
+{const w=mk({'036000291452':[{id:7,title:'Artist - Album',format:['Vinyl']}]},'');const r=await w.fn('036000291452');t(r&&r.rel===7&&w.calls.join()==='mb:036000291452,mb:0036000291452,server:036000291452','signed out and MusicBrainz has nothing: our server is the last try, no sign-in needed')}
 {const w=mk({'0720642442524':[{id:9,title:'Nirvana (2) - Nevermind*',format:['Vinyl'],cover_image:'https://s.discogs.com/spacer.gif'}]});const r=await w.fn('720642442524');t(r&&r.artist==='Nirvana'&&r.cover==='','a 12-digit UPC also tries with a 0 in front; Discogs\' number suffixes and blank covers are dropped')}
 // Pasted links.
 const pasteSrc=[pick(paste,/^const LJUNK=/),pick(paste,/^const linkWords=/),pick(paste,/^const slugOf=/),paste.match(/function pasteOf[\s\S]*?\n  return\{site,words:linkWords\(name\)\}\}/)[0],pick(paste,/^const looksLink=/)].join('\n');

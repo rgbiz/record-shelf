@@ -13,5 +13,5 @@ async function albumFrom(x){const t=mxCut(x.title)||x.title;let a=null;
   // Nobody streams it: a Discogs album, named the way Discogs names it.
   if(!a)a=stockX({artist:x.artist,title:x.title,year:+x.year||null,cover:x.cover||'',discogs:x.master||x.rel||norm(x.artist+' '+x.title).replace(/ /g,'-')});
   if(!a.cover&&x.cover)a.cover=x.cover;if(!a.year&&+x.year)a.year=+x.year;
-  if(x.rel){a.urel=+x.rel;a.upick=true;a.vers=undefined;if(x.pname)a.uname=x.pname}if(x.master)a.umaster=+x.master;
+  if(x.rel){a.urel=+x.rel;a.upick=true;a.vers=undefined;if(x.pname)a.uname=x.pname}if(x.master)a.umaster=+x.master;if(x.ubc&&!x.rel)a.ubc=String(x.ubc);
   return a}
