@@ -109,35 +109,34 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&SHOP.on){S
 document.addEventListener('click',e=>{if(e.target.closest?.('.shopt a[href^="/auth/start"]')){try{sessionStorage.setItem(SHOPHK,'1')}catch{}SAFE.set(SHOPHK,1)}},true);
 
 // The card after a scan: what it is, Own or Want (Own to start), and where to go next. Nothing goes to Discogs until Submit in Unsaved.
-// After each scan (Rob, Dec 19): the album's own scan page, like a record in Home. Big cover, its marks (Legend, Grail, must-have), pressing and songs.
-// Own it is picked already; Want it and Don't save are the other two. Don't save isn't a dislike: you scanned it, so it was worth a look.
-// Each one has its own address (/store/scan/<artist-album>, /scan/<...> from Library), so Back and a refresh land on it, and Unsaved opens it too.
-// "Scan another" stays pinned above the tabs and mini player.
+// After each scan (Rob, Dec 19): the record shows the way Home's feed shows one, on its own page (/store/scan/<artist-album>, /scan/<...> from Library).
+// Big cover over its own blurred colours, title, artist, its marks (Legend, Grail, must-have), and the choices down the side:
+// Want it, Own it (picked already) and Don't save. Tapping the cover or the title opens the album page, songs and all; closing it comes back here.
+// Double-tapping the cover wants it, as in Home. The 30-second clip plays from the mini player. Don't save isn't a dislike: you scanned it, so it caught your eye.
 const shopKey=a=>slug(a.artist+' '+a.title);
 function shopShow(a,demo='',had=''){const s=$('#shop');if(!s)return;if(SHOP.cur!==a)shopHush();SHOP.cur=a;s.classList.add('res');s.classList.remove('first');const k=youOwn(a)?'own':inPile(a),n=shopWaiting();
-  // The clip waits in the mini player, paused: a record store is no place for sound that starts by itself. Play is one tap on the bar (or the cover).
+  // The clip waits in the mini player, paused: a record store is no place for sound that starts by itself.
   clipFind(a).then(u=>{if(SHOP.cur!==a||!SHOP.on)return;const au=clipAudio();if(u&&au.src!==u){au.pause();au.src=u}shopCred();oneMini()});
-  const note=k==='own'?'This one is already on your shelf.':!k?'Not saved. Pick Own it or Want it if you change your mind.':had==='have'?'Already waiting in Unsaved.':`Waiting in Unsaved as ${k==='want'?'Want it':'Own it'}. Nothing goes to Discogs until you Submit.`;
-  // The first scan of a visit points at the mini player's play button.
+  const note=k==='own'?'Already on your shelf.':!k?'Not saved.':had==='have'?'Already waiting in Unsaved.':`In Unsaved as ${k==='want'?'Want it':'Own it'}. Nothing goes to Discogs until you Submit.`;
   const tip=!sessionStorage.getItem('going-gold.scantip');
-  s.querySelector('.shres').innerHTML=`<div class="shalb"><button type="button" class="shart" data-shop="clip" aria-label="Play or pause the preview">${a.cover?`<img src="${esc(a.cover)}" alt="">`:cover(a,'wrap')}</button>
-    <h3>${esc(a.title)}</h3><p class="shby">${esc(a.artist)}${a.year?' · '+esc(a.year):''}</p>${badges(a)}${a.uname?`<p class="shps">Pressing: ${esc(a.uname)}</p>`:''}<p class="shcred" hidden></p></div>
-    ${k==='own'?'':`<div class="shmark" role="group" aria-label="Own it, want it or don't save"><button data-shop="mark:have" aria-pressed="${k==='have'}">Own it</button><button data-shop="mark:want" aria-pressed="${k==='want'}">Want it</button><button data-shop="skip" aria-pressed="${!k}">Don't save</button></div>`}
-    <p class="shnote">${esc(demo)}${note}</p>
-    <div class="shsongs"><h3>Songs</h3><div class="itr">${trackHTML(a)}</div></div>
+  s.querySelector('.shres').innerHTML=`<div class="fd shfd"><section class="fds" data-cov="${esc(a.cover||'')}"><div class="fdbg"${a.cover?` style="background-image:url(${esc(JSON.stringify(a.cover))})"`:''}></div>
+    <div class="fdin"><div class="fdart" data-shop="art" role="button" aria-label="Open the album page">${cover(a,'wrap')}<span class="fdburst" aria-hidden="true">${ICO.want}</span></div>
+    <div class="fdmeta"><h3><button class="lk" data-shop="view">${esc(a.title)}</button></h3><p>${esc(a.artist)}${a.year?' · '+esc(a.year):''}</p>${badges(a)}<p class="fdwhy">${esc(demo)}${note}</p><a class="fdam shcred" target="_blank" rel="noopener" hidden>Preview from Apple Music ↗</a></div></div>
+    ${k==='own'?'':`<div class="fdr"><button class="fdb wt" data-shop="mark:want" aria-pressed="${k==='want'}">${ICO.want}<span>Want it</span></button><button class="fdb own" data-shop="mark:have" aria-pressed="${k==='have'}">${ICO.have}<span>Own it</span></button><button class="fdb no" data-shop="skip" aria-pressed="${!k}">${ICO.pass}<span>Don't save</span></button></div>`}</section></div>
     <div class="shacts">${tip?'<p class="shtip">Tap ▶ on the player below to hear a 30-second preview. <span aria-hidden="true">↓</span></p>':''}<button class="btn shnext" data-shop="next">Scan another</button>${n?`<button class="btn o shrev" data-shop="review">Review and save (${n})</button>`:''}</div>`;
-  shopCred();oneMini();shopBottom();routeSoon();
-  if(!TRK.has(a.id)){trackFill(a);let t=0;const iv=setInterval(()=>{const r=$('#shop .shsongs .itr');if(SHOP.cur!==a||!r||++t>40)return clearInterval(iv);if(TRK.has(a.id)){r.innerHTML=trackHTML(a);clearInterval(iv)}},400)}}
+  shopCred();oneMini();shopBottom();routeSoon()}
 function shopHush(){CLIP.au?.pause()}
-// The Apple Music credit under the album, once a clip has played; "No preview" when Apple has none.
+// The Apple Music credit under the record once its clip has played.
 function shopCred(){const a=SHOP.cur,c=$('#shop .shcred');if(!a||!c)return;const pl=CLIP.au&&!CLIP.au.paused&&CLIP.au.src===a.prev;if(pl){c.dataset.on='1';try{sessionStorage.setItem('going-gold.scantip','1')}catch{}$('#shop .shtip')?.remove()}
-  if(a.prev==='')c.textContent='No preview for this one.';else if(a.prevAt)c.innerHTML=`<a href="${esc(a.prevAt)}" target="_blank" rel="noopener">Preview from Apple Music ↗</a>`;c.hidden=!(a.prev===''||a.prevAt&&c.dataset.on)}
-async function shopClip(){const a=SHOP.cur;if(!a)return;const u=await clipFind(a);if(SHOP.cur!==a||!u)return;const au=clipAudio();if(au.src!==u)au.src=u;if(!au.paused&&!au.muted){clipHold(1);au.pause()}else{clipHold(0);au.muted=false;au.play().catch(()=>{})}}
-// The scan page is a clip host: while it shows, the mini player runs its record's preview. Tapping the bar brings the album back to the top.
-clipHost({live:()=>!!SHOP.on&&!!$('#shop')?.classList.contains('res'),rec:()=>SHOP.cur,open:()=>$('#shop')?.scrollTo({top:0,behavior:'smooth'}),play:()=>{const au=clipAudio();au.muted=false;au.play().catch(()=>{})},resize:()=>requestAnimationFrame(shopBottom)});
+  if(a.prevAt)c.href=a.prevAt;c.hidden=!(a.prevAt&&c.dataset.on)}
+// The scan page is a clip host: while it shows, the mini player runs its record's preview, and tapping the bar opens the album page, as in Home.
+clipHost({live:()=>!!SHOP.on&&!!$('#shop')?.classList.contains('res'),rec:()=>SHOP.cur,open:a=>recOpen(a),play:()=>{const au=clipAudio();au.muted=false;au.play().catch(()=>{})},resize:()=>requestAnimationFrame(shopBottom)});
 for(const ev of['play','pause'])clipAudio().addEventListener(ev,()=>shopCred());
+// One tap on the cover opens the album page; two taps want it (Home's gesture).
+function shopArt(){const a=SHOP.cur;if(!a)return;if(SHOP.tap&&Date.now()-SHOP.tap<300){clearTimeout(SHOP.tapT);SHOP.tap=0;if(inPile(a)!=='want')pileTog(a,'want');shopDraw();shopShow(a);const b=$('#shop .fdburst');b?.classList.remove('on');void b?.offsetWidth;b?.classList.add('on');return}
+  SHOP.tap=Date.now();SHOP.tapT=setTimeout(()=>{SHOP.tap=0;recOpen(a)},300)}
 // Keeps the pinned buttons above whatever sits at the bottom of the screen: the tab bar, the mini player.
-function shopBottom(){const s=$('#shop');if(!s||s.hidden)return;const h=[...document.querySelectorAll('nav[aria-label="Browse"],#mini[data-on]')].map(e=>e.getBoundingClientRect()).filter(r=>r.height&&r.top>innerHeight/2).reduce((m,r)=>Math.max(m,innerHeight-r.top),0);s.style.setProperty('--shb',h+'px')}
+function shopBottom(){const s=$('#shop');if(!s||s.hidden)return;const h=[...document.querySelectorAll('nav[aria-label="Browse"],#mini[data-on]')].map(e=>e.getBoundingClientRect()).filter(r=>r.height&&r.top>innerHeight/2).reduce((m,r)=>Math.max(m,innerHeight-r.top),0);s.style.setProperty('--shb',h+'px');const f=s.querySelector('.shfd');if(f)requestAnimationFrame(()=>f.style.setProperty('--h',f.clientHeight+'px'))}
 addEventListener('resize',()=>shopBottom());
 // The scan page for an address or an Unsaved record: from Unsaved, this visit's scans, or any album the site knows.
 async function shopAt(k){for(const p of flipMem().pile)piled(p);let a=albumAt(k);if(!a){const x=shopMem().list.find(x=>slug(x.artist+' '+x.title)===k);if(x)a=all.get(x.id)||await albumFrom(x).catch(()=>null)}if(!a||!SHOP.on)return false;shopShow(a);return true}
@@ -147,7 +146,8 @@ function shopRes(k){const a=SHOP.cur,s=$('#shop');if(!a||!s)return;
   if(k==='mark:have'||k==='mark:want'){const want=k.slice(5);if(inPile(a)!==want)pileTog(a,want);shopDraw();return shopShow(a)}
   // Don't save is a light yes for Home's taste (Rob, Dec 19): you scanned it, so it caught your eye. Never the hard no of Home's Not for me.
   if(k==='skip'){const h=inPile(a);if(h)pileTog(a,h);if(typeof fyLike==='function')fyLike(a,'scan');shopDraw();return shopShow(a)}
-  if(k==='clip')return shopClip();
+  if(k==='art')return shopArt();
+  if(k==='view')return recOpen(a);
   if(k==='review'){shopHush();return shopDone()}
   if(k==='next'){shopHush();s.classList.remove('res');SHOP.cur=null;oneMini();routeSoon();shopSay('Point your camera at the next barcode.');if(SHOP.stream)return shopLoop();if(!shopSeen()){s.classList.add('first');s.querySelector('.shfirst').innerHTML=shopIntro(1)+shopGoBtns('Start scanning');return}return shopCam()}}
 // Back from a scan page (the browser's Back, or the address without an album) returns to the camera.
