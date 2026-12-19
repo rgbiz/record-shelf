@@ -268,6 +268,7 @@ details p{padding:0 0 22px;color:var(--soft);max-width:40em}
   .feats .two{grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;align-items:stretch}.feats .fcopy .two p{margin:0;padding:10px 12px;font-size:14px;line-height:1.4;display:block;-webkit-line-clamp:unset;overflow:visible}.feats .two b{margin-bottom:2px}.feats .fcopy{order:0;padding:0 6px}.feats .games,.feats .dirs{display:none}.feats .fcopy p{font-size:16px}.feats .fn{display:none}
   .feats .crhost{pointer-events:none}.how .sbars{margin-top:-10px;scroll-margin-top:12px}
   .rph .rbt{top:24%;gap:2px}
+  .exst .hit{left:4%;right:4%;gap:9px;padding:7px 9px 7px 7px}.exst .ow{flex-direction:column;white-space:nowrap;border-radius:10px}.exst .ow b,.exst .ow em{padding:4px 9px;text-align:center}
   @media(min-height:760px){.feats .fcopy p{-webkit-line-clamp:7}}
   .gc.party{display:block}.gc.party .pv{margin-top:18px;height:190px}
   .cards4,.prom{margin-top:0}
