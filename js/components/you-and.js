@@ -2,7 +2,7 @@
 // Common ground is records you both own. Want it is records they own that sit on your Discogs wish list.
 // It's all worked out here in your browser from the two Discogs shelves. Nothing is sent or kept anywhere, and nothing changes on Discogs.
 // Signed out, the same spot asks you to connect Discogs. Your own profile, a private one, or an empty shelf gets no strip.
-const YA={of:'',st:'',have:[],want:[],cap:false},YACAP=5,YAN=12;// at most 5 pages (500 records) of your shelf and of your wish list
+const YA={of:'',st:'',have:[],want:[],cap:false},YACAP=5,YAN=40;// at most 5 pages (500 records) of your shelf and of your wish list
 const yaKeys=l=>{const s=new Set();for(const r of l||[])if(r?.artist&&r?.title)for(const k of keys(r))s.add(k);return s};
 // Their records split by what you have: owned by both, or on your wish list. A record you own never counts as wanted too.
 function yaShare(theirs,have,want){const H=yaKeys(have),W=yaKeys(want),hit=(S,a)=>keys(a).some(k=>S.has(k)),common=[],wants=[];
@@ -14,8 +14,9 @@ async function yaRows(kind){try{const c=JSON.parse(sessionStorage.getItem(SHELVE
 const yaFake=()=>({have:mine.filter((a,i)=>i%3===0),want:mine.filter((a,i)=>i%4===1),cap:false});
 async function yaLoad(){if(YA.of===me&&YA.st)return;Object.assign(YA,{of:me,st:'busy'});
   try{if(TEST)Object.assign(YA,yaFake());else{const h=await yaRows('records'),w=await yaRows('wants');Object.assign(YA,{have:h.rows,want:w.rows,cap:h.cap||w.cap})}YA.st='ok'}catch(e){YA.st='err';YA.err=e?.code||'discogs'}
-  for(const el of document.querySelectorAll('[data-ya]'))el.outerHTML=youAnd(el.dataset.ya);const s=yaShare(mine,YA.have,YA.want),miss=[...s.common,...s.wants].slice(0,YAN*2).filter(a=>!a.cover);if(miss.length)setTimeout(()=>fill(miss))}
-const yaRow=(t,l)=>l.length?`<div class="yar"><small>${t}</small><div class="yacv">${l.slice(0,YAN).map(a=>`<a class="yac" href="${esc(albumPath(a))}" data-rvo title="${esc(a.title+' · '+a.artist)}">${cover(a,'wrap')}</a>`).join('')}</div></div>`:'';
+  for(const el of document.querySelectorAll('[data-ya]'))el.outerHTML=youAnd(el.dataset.ya);colAll();const s=yaShare(mine,YA.have,YA.want),miss=[...s.common,...s.wants].slice(0,YAN*2).filter(a=>!a.cover);if(miss.length)setTimeout(()=>fill(miss))}
+// Each kind is one sideways row, the same row and cards as Activity: arrows on a computer, swipe on a phone.
+const yaRow=(t,l)=>l.length?`<div class="yar"><small>${t}</small>${actRow(l.slice(0,YAN))}${l.length>YAN?`<p class="yam">${plural(l.length-YAN,'more record')} not shown</p>`:''}</div>`:'';
 // The one spot under the top of a profile.
 function youAnd(n){if(!PROF||PARTY||ownP()||shutP()||!mine.length)return'';const her=esc(n),p=FR.prof||{},nj=p.joined===false;
   if(!me)return live||TEST?`<section class="ya yao" aria-label="See what you and ${her} share"><b>See what you and ${her} share</b><small>Connect Discogs and you'll see the records you both own, and which of ${her}'s are on your wish list.</small><a class="btn yago" href="${esc(signin('/u/'+encodeURIComponent(n)))}">Connect Discogs</a><p class="fine">New to Discogs? You can make a free account on the way. Nothing on Discogs changes.</p></section>`:'';
@@ -29,5 +30,5 @@ async function yaInvite(n){const u=location.origin+'/u/'+encodeURIComponent(me),
   if(matchMedia('(pointer:coarse)').matches&&navigator.share){try{return await navigator.share({title:t,text:n?`See what we share on Going Gold Vinyl.`:t,url:u})}catch(e){if(e.name==='AbortError')return}}
   try{await navigator.clipboard.writeText(u);shToast(n?`Your link is copied. Send it to ${n}.`:'Your link is copied. Send it to a friend.')}catch{shToast(u)}}
 document.addEventListener('click',e=>{const i=e.target.closest('[data-yainv]');if(i){e.stopPropagation();return yaInvite(i.dataset.yainv)}
-  if(e.target.closest('[data-yaretry]')){YA.st='';for(const el of document.querySelectorAll('[data-ya]'))el.outerHTML=youAnd(el.dataset.ya);return}
+  if(e.target.closest('[data-yaretry]')){YA.st='';for(const el of document.querySelectorAll('[data-ya]'))el.outerHTML=youAnd(el.dataset.ya);colAll();return}
   if(e.target.closest('[data-yasee]')){const t=document.querySelector('.ptabs');const b=t?.querySelector('[data-r="crates"]');if(b&&b.getAttribute('aria-pressed')!=='true')b.click();setTimeout(()=>document.querySelector('.ptabs')?.scrollIntoView({behavior:'smooth',block:'start'}),60)}});
