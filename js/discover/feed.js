@@ -56,7 +56,7 @@ function fdTop(){if(!FD?.el)return;if(typeof svDotUI==='function')svDotUI();
 
 // Which record is on screen. Landing on a new one plays its preview; going forward past a record you didn't mark counts as a pass.
 function fdWatch(){FD.obs?.disconnect();const l=$('#fdl');FD.obs=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){const j=FD.l.findIndex(x=>x.k==e.target.dataset.k);if(j>=0)fdLand(j)}},{root:l,threshold:.6});l.querySelectorAll('.fds[data-k]').forEach(s=>FD.obs.observe(s))}
-function fdLand(j,first){if(!FD||(!first&&j===FD.i))return;if(j>FD.i){for(let x=FD.i;x<j;x++){const a=FD.l[x]?.a;if(a&&!fl.mark?.has(a.id))flipMark(a,'pass')}sessionStorage.setItem(FD_HINT,'1');FD.el?.querySelector('.fdhint')?.remove()}
+function fdLand(j,first){if(!FD||(!first&&j===FD.i))return;if(j>FD.i){for(let x=FD.i;x<j;x++){const a=FD.l[x]?.a;if(a&&!fl.mark?.has(a.id)&&!fyShared.has(a.id))flipMark(a,'pass')}sessionStorage.setItem(FD_HINT,'1');FD.el?.querySelector('.fdhint')?.remove()}
   FD.i=j;if(FD.l.length-j<5)fdAdd(fdMore(6));const x=FD.l[j];clearTimeout(FD.hearT);fdAddr();if(x?.a){fdPlay(x.a);fdHear(x.a);const nx=FD.l.slice(j+1,j+3).filter(y=>y.a);for(const y of nx)fdPrev(y.a).then(u=>{if(u==='')fdSink(y)})}else fdHush()}
 function fdAdd(got){if(!got.length||!FD.el)return;const l=$('#fdl');l.insertAdjacentHTML('beforeend',got.map(fdSlide).join(''));fdBg(l);got.forEach(x=>{const s=l.querySelector(`[data-k="${x.k}"]`);if(s)FD.obs.observe(s)})}
 function fdAddr(){const p=fdPath();if(!p||!routed||document.body.classList.contains('rvon'))return;if(location.pathname!==p)history.replaceState(history.state,'',p+location.search);const a=FD.l[FD.i].a;document.title=`${a.title} by ${a.artist} | Going Gold Vinyl`}
@@ -130,7 +130,7 @@ document.addEventListener('keydown',e=>{if(!fdLive()||e.target.closest?.('input,
   if(k==='ArrowDown'||k==='j'){e.preventDefault();fdGo(1)}else if(k==='ArrowUp'||k==='k'){e.preventDefault();fdGo(-1)}else if(k==='m')fdMute(!fdMuted())});
 
 // Share a record from the feed: the link opens Home on that record, and its card shows the cover, title and artist.
-function fdShare(a,b){const art=/^https:\/\/[\w-]+\.mzstatic\.com\/image\/thumb\/([\w\/.-]+)\/\d+x\d+\w*\.\w+$/.exec(COVERS.get(a.id)||a.cover||'')?.[1],c=!a.listed&&art?'?c='+art:'';
+function fdShare(a,b){fyShare(a);const art=/^https:\/\/[\w-]+\.mzstatic\.com\/image\/thumb\/([\w\/.-]+)\/\d+x\d+\w*\.\w+$/.exec(COVERS.get(a.id)||a.cover||'')?.[1],c=!a.listed&&art?'?c='+art:'';
   shareOut(location.origin+'/discover/'+linkOf(a).split('/album/')[1]+c,{title:`${a.title} by ${a.artist}`,text:`Found this digging on Going Gold Vinyl: ${a.title} by ${a.artist}`,b})}
 // The mini player shows Home's record on screen (clip-player.js): play and pause run the clip, a tap on the bar opens the album page.
 clipHost({live:()=>fdLive(),rec:()=>FD?.l[FD.i]?.a,open:a=>recOpen(a),blocked:()=>!!FD?.blocked,unblock:fdUnblock,resize:()=>requestAnimationFrame(fdSize),
