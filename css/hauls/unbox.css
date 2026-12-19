@@ -42,3 +42,5 @@ body:not(.one) .pileb,.guest .pileb{display:none!important}.pileb{position:relat
 .unb.ubp{margin:0;max-width:684px;padding:0 22px 24px}@media(max-width:700px){.unb.ubp{padding:0 16px 20px}}.ubp>.note{padding:0 0 14px;max-width:none}
 /* Unbox page: the AI buttons inside step 1 */
 .ubst .aibin{border:0;padding:10px 0 2px;margin:0}.ubst .aibin .aibb{margin-left:0}.ubst li>span{min-width:0}.ubpaste{margin:14px 0 0}
+
+.ubpbox{display:grid;gap:10px;margin-top:10px}.ubpbox textarea{width:100%;font:14px/1.4 ui-monospace,monospace;padding:10px;border-radius:10px;border:1px solid #ffffff33;background:#ffffff0d;color:inherit;resize:vertical}.ubpbox .btn{justify-self:start;background:#ffcf3f;color:#111}.ubpbox .ubsay{margin:0;font-size:14px;color:#ffcf3f}.ubpbox .ubsay:empty{display:none}
