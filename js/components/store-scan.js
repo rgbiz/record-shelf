@@ -69,8 +69,8 @@ function shopLoop(){clearTimeout(SHOP.t);if(!SHOP.on)return;SHOP.t=setTimeout(as
 function shopBeep(){try{navigator.vibrate?.(60)}catch{}try{const x=SHOP.ac||=new(window.AudioContext||window.webkitAudioContext)(),o=x.createOscillator(),g=x.createGain();o.frequency.value=1250;g.gain.setValueAtTime(.12,x.currentTime);g.gain.exponentialRampToValueAtTime(.001,x.currentTime+.12);o.connect(g).connect(x.destination);o.start();o.stop(x.currentTime+.13)}catch{}}
 // Discogs keeps a record's barcode as printed. A UPC can read with an extra 0 in front (as EAN-13), or without it, so both are tried.
 // Signed in, this browser asks Discogs itself. Signed out, our server asks for it (functions/api/barcode.js), so scanning needs no account.
-const shopAsk=async c=>{if(me&&!TEST)return(await ds('barcode',{code:c})).results||[];let r;try{r=await fetch('/api/barcode?code='+c)}catch{throw oops('net')}const d=await r.json().catch(()=>({}));if(!r.ok)throw oops(d.error==='busy'?'busy':'discogs');return d.results||[]};
-async function shopLook(code){if(TEST){try{return await shopLook1(code)}catch{return{...SHOPDEMO,demo:1}}}return shopLook1(code)}
+const shopAsk=async c=>{if(me&&!TEST)return(await ds('barcode',{code:c})).results||[];let r;try{r=await fetch('/api/barcode?code='+c)}catch{throw oops('net')}const d=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(oops(d.error==='busy'?'busy':'discogs'),{why:d.error||r.status});return d.results||[]};
+async function shopLook(code){if(TEST){try{return await shopLook1(code)}catch(e){return{...SHOPDEMO,demo:String(e.why||e.message||'no answer')}}}return shopLook1(code)}
 async function shopLook1(code){const tries=me&&!TEST?[code,...code.length===13&&code[0]==='0'?[code.slice(1)]:code.length===12?['0'+code]:[]]:[code];
   for(const c of tries){const l=await shopAsk(c);if(!l.length)continue;const r=l.find(r=>(r.format||[]).some(f=>/vinyl/i.test(f)))||l[0];
     return{...dgSplit(r.title),year:r.year||'',cover:/spacer\.gif/.test(r.cover_image||'')?'':r.cover_image||'',rel:r.id,master:r.master_id||0,pname:[r.year,r.country,r.label?.[0]].filter(Boolean).join(' · ')}}return null}
@@ -82,7 +82,7 @@ async function shopGot(code,typed){if(!typed&&code===SHOP.last&&Date.now()-SHOP.
     const a=await albumFrom(r);a.ustore=SHOP.mode;SHOP.last=code;SHOP.lastAt=Date.now();const m=shopMem();m.list=[{id:a.id,code,artist:a.artist,title:a.title,cover:a.cover||r.cover||'',rel:r.rel,master:r.master,pname:r.pname},...m.list.filter(x=>x.id!==a.id)].slice(0,40);shopKeep(m);
     const i=$('#shop .shtype input');if(i)i.value='';
     // From Library: straight into Unsaved as Own it. A record already on your shelf is left alone.
-    const demo=r.demo?`Read ${code}. Discogs couldn't be reached, so this is a sample album. `:'';if(SHOP.mode==='shelf'){const had=youOwn(a)?'own':inPile(a);if(!had||had==='want')pileTog(a,'have');shopDraw();return shopSay(demo+(had==='own'?`${a.title} is already on your shelf. Scan the next one.`:had==='have'?`${a.title} is already waiting in Unsaved. Scan the next one.`:`Added ${a.title} as Own it. Scan the next one.`))}
+    const demo=r.demo?`Read ${code}. Discogs couldn't be reached (${r.demo}), so this is a sample album. `:'';if(SHOP.mode==='shelf'){const had=youOwn(a)?'own':inPile(a);if(!had||had==='want')pileTog(a,'have');shopDraw();return shopSay(demo+(had==='own'?`${a.title} is already on your shelf. Scan the next one.`:had==='have'?`${a.title} is already waiting in Unsaved. Scan the next one.`:`Added ${a.title} as Own it. Scan the next one.`))}
     shopDraw();shopSay(demo+'Point your camera at the next barcode.');recOpen(a)}
   catch(e){shopSay(e.code==='login'?'Your Discogs sign-in ran out. Sign in again, or sign out to keep scanning.':e.code==='busy'?'Discogs is busy. Wait a few seconds, then scan again.':'Couldn\'t reach Discogs. Check your signal and scan again.',1)}
   finally{SHOP.busy=false;shopLoop()}}
