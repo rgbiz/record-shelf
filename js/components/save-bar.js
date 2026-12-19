@@ -53,7 +53,9 @@ function svEnd(id){const h=svHaul(id);if(!h)return pileUI();const ok=h.ps.filter
   if(!ok.length){haulsKeep(hauls().filter(x=>x.id!==id));if(here){openPile();fl.note=`None of these made it onto Discogs, so they're back in Unsaved. Each one says why.`;flipDraw()}return pileUI()}
   const clean=ok.map(svClean);Object.assign(h,{ps:clean,kind:Object.fromEntries(clean.map(p=>[p.id,p.kind])),fail:bad.length,st:'in',seen:here});delete h.beat;h.cert=haulCols(clean.map(piled),new Set(clean.filter(p=>p.kind!=='want').map(p=>p.id))).cols.filter(c=>c.cert).map(c=>c.x.name);haulSave(h);
   // All saved: the icon turns gold and stays until you tap it (it opens the haul). Already looking at this haul? Nothing more to show.
-  if(here)haulRedraw();if(!bad.length&&here)SVQ.last=null;pileUI()}
+  if(here)haulRedraw();if(!bad.length&&here)SVQ.last=null;
+  // Still on Unsaved after tapping Submit? Its "Saving…" line is done now.
+  if(room==='flip'&&fl?.view==='pile'&&/^Saving /.test(fl.note||'')){fl.note='';try{flipDraw()}catch{}}pileUI()}
 // Put back in Unsaved: what didn't go returns to Unsaved untouched. What already went stays as a haul.
 function saveBack(id){const h=svHaul(id);if(!h||SUB.run===id)return;const ok=h.ps.filter(p=>p.s==='ok'),un=h.ps.filter(p=>p.s!=='ok').map(svClean),m=flipMem();m.pile=[...un,...m.pile.filter(x=>!un.some(u=>u.id===x.id))];flipKeep(m);SVQ.stop='';
   if(ok.length){const c=ok.map(svClean);Object.assign(h,{ps:c,kind:Object.fromEntries(c.map(p=>[p.id,p.kind])),fail:0,st:'in',seen:true});delete h.beat;haulSave(h)}else haulsKeep(hauls().filter(x=>x.id!==id));
