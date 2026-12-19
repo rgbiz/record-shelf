@@ -66,7 +66,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)demos.forEa
 
 
 // Sections ease in as they scroll into view.
-if(!still&&'IntersectionObserver'in window){const els=document.querySelectorAll('.hcopy,.idea .wrap>*,.ways h2,.wcard,.how h2,.fcopy,.also>div,.prom>div,.build .wrap>*,.faqb .wrap>*,.end .wrap');
+if(!still&&'IntersectionObserver'in window){const els=document.querySelectorAll('.hcopy,.idea .wrap>*,.ways h2,.wcard,.how h2,.fcopy,.all h2,.gc,.prom>div,.build .wrap>*,.faqb .wrap>*,.end .wrap');
   els.forEach(e=>e.classList.add('rv'));const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});els.forEach(e=>ro.observe(e))}
 
 // The section tabs: the one for the section you're reading lights up, and on a phone it slides into view.
