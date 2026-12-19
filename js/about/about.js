@@ -80,3 +80,17 @@ if(!still&&'IntersectionObserver'in window){const els=document.querySelectorAll(
   document.querySelectorAll('[data-share]').forEach(b=>{if(!navigator.share&&!navigator.clipboard)return;b.hidden=false;const lab=b.querySelector('span')||b,was=lab.textContent;
     b.onclick=async()=>{try{if(navigator.share)await navigator.share({title,text:msg});else{await navigator.clipboard.writeText(msg);lab.textContent='Copied';setTimeout(()=>lab.textContent=was,2200)}}catch{}}})}
 })();
+
+// Phones: the card rows play like stories. Each card shows for a few seconds, then the row slides on; a touch stops it for good
+// and the bars just show where you are.
+if(!still&&matchMedia('(max-width:640px)').matches&&'IntersectionObserver'in window)document.querySelectorAll('.cards4,.all .grid,.prom').forEach(row=>{
+  const cards=[...row.children],D=4500,bars=document.createElement('div');bars.className='sbars';bars.setAttribute('aria-hidden','true');
+  bars.innerHTML=cards.map(()=>'<i><b></b></i>').join('');row.before(bars);const bs=[...bars.children];
+  let i=0,t=0,auto=true,seen=false;
+  const paint=()=>bs.forEach((b,k)=>{b.className=auto?(k<i?'done':k===i&&seen?'on':''):(k===i?'cur':'');if(k===i&&auto&&seen){b.style.setProperty('--d',D+'ms');void b.offsetWidth}});
+  const go=k=>{i=k;row.scrollTo({left:cards[k].offsetLeft-cards[0].offsetLeft,behavior:'smooth'});paint()};
+  const next=()=>{clearTimeout(t);if(!auto||!seen)return;t=setTimeout(()=>{go((i+1)%cards.length);next()},D)};
+  const stop=()=>{if(!auto)return;auto=false;clearTimeout(t);paint()};
+  ['pointerdown','touchstart','wheel'].forEach(e=>row.addEventListener(e,stop,{passive:true}));
+  row.addEventListener('scroll',()=>{if(auto)return;const x=row.scrollLeft,k=cards.reduce((a,c,n)=>Math.abs(c.offsetLeft-cards[0].offsetLeft-x)<Math.abs(cards[a].offsetLeft-cards[0].offsetLeft-x)?n:a,0);if(k!==i){i=k;paint()}},{passive:true});
+  new IntersectionObserver(es=>es.forEach(e=>{seen=e.isIntersecting;if(seen){paint();next()}else{clearTimeout(t);paint()}}),{threshold:.5}).observe(row);paint()});
