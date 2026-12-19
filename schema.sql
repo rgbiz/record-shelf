@@ -8,10 +8,12 @@ CREATE TABLE IF NOT EXISTS used(day TEXT PRIMARY KEY,n INTEGER NOT NULL);
 -- Each signed-in person's Digital library: albums from playlists they pasted, the playlist links, and records saved to Digital. Spotify's public album info only.
 CREATE TABLE IF NOT EXISTS digital(name TEXT PRIMARY KEY,data TEXT NOT NULL,at INTEGER NOT NULL);
 -- Friends. A profile is a Discogs name, its Discogs picture, whether it's private, and recent hauls (album names and covers only).
--- Following is one way, like a bookmark: nobody is told and nobody has to say yes. Deleting a row here never touches Discogs.
+-- Following is one way, like a bookmark: nobody is told and nobody has to say yes. Everyone who joins follows the founder (hellobiz) and is followed back. Deleting a row here never touches Discogs.
 CREATE TABLE IF NOT EXISTS profiles(name TEXT PRIMARY KEY,avatar TEXT NOT NULL DEFAULT '',private INTEGER NOT NULL DEFAULT 0,hauls TEXT,at INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS follows(who TEXT NOT NULL,whom TEXT NOT NULL,at INTEGER NOT NULL,PRIMARY KEY(who,whom));
 CREATE INDEX IF NOT EXISTS follows_whom ON follows(whom);
+-- Blocks: who blocked whom. Neither can follow the other until it's undone. The friends API also creates it if it's missing.
+CREATE TABLE IF NOT EXISTS blocks(who TEXT NOT NULL,whom TEXT NOT NULL,at INTEGER NOT NULL,PRIMARY KEY(who,whom));
 -- What someone is spinning now, what they spun last, and their last 30 spins for Activity. The friends API also creates it if it's missing.
 CREATE TABLE IF NOT EXISTS spinning(name TEXT PRIMARY KEY,share INTEGER NOT NULL DEFAULT 1,cur TEXT,prev TEXT,log TEXT,at INTEGER NOT NULL);
 -- Each public profile's link card: a 1200 by 630 JPEG (base64) that the owner's browser drew, with the picture and design it was drawn from.

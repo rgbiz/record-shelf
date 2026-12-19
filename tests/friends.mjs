@@ -67,4 +67,24 @@ ck('pages on other sites can\'t read profiles',(await onRequest({request:new Req
   ck('nothing is kept while sharing is off',(await c('POST','spin',{ev:'now',m:'vinyl',a:A},'Sam')).shared===false&&(await c('GET','u/sam')).spins.length===0);
   await c('PUT','spin',{share:true},'Sam');ck('sharing back on',(await c('POST','spin',{ev:'now',m:'vinyl',a:B},'Sam')).ok&&(await c('GET','u/sam')).spins.length===1);
   await c('DELETE','follow/sam',undefined,'Rob')}
+// The founder: everyone who joins follows them and is followed back. Remove a follower, block and unblock.
+{env.FOUNDER='Boss';await c('PUT','me',{},'Boss');
+  const j=await c('PUT','me',{},'Newcomer');ck('joining says who you now follow each other with',j.met==='boss',j);
+  let m=await c('GET','me',undefined,'Newcomer');ck('a new member follows the founder and is followed back',m.following.some(x=>x.name==='boss')&&m.followers.some(x=>x.name==='boss'&&x.at>0),m);
+  ck('only once: coming back again adds nothing',!(await c('PUT','me',{},'Newcomer')).met);
+  await c('DELETE','follow/boss',undefined,'Newcomer');await c('PUT','me',{avatar:''},'Newcomer');ck('unfollowing the founder sticks',!(await c('GET','me',undefined,'Newcomer')).following.some(x=>x.name==='boss'));
+  ck('remove a follower',(await c('DELETE','follower/newcomer',undefined,'Boss')).ok&&!(await c('GET','me',undefined,'Boss')).followers.some(x=>x.name==='newcomer')&&!(await c('GET','me',undefined,'Newcomer')).following.some(x=>x.name==='boss'));
+  ck('a removed follower can follow again',(await c('POST','follow/boss',undefined,'Newcomer')).ok);
+  await c('POST','follow/newcomer',undefined,'Boss');
+  ck('block',(await c('POST','block/newcomer',undefined,'Boss')).ok);m=await c('GET','me',undefined,'Boss');
+  ck('blocking takes them off both lists and lists them as blocked',!m.followers.some(x=>x.name==='newcomer')&&!m.following.some(x=>x.name==='newcomer')&&m.blocked.map(x=>x.name).join()==='newcomer',m);
+  ck('a blocked person can\'t follow you again',(await c('POST','follow/boss',undefined,'Newcomer')).s===403);
+  ck('and you can\'t follow them while they\'re blocked',(await c('POST','follow/newcomer',undefined,'Boss')).s===403);
+  ck('can\'t block yourself',(await c('POST','block/boss',undefined,'Boss')).s===400);
+  ck('signed out can\'t block or remove',(await c('POST','block/sam')).s===401&&(await c('DELETE','follower/sam')).s===401);
+  ck('unblock lets them follow again',(await c('DELETE','block/newcomer',undefined,'Boss')).ok&&(await c('POST','follow/boss',undefined,'Newcomer')).ok&&!(await c('GET','me',undefined,'Boss')).blocked.length);
+  await c('POST','block/blockedkid',undefined,'Boss');await c('PUT','me',{},'BlockedKid');m=await c('GET','me',undefined,'BlockedKid');ck('someone the founder blocked isn\'t auto-followed when they join',!m.following.length&&!m.followers.length,m);
+  await c('PUT','me',{},'Other');ck('the founder joining doesn\'t follow themselves',!(await c('GET','me',undefined,'Boss')).following.some(x=>x.name==='boss'));
+  await c('DELETE','me',undefined,'Newcomer');ck('deleting your profile takes you off everyone\'s lists',!(await c('GET','me',undefined,'Boss')).followers.some(x=>x.name==='newcomer'));
+  delete env.FOUNDER}
 process.exit(bad?1:0);
