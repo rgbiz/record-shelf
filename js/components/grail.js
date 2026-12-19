@@ -13,7 +13,9 @@ const gOwn=a=>{const o=ownOf(a);return o?{b:`${o.n.toLocaleString()} on Discogs 
 // Rob, Dec 19: a scarce Grail shows its numbers, how many were pressed and how many Discogs members own one, on the album page and in the popover.
 // Scarce means 1,000 copies or fewer (FEW). Our list gives the pressed count in words ("400 made", "About 25 known"); some only say "A few known".
 const gMade=t=>{t=String(t||'');const v=/survived|left/i.test(t)?'survived':/known|confirmed|exist/i.test(t)?'known to exist':'pressed',r=t.match(/(\d[\d,]*)\s*or\s*(\d[\d,]*)/),m=t.match(/(\d[\d,]*)/);
-  if(r)return{n:r[1]+'–'+r[2],l:v};if(m)return{n:(/about|around/i.test(t)?'~':/under|fewer|less/i.test(t)?'<':'')+m[1],l:v};if(/handful|few/i.test(t))return{n:/handful/i.test(t)?'A handful':'A few',l:v};return{n:'?',l:'pressed, nobody kept count'}};
+  if(/test press/i.test(t))return{n:'A few',l:'test copies made'};if(r)return{n:r[1]+'–'+r[2],l:v};if(m)return{n:(/about|around/i.test(t)?'~':/under|fewer|less/i.test(t)?'<':'')+m[1],l:v};if(/handful|few/i.test(t))return{n:/handful/i.test(t)?'A handful':'A few',l:v};return{n:'?',l:'pressed, nobody kept count'}};
+// A mispress or misprint on your own shelf says what's off about it, from Discogs (rareNote). Test pressings say so too.
+const gMis=a=>/mispr/i.test(a?.rare||''),gOff=a=>!a?.rare||a.plat?'':a.rnote?gRow('!',gMis(a)?"What's off about it":'About this copy',a.rnote):gMis(a)?gRow('!',"What's off about it",`Discogs lists it as a ${a.rare.toLowerCase()} but doesn't say what's off.`):'';
 const gScarce=a=>a?.plat?a.plat.kind==='scarce':kindOf(a)==='scarce';
 function gStats(a){if(!gScarce(a))return'';const m=gMade(a.plat?a.plat.rare:a.rare),o=a.plat?ownOf(a):null;
   return`<div class="gstw" data-gst="${esc(a.id)}"><div class="gstat"><span><b>${esc(m.n)}</b><small>${esc(m.l)}</small></span>${a.plat?`<span><b>${o?o.n.toLocaleString():'–'}</b><small>${o?'own one on Discogs':me&&live?'Discogs owners: counting now':'Discogs owners: not counted yet'}</small></span>`:''}</div><p class="gcut">Scarce means ${FEW.toLocaleString()} copies or fewer.${o?` Owners as of ${gDay(o.at)}${o.sample?' (test sample)':''}.`:a.plat&&!(me&&live)?' Counted the first time a Discogs member opens it.':''}</p></div>`}
@@ -24,7 +26,7 @@ const gRow=(i,t,s,c='')=>`<div class="mkr"><span class="dbg ${c}" aria-hidden="t
 function grailPop(a){const p=a.plat,k=kindOf(a),mine=a.platinum,o=gOwn(a),chk=a.owned&&!mine&&editable();if(p)ownCount(a);
   return((on||rack)?.id===a.id?gRow('✦','Why it glows',`Every ${GRAIL} album gets the rainbow while it spins, whichever copy you play.`,'gst'):'')
   +gRow(ICO.plat,`${GRAIL} · ${KIND[k]||'Rare pressing'}`,p?(mine?'Your copy: ':`The ${GRAIL} copy: `)+grName(p):'Your copy: '+a.rare,'grail')
-  +(gScarce(a)?gStats(a)+(p?.why?`<p class="gwhy1">${esc(p.why)}</p>`:''):p?gRow('#',p.rare,p.why)+gRow('👥',o.b,o.s):'')
+  +(gScarce(a)?gStats(a)+(p?.why?`<p class="gwhy1">${esc(p.why)}</p>`:''):p?gRow('#',p.rare,p.why)+gRow('👥',o.b,o.s):gOff(a))
   +(p&&a.owned&&!mine?gRow('●',gYour(a),'Not the '+GRAIL+' copy, for now'):'')
   +(p?`<button type="button" class="lk" data-gx="${chk?'check':'learn'}">${chk?'Which copy do I have?':'Learn more'}</button>`:'')}
 // The sheet. G holds what it shows: learn, check, pick or confirm.
