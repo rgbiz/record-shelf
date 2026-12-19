@@ -1,0 +1,86 @@
+// Home's feed (Rob, Dec 19): one record fills the screen and a 30-second Apple Music preview plays as you land on it, like Reels.
+// Swipe up (or scroll) for the next record, down to go back. Double-tap the cover for Want it, tap it to mute.
+// Moving on without a mark counts as a pass. It never ends: more records are dealt long before you reach the bottom.
+// Every FD_SAVE picks, one card in the stream offers to save them; flip past it and it's gone.
+const FD_MUTE='going-gold.feed-muted',FD_HINT='going-gold.feed-hint',FD_SAVE=8;
+const FD_SND={on:SV('<path d="M4 9.5v5h3.5L12 18V6L7.5 9.5z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/>'),off:SV('<path d="M4 9.5v5h3.5L12 18V6L7.5 9.5z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/>')};
+let FD=null,fdKey=0;
+const fdMuted=()=>!!SAFE.get(FD_MUTE);
+const fdLive=()=>!!(FD?.el?.isConnected&&room==='flip'&&!document.hidden);
+const fdAu=()=>FD.au||(FD.au=Object.assign(new Audio(),{loop:true,preload:'auto'}));
+function fdHush(){if(FD?.au){FD.au.pause();FD.tok=(FD.tok||0)+1}}
+
+// Start a feed for one of Home's crates. For you and Collector's edition deal from the picker; Borrowed Tastes looks through friends' crates first.
+async function fdStart(mode){if(!fl)flipRoom();fyStyGet();fdHush();const m=flipMem();if(mode!=='friends'){m.mode=mode;flipKeep(m)}
+  const au=FD?.au,picks=FD?.picks||0;FD={mode,l:[],i:0,picks,au,el:null};fl.last=mode;
+  Object.assign(fl,{pick:'',view:'',from:mode==='friends'?'':mode,src:'you',q:[],card:null,deck:null,recent:[],cap:1e9});fl.why??=new Map();
+  if(mode==='friends'){FD.wait=1;fdDraw();await btLoad();if(FD?.mode!=='friends')return;FD.wait=0;if(BT.st==='ok')fl.from='friends';else FD.l.push({k:++fdKey,end:BT.st})}
+  else{if((mine.length||taste().length)&&!fl.warm){fl.warm=1;warmAlley()}if(!fl.cov?.[mode]){(fl.cov||={})[mode]=1;setTimeout(()=>fyCov(mode),1500)}
+    if(mode==='foryou'&&me&&plOK()&&SOON.friends&&!fl.btw){fl.btw=1;setTimeout(()=>btLoad()?.catch?.(()=>{}),8e3)}}
+  if(!FD.l.length)fdMore(6);fdDraw()}
+// Deal n more records onto the end. When the crate truly has nothing left, the last card says so.
+function fdMore(n){if(!FD||FD.l.some(x=>x.end))return[];const got=flipDeal(n).filter(a=>!FD.l.some(x=>x.a===a)).map(a=>({k:++fdKey,a,why:fl.why?.get(a.id)||''}));if(!got.length)got.push({k:++fdKey,end:'out'});FD.l.push(...got);return got}
+
+// Home's page is the feed. Redraws of the Home page leave a feed that's already on screen alone, so the record and its sound keep going.
+function fdDraw(){if(!FD)return fdStart(FY_MODES.includes(fl?.last)&&fl.last!=='friends'?fl.last:'foryou');if(FD.el?.isConnected&&!FD.wait&&FD.el.dataset.m===FD.mode){fdTop();return}
+  body(`<h2 class="sr">Home</h2><div class="fd" id="fd" data-m="${FD.mode}"><div class="fdtop">${fyChips(FD.mode,'fdc')}<div class="fdtb"><span class="fdsv"></span><button class="fdi" data-fdgo="mute"></button><button class="fdi" data-fdgo="help" aria-label="How it works">${ICO.info}</button></div></div>
+    <div class="fdl" id="fdl" tabindex="-1">${FD.wait?`<section class="fds fdmsg"><div class="fdcard"><h3>Looking through your friends' crates</h3><p>For albums with songs on your playlists that you don't own or want yet.</p></div></section>`:FD.l.map(fdSlide).join('')}</div>
+    ${sessionStorage.getItem(FD_HINT)?'':`<div class="fdhint" role="note"><b>Swipe up</b> for the next record<br><b>Double-tap</b> the cover to want it<br><b>Tap</b> it to mute</div>`}</div>`,'fdpage');
+  FD.el=$('#fd');fdSize();fdBg(FD.el);fdTop();fdWatch();const s=FD.el.querySelectorAll('.fds')[FD.i];if(s&&FD.i)s.scrollIntoView({block:'start'});if(!FD.wait)setTimeout(()=>fdLand(FD.i,1),60)}
+function fdSlide(x){if(x.end)return fdEndSlide(x);if(x.save)return`<section class="fds fdsave" data-k="${x.k}"><div class="fdcard"><p class="fdbig">${x.save}</p><h3>picks waiting</h3><p>Nothing goes to Discogs until you save.</p>${me?`<button class="btn" data-fdgo="pile">Save to Discogs</button>`:live?`<a class="btn" href="${esc(signin('/?flip=pile'))}">Sign in to keep them</a>`:`<button class="btn" data-fdgo="pile">See your picks</button>`}<p class="fine">Or keep swiping.</p></div></section>`;
+  const a=x.a,k=fl.mark?.get(a.id);return`<section class="fds" data-k="${x.k}" data-cov="${esc(a.cover||'')}"><div class="fdbg"></div>
+    <div class="fdin"><div class="fdart" data-fdart>${cover(a,'wrap')}<span class="fdburst" aria-hidden="true">${ICO.want}</span><span class="fdnone" hidden>No preview for this one</span></div>
+    <div class="fdmeta"><h3><button class="lk" data-fdgo="view">${esc(a.title)}</button></h3><p>${esc(a.artist)}${a.year?' · '+esc(a.year):''}</p>${badges(a)}${x.why?`<p class="fdwhy">${esc(x.why)}</p>`:''}</div></div>
+    <div class="fdr"><button class="fdb wt" data-fdgo="want" aria-pressed="${k==='want'}">${ICO.want}<span>Want it</span></button><button class="fdb own" data-fdgo="got" aria-pressed="${k==='got'}">${ICO.have}<span>Own it</span></button><button class="fdb" data-fdgo="spin">${ICO.spin}<span>Play</span></button></div></section>`}
+function fdEndSlide(x){const o=fyChipsOK().filter(k=>k!==FD.mode),t=x.end==='nofriends'?'Follow a few friends first':x.end==='out'?`That's everything ${FY_NAME[FD.mode]} has right now`:'Nothing from friends\' crates yet',p=x.end==='nofriends'?'Borrowed Tastes looks through the crates of people you follow.':x.end==='out'?'You\'ve flipped every record it can deal. It keeps learning, so check back soon.':'It finds albums in your friends\' crates with songs on your playlists. None turned up this time.';
+  return`<section class="fds fdmsg" data-k="${x.k}"><div class="fdcard"><h3>${esc(t)}</h3><p>${esc(p)}</p><div class="ctl">${o.map(k=>`<button class="btn o" data-fdc="${k}">${esc(FY_NAME[k])}</button>`).join('')}<button class="btn o" data-fdgo="search">Search</button></div></div></section>`}
+// Each record's own colours fill the screen behind it: its cover, blurred.
+function fdBg(r){r.querySelectorAll('.fds[data-cov]:not(.bgd)').forEach(s=>{s.classList.add('bgd');if(s.dataset.cov)s.querySelector('.fdbg').style.backgroundImage=`url(${JSON.stringify(s.dataset.cov)})`})}
+// The feed fills whatever's left of the screen between the top bar and the tab bar.
+function fdSize(){const l=$('#fdl');if(!l)return;const n=document.querySelector('nav[aria-label="Browse"]'),r=n?.getBoundingClientRect(),bot=r&&r.top>innerHeight/2?innerHeight-r.top:0;const h=Math.max(360,innerHeight-l.getBoundingClientRect().top-bot);l.style.height=h+'px';l.style.setProperty('--h',h+'px')}
+addEventListener('resize',()=>fdLive()&&fdSize());
+function fdTop(){if(!FD?.el)return;const n=pileN(),s=FD.el.querySelector('.fdsv');if(s)s.innerHTML=`<button class="fdpl${n?' gs':''}" data-fdgo="pile">${n?`${me?'Save to Discogs':'Save your picks'} <b>${n}</b>`:'Unsaved'}</button>`;
+  const m=FD.el.querySelector('[data-fdgo="mute"]');if(m){const off=fdMuted();m.innerHTML=off?FD_SND.off:FD_SND.on;m.setAttribute('aria-label',off?'Turn sound on':'Mute');m.setAttribute('aria-pressed',off)}
+  FD.el.querySelectorAll('[data-fdc]').forEach(b=>b.closest('.fdtop')&&b.setAttribute('aria-pressed',b.dataset.fdc===FD.mode))}
+
+// Which record is on screen. Landing on a new one plays its preview; going forward past a record you didn't mark counts as a pass.
+function fdWatch(){FD.obs?.disconnect();const l=$('#fdl');FD.obs=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){const j=FD.l.findIndex(x=>x.k==e.target.dataset.k);if(j>=0)fdLand(j)}},{root:l,threshold:.6});l.querySelectorAll('.fds[data-k]').forEach(s=>FD.obs.observe(s))}
+function fdLand(j,first){if(!FD||(!first&&j===FD.i))return;if(j>FD.i){for(let x=FD.i;x<j;x++){const a=FD.l[x]?.a;if(a&&!fl.mark?.has(a.id))flipMark(a,'pass')}sessionStorage.setItem(FD_HINT,'1');FD.el?.querySelector('.fdhint')?.remove()}
+  FD.i=j;if(FD.l.length-j<5)fdAdd(fdMore(6));const x=FD.l[j];if(x?.a){fdPlay(x.a);const nx=FD.l.slice(j+1,j+3).filter(y=>y.a);for(const y of nx)fdPrev(y.a)}else fdHush()}
+function fdAdd(got){if(!got.length||!FD.el)return;const l=$('#fdl');l.insertAdjacentHTML('beforeend',got.map(fdSlide).join(''));fdBg(l);got.forEach(x=>{const s=l.querySelector(`[data-k="${x.k}"]`);if(s)FD.obs.observe(s)})}
+function fdGo(d){const s=FD?.el?.querySelectorAll('.fds')[FD.i+d];s?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}
+
+// Sound: Apple's 30-second preview of the album's best-known song. Sound is on, like Reels; the mute button (or a tap on the cover) holds for every record after.
+async function fdPrev(a){if(a.prev!==undefined)return a.prev;try{const h=a.hear||a,ap=await appleOf(a),l=await apple('search?entity=song&limit=25&term='+encodeURIComponent(h.artist+' '+h.title.replace(/\(.*?\)/g,'')));
+    const t=l.find(t=>t.previewUrl&&ap&&t.collectionId==ap)||l.find(t=>t.previewUrl&&by(h,t.artistName)&&titled(h,t.collectionName.replace(/ - (Single|EP)$/,'')));a.prev=t?.previewUrl||''}catch{return''}return a.prev}
+async function fdPlay(a){const tok=FD.tok=(FD.tok||0)+1,au=fdAu();au.pause();const url=await fdPrev(a);if(!FD||tok!==FD.tok||!fdLive())return;
+  const s=FD.el.querySelector(`.fds[data-k="${FD.l[FD.i]?.k}"]`);s?.querySelector('.fdnone')?.toggleAttribute('hidden',!!url);if(!url)return;
+  if(au.src!==url){au.src=url}au.currentTime=0;au.muted=fdMuted();au.play().catch(()=>{au.muted=true;FD.blocked=1;au.play().catch(()=>{});fdPill(1)})}
+function fdPill(on){const t=FD?.el?.querySelector('.fdtb');if(!t)return;let p=t.querySelector('.fdtap');if(on&&!p&&!fdMuted())t.insertAdjacentHTML('afterbegin','<button class="fdtap" data-fdgo="sound">Tap for sound</button>');else if(!on)p?.remove()}
+// The first touch anywhere in the feed lets the browser play sound.
+function fdUnblock(){if(!FD?.blocked)return;FD.blocked=0;fdPill(0);if(FD.au&&!fdMuted()){FD.au.muted=false;FD.au.play().catch(()=>{})}}
+function fdMute(off){SAFE.set(FD_MUTE,off?1:null);if(FD?.au){FD.au.muted=off;if(!off&&FD.au.paused&&FD.au.src)FD.au.play().catch(()=>{})}fdPill(0);fdTop()}
+document.addEventListener('visibilitychange',()=>{if(!FD?.au)return;if(document.hidden)FD.au.pause();else if(fdLive()&&FD.au.src)FD.au.play().catch(()=>{})});
+// Leaving Home stops the preview.
+new MutationObserver(()=>{if(FD?.au&&!FD.au.paused&&!fdLive())fdHush()}).observe($('#in'),{childList:true});
+
+// Want it and Own it. Tapping the lit one again takes it back off. A mark moves on to the next record, the way a crate flip does.
+function fdMark(j,k){const x=FD.l[j],a=x?.a;if(!a)return;const m=flipMem(),was=fl.mark?.get(a.id);
+  if(was===k){fl.mark.delete(a.id);m.pile=m.pile.filter(p=>p.id!==a.id);flipKeep(m);FD.picks=Math.max(0,FD.picks-1)}
+  else if(was&&was!=='pass'){fl.mark.set(a.id,k);m.pile=m.pile.filter(p=>p.id!==a.id);m.pile.push(keep1(a,k==='got'?'have':'want'));flipKeep(m);fyLog(a,k,'d')}
+  else{flipMark(a,k);FD.picks++;if(FD.picks%FD_SAVE===0&&!FD.l.slice(j+1,j+4).some(y=>y.save)){const s={k:++fdKey,save:pileN()};FD.l.splice(j+1,0,s);const el=FD.el.querySelector(`[data-k="${x.k}"]`);el?.insertAdjacentHTML('afterend',fdSlide(s));const n=FD.el.querySelector(`[data-k="${s.k}"]`);if(n)FD.obs.observe(n)}}
+  const s=FD.el.querySelector(`[data-k="${x.k}"]`),now=fl.mark?.get(a.id);s?.querySelectorAll('[data-fdgo="want"],[data-fdgo="got"]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.fdgo===now));fdTop();
+  if(now===k){s?.classList.add(k==='want'?'fdw':'fdo');clearTimeout(FD.adv);FD.adv=setTimeout(()=>FD?.i===j&&fdGo(1),650)}}
+function fdBurst(j){const s=FD.el.querySelector(`[data-k="${FD.l[j]?.k}"] .fdburst`);if(!s)return;s.classList.remove('on');void s.offsetWidth;s.classList.add('on')}
+
+drawer.addEventListener('click',e=>{if(!FD?.el?.contains(e.target))return;fdUnblock();const c=e.target.closest('[data-fdc]');if(c){e.preventDefault();e.stopPropagation();if(c.dataset.fdc!==FD.mode||FD.l.some(x=>x.end))fdStart(c.dataset.fdc);return}
+  const b=e.target.closest('[data-fdgo]'),art=e.target.closest('[data-fdart]');if(!b&&!art)return;if(b?.closest('.dcp'))return;e.preventDefault();e.stopPropagation();
+  const sec=e.target.closest('.fds'),j=sec?FD.l.findIndex(x=>x.k==sec.dataset.k):FD.i,a=FD.l[j]?.a;
+  if(art){// One tap mutes, two taps want it (Reels: tap for sound, double-tap to like).
+    if(FD.tap&&Date.now()-FD.tap<300){clearTimeout(FD.tapT);FD.tap=0;if(fl.mark?.get(a.id)!=='want')fdMark(j,'want');fdBurst(j);return}FD.tap=Date.now();FD.tapT=setTimeout(()=>{FD.tap=0;fdMute(!fdMuted())},300);return}
+  const k=b.dataset.fdgo;if(k==='want'||k==='got')return fdMark(j,k);if(k==='mute')return fdMute(!fdMuted());if(k==='sound')return fdMute(false);
+  if(k==='help'){sessionStorage.removeItem(FD_HINT);FD.el.querySelector('.fdhint')?.remove();return FD.el.insertAdjacentHTML('beforeend','<div class="fdhint" role="note"><b>Swipe up</b> for the next record, down to go back<br><b>Double-tap</b> the cover to want it<br><b>Tap</b> it to mute or unmute<br>Nothing goes to Discogs until you save</div>')}
+  fdHush();if(k==='pile')return openPile();if(k==='search')return enter('search');if(!a)return;if(k==='spin')return spinIt(a);if(k==='view')return recOpen(a)},true);
+drawer.addEventListener('click',e=>{const h=e.target.closest?.('.fdhint');if(h){sessionStorage.setItem(FD_HINT,'1');h.remove()}});
+document.addEventListener('keydown',e=>{if(!fdLive()||e.target.closest?.('input,textarea,select,dialog[open]')||e.metaKey||e.ctrlKey)return;const k=e.key;
+  if(k==='ArrowDown'||k==='j'){e.preventDefault();fdGo(1)}else if(k==='ArrowUp'||k==='k'){e.preventDefault();fdGo(-1)}else if(k==='m')fdMute(!fdMuted())});

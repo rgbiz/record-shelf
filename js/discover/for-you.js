@@ -73,23 +73,16 @@ const FY_NAME={foryou:'For you',collector:"Collector's edition",friends:'Borrowe
 const fyChipsOK=()=>FY_MODES.filter(k=>k!=='friends'||me&&SOON.friends&&!PARTY);
 const fyChips=(on,attr='fyc')=>`<div class="crf fyc" role="group" aria-label="Which crate">${fyChipsOK().map(k=>`<button data-${attr}="${k}" aria-pressed="${on===k}">${FY_NAME[k]}</button>`).join('')}</div>`;
 // Deal a Home crate and open it on top.
-function fyStart(mode){if(!fl)flipRoom();fyStyGet();if(mode==='friends'){fl.pick='friends';const was=box.open;return btOpen().then(()=>{if(BT.st!=='ok'&&was&&box.open&&isHome())box.close()})}
-  const m=flipMem();m.mode=mode;flipKeep(m);Object.assign(fl,{pick:'',view:'',from:mode,src:'you',q:[],card:null,deck:null,recent:[]});
-  if(mode==='foryou'&&(mine.length||taste().length)&&!fl.warm){fl.warm=1;warmAlley()}
-  if(mode==='foryou'&&me&&plOK()&&SOON.friends&&!fl.btw){fl.btw=1;setTimeout(()=>btLoad()?.catch?.(()=>{}),8e3)}
-  if(!fl.cov?.[mode]){(fl.cov||={})[mode]=1;setTimeout(()=>fyCov(mode),1500)}
-  fl.deck={k:'x',l:flipDeal(12)};if(!fl.deck.l.length){fl.deck=null;fl.last=mode;return flipDraw()}fl.last=mode;flipOpen()}
+// Home's crates now open as the full-screen feed (js/discover/feed.js).
+function fyStart(mode){return fdStart(mode)}
 // Records with no cover yet look one up on Apple a batch at a time while you flip, so they can join later deals.
 function fyCov(mode,n=0){const l=[...fyPool(mode)].filter(a=>!a.cover&&!a.noArt);if(!l.length||n>8)return;Promise.resolve(fill(l.slice(0,24))).then(()=>setTimeout(()=>isHome()&&fyCov(mode,n+1),4e3),()=>{})}
 // The Home tab's own page, under the crate: the same chips, how it learns, and Unsaved. Entering Home opens the crate right away.
 // Each visit starts on For you; a chip you tap holds for the rest of the visit.
-function fyHome(pile){if(FYAUTO){FYAUTO=0;setTimeout(()=>{if(room==='flip'&&fl&&!fl.pick&&!fl.view&&!box.open){fyOpen();if(box.open)flipDraw()}})}const last=FY_MODES.includes(fl.last)&&fl.last!=='friends'?fl.last:'foryou',open=isHome()&&box.open,known=fyKnown();
-  const say=known?'It deals from everything: your playlists, more by artists you own, friends\' crates, Legends, runs and Grails. Every swipe sharpens it.':'It starts with the Legends, runs and Grails, one genre at a time, and learns from every swipe. Sign in with Discogs or add a playlist and it knows you from the first flip.';
-  body(`<h2 class="sr">Home</h2><div class="flc fyh">${fyChips(open?fl.from:'','fyh')}<p class="note">Swipe left for the ones you want, right for the ones you own, down to pass. It never deals a record you already own or want.</p><p class="note fwhy">${say}</p>${open?'':`<div class="fyg"><button class="btn" data-fyh="${last}">Start flipping ${esc(FY_NAME[last])}</button></div>`}${pile}</div>`)}
+function fyHome(){fdDraw()}
 
 // Coming back to Home picks up the crate where you left it; otherwise it deals For you (or the chip you tapped earlier this visit).
-function fyOpen(){const o=oneLast,last=FY_MODES.includes(fl.last)&&fl.last!=='friends'?fl.last:'foryou';
-  if(o&&o.bin?.c?.flip&&FY_MODES.includes(fl.from)&&o.set?.length&&all.get(o.id)&&!gotIt(all.get(o.id))){bin=o.bin;set=o.set;return show(o.id)}fyStart(last)}
+function fyOpen(){fdDraw()}
 // When a Home crate runs out of records to deal.
 function fyEnd(){const n=pileN(),mode=fl.from,other=mode==='foryou'?'collector':'foryou',again=()=>{fl.deck={k:'x',l:flipDeal(12)};if(!fl.deck.l.length){fl.deck=null;return dkSay(`That's everything ${FY_NAME[mode]} has right now`,'You\'ve flipped every record it can deal. Try the other crate, or search for anything.',[...n?[['Review and submit','',openPile]]:[],[`Flip ${FY_NAME[other]}`,n?'o':'',()=>fyStart(other)],['Search','o',()=>{box.close();enter('search')}]])}flipOpen()};
   dkSay(`That's all ${set.length}`,n?`${plural(n,'record')} ${n===1?'is':'are'} unsaved. Nothing goes to Discogs until you submit.`:'Nothing caught your eye this time. Keep going and it keeps learning.',[...n?[['Review and submit','',openPile]]:[],['Keep flipping',n?'o':'',again],[`Flip ${FY_NAME[other]}`,'o',()=>fyStart(other)]])}
@@ -98,8 +91,6 @@ box.addEventListener('click',e=>{const b=e.target.closest('[data-fyc]');if(!b)re
 drawer.addEventListener('click',e=>{const b=e.target.closest('[data-fyh]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();if(room!=='flip'){if(!fl)flipRoom();fl.last=b.dataset.fyh;box.close();enter('flip');oneView('browse');return scrollTo({top:0,behavior:'auto'})}fyStart(b.dataset.fyh)},true);
 // The For you crate as the first crate in your Library (Rob, Dec 19: it takes the place of the Discover button). A tap opens it in Home.
 const fyTile=()=>{const l=crates.filter(c=>c.five).flatMap(c=>c.five).filter(a=>a.cover&&!gotIt(a)),pick=[...Array(4)].map((_,i)=>l[(localDay()*7+i*13)%Math.max(1,l.length)]).filter(Boolean);return crateTile({id:'fy',name:'For you',bg:'#3a2f5c',ink:'#fff'},pick,'Swipe to find your next record').replace('data-c="fy"','data-fyh="foryou"')};
-// Entering Home deals its crate straight away (the chip you used last, For you the first time).
-{const f=rooms.flip;rooms.flip=function(){FYAUTO=1;try{f()}finally{FYAUTO=0}}}
 // Closing the crate leaves Home's own page showing, with a button to start flipping again.
 box.addEventListener('close',()=>{if(ONE&&room==='flip'&&fl&&!fl.pick&&!fl.view)setTimeout(()=>{if(!box.open&&room==='flip')flipDraw()})});
 // What Home has learned, for the Taste profile: the styles you dig most, and a way to start over.
