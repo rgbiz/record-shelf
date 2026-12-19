@@ -70,7 +70,7 @@ details.shintro{border-top:1px solid #ffffff22;padding-top:10px}details.shintro 
 .shalb .dcp{justify-content:center}
 #shop.res .shmark{align-self:center}#shop.res .shnote{text-align:center}
 .shsongs h3{margin:6px 0 4px;font-size:15px}.shsongs .itl{margin:0;padding-left:22px}.shsongs .itl li{display:flex;justify-content:space-between;gap:10px;padding:3px 0;font-size:14px}.shsongs .itot{margin:0 0 4px;font-size:13px;opacity:.75}
-#shop.res .shfirst{display:none}#shop.res .shacts{position:sticky;bottom:var(--shb,0px);z-index:2;margin:0 -18px;padding:14px 18px 12px;background:linear-gradient(transparent,#141416 30%)}
+#shop.res .shfirst{display:none}#shop.res .shacts{position:sticky;bottom:0;z-index:2;margin:0 -18px;padding:14px 18px 12px;background:linear-gradient(transparent,#141416 30%)}
 #shop{max-width:none}#shop .shres{width:100%;max-width:640px;margin:0 auto;display:none;flex-direction:column;gap:14px}#shop.res .shres{display:flex}
 .fpile button.fth{border:0;padding:0;background:none;cursor:pointer}.fsct{border:0;padding:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
 @media (max-width:380px){#shop .shmark button{padding:8px 10px;font-size:14px}}
