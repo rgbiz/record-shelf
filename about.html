@@ -12,9 +12,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Familjen+Grotesk:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="/css/about/about.css">
 </head><body class="ab">
-<header class="abar"><a class="logo" href="/" aria-label="Going Gold Vinyl home"><img src="/img/icon.svg" alt="" width="34" height="34"><span>Going Gold Vinyl</span></a>
-<nav class="jump" aria-label="On this page"><a href="#how">How it works</a><a href="#promises">Promises</a><a href="#build">Open source</a><a href="#faq">Questions</a></nav>
-<a class="cta sm" href="/">Open Going Gold</a></header>
+<header class="abar"><a class="logo" href="/" aria-label="Going Gold Vinyl home"><img src="/img/icon.svg" alt="" width="34" height="34"><span>Going Gold Vinyl</span></a></header>
 
 <main>
 <section class="hero">
@@ -22,25 +20,17 @@
     <p class="eyebrow">Going Gold Vinyl</p>
     <h1>Your records deserve an audience.</h1>
     <p class="lede">Going Gold turns your record collection into something you can flip through, show off and share. Follow friends, see what they spin, and find your next record through people you trust.</p>
-    <div class="ctas"><a class="cta" href="/">Open Going Gold</a><a class="cta ghost" href="#how">See how it works</a></div>
     <p class="fine">Free. No ads. Built on Discogs.</p>
   </div>
-  <div class="stage hstage" data-demo="hero" aria-hidden="true">
-    <div class="glow"></div>
-    <div class="hcrate">
-      <img class="sl s1" src="https://i.scdn.co/image/ab67616d00001e0257df7ce0eac715cf70e519a7" alt="" width="300" height="300">
-      <img class="sl s2" src="https://i.scdn.co/image/ab67616d00001e0227cc8b0ed297111f53009772" alt="" width="300" height="300">
-      <div class="lift"><div class="vin"><i></i></div><img src="https://i.scdn.co/image/ab67616d00001e02387a29c90de3b2398c29c34f" alt="" width="300" height="300"></div>
-      <img class="sl s4" src="https://i.scdn.co/image/ab67616d00001e028ac778cc7d88779f74d33311" alt="" width="300" height="300">
-      <img class="sl s5" src="https://i.scdn.co/image/ab67616d00001e02b36949bee43217351961ffbc" alt="" width="300" height="300">
-      <div class="front"><span>Your crate</span></div>
-    </div>
-    <span class="pill own">Own it</span>
-    <span class="spark k1"></span><span class="spark k2"></span><span class="spark k3"></span>
+  <div class="stage hstage" data-demo="crate" aria-hidden="true">
+    <div class="crhost" data-crate="Your crate" data-mode="flip" data-covers="387a29c90de3b2398c29c34f 57df7ce0eac715cf70e519a7 27cc8b0ed297111f53009772 8ac778cc7d88779f74d33311 b36949bee43217351961ffbc 32a7d87248d1b75463483df5 d9a71c225d94b8cb6638bb91 e79dc1438d650f426b5e99a7 2127e0afac383fb73d533a7d db216ca805faf5fe35df4ee6"><img src="https://i.scdn.co/image/ab67616d00001e02387a29c90de3b2398c29c34f" alt="" width="300" height="300"></div>
+    <p class="try"><span class="mouse">Try it: drag the crate to flip, or swipe a record sideways.</span><span class="touch">Try it: swipe a record left or right.</span></p>
   </div>
 </section>
 
-<section class="band cream idea">
+<nav class="tabs" aria-label="Jump to a section"><div class="tabrow"><a href="#idea">The idea</a><a href="#ways">Ways in</a><a href="#how">How it works</a><a href="#promises">Promises</a><a href="#build">Open source</a><a href="#faq">Questions</a></div></nav>
+
+<section class="band cream idea" id="idea">
   <div class="wrap two">
     <div>
       <p class="kick">The idea</p>
@@ -55,14 +45,14 @@
   </div>
 </section>
 
-<section class="band ways">
+<section class="band ways" id="ways">
   <div class="wrap">
     <p class="kick">Four ways in</p>
     <h2>Start wherever your shelf is.</h2>
     <div class="cards4">
       <article class="wcard"><span class="num">1</span><h3>Already on Discogs</h3><p>Sign in and your collection comes to life, filed into crates by genre. Nothing to set up.</p></article>
       <article class="wcard"><span class="num">2</span><h3>Never catalogued it</h3><p>Snap your shelf, let an AI that reads photos name the records, check the list, and add them all to Discogs in one go.</p></article>
-      <article class="wcard"><span class="num">3</span><h3>Never shared it</h3><p>Get a profile people can visit, follow friends, and find out who's into the same stuff.</p></article>
+      <article class="wcard"><span class="num">3</span><h3>Never shown it off</h3><p>Your rarest finds come to life on your own wall: Grails glow, Legends shine and finished runs go gold, for friends to visit and follow.</p></article>
       <article class="wcard"><span class="num">4</span><h3>Just getting started</h3><p>Bring a Spotify playlist and spin its albums until one feels worth owning. That could be your first record.</p></article>
     </div>
   </div>
@@ -74,17 +64,10 @@
     <h2>Six things you'll do here.</h2>
 
     <div class="feat">
-      <div class="fcopy"><span class="fn">01</span><h3>Flip the crate</h3><p>Dig through records one at a time, like a real crate. Every swipe adds to your Discogs, and nothing comes off unless you tap.</p>
-        <ul class="dirs" data-dirs><li data-d="l"><b>←</b> Want it</li><li data-d="r"><b>→</b> Own it</li><li data-d="d"><b>↓</b> Pass</li><li data-d="u"><b>↑</b> Undo</li></ul></div>
-      <div class="stage cream swst" data-demo="swipe" aria-hidden="true">
-        <div class="deck">
-          <div class="card" data-c="3"><img src="https://i.scdn.co/image/ab67616d00001e02db687db0afb257abdee10816" alt="" width="300" height="300"><p><b>Ramones</b>Ramones</p></div>
-          <div class="card" data-c="2"><img src="https://i.scdn.co/image/ab67616d00001e02e79dc1438d650f426b5e99a7" alt="" width="300" height="300"><p><b>Blue</b>Joni Mitchell</p></div>
-          <div class="card" data-c="1"><img src="https://i.scdn.co/image/ab67616d00001e0232a7d87248d1b75463483df5" alt="" width="300" height="300"><p><b>Thriller</b>Michael Jackson</p></div>
-          <div class="card" data-c="0"><img src="https://i.scdn.co/image/ab67616d00001e0220f51363b9e2cbd207f158ba" alt="" width="300" height="300"><p><b>Daydream Nation</b>Sonic Youth</p></div>
-        </div>
-        <span class="stamp" data-s="l">Want it</span><span class="stamp" data-s="r">Own it</span><span class="stamp" data-s="d">Pass</span><span class="stamp" data-s="u">Undo</span>
-        <span class="finger"></span>
+      <div class="fcopy"><span class="fn">01</span><h3>Flip the crate</h3><p>Dig through records one at a time, like a real crate: flip down to the next one, and swipe the one you're on. Every swipe adds to your Discogs, and nothing comes off unless you tap.</p>
+        <ul class="dirs" data-dirs><li data-d="l">Want it</li><li data-d="r">Own it</li><li data-d="d">Pass</li><li data-d="u">Undo</li></ul></div>
+      <div class="stage cream swst" data-demo="crate" aria-hidden="true">
+        <div class="crhost" data-crate="Discover" data-mode="swipe" data-covers="20f51363b9e2cbd207f158ba 32a7d87248d1b75463483df5 e79dc1438d650f426b5e99a7 db687db0afb257abdee10816 8a2ce3f148f57584269c3782 18b36d985b0ae01163ca9cf6 50eb0c521d2d3b2f599bff04 ea42191f549dce4d9c8ecd1a"><img src="https://i.scdn.co/image/ab67616d00001e0220f51363b9e2cbd207f158ba" alt="" width="300" height="300"></div>
       </div>
     </div>
 
@@ -207,5 +190,6 @@
 </main>
 
 <footer class="afoot"><p>Data provided by <a href="https://www.discogs.com" target="_blank" rel="noopener">Discogs</a>. This application uses Discogs' API but is not affiliated with, sponsored or endorsed by Discogs. 'Discogs' is a trademark of Zink Media, LLC. Albums play through Spotify's own player.</p><p><a href="/">Going Gold Vinyl</a> · <a href="https://github.com/rgbiz/record-shelf" target="_blank" rel="noopener">GitHub</a></p></footer>
+<script src="/js/components/crate-motion.js" defer></script>
 <script src="/js/about/about.js" defer></script>
 </body></html>

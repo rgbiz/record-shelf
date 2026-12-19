@@ -6,31 +6,57 @@ const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 document.documentElement.classList.add('js');
 
 // Steps: how long each one holds, in milliseconds. The last one holds before the story starts again.
-const PLANS={hero:[700,1100,1300,3200],unbox:[600,1300,600,1700,2600],gold:[600,550,550,550,550,700,900,3000],feed:[500,1300,1300,1300,3400],deck:[600,1300,900,4200]};
+const PLANS={unbox:[600,1300,600,1700,2600],gold:[600,550,550,550,550,700,900,3000],feed:[500,1300,1300,1300,3400],deck:[600,1300,900,4200]};
 
 function stepper(el,plan){let i=0,t=0,run=false;const n=plan.length;
   const show=k=>{for(let j=1;j<n;j++)el.classList.toggle('on'+j,j<=k)};
   const tick=()=>{if(!run)return;show(i);t=setTimeout(()=>{i=(i+1)%n;if(i===0){show(0);t=setTimeout(tick,500)}else tick()},plan[i])};
   return{start(){if(run)return;run=true;tick()},stop(){run=false;clearTimeout(t)},end(){show(n-1)}}}
 
-// Flip the crate: the top record tips, its word shows, then it goes. Undo brings the last one back.
-function swiper(el){const cards=[...el.querySelectorAll('.card')].sort((a,b)=>a.dataset.c-b.dataset.c),dirs=document.querySelector('[data-dirs]'),stamps=el.querySelectorAll('.stamp');
-  let stack=cards.slice(),gone=[],k=0,t=0,run=false;const ACT=['l','r','d','u'];
-  const lay=()=>stack.forEach((c,i)=>c.dataset.pos=String(Math.min(i,3)));
-  const mark=d=>{stamps.forEach(s=>s.classList.toggle('on',s.dataset.s===d));dirs?.querySelectorAll('li').forEach(l=>l.classList.toggle('on',l.dataset.d===d));if(d)el.dataset.f=d;else delete el.dataset.f};
+// The real crate, the same one as in the app: pose() from js/components/crate-motion.js moves each record, and the app's own
+// crate styles draw it. Each crate lives in its own shadow root, so two can sit on one page and the app's styles stay inside it.
+const CSS_IN=['/css/components/record-card.css','/css/components/crate.css','/css/home/crate-in-home.css','/css/components/swipe.css'];
+// The crate's front panel, as css/core/drawer.css draws it in the app.
+const CRATE_CSS=`:host{display:block}.one{--bg:#f1ede4;--ink:#1b1b1e;height:100%;display:grid;place-items:center}
+.one #flip{margin:0;max-width:none;width:var(--w,300px);touch-action:pan-y}.one #flip.grab{cursor:grabbing}
+.front{position:absolute;left:0;right:0;bottom:0;height:40%;z-index:20;border-radius:4px;padding:0 12px 12px;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:9px;text-align:left}
+.front::before{content:"";position:absolute;left:50%;top:11px;width:44px;height:9px;margin-left:-22px;border-radius:9px;background:currentColor;opacity:.28}
+.front b{font:400 20px/1.02 "Dela Gothic One","Arial Black",sans-serif}.fl .cov{margin:0}`;
+const COV=(id,big)=>`https://i.scdn.co/image/ab67616d0000${big?'b273':'1e02'}${id}`;
+function crateDemo(host,dirs){const ids=host.dataset.covers.split(' '),name=host.dataset.crate,mode=host.dataset.mode,n=ids.length,root=host.attachShadow({mode:'open'});
+  root.innerHTML=CSS_IN.map(h=>`<link rel="stylesheet" href="${h}">`).join('')+`<style>${CRATE_CSS}</style><div class="one"><div id="flip">${ids.map((id,j)=>`<div class="fl" data-j="${j}"><span class="cov pic"><span class="tx"></span><img src="${COV(id,j<2)}" alt="" draggable="false"></span></div>`).join('')}<span class="front"><b>${name}</b></span></div></div>`;
+  Promise.all([...root.querySelectorAll('link')].map(l=>new Promise(r=>{l.onload=l.onerror=r}))).then(()=>host.classList.add('ready'));
+  const f=root.getElementById('flip'),els=[...f.querySelectorAll('.fl')];let pos=0,aim=0,vel=0,raf=0,then=0,held=false,run=false,t=0,k=0,grip=null;
+  const size=()=>{const w=Math.min(host.clientWidth*.82,host.clientHeight/1.32,360);f.style.setProperty('--w',w+'px')};size();addEventListener('resize',size);
+  const lay=()=>{const mid=Math.round(pos);els.forEach((el,j)=>{const o=j-pos,[m,shade,see]=pose(o);el.style.transform=m;el.style.opacity=see;el.style.zIndex=60-(j-mid);el.style.setProperty('--d',shade);el.style.visibility=see?'':'hidden';el.classList.toggle('top',j===mid);
+    // A sharper cover once a record comes near the front, the way the app warms the next few.
+    if(Math.abs(o)<2.5){const i=el.querySelector('img');if(!i.dataset.hi){i.dataset.hi=1;i.src=COV(ids[j],1)}}})};
+  const frame=now=>{const dt=Math.min(.032,Math.max(.001,(now-then)/1e3));then=now;if(!held)for(let q=0;q<2;q++){vel+=((aim-pos)*150-vel*22)*dt/2;pos+=vel*dt/2}lay();
+    if(held||Math.abs(aim-pos)>.002||Math.abs(vel)>.02)raf=requestAnimationFrame(frame);else{pos=aim;vel=0;raf=0;lay()}};
+  const wake=()=>{if(still){pos=aim;return lay()}if(!raf){then=performance.now();raf=requestAnimationFrame(frame)}};
+  const go=i=>{aim=Math.max(0,Math.min(n-1,i));wake()};
+  const say=w=>{f.dataset.say=w||'';const d={want:'l',got:'r',pass:'d',undo:'u'}[w]||'';dirs?.querySelectorAll('li').forEach(l=>l.classList.toggle('on',l.dataset.d===d))};
+  // Sideways is a swipe: the record slides that way with its word, comes back, and the crate flips on, as in the app.
+  const side=(w,then2)=>{const el=els[Math.round(pos)];say(w);el.style.translate=`${w==='want'?-46:46}% 0`;el.style.rotate=`${w==='want'?-8:8}deg`;
+    t=setTimeout(()=>{el.style.translate='';el.style.rotate='';t=setTimeout(()=>{say('');go(aim+1);then2()},260)},760)};
+  const later=(fn,ms)=>{clearTimeout(t);if(run)t=setTimeout(fn,ms)};
+  // The crate on top flips through on its own, with a swipe now and then. The one in How it works shows the four swipes in turn.
+  const FLIP=['flip','flip','got','flip','flip','want','flip'],SWIPE=['want','got','pass','undo'];
+  const next=()=>{if(!run||held)return;if(aim>=n-1){go(0);return later(next,1500)}const a=mode==='swipe'?SWIPE[k++%4]:FLIP[k++%FLIP.length];
+    if(a==='flip'){go(aim+1);return later(next,1300)}if(a==='pass'||a==='undo'){say(a);go(aim+(a==='pass'?1:-1));t=setTimeout(()=>{say('');later(next,700)},900);return}side(a,()=>later(next,mode==='swipe'?900:1300))};
+  // Try it: drag up or down to flip (with a mouse; on a phone that scrolls the page), drag sideways to swipe.
+  f.addEventListener('pointerdown',e=>{if(e.button)return;grip={x:e.clientX,y:e.clientY,p:pos,dir:'',touch:e.pointerType!=='mouse'};clearTimeout(t)});
+  f.addEventListener('pointermove',e=>{if(!grip)return;const dx=e.clientX-grip.x,dy=e.clientY-grip.y;if(!grip.dir){if(Math.hypot(dx,dy)<6)return;grip.dir=Math.abs(dx)>Math.abs(dy)?'x':grip.touch?'':'y';if(!grip.dir){grip=null;return}held=true;f.classList.add('grab');try{f.setPointerCapture(e.pointerId)}catch{}}
+    e.preventDefault();if(grip.dir==='y'){pos=Math.max(-.3,Math.min(n-.7,grip.p+dy/115));lay()}else{const el=els[Math.round(pos)];el.style.translate=`${dx}px 0`;el.style.rotate=`${dx/22}deg`;say(Math.abs(dx)>40?dx<0?'want':'got':'')}});
+  const up=e=>{if(!grip)return;const g=grip;grip=null;f.classList.remove('grab');if(!g.dir){later(next,2600);return}held=false;
+    if(g.dir==='y'){aim=Math.max(0,Math.min(n-1,Math.round(pos)));wake();later(next,3000);return}const dx=e.clientX-g.x,el=els[Math.round(pos)];el.style.translate='';el.style.rotate='';
+    if(Math.abs(dx)>40&&e.type==='pointerup'){t=setTimeout(()=>{say('');go(aim+1);later(next,3000)},500)}else{say('');later(next,3000)}};
+  f.addEventListener('pointerup',up);f.addEventListener('pointercancel',up);
   lay();
-  const next=()=>{if(!run)return;const a=ACT[k%4];k++;mark(a);
-    if(a==='u'){const c=gone.pop();if(c){stack.unshift(c);c.dataset.pos='0';stack.slice(1).forEach((x,i)=>x.dataset.pos=String(Math.min(i+1,3)))}
-      t=setTimeout(()=>{mark('');t=setTimeout(next,700)},1100);return}
-    const top=stack[0];top.dataset.pos='t'+a;
-    t=setTimeout(()=>{top.dataset.pos=a;stack.shift();gone.push(top);lay();
-      // A record that left two moves ago goes quietly back under the pile, so the deck never runs out.
-      if(gone.length>1){const old=gone.shift();stack.push(old);old.dataset.pos='3'}
-      t=setTimeout(()=>{mark('');t=setTimeout(next,800)},300)},800)};
-  return{start(){if(run)return;run=true;t=setTimeout(next,500)},stop(){run=false;clearTimeout(t)},end(){mark('')}}}
+  return{el:host.parentElement,start(){if(run)return;run=true;later(next,700)},stop(){run=false;clearTimeout(t)},end(){go(0)}}}
 
 const demos=[...document.querySelectorAll('[data-demo]')].map(el=>{const k=el.dataset.demo;
-  const d=k==='swipe'?swiper(el):k==='grail'?{start(){el.classList.add('live')},stop(){el.classList.remove('live')},end(){}}:PLANS[k]?stepper(el,PLANS[k]):null;
+  const d=k==='crate'?crateDemo(el.querySelector('.crhost'),el.closest('.feat')?.querySelector('[data-dirs]')):k==='grail'?{start(){el.classList.add('live')},stop(){el.classList.remove('live')},end(){}}:PLANS[k]?stepper(el,PLANS[k]):null;
   if(d)d.el=el;return d}).filter(Boolean);
 
 if(still)demos.forEach(d=>d.end());
@@ -44,6 +70,11 @@ const sh=document.querySelector('.unst .shelf');if(sh){const set=()=>sh.parentEl
 // Sections ease in as they scroll into view.
 if(!still&&'IntersectionObserver'in window){const els=document.querySelectorAll('.hcopy,.idea .wrap>*,.ways h2,.wcard,.how h2,.fcopy,.also>div,.prom>div,.build .wrap>*,.faqb .wrap>*,.end .wrap');
   els.forEach(e=>e.classList.add('rv'));const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});els.forEach(e=>ro.observe(e))}
+
+// The section tabs: the one for the section you're reading lights up, and on a phone it slides into view.
+{const tabs=[...document.querySelectorAll('.tabrow a')],secs=tabs.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean),row=document.querySelector('.tabrow');let cur=null;
+  const mark=()=>{const y=innerHeight*.35;let on=null;for(const s of secs)if(s.getBoundingClientRect().top<y)on=s;if(on===cur)return;cur=on;tabs.forEach(a=>{const it=on&&a.getAttribute('href')==='#'+on.id;a.classList.toggle('on',!!it);if(it)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');if(it&&row.scrollWidth>row.clientWidth)row.scrollTo({left:a.offsetLeft-row.clientWidth/2+a.offsetWidth/2,behavior:still?'auto':'smooth'})})};
+  addEventListener('scroll',()=>requestAnimationFrame(mark),{passive:true});mark()}
 
 // Share this page: the phone's share sheet, or the link copied.
 const b=document.querySelector('[data-share]');if(b&&(navigator.share||navigator.clipboard)){b.hidden=false;const url='https://goinggoldvinyl.com/about',title='Going Gold Vinyl: your records deserve an audience';

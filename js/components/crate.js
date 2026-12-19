@@ -3,12 +3,9 @@
 // their bottom edge as you pass them, and the ones behind rise into place. Dragging holds pos, letting go hands it to a spring.
 const sharp=u=>u.replace('00001e02','0000b273').replace('600x600','1000x1000'),warmed=new Set(),warm=a=>{if(a?.cover&&!warmed.has(a.id)){warmed.add(a.id);const i=new Image;i.src=sharp(a.cover);i.decode?.().catch(()=>{})}};
 let bin=null,up=false,pos=0,vel=0,aim=0,rise=0,raf=0,then=0,stack=null,held=false;
-const clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),tip=t=>t*t*(3-2*t);
-function pose(o){if(o>=0)return[`translateY(${-6.5*o-17*rise*Math.max(0,1-o)}%) scale(${1-o*.035})`,o*.16,clamp(4-o,0,1)];const t=clamp(-o,0,1),e=tip(t),past=clamp(-o-1,0,1);
-  return[`perspective(3000px) translateY(${-14*e-17*rise*(1-t)-past}%) rotateX(${-87.3*e-1.5*past}deg)`,.5*e,1-clamp((past-.5)*2,0,1)]}
 function lay3(){const f=$('#flip');if(!f)return;const mid=Math.round(pos),keep=new Set();for(let j=Math.max(0,mid-3);j<=Math.min(set.length-1,mid+4);j++){const a=all.get(set[j]),o=j-pos;keep.add(a.id);let el=f.querySelector(`.fl[data-f="${CSS.escape(a.id)}"]`);
     if(!el){el=document.createElement('button');el.className='fl';el.dataset.f=a.id;el.tabIndex=-1;el.setAttribute('aria-hidden',true);el.innerHTML=tag(a)+cover(a).replace(/src="([^"]*)"/,(m,u)=>`src="${sharp(u)}"`).replace('loading="lazy"','decoding="sync"');f.append(el)}
-    const[m,shade,see]=pose(o);el.style.transform=m;el.style.opacity=see;el.style.zIndex=60-(j-mid);el.style.setProperty('--d',shade);el.style.visibility=see?'':'hidden';el.classList.toggle('top',j===mid)}
+    const[m,shade,see]=pose(o,rise);el.style.transform=m;el.style.opacity=see;el.style.zIndex=60-(j-mid);el.style.setProperty('--d',shade);el.style.visibility=see?'':'hidden';el.classList.toggle('top',j===mid)}
   for(const e of[...f.querySelectorAll('.fl')])if(!keep.has(e.dataset.f))e.remove();for(const n of[5,6,7,8,9,-4,-5])warm(all.get(set[mid+n]))}
 function frame(now){const dt=clamp((now-then)/1e3,.001,.032);then=now;if(!held){for(let k=0;k<2;k++){vel+=((aim-pos)*150-vel*22)*dt/2;pos+=vel*dt/2}}const want=up?1:0;rise+=(want-rise)*Math.min(1,dt*15);
   if(!box.open){raf=0;return}if(held||Math.abs(aim-pos)>.002||Math.abs(vel)>.02||Math.abs(want-rise)>.004){lay3();raf=requestAnimationFrame(frame)}else{pos=aim;vel=0;rise=want;raf=0;lay3()}}

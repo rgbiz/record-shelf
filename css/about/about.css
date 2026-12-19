@@ -2,19 +2,25 @@
    link previews and search engines read it without running the app. Same colors and type as the site. */
 :root{--red:#e8391f;--cream:#f1ede4;--lip:#d8d1c2;--gold:#ffcf3f;--ink:#1b1b1e;--soft:#5d5a54}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
-html{background:var(--red);scroll-behavior:smooth;scroll-padding-top:84px;overflow-x:clip}
+html{background:var(--red);scroll-behavior:smooth;scroll-padding-top:66px;overflow-x:clip}
 body.ab{margin:0;color:#fff;background:var(--red);font:18px/1.5 "Familjen Grotesk",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 h1,h2,h3{font-family:"Dela Gothic One","Arial Black",sans-serif;font-weight:400;line-height:1.02;margin:0;text-wrap:balance}
 h1{font-size:clamp(46px,6.6vw,92px);letter-spacing:-.01em}h2{font-size:clamp(34px,4.4vw,60px)}h3{font-size:clamp(21px,1.9vw,26px);line-height:1.1}
 p{margin:0}a{color:inherit}:focus-visible{outline:3px solid currentColor;outline-offset:3px;border-radius:4px}
 img{display:block;max-width:100%;height:auto}
 
-/* Top bar */
-.abar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:24px;padding:14px clamp(18px,4vw,48px);background:color-mix(in srgb,var(--red) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:400 22px/1 "Dela Gothic One","Arial Black",sans-serif;margin-right:auto}.logo img{width:34px;height:34px}
-.jump{display:flex;gap:26px}.jump a{text-decoration:none;font-weight:700;font-size:16px;opacity:.85}.jump a:hover{opacity:1;text-decoration:underline;text-underline-offset:4px}
-@media(max-width:960px){.jump{display:none}}
-@media(max-width:420px){.logo span{font-size:18px}}
+/* Top bar: just the logo, which goes to the site. */
+.abar{display:flex;align-items:center;padding:16px clamp(18px,4vw,48px) 0}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:400 22px/1 "Dela Gothic One","Arial Black",sans-serif}.logo img{width:34px;height:34px}
+
+/* Section tabs: stick to the top as you scroll, and show where you are. */
+main{display:flex;flex-direction:column}main>*{order:4}
+.tabs{position:sticky;top:0;z-index:30;order:2;background:color-mix(in srgb,var(--red) 90%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid #ffffff26}
+.tabrow{display:flex;gap:8px;max-width:1320px;margin:0 auto;padding:10px clamp(18px,4vw,48px);overflow-x:auto;scrollbar-width:none;scroll-behavior:smooth}.tabrow::-webkit-scrollbar{display:none}
+.tabrow a{flex:none;display:inline-flex;align-items:center;min-height:42px;padding:0 18px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none;box-shadow:inset 0 0 0 1.5px #ffffff66;transition:background .2s,color .2s,box-shadow .2s}
+.tabrow a:hover{box-shadow:inset 0 0 0 1.5px #fff}.tabrow a.on{background:#fff;color:var(--ink);box-shadow:none}
+@media(min-width:861px){.tabrow{justify-content:center}}
+@media(max-width:420px){.logo span{font-size:19px}.tabrow a{font-size:15px;padding:0 15px}}
 
 /* Buttons */
 .cta{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 26px;border-radius:999px;background:#fff;color:var(--ink);font:700 17px/1 "Familjen Grotesk",system-ui,sans-serif;text-decoration:none;border:0;cursor:pointer;transition:transform .2s,background .2s}
@@ -26,7 +32,8 @@ img{display:block;max-width:100%;height:auto}
 /* Hero */
 .hero{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(28px,5vw,72px);align-items:center;max-width:1320px;margin:0 auto;padding:clamp(28px,6vw,90px) clamp(18px,4vw,48px) clamp(56px,7vw,110px)}
 .lede{font-size:clamp(19px,1.6vw,23px);margin-top:24px;max-width:31em}
-@media(max-width:860px){.hero{grid-template-columns:1fr}}
+@media(min-width:861px){.hero{order:1}}
+@media(max-width:860px){.hero{display:contents}.hcopy{order:1;padding:28px clamp(18px,4vw,48px) 24px}.hstage{order:3;margin:24px clamp(18px,4vw,48px) 56px;width:auto!important}}
 
 /* Bands */
 .band{padding:clamp(64px,9vw,130px) clamp(18px,4vw,48px)}.band.cream{background:var(--cream);color:var(--ink)}.band.ink{background:var(--ink)}
@@ -49,8 +56,8 @@ img{display:block;max-width:100%;height:auto}
 .feat{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(28px,5vw,80px);align-items:center;margin-bottom:clamp(64px,9vw,120px)}
 .feat.flip .fcopy{order:2}@media(max-width:860px){.feat{grid-template-columns:1fr}.feat.flip .fcopy{order:0}}
 .fcopy p{font-size:clamp(18px,1.5vw,21px);margin-top:16px;opacity:.88;max-width:30em}.fn{display:block;font:400 15px/1 "Dela Gothic One",sans-serif;color:var(--gold);margin-bottom:14px;letter-spacing:.06em}
-.dirs{list-style:none;padding:0;margin:24px 0 0;display:flex;flex-wrap:wrap;gap:8px}.dirs li{display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;box-shadow:inset 0 0 0 1.5px #ffffff44;font-weight:700;font-size:15px;transition:background .25s,color .25s,box-shadow .25s}
-.dirs li b{font-size:17px}.dirs li.on{background:var(--gold);color:var(--ink);box-shadow:none}
+.dirs{list-style:none;padding:0;margin:24px 0 0;display:grid;grid-template-columns:repeat(4,max-content);gap:8px}.dirs li{display:flex;align-items:center;justify-content:center;padding:9px 16px;border-radius:999px;box-shadow:inset 0 0 0 1.5px #ffffff44;font-weight:700;font-size:15px;white-space:nowrap;transition:background .25s,color .25s,box-shadow .25s}
+.dirs li.on{background:var(--gold);color:var(--ink);box-shadow:none}@media(max-width:480px){.dirs{grid-template-columns:repeat(4,1fr);gap:6px}.dirs li{padding:9px 6px;font-size:14px}}
 .also{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}@media(max-width:860px){.also{grid-template-columns:1fr}}
 .also>div{border-top:2px solid #ffffff33;padding-top:22px}.also p{opacity:.8;margin-top:10px}
 
@@ -78,38 +85,15 @@ details p{padding:0 0 22px;color:var(--soft);max-width:40em}
 /* ---------- The animated stages ---------- */
 .stage{position:relative;border-radius:28px;background:var(--cream);color:var(--ink);overflow:hidden;aspect-ratio:5/4;isolation:isolate}
 .stage img{border-radius:6px;object-fit:cover}
-.hcrate .sl,.lift img{aspect-ratio:1}
 .pill{position:absolute;padding:9px 16px;border-radius:999px;background:#fff;color:var(--ink);font-weight:700;font-size:clamp(13px,1.3vw,16px);box-shadow:0 0 0 2.5px var(--ink),0 8px 20px #0002;white-space:nowrap;transition:transform .45s cubic-bezier(.3,1.6,.5,1),opacity .3s;transform:scale(.4);opacity:0;z-index:9}
 .spark{position:absolute;width:22px;height:22px;background:var(--gold);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);transform:scale(0);transition:transform .5s cubic-bezier(.3,1.6,.5,1);z-index:8}
 
-/* Hero: a gold record lifts out of a crate */
-.hstage{aspect-ratio:1/1;max-height:620px;width:100%}
-.hstage .glow{position:absolute;left:50%;top:34%;width:70%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle,#ffcf3fcc,#ffcf3f00 66%);opacity:0;transition:opacity .9s;z-index:0}
-.hcrate{position:absolute;left:7%;right:7%;bottom:7%;aspect-ratio:10/8.5}
-.hcrate .sl,.lift{position:absolute;bottom:30%;width:30%;aspect-ratio:1;box-shadow:0 6px 16px #0003}
-.hcrate .sl{border-radius:6px}.s1{left:-1%;z-index:1;rotate:-5deg}.s2{left:17%;z-index:2;rotate:-2deg}.s4{left:53%;z-index:2;rotate:2deg}.s5{left:71%;z-index:1;rotate:5deg}
-.lift{left:35%;z-index:3;box-shadow:none;transition:transform 1s cubic-bezier(.2,.8,.2,1)}.lift img{position:relative;z-index:2;width:100%;box-shadow:0 10px 24px #0004}
-.vin{position:absolute;inset:4%;border-radius:50%;z-index:1;background:repeating-radial-gradient(circle,#1b1b1e 0 2px,#2a2a2f 2px 4px);box-shadow:0 0 0 3px #1b1b1e;transition:transform 1s cubic-bezier(.2,.8,.2,1),background .6s .3s}
-.vin i{position:absolute;inset:32%;border-radius:50%;background:var(--red);box-shadow:inset 0 0 0 4px #0002}.vin i::after{content:"";position:absolute;inset:44%;border-radius:50%;background:var(--ink)}
-.front{position:absolute;left:-3%;right:-3%;bottom:0;height:40%;border-radius:16px;background:var(--ink);z-index:5;display:grid;place-items:center;background-image:linear-gradient(transparent 34%,#2c2c31 34% 38%,transparent 38% 62%,#2c2c31 62% 66%,transparent 66%)}
-.front span{background:var(--cream);color:var(--ink);font:400 clamp(14px,1.5vw,18px)/1 "Dela Gothic One",sans-serif;padding:10px 22px;border-radius:8px}
-.hstage .own{top:8%;right:8%;color:#1f9e57}.k1{top:12%;left:14%}.k2{top:36%;right:12%;width:16px;height:16px}.k3{top:30%;left:22%;width:13px;height:13px}
-.hstage.on1 .lift{transform:translateY(-52%)}
-.hstage.on2 .vin{transform:translateY(-62%) rotate(200deg);background:repeating-radial-gradient(circle,#ffcf3f 0 3px,#e8b42c 3px 5px)}.hstage.on2 .glow{opacity:1}
-.hstage.on3 .pill{transform:none;opacity:1}.hstage.on3 .spark{transform:scale(1)}.hstage.on3 .k2{transition-delay:.12s}.hstage.on3 .k3{transition-delay:.24s}
-
-/* Flip the crate: a deck of records swiped four ways */
-.deck{position:absolute;left:50%;top:46%;width:44%;translate:-50% -50%;aspect-ratio:3/3.8}
-.card{position:absolute;inset:0;background:#fff;border-radius:16px;padding:7%;box-shadow:0 0 0 2.5px var(--ink),0 14px 30px #0002;transition:transform .55s cubic-bezier(.2,.8,.2,1),opacity .5s;will-change:transform}
-.card img{width:100%;aspect-ratio:1;object-fit:cover}.card p{margin-top:9%;font-size:clamp(12px,1.15vw,15px);line-height:1.25;color:var(--soft)}.card p b{display:block;color:var(--ink);font-size:1.1em}
-.card[data-pos="0"]{z-index:4}.card[data-pos="1"]{z-index:3;transform:translateY(5%) scale(.94)}.card[data-pos="2"]{z-index:2;transform:translateY(10%) scale(.88)}.card[data-pos="3"]{z-index:1;transform:translateY(14%) scale(.82);opacity:0}
-.card[data-pos="tl"]{z-index:6;transform:translateX(-16%) rotate(-7deg)}.card[data-pos="tr"]{z-index:6;transform:translateX(16%) rotate(7deg)}.card[data-pos="td"]{z-index:6;transform:translateY(12%) rotate(2deg)}
-.card[data-pos="l"]{z-index:6;transform:translateX(-170%) rotate(-24deg);opacity:0}.card[data-pos="r"]{z-index:6;transform:translateX(170%) rotate(24deg);opacity:0}.card[data-pos="d"]{z-index:6;transform:translateY(150%) rotate(6deg);opacity:0}
-.swst .stamp{position:absolute;top:5%;left:50%;translate:-50% 0;z-index:9;padding:8px 16px;border-radius:10px;font:400 clamp(15px,1.6vw,20px)/1 "Dela Gothic One",sans-serif;background:#fff;box-shadow:0 0 0 3px currentColor;opacity:0;transform:scale(.5) rotate(-6deg);transition:transform .35s cubic-bezier(.3,1.6,.5,1),opacity .2s}
-.stamp[data-s="l"]{color:#c48a00}.stamp[data-s="r"]{color:#1f9e57}.stamp[data-s="d"]{color:#d9361c}.stamp[data-s="u"]{color:#2f6fd6}.stamp.on{opacity:1;transform:scale(1) rotate(-6deg)}
-.finger{position:absolute;left:50%;top:56%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:#1b1b1e33;box-shadow:0 0 0 3px #1b1b1e55;z-index:8;opacity:0;transition:transform .55s cubic-bezier(.2,.8,.2,1),opacity .3s}
-.swst[data-f] .finger{opacity:1}.swst[data-f="l"] .finger{transform:translateX(-110%)}.swst[data-f="r"] .finger{transform:translateX(110%)}.swst[data-f="d"] .finger{transform:translateY(90%)}.swst[data-f="u"] .finger{transform:translateY(-90%)}
-
+/* The real crate (js/components/crate-motion.js moves it, the app's own crate styles draw it, inside .crhost) */
+.hstage{aspect-ratio:1/1;max-height:640px;width:100%;background:var(--cream)}
+.crhost{position:absolute;inset:4% 0 13%;opacity:0;transition:opacity .4s}.crhost.ready{opacity:1}.crhost>img{display:none}
+.try{position:absolute;left:0;right:0;bottom:5%;text-align:center;font-size:15px;font-weight:700;color:var(--soft)}.try .touch{display:none}
+@media(hover:none){.try .mouse{display:none}.try .touch{display:inline}}
+.swst .crhost{inset:5% 0 4%}
 /* Unbox: a shelf photo turns into a list */
 .shelf{position:absolute;left:8%;right:8%;top:12%;height:46%;display:flex;align-items:flex-end;gap:2.4%;padding:0 3%;border-bottom:10px solid #b8ad97;transition:transform .8s cubic-bezier(.2,.8,.2,1),opacity .6s;transform-origin:50% 0}
 .shelf i{flex:1;height:var(--h);background:var(--c);border-radius:3px 3px 0 0;box-shadow:inset 0 0 0 1.5px #0002;position:relative}.shelf i::after{content:"";position:absolute;left:35%;right:35%;top:12%;height:30%;border-radius:4px;background:#fff7}
