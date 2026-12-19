@@ -29,3 +29,10 @@ function swDive(k){const a=all.get(cur);if(!a)return;if(k==='undo')return dkUndo
 let swQ=Promise.resolve();
 function swWishOff(a){const wid=a?.unw;if(!wid||!a.owned)return;a.unw=0;const done=()=>{if(!elsewhere()){a.want=false;a.wid=0}const i=YA.want.findIndex(r=>+r.id===+wid);if(i>=0)YA.want.splice(i,1)};
   if(TEST)return done();swQ=swQ.then(()=>wait(1200)).then(()=>ds('unwant',{id:wid})).then(done).catch(()=>{})}
+// Discover flips like any crate (Rob, Dec 19: "like the normal flipping"). Once a flip settles:
+// every record you flipped past forward, and hadn't swiped, counts as a pass; every record you flipped back to comes back out of Unsaved, the same as Undo.
+// Pulling down on the last record passes it too, and ends the deal.
+function swCrossed(i0,i1,pastEnd){if(!fl||!isFlip())return;const last=set.length-1;
+  if(i1>i0){for(let j=i0;j<i1;j++){const a=all.get(set[j]);if(a&&!fl.mark?.get(a.id))flipMark(a,'pass')}flipMore(i1);return}
+  if(i1<i0){const m=flipMem();for(let j=i1;j<i0;j++){const id=set[j];if(!fl.mark?.has(id))continue;fl.haul?.out.delete(id);m.pile=m.pile.filter(x=>x.id!==id);m.seen=m.seen.filter(x=>x!==id);fl.mark.delete(id)}flipKeep(m);return show(set[i1],true)}
+  if(pastEnd&&i0===last&&i1===last){const a=all.get(set[last]);if(a&&!fl.mark?.get(a.id))flipMark(a,'pass');return fl.from==='unbox'?unboxDone():dkEnd()}}
