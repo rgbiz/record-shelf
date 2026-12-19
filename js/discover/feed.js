@@ -21,9 +21,9 @@ async function fdStart(mode){if(!fl)flipRoom();fyStyGet();fyFreshGet();fdHush();
   if(mode==='friends'){FD.wait=1;fdDraw();await btLoad();if(FD?.mode!=='friends')return;FD.wait=0;if(BT.st==='ok')fl.from='friends';else FD.l.push({k:++fdKey,end:BT.st})}
   else{if((mine.length||taste().length)&&!fl.warm){fl.warm=1;warmAlley()}if(!fl.cov?.[mode]){(fl.cov||={})[mode]=1;setTimeout(()=>fyCov(mode),1500)}
     if(mode==='foryou'&&me&&plOK()&&SOON.friends&&!fl.btw){fl.btw=1;setTimeout(()=>btLoad()?.catch?.(()=>{}),8e3)}}
-  if(FD_SEED){FD.l.push({k:++fdKey,a:FD_SEED,why:'Shared with you'});FD_SEED=null}if(FD.l.length<6)fdMore(6);fdDraw()}
+  if(FD_SEED){FD.l.push({k:++fdKey,a:FD_SEED,why:'Shared with you',seed:1});FD_SEED=null}if(FD.l.length<6)fdMore(6);fdDraw()}
 // A /discover/<album> link puts that record first. If the feed is already open, it slots in where you are.
-function fdSeed(a){if(!a)return;if(!FD?.el?.isConnected){FD_SEED=a;return}if(FD.l[FD.i]?.a===a)return;const j=FD.l.findIndex(x=>x.a===a);if(j>=0&&j!==FD.i){FD.l.splice(j,1);if(j<FD.i)FD.i--}if(FD.l[FD.i]?.a!==a)FD.l.splice(FD.i,0,{k:++fdKey,a,why:'Shared with you'});FD.el=null;fdDraw()}
+function fdSeed(a){if(!a)return;if(!FD?.el?.isConnected){FD_SEED=a;return}if(FD.l[FD.i]?.a===a)return;const j=FD.l.findIndex(x=>x.a===a);if(j>=0&&j!==FD.i){FD.l.splice(j,1);if(j<FD.i)FD.i--}if(FD.l[FD.i]?.a!==a)FD.l.splice(FD.i,0,{k:++fdKey,a,why:'Shared with you',seed:1});FD.el=null;fdDraw()}
 // Each record in the feed has its own address, /discover/<album>, so a refresh or a shared link lands on it.
 const fdPath=()=>{const a=FD?.el?.isConnected&&FD.l[FD.i]?.a;return a?'/discover/'+albumPath(a).split('/album/')[1]:''};
 // Deal n more records onto the end. When the crate truly has nothing left, the last card says so.
@@ -56,7 +56,7 @@ function fdTop(){if(!FD?.el)return;if(typeof svDotUI==='function')svDotUI();
 // Which record is on screen. Landing on a new one plays its preview; going forward past a record you didn't mark counts as a pass.
 function fdWatch(){FD.obs?.disconnect();const l=$('#fdl');FD.obs=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){const j=FD.l.findIndex(x=>x.k==e.target.dataset.k);if(j>=0)fdLand(j)}},{root:l,threshold:.6});l.querySelectorAll('.fds[data-k]').forEach(s=>FD.obs.observe(s))}
 function fdLand(j,first){if(!FD||(!first&&j===FD.i))return;if(j>FD.i){for(let x=FD.i;x<j;x++){const a=FD.l[x]?.a;if(a&&!fl.mark?.has(a.id))flipMark(a,'pass')}sessionStorage.setItem(FD_HINT,'1');FD.el?.querySelector('.fdhint')?.remove()}
-  FD.i=j;if(FD.l.length-j<5)fdAdd(fdMore(6));const x=FD.l[j];clearTimeout(FD.hearT);fdAddr();if(x?.a){fdPlay(x.a);fdHear(x.a);const nx=FD.l.slice(j+1,j+3).filter(y=>y.a);for(const y of nx)fdPrev(y.a)}else fdHush()}
+  FD.i=j;if(FD.l.length-j<5)fdAdd(fdMore(6));const x=FD.l[j];clearTimeout(FD.hearT);fdAddr();if(x?.a){fdPlay(x.a);fdHear(x.a);const nx=FD.l.slice(j+1,j+3).filter(y=>y.a);for(const y of nx)fdPrev(y.a).then(u=>{if(u==='')fdSink(y)})}else fdHush()}
 function fdAdd(got){if(!got.length||!FD.el)return;const l=$('#fdl');l.insertAdjacentHTML('beforeend',got.map(fdSlide).join(''));fdBg(l);got.forEach(x=>{const s=l.querySelector(`[data-k="${x.k}"]`);if(s)FD.obs.observe(s)})}
 function fdAddr(){const p=fdPath();if(!p||!routed||document.body.classList.contains('rvon'))return;if(location.pathname!==p)history.replaceState(history.state,'',p+location.search);const a=FD.l[FD.i].a;document.title=`${a.title} by ${a.artist} | Going Gold Vinyl`}
 // Scroll only the feed itself, never the page around it.
@@ -64,6 +64,10 @@ const fdTo=(j,smooth)=>{const l=$('#fdl'),s=l?.querySelectorAll('.fds')[j];if(s)
 function fdGo(d){if(FD?.el)fdTo(FD.i+d,1)}
 
 // Sound: Apple's 30-second preview of the album's best-known song. Sound is on, like Reels; the mute button (or a tap on the cover) holds for every record after.
+// A record with no preview, found while it's still ahead of you, moves 4 records further down (once), so the feed doesn't stop on a silent card (Rob, Dec 19).
+// One you were sent a link to stays where it is.
+function fdSink(y){fyNoPrev(y.a);if(!FD||y.sunk||y.seed)return;const j=FD.l.indexOf(y);if(j<=FD.i+0||j<0)return;y.sunk=1;const to=Math.min(FD.l.length-1,j+4);if(to<=j)return;
+  FD.l.splice(j,1);FD.l.splice(to,0,y);const el=FD.el.querySelector(`[data-k="${y.k}"]`),after=FD.el.querySelector(`[data-k="${FD.l[to-1].k}"]`);if(el&&after)after.after(el)}
 async function fdPrev(a){if(a.prev!==undefined)return a.prev;try{const h=a.hear||a,ap=await appleOf(a),l=await apple('search?entity=song&limit=25&term='+encodeURIComponent(h.artist+' '+h.title.replace(/\(.*?\)/g,'')));
     const t=l.find(t=>t.previewUrl&&ap&&t.collectionId==ap)||l.find(t=>t.previewUrl&&by(h,t.artistName)&&titled(h,t.collectionName.replace(/ - (Single|EP)$/,'')));a.prev=t?.previewUrl||'';const u=t?.collectionViewUrl||t?.trackViewUrl||'';if(/^https:\/\/music\.apple\.com\//.test(u))a.prevAt=u.split('?')[0]}catch{return''}return a.prev}
 async function fdPlay(a){const tok=FD.tok=(FD.tok||0)+1,au=fdAu();au.pause();fdPill(0);const url=await fdPrev(a);if(!FD||tok!==FD.tok||!fdLive())return;

@@ -38,7 +38,7 @@ function fyPool(mode){const p=new Set([...crates.filter(c=>c.five).flatMap(c=>c.
 let FY_FRESH=[],fyFreshAt=0;
 // Apple's genre charts (punk, metal, alternative and more) are read by the page itself, because Apple turns away our server for these.
 // Same rules as the server: last three years, one album per artist, no holiday, kids' or sleep albums.
-const FY_GCH=[20,21,1006,1153,1004,7,15,11,2,24],FY_JUNK=/\b(sleep|rain sounds|white noise|lullab\w*|christmas|xmas|merry|holiday|karaoke|relaxing|meditation)\b/i,
+const FY_GCH=[20,21,1006,1153,1004,7,15,11,2,24,6,14,18,12],FY_JUNK=/\b(sleep|rain sounds|white noise|lullab\w*|christmas|xmas|merry|holiday|karaoke|relaxing|meditation)\b/i,
   FY_NOPE=/^(holiday|christmas|children's music|fitness & workout|spoken word|comedy|karaoke|instrumental)$/i;
 // Apple's genre names, matched to the site's genres, so a new punk record counts with the punk you own and want.
 const FY_AG={punk:'punk',metal:'metal','hard rock':'metal',alternative:'indie','indie rock':'indie',rock:'classic-rock',electronic:'techno',dance:'house',house:'house','r&b/soul':'soul',soul:'soul','hip-hop/rap':'hip-hop','hip-hop':'hip-hop',rap:'hip-hop',jazz:'jazz',blues:'blues',reggae:'reggae',country:'country',pop:'pop','k-pop':'pop',latin:'latin','singer/songwriter':'folk',folk:'folk',soundtrack:'stage-screen',afrobeats:'african','african':'african',ambient:'ambient',classical:'classical'};
@@ -46,6 +46,13 @@ function fyFreshAdd(l,chart){const cut=Date.now()-3*365*864e5,who=new Set(FY_FRE
   for(const x of l){if(!x?.collectionId||!x.artworkUrl100||!x.collectionName||!x.artistName)continue;const g=String(x.primaryGenreName||'').toLowerCase(),A=norm(String(x.artistName).split(/ & |, | feat\. /)[0]);
     if(!(Date.parse(x.releaseDate||'')>cut)||FY_NOPE.test(g)||FY_JUNK.test(x.collectionName)||A==='various artists'||who.has(A))continue;who.add(A);
     const a=stock(x);if(a.owned)continue;a.fresh=chart||1;if(FY_AG[g])a.fg=FY_AG[g];FY_FRESH.push(a)}}
+// How much new music you get (Rob, Dec 19: "what if that's what the person likes"): it starts at 1 in 4 and follows how you treat new records
+// compared with older ones. Want or own new music more often than old and it climbs toward 3 in 5; keep skipping it and it falls to 1 in 8.
+// A listen of 10 seconds or opening the album counts half. Kept in this browser with the rest of what Home learns.
+function fyNewShare(m){const f=m.fs||{},rn=((f.nw||0)+1)/((f.nn||0)+4),ro=((f.ow||0)+1)/((f.on||0)+4);return Math.max(1/8,Math.min(3/5,.25*rn/ro))}
+function fyNewCount(m,a,seen,win){m.fs??={};const k=a.fresh?'n':'o';if(seen)m.fs[k+'n']=(m.fs[k+'n']||0)+1;if(win)m.fs[k+'w']=(m.fs[k+'w']||0)+win}
+// Records Apple has no preview for sink: Home moves them further down when it finds out (fdSink in feed.js) and scores them lower next time.
+const FY_NP='going-gold.noprev',FY_NOPREV=new Set(SAFE.get(FY_NP)||[]);function fyNoPrev(a){if(!a?.id||FY_NOPREV.has(a.id))return;FY_NOPREV.add(a.id);SAFE.set(FY_NP,[...FY_NOPREV].slice(-500))}
 // Critics' new-album picks (Rob, Dec 19): Pitchfork's latest reviews and Bandcamp's Album of the Day (functions/api/picks.js).
 // They come as artist and title only; the cover lookup (fyCov) finds each one on Apple Music, and one it can't find never shows.
 function fyPick(x){const k=norm(x.artist)+'|'+bare(x.title),had=idx.get(k);if(had)return had;let h=0;const id='pk-'+k;if(all.has(id))return all.get(id);for(const ch of id)h=(h*31+ch.charCodeAt(0))>>>0;
@@ -68,12 +75,12 @@ const fyPassed=(m,id)=>{const t=m.pt?.[id];return!!t&&Date.now()-t<FY_BACK};
 function fyNext(m,seen,gone){const T=fyTaste(),G=fl.G,mode=fl.from,known=mode==='foryou'&&fyKnown(),recent=fl.recent||(fl.recent=[]),bt=new Map(BT.of===me?BT.l.map(x=>[x.a.id,x.who]):[]);
   const rj=new Set(m.rj||[]),ok=a=>a&&!gotIt(a)&&!rj.has(a.id)&&!seen.has(a.id)&&!fyPassed(m,a.id)&&!gone(a)&&a.cover;// No cover, no deal: Home only shows records with a picture.
   const L=[...fyPool(mode)].filter(ok);if(!L.length)return null;const eras=fl.eras||(fl.eras=[]),eraNew=[...T.era.values()].reduce((x,v)=>x+Math.abs(v),0)<3;
-  // New music gets its own slot (Rob, Dec 19: a good mix of new and old): every 4th record comes from the new albums (Apple's charts and the critics' picks),
-  // the one that best fits your taste. Otherwise they compete with everything else.
-  const slot=(fl.dn=(fl.dn||0)+1)%4===0,NEW=slot?L.filter(a=>a.fresh):[],P=NEW.length?NEW:L;
+  // New music gets its own slot (Rob, Dec 19: a good mix of new and old): about every 4th record comes from the new albums (Apple's charts and the critics' picks),
+  // the one that best fits your taste. How often follows you (fyNewShare). Otherwise they compete with everything else.
+  fl.dacc=(fl.dacc||0)+fyNewShare(m);const slot=fl.dacc>=1;if(slot)fl.dacc-=1;const NEW=slot?L.filter(a=>a.fresh):[],P=NEW.length?NEW:L;
   if(!NEW.length&&Math.random()<.2&&recent.length>=3){const fresh=L.filter(a=>!recent.slice(-5).includes(G(a)));if(fresh.length){const a=fresh[Math.floor(Math.random()*fresh.length)],g=G(a);recent.push(g);return{a,why:gName(g)?`Something different: ${gName(g)}`:'Something different'}}}
   let best=null,top=-1e9,why='';for(const a of P){const A=norm(a.artist),g=G(a),st=fyStyles(a),rs=runsOf(a),pl=T.play.has(A+'|'+norm(a.title)),fr=bt.get(a.id);
-    let s=(a.category==='crown'?2.5:a.category?2:a.plat?(mode==='collector'?2.5:1.8):a.fresh?1.7:a.listed?1.2:1)+Math.random()*1.5;if(a.fresh&&!T.art.has(A))s+=.3;
+    let s=(a.category==='crown'?2.5:a.category?2:a.plat?(mode==='collector'?2.5:1.8):a.fresh?1.7:a.listed?1.2:1)+Math.random()*1.5;if(a.fresh&&!T.art.has(A))s+=.3;if(FY_NOPREV.has(a.id))s-=2.5;
     s+=1.6*Math.sign(T.art.get(A)||0)*Math.log1p(Math.abs(T.art.get(A)||0));
     let ss=0;for(const x of st){const v=T.sty.get(x)||0;ss+=.8*Math.sign(v)*Math.log1p(Math.abs(v))*fyW(x);const n=m.sp?.[x]||0;if(n>=FY_EASE)ss-=.6*(n-FY_EASE+1)*fyW(x)}s+=Math.max(-4,Math.min(4,ss));
     if(!st.length)s+=.6*Math.log1p(Math.max(0,T.gen.get(g)||0));s+=.8*Math.log1p(Math.max(0,...rs.map(x=>T.run.get(x.id)||0),0));
@@ -91,12 +98,12 @@ function fyNext(m,seen,gone){const T=fyTaste(),G=fl.G,mode=fl.from,known=mode===
 function fyMark(a,k){if(!FY_MODES.includes(fl?.from))return;const m=flipMem();m.s??={};m.sp??={};m.pt??={};
   const e=fyEra(a);m.e??={};m.ep??={};
   if(k==='pass'){m.pt[a.id]=Date.now();if(!fyLiked.has(a.id)){for(const s of fyStyles(a))m.sp[s]=(m.sp[s]||0)+1;if(e)m.ep[e]=(m.ep[e]||0)+1}}else{const w=k==='got'?1:.6;for(const s of fyStyles(a)){m.s[s]=(m.s[s]||0)+w*fyW(s);m.sp[s]=0}if(e){m.e[e]=(m.e[e]||0)+w;m.ep[e]=0}}
-  fyPrune(m);flipKeep(m);fyT=null;fyLog(a,k,'d')}
+  fyNewCount(m,a,1,k==='pass'?0:1);fyPrune(m);flipKeep(m);fyT=null;fyLog(a,k,'d')}
 // Not for me (Rob, Dec 19): a hard no, as strong as Own it is a yes. The artist and the record's styles drop, and that record never comes back.
 function fyNo(a,undo){const m=flipMem(),A=norm(a.artist),d=undo?-1:1;m.s??={};m.rj??=[];m.a[A]=(m.a[A]||0)-3*d;for(const x of fyStyles(a))m.s[x]=(m.s[x]||0)-d*fyW(x);{const e=fyEra(a);if(e){m.e??={};m.e[e]=(m.e[e]||0)-d*.5}}
   if(undo){m.rj=m.rj.filter(x=>x!==a.id);m.seen=m.seen.filter(x=>x!==a.id)}else{m.rj.push(a.id);if(m.rj.length>3000)m.rj.shift();m.seen.push(a.id);fyLog(a,'reject','d')}flipKeep(m);fyT=null}
 // A light like: playing it, putting it on the turntable, or opening its album page. Counted once per record per visit.
-const fyLiked=new Set();function fyLike(a,how){if(!a?.id||PARTY||fyLiked.has(a.id))return;fyLiked.add(a.id);const m=flipMem(),A=norm(a.artist);m.s??={};m.a[A]=(m.a[A]||0)+.5;for(const s of fyStyles(a))m.s[s]=(m.s[s]||0)+.3*fyW(s);{const e=fyEra(a);if(e){m.e??={};m.e[e]=(m.e[e]||0)+.3}}flipKeep(m);fyT=null;fyLog(a,how||'like','o')}
+const fyLiked=new Set();function fyLike(a,how){if(!a?.id||PARTY||fyLiked.has(a.id))return;fyLiked.add(a.id);const m=flipMem(),A=norm(a.artist);m.s??={};m.a[A]=(m.a[A]||0)+.5;for(const s of fyStyles(a))m.s[s]=(m.s[s]||0)+.3*fyW(s);{const e=fyEra(a);if(e){m.e??={};m.e[e]=(m.e[e]||0)+.3}}fyNewCount(m,a,0,.5);flipKeep(m);fyT=null;fyLog(a,how||'like','o')}
 // Old passes drop out of the seen list once they may come back, and the score lists stay small.
 function fyPrune(m){const now=Date.now();for(const[id,t]of Object.entries(m.pt||{}))if(now-t>FY_BACK){delete m.pt[id];m.seen=m.seen.filter(x=>x!==id)}const ids=Object.keys(m.pt||{});if(ids.length>3000)for(const id of ids.sort((x,y)=>m.pt[x]-m.pt[y]).slice(0,ids.length-3000))delete m.pt[id]}
 // ---------- Swipes saved under an anonymous ID (Rob, Dec 19) ----------

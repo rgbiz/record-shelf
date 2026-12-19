@@ -14,7 +14,7 @@ function world({owned=[],wants=[],plays=[]}={}){
     flipMem:()=>mem,flipKeep:m=>{mem=m},runsOf:()=>[],runName:x=>x.name,gName:g=>crates.find(c=>c.id===g)?.name||'',btWhy:w=>'In '+w[0]+"'s crate",
     fromDigi:d=>{let a=all.get(d.id);if(!a){a={...d,cover:'x'};all.set(d.id,a)}return a},gotIt:a=>!!(a.owned||a.want||mem.pile.some(p=>p.id===a.id)),
     isFlip:()=>true,get:()=>Promise.resolve({}),SAFE:{get:()=>null,set:noop},box:{addEventListener:noop},drawer:{addEventListener:noop},rooms:{flip:noop},addEventListener:noop,document:{}};
-  vm.createContext(ctx);vm.runInContext(src+'\n;this.fyNext=fyNext;this.fyMark=fyMark;this.fyStyles=fyStyles;this.fyNo=fyNo;this.fyEra=fyEra;',ctx);
+  vm.createContext(ctx);vm.runInContext(src+'\n;this.fyNext=fyNext;this.fyMark=fyMark;this.fyStyles=fyStyles;this.fyNo=fyNo;this.fyEra=fyEra;this.fyNewShare=fyNewShare;',ctx);
   ctx.fl={from:'foryou',extra:new Map(),G:a=>a.crate||'',recent:[]};ctx.mem=()=>mem;return ctx}
 const deal=(w,n,act)=>{const out=[];for(let i=0;i<n;i++){const m=w.mem(),seen=new Set(m.seen),c=w.fyNext(m,seen,a=>(m.no[norm(a.artist)]||0)>=2);if(!c)break;out.push(c);m.seen.push(c.a.id);if(act)act(c.a,w)}return out};
 
@@ -58,3 +58,7 @@ const deal=(w,n,act)=>{const out=[];for(let i=0;i<n;i++){const m=w.mem(),seen=ne
 {const ids=G.flatMap(g=>g.albums).filter(a=>a.year>=2010&&a.year<2020).map(a=>a.id),n=(w,l)=>l.filter(c=>w.fyEra(c.a)==='10s').length;
   let base=0,into=0;for(let i=0;i<5;i++){const w0=world();base+=n(w0,deal(w0,20));const w1=world({wants:ids.slice(0,4)});into+=n(w1,deal(w1,20))}
   t(into>base*1.4,'after wanting a few 2010s records, more 2010s records come up',{base,into})}
+// New music: 1 in 4 to start, more for someone who wants new records more often than old ones, less for someone who keeps skipping them.
+{const w=world();t(Math.abs(w.fyNewShare({})-.25)<1e-9,'new music starts at 1 in 4',w.fyNewShare({}));
+  const fan=w.fyNewShare({fs:{nn:20,nw:8,on:40,ow:4}}),skip=w.fyNewShare({fs:{nn:30,nw:0,on:40,ow:8}});
+  t(fan>.45,'someone who wants new records more often gets more of them',fan);t(skip<=.13,'someone who skips new records gets 1 in 8',skip)}
