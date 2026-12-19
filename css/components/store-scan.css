@@ -49,3 +49,4 @@ body.shopon{overflow:hidden}
 .qrow.scr .shopq{flex:none;color:inherit}
 @media(max-width:700px){.qrow.scr .qbt>.shopq{flex:none;width:44px}}
 .qrow.scr.pad{padding:0 24px}
+@media(max-width:860px){.qrow.scr.pad{padding-inline:16px}}
