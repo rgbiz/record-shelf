@@ -10,7 +10,7 @@
 .one #flip .fl.top{transition:translate .2s,rotate .2s}
 .one #flip[data-say]:not([data-say=""])::after{position:absolute;top:18%;left:50%;translate:-50% 0;z-index:99;padding:8px 16px;border:3px solid;border-radius:10px;font-weight:800;font-size:22px;letter-spacing:.04em;background:#141416d9;pointer-events:none}
 .one #flip[data-say=got]::after{content:"OWN IT";color:#7be08a}
-.one #flip[data-say=pass]::after{content:"NOT MINE";color:#ff8a7a}
+.one #flip[data-say=pass]::after{content:"PASS";color:#ff8a7a}
 .one #flip[data-say=want]::after{content:"WANT IT";color:#ffd54a}
 .one #sleeve .info{max-width:560px;margin:0 auto;width:100%;text-align:center}
 .one .cinfo h2{font-size:20px;line-height:1.2;margin:8px 0 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.one .cinfo .who{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
