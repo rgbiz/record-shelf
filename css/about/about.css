@@ -97,25 +97,47 @@ details p{padding:0 0 22px;color:var(--soft);max-width:40em}
 /* Unbox: a phone takes one photo of the shelf, an AI reads it into a list, and you can change a pressing before saving */
 .shelf{position:absolute;left:8%;right:8%;top:14%;height:44%;display:flex;align-items:flex-end;gap:2.4%;padding:0 3%;border-bottom:10px solid #b8ad97;transition:transform .8s cubic-bezier(.2,.8,.2,1),box-shadow .5s,background .5s,border-radius .5s;transform-origin:0 0;z-index:1}
 .shelf i{flex:1;height:var(--h);background:var(--c);border-radius:3px 3px 0 0;box-shadow:inset 0 0 0 1.5px #0002;position:relative}.shelf i::after{content:"";position:absolute;left:35%;right:35%;top:12%;height:30%;border-radius:4px;background:#fff7}
-/* The phone frame: a camera viewfinder held up to the shelf */
-.phone{position:absolute;left:50%;top:6%;width:46%;height:60%;translate:-50% 0;border:9px solid var(--ink);border-radius:26px;z-index:3;opacity:0;transform:translateY(40%) scale(.9);transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .4s;box-shadow:0 0 0 999px #f1ede400}
-.phone i{position:absolute;left:50%;bottom:-2px;width:34px;height:34px;margin-left:-17px;translate:0 50%;border-radius:50%;background:#fff;box-shadow:0 0 0 4px var(--ink)}
-.phone::before{content:"";position:absolute;top:6px;left:50%;width:30%;height:9px;margin-left:-15%;border-radius:9px;background:var(--ink)}
-.flash{position:absolute;inset:0;background:#fff;opacity:0;z-index:4;pointer-events:none}
-.unst.on1 .phone{opacity:1;transform:none}.unst.on2 .flash{animation:flash .5s ease-out}.unst.on2 .phone{opacity:0;transition-delay:.15s}
+/* The phone: held up to the shelf with the camera open, thumb on the shutter */
+.unst>.shelf{transition:opacity .5s,filter .5s}.unst.on1>.shelf{filter:blur(1.5px);opacity:.55}.unst.on3>.shelf{opacity:0}
+.cam{position:absolute;left:50%;top:7%;height:90%;aspect-ratio:9/18.5;translate:-50% 0;z-index:3;transform:translateY(115%);transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.unst.on1 .cam{transform:none}.unst.on3 .cam{transform:translateY(118%);transition-duration:.55s}
+.scr{position:absolute;inset:0;border-radius:13%/6.5%;background:#000;border:5px solid #26262b;box-shadow:0 0 0 2px #4a4a52,0 18px 40px #0005;overflow:hidden}
+.scr::before{content:"";position:absolute;top:2.2%;left:50%;width:30%;height:3.2%;margin-left:-15%;border-radius:9px;background:#000;z-index:3;box-shadow:0 0 0 1px #222}
+.vf{position:absolute;left:0;right:0;top:9%;height:66%;background:linear-gradient(#5b4f43,#3f362d);overflow:hidden}
+.shelf.mini{position:absolute;left:7%;right:7%;top:28%;height:46%;gap:3%;padding:0 3%;border-bottom-width:5px;transition:none}
+.shelf.mini i::after{display:none}
+.fo{position:absolute;left:24%;right:24%;top:28%;bottom:24%;border:1.5px solid var(--gold);border-radius:3px;opacity:0;transform:scale(1.25)}
+.unst.on1 .fo{animation:focus .7s .45s ease-out forwards}@keyframes focus{60%{opacity:1;transform:scale(.95)}100%{opacity:1;transform:none}}
+.unst.on2 .fo{opacity:0;animation:none}
+.cbar{position:absolute;left:0;right:0;top:75%;bottom:0;display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;justify-items:center;padding-bottom:12%}
+.mode{grid-column:1/-1;font:700 clamp(7px,.8vw,10px)/1 system-ui,sans-serif;letter-spacing:.1em;color:var(--gold);align-self:end}
+.th{position:relative;width:46%;aspect-ratio:1;border-radius:6px;background:#2a2a2e;overflow:hidden;border:1.5px solid #fff3}
+.th .shelf.mini{left:4%;right:4%;top:24%;height:54%;border-bottom-width:2px;padding:0;gap:6%;opacity:0;transition:opacity .2s .35s}.unst.on2 .th .shelf.mini{opacity:1}
+.th::before{content:"";position:absolute;inset:0;background:linear-gradient(#5b4f43,#3f362d);opacity:0;transition:opacity .2s .35s}.unst.on2 .th::before{opacity:1}
+.sh{width:62%;aspect-ratio:1;border-radius:50%;background:#fff;box-shadow:0 0 0 3px #000,0 0 0 6px #fff;transition:transform .12s}
+.unst.on2 .sh{animation:press .35s .1s ease-out}@keyframes press{40%{transform:scale(.82)}100%{transform:none}}
+.fl{width:42%;aspect-ratio:1;border-radius:50%;background:#ffffff33}
+.cfl{position:absolute;left:0;right:0;top:9%;height:66%;background:#fff;opacity:0;pointer-events:none}.unst.on2 .cfl{animation:flash .45s .18s ease-out}
 @keyframes flash{0%{opacity:.95}100%{opacity:0}}
-/* The photo it took: a small print in the corner */
-.unst.on2 .shelf{transform:scale(.3) translate(6%,-28%) rotate(-4deg);background:#fff;border-radius:6px;box-shadow:0 0 0 14px #fff,0 0 0 17px var(--ink)}
-.unst .reading{top:6%;right:7%;background:var(--ink);color:#fff;box-shadow:none}.unst.on2 .reading{transform:none;opacity:1;transition-delay:.4s}.unst.on3 .reading{opacity:0;transform:scale(.8)}
+/* The hand holding it: fingers around the left edge, thumb by the shutter */
+.cam::before{content:"";position:absolute;left:-9%;top:50%;width:15%;height:34%;border-radius:12px 6px 6px 12px;background:repeating-linear-gradient(#e2a983 0 22%,#c98d6a 22% 25%);z-index:-1;box-shadow:-2px 4px 8px #0002}
+.cam::after{content:"";position:absolute;right:-30%;bottom:-6%;width:44%;aspect-ratio:1/1.55;border-radius:48% 48% 42% 42%;background:radial-gradient(60% 34% at 50% 18%,#f2c7aa 0 70%,transparent 72%),#e2a983;transform:rotate(-38deg) translate(14%,22%);transform-origin:50% 100%;transition:transform .25s;box-shadow:-3px 4px 10px #0003}
+.unst.on2 .cam::after{animation:thumb .45s ease-out}@keyframes thumb{45%{transform:rotate(-46deg) translate(-2%,10%)}100%{transform:rotate(-38deg) translate(14%,22%)}}
+/* The photo it took, now a print in the corner */
+.print{position:absolute;left:7%;top:5%;width:27%;aspect-ratio:4/3;background:#fff;padding:5px 5px 14px;box-shadow:0 0 0 1.5px var(--ink),0 8px 18px #0002;transform:rotate(-5deg) scale(.6);opacity:0;transition:transform .5s cubic-bezier(.3,1.4,.5,1) .2s,opacity .3s .2s;z-index:2}
+.print::before{content:"";position:absolute;inset:5px 5px 14px;background:linear-gradient(#5b4f43,#3f362d)}
+.print .shelf.mini{left:9%;right:9%;top:22%;height:46%;border-bottom-width:3px;gap:4%;padding:0}
+.unst.on3 .print{opacity:1;transform:rotate(-5deg)}
+.unst .reading{top:6%;right:7%;background:var(--ink);color:#fff;box-shadow:none}.unst.on3 .reading{transform:none;opacity:1;transition-delay:.4s}.unst.on4 .reading{opacity:0;transform:scale(.8)}
 .found{list-style:none;margin:0;padding:0;position:absolute;left:8%;right:8%;top:30%;display:grid;gap:10px}
 .found li{display:flex;align-items:center;gap:14px;background:#fff;border-radius:14px;padding:9px 14px 9px 9px;box-shadow:0 0 0 2px var(--ink);opacity:0;transform:translateY(18px);transition:opacity .45s,transform .45s cubic-bezier(.2,.8,.2,1)}
 .found img{width:clamp(40px,4.4vw,56px);aspect-ratio:1;flex:none}.found span{flex:1;font-size:clamp(13px,1.2vw,16px);line-height:1.2;color:var(--soft)}.found span b{display:block;color:var(--ink)}
 .prs{display:inline-flex;align-items:center;gap:4px;margin-top:5px;padding:3px 9px;border-radius:999px;font-size:.82em;font-weight:700;color:var(--ink);box-shadow:inset 0 0 0 1.5px #1b1b1e44;transition:background .3s,box-shadow .3s}.prs::after{content:"▾";font-size:.9em;opacity:.6}
 .found em{font-style:normal;width:30px;height:30px;border-radius:50%;background:#1f9e57;color:#fff;display:grid;place-items:center;font-weight:700;flex:none}
-.unst.on3 .found li{opacity:1;transform:none}.unst.on3 .found li:nth-child(2){transition-delay:.25s}.unst.on3 .found li:nth-child(3){transition-delay:.5s}
+.unst.on4 .found li{opacity:1;transform:none}.unst.on4 .found li:nth-child(2){transition-delay:.25s}.unst.on4 .found li:nth-child(3){transition-delay:.5s}
 /* Changing a pressing before saving */
-.unst.on4 .prs[data-b]{background:var(--gold);box-shadow:none;font-size:0}.unst.on4 .prs[data-b]::before{content:attr(data-b);font-size:clamp(11px,1vw,13px)}.unst.on4 .prs[data-b]::after{content:"✓";font-size:clamp(11px,1vw,13px);opacity:1}
-.unst .saved{top:6%;right:7%;background:var(--gold)}.unst.on5 .saved{transform:none;opacity:1}
+.unst.on5 .prs[data-b]{background:var(--gold);box-shadow:none;font-size:0}.unst.on5 .prs[data-b]::before{content:attr(data-b);font-size:clamp(11px,1vw,13px)}.unst.on5 .prs[data-b]::after{content:"✓";font-size:clamp(11px,1vw,13px);opacity:1}
+.unst .saved{top:6%;right:7%;background:var(--gold)}.unst.on6 .saved{transform:none;opacity:1}
 
 /* Go gold: five Legends fill in and the crate goes gold */
 .ggst{display:grid;align-content:center;justify-items:center;gap:6%;padding:6%;transition:background .8s}
@@ -136,9 +158,12 @@ details p{padding:0 0 22px;color:var(--soft);max-width:40em}
 .ring{position:relative;padding:7px;border-radius:14px;overflow:hidden;width:100%}.ring img{position:relative;z-index:1;width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px}
 .ring::before{content:"";position:absolute;inset:-60%;background:conic-gradient(#ff4fa3,#ffcf3f,#27c4f5,#b14bff,#ff4fa3);animation:spin 5s linear infinite;animation-play-state:paused}
 .g1 .ring::before{-webkit-mask:repeating-conic-gradient(#000 0 5deg,transparent 5deg 9deg);mask:repeating-conic-gradient(#000 0 5deg,transparent 5deg 9deg)}
-.g2 .ring{border-radius:50%;padding:8px;box-shadow:0 0 34px 6px #ff4fa355,0 0 60px 10px #27c4f544;animation:aura 3s ease-in-out infinite alternate;animation-play-state:paused}
+.g2 .slv{position:relative;width:64%;justify-self:start}.g2 .ring{z-index:1;box-shadow:0 0 30px 4px #ff4fa355,0 0 54px 8px #27c4f544;animation:aura 3s ease-in-out infinite alternate;animation-play-state:paused}
+/* The clear record slides out of the Jar of Flies sleeve and spins */
+.g2 .disc{position:absolute;left:5%;top:5%;width:90%;z-index:0;transition:transform 1.3s cubic-bezier(.2,.8,.2,1) .3s}.grst.live .g2 .disc{transform:translateX(54%)}
+
 .grst.live .ring::before,.grst.live .g2 .ring{animation-play-state:running}
-.flyrec{position:relative;z-index:1;display:block;width:100%;height:auto;border-radius:50%;animation:spin 14s linear infinite;animation-play-state:paused}.grst.live .flyrec{animation-play-state:running}
+.flyrec{display:block;width:100%;height:auto;border-radius:50%;filter:drop-shadow(0 4px 10px #0003);animation:spin 9s linear infinite;animation-play-state:paused}.grst.live .flyrec{animation-play-state:running}
 @keyframes spin{to{transform:rotate(1turn)}}@keyframes aura{to{box-shadow:0 0 44px 10px #b14bff55,0 0 70px 14px #ffcf3f44}}
 
 /* Friends feed: new activity rolls in at the top */
@@ -182,3 +207,4 @@ details p{padding:0 0 22px;color:var(--soft);max-width:40em}
 .ph::after{content:"+";position:absolute;inset:auto 8px 10px;height:22px;border-radius:7px;background:var(--red);color:#fff;font:700 16px/22px sans-serif;text-align:center}
 .p1{right:4%;transform:rotate(7deg)}.p2{right:17%;bottom:-6px;transform:rotate(-5deg)}
 @media(prefers-reduced-motion:reduce){.tvr{animation:none}}
+@media(prefers-reduced-motion:reduce){.g2 .disc{transform:translateX(54%)}}
