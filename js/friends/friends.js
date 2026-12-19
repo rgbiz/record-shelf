@@ -100,13 +100,24 @@ const profDigi=()=>{const p=FR.prof||{};return ownP()||p.digital==='fx'&&guest==
 const pShut=w=>body(`<h2 class="sr">${w}</h2><p class="note pshut">${shutP()?`${esc(guest)} keeps their profile private.`:esc(said||`Nothing here yet.`)}</p>`);
 // Past Discogs adds in Activity, grouped by the day they went onto Discogs (not the day they were bought). Owned records make a haul, wanted ones a wish list update.
 // A day with 25 or more is a catalog day: its own entry, never a haul. A record from a Going Gold haul within two days is left out, so nothing shows twice.
-// Only the newest 40 days come back, each with at most 60 covers. None of it is sent anywhere, so it never lands in a follower's feed.
+// Only the newest 40 days come back, each with at most 60 covers. None of it is sent anywhere: a follower's own browser reads the same public Discogs collection to show it in their feed (friendDays below).
 const CATDAY=25;function pastDays(have,want,hs,now=Date.now()){const near=new Map(),out=[],day=t=>{const d=new Date(t);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
   for(const h of hs||[])for(const p of h?.ps||[])if(p?.id)(near.get(p.id)||near.set(p.id,[]).get(p.id)).push(+h.at||0);
   for(const[k,l]of[['have',have],['want',want]]){const by=new Map();for(const[a,s]of l||[]){const t=Date.parse(s||'');if(!a?.id||!(t>0)||t>now+864e5||(near.get(a.id)||[]).some(x=>Math.abs(x-t)<1728e5))continue;const d=day(t);let e=by.get(d);if(!e)by.set(d,e={at:t,ids:new Set(),l:[]});e.at=Math.max(e.at,t);if(!e.ids.has(a.id)){e.ids.add(a.id);e.l.push(a)}}
     for(const[d,e]of by){const n=e.l.length,cat=n>=CATDAY;out.push({id:`dg-${k}-${d}`,at:e.at,src:'discogs',day:1,n,cat,ps:e.l.slice(0,cat?60:100).map(a=>({id:a.id,artist:a.artist||'',title:a.title||'',year:a.year||null,cover:/^https:/.test(a.cover||'')?a.cover:'',k,f:k==='have'?(a.platinum?'plat':a.category?'legend':''):''}))})}}
   return out.sort((a,b)=>b.at-a.at).slice(0,40)}
 const pastOut=(of,hs)=>PAST&&of&&PAST.of===of?pastDays(PAST.have,PAST.want,hs):[];
+// Friends' past Discogs days in your Activity, so it's you and everyone you follow mixed together: the same days their profile shows,
+// read the same way, live in your browser from each friend's Discogs collection and wish list. Only friends with a public profile, and only
+// when Discogs shows their collection to anyone; a private one just has no past days here. Nothing is kept or sent anywhere.
+// Up to 8 friends, one after another, so Discogs isn't asked too much at once. Their shelves stay cached in this tab for 10 minutes, like any shelf.
+const FDMAX=8,fdAlb=r=>{const m=idx.get(norm(r.artist)+'|'+norm(r.title));return{id:m?m.id:slug(r.artist+' '+r.title),artist:r.artist,title:r.title,year:r.year||null,cover:m?.cover||r.art||'',category:m?.category,platinum:!!m&&[r,...r.more||[]].some(x=>isPlat(m,x))}};
+// Previews only: made-up friends get a catalog day four days ago and a small haul from Discogs nine days ago, so the mixed feed can be checked.
+async function fdRows(kind,n){if(!TEST)return pull(kind,n);if(kind!=='records')return[];const L=[...all.values()].filter(a=>a.listed&&a.cover),o=n.length*7,at=d=>new Date(Date.now()-d*864e5).toISOString(),r=(a,d)=>({artist:a.artist,title:a.title,year:a.year,art:a.cover,added:at(d)});return[...L.slice(o,o+30).map(a=>r(a,4)),...L.slice(o+30,o+33).map(a=>r(a,9))]}
+async function friendDays(fl,F){const out=[];for(const f of fl.slice(0,FDMAX)){const n=f.name;let have=[],want=[];
+    try{have=(await fdRows('records',n)).flatMap(r=>{const a=fdAlb(r);return[r,...r.more||[]].map(x=>[a,x.added])})}catch(e){if(e?.code==='busy')break;continue}
+    try{want=(await fdRows('wants',n)).map(r=>[fdAlb(r),r.added])}catch{}
+    for(const d of pastDays(have,want,F.filter(h=>h.who===n&&h.kind!=='spin')))out.push({...d,who:n,avatar:f.avatar||''})}return out}
 const dayW=t=>{const d=new Date(t),n=new Date();return d.toDateString()===n.toDateString()?'Today':d.toLocaleDateString([],{month:'short',day:'numeric',...d.getFullYear()!==n.getFullYear()&&{year:'numeric'}})},whenH=h=>h.day?dayW(h.at):when(h.at);
 const BOX='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l9-4 9 4v8l-9 4-9-4z M3 8l9 4 9-4 M12 12v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>';
 // Activity, on a profile and in Together: each haul as one sideways row, and above it anything that haul certified or turned up.
@@ -142,8 +153,11 @@ if(ONE&&!PARTY){TABS.listen=[['friends','Friends'],...TABS.listen];
     let F=[];try{F=(await fapi('GET','feed')).feed||[]}catch{}if(room!=='feed')return;set=[];
     let mine=haulsOut();if(TEST&&!mine.length)mine=fxData(me+'.mine').hauls.slice(1).map(h=>({...h,at:Date.now()-3*36e5}));// a test account with no hauls of its own still shows one, so the mixed feed can be checked
     mine=[...mine,...pastOut(me,mine)];// your own past Discogs days; friends' stay on their profiles
-    const H=[...mine.map(h=>({...h,who:me,avatar:myAv()})),...F.filter(h=>h.who!==me||h.kind==='spin')].sort((a,b)=>b.at-a.at).slice(0,40),miss=[];
-    body(`${hd}${H.length?actList(H,true,miss):`<p class="note">Nothing yet. Send a haul to Discogs, or follow a friend on the Friends page, and it shows up here.</p>`}`);colAll();if(miss.length)setTimeout(()=>fill(miss))};
+    const H0=[...mine.map(h=>({...h,who:me,avatar:myAv()})),...F.filter(h=>h.who!==me||h.kind==='spin')],draw=D=>{set=[];const H=[...H0,...D].sort((a,b)=>b.at-a.at).slice(0,40),miss=[];
+      body(`${hd}${H.length?actList(H,true,miss):`<p class="note">Nothing yet. Send a haul to Discogs, or follow a friend on the Friends page, and it shows up here.</p>`}`);colAll();if(miss.length)setTimeout(()=>fill(miss))};
+    // Friends' past Discogs days come straight from Discogs, so they can take a moment: if they aren't back quickly, the feed shows first and they join it when they are.
+    const fl=(FR.me?.following||[]).filter(f=>!f.private),fd=fl.length?friendDays(fl,F).catch(()=>[]):Promise.resolve([]),D=await Promise.race([fd,wait(1200).then(()=>null)]);if(room!=='feed')return;
+    draw(D||[]);if(!D)fd.then(D2=>{if(room==='feed'&&D2.length)draw(D2)})};
   rooms.friends=function(){tone();set=[];bin=null;const F=FR.me?.following||[],FL=FR.me?.followers||[],fol=!!me&&FRTAB==='followers',NF=new Set(newFol().map(f=>f.name));if(fol&&NF.size)setTimeout(folSeen);const jump=FR.jump||location.pathname==='/followers'&&!FR.jumped;FR.jump=0;FR.jumped=1;if(jump&&me)setTimeout(()=>{const t=$('.frs .frtab');if(!t)return;const own=drawer.scrollHeight>drawer.clientHeight+4;if(own)drawer.scrollTo({top:drawer.scrollTop+t.getBoundingClientRect().top-drawer.getBoundingClientRect().top-under()-12,behavior:'auto'});else scrollTo({top:scrollY+t.getBoundingClientRect().top-under()-12,behavior:'auto'})},250);let y=0;try{y=+sessionStorage.getItem(FRY)||0;sessionStorage.removeItem(FRY)}catch{}if(y)setTimeout(()=>scrollTo({top:y,behavior:'auto'}),60);
     body(`<h2 class="sr">Friends</h2>${me?profCard():live?`<section class="hero1 frin"><h3>Follow your friends' crates</h3><p>Sign in with Discogs to follow friends and get a profile of your own to share.</p><div class="ctl"><a class="btn lk2" href="${esc(signin('/friends'))}">Sign in with Discogs</a></div></section>`:''}
     <section class="frs">${lookupForm('Find a friend, or look up any Discogs shelf')}
