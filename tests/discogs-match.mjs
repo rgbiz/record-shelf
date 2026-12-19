@@ -13,7 +13,7 @@ const has=(hay,needle)=>{const h=new Set(words(hay));return words(needle).every(
 // A tiny Discogs: masters with their vinyl versions, and releases. Search needs every word, like the real one.
 function world({masters=[],releases=[]}){const calls=[];
   const ds=async(op,m)=>{calls.push({op,...m});
-    if(op==='find'){if(m.release){const l=releases.filter(r=>r.vinyl!==false&&(m.wide?has(r.artist+' '+r.title,m.artist+' '+m.title):has(r.artist,m.artist)&&has(r.title,m.title)));return{results:l.map(r=>({id:r.id,title:r.artist+' - '+r.title,year:r.year,country:'US',label:[r.label||'Label'],catno:'X1',format:['Vinyl','LP']}))}}
+    if(op==='find'){if(/[()[\]:]/.test(m.title+m.artist))return{results:[]};if(m.release){const l=releases.filter(r=>r.vinyl!==false&&(m.wide?has(r.artist+' '+r.title,m.artist+' '+m.title):has(r.artist,m.artist)&&has(r.title,m.title)));return{results:l.map(r=>({id:r.id,title:r.artist+' - '+r.title,year:r.year,country:'US',label:[r.label||'Label'],catno:'X1',format:['Vinyl','LP']}))}}
       const l=masters.filter(x=>m.wide?has(x.artist+' '+x.title,m.artist+' '+m.title):has(x.artist,m.artist)&&has(x.title,m.title));return{results:l.map(x=>({id:x.id,title:x.artist+' - '+x.title}))}}
     if(op==='versions'){const x=masters.find(x=>x.id===m.id);if(!x)throw oops('none');return{versions:(x.vinyl||[]).map(v=>({id:v.id,released:v.year,format:'LP, Album',label:'L',country:'US',catno:'C'}))}}
     if(op==='master'){const x=masters.find(x=>x.id===m.id);if(!x)throw oops('none');return{id:x.id,title:x.title,artists:[{name:x.artist}],main_release:x.main}}
@@ -46,3 +46,18 @@ const code=async p=>{try{await p;return'ok'}catch(e){return e.code}};
 {const w=world({releases:[{id:1,artist:'Senses Fail',title:'Still Searching',year:'2006'},{id:2,artist:'Senses Fail',title:'Still Searching',year:'2021'},{id:3,artist:'Other',title:'Still Searching',year:'2010'}]});
   const l=await w.api.discogsLook({artist:'Senses Fail',title:'Still Searching (Deluxe Version)'});t(l[0]?.by==='Senses Fail'&&l.some(x=>x.id===2)&&l[0].name==='Still Searching','search results for picking by hand put this artist first');}
 {const {api}=world({});t(api.mxCut('The Shape Of Punk To Come (Deluxe Edition)')==='The Shape Of Punk To Come'&&api.mxCut('Hybrid Theory [20th Anniversary Edition]')==='Hybrid Theory'&&api.mxCut("Speak Now (Taylor's Version)")==="Speak Now (Taylor's Version)",'name cleanup takes off editions and keeps real names');}
+
+// Brackets of every kind.
+const one=(id,title,artist='Band')=>({id,artist,title,main:id*10+1,vinyl:[{id:id*10+1,year:'2000'}]});
+for(const nm of['Album (2011 Remaster)','Album [Remastered]','Album (Bonus Track Version)','Album (Mono)','Album (Super Deluxe)','Album (Expanded Edition)','Album - Remastered 2009','Album (Deluxe) [Explicit]']){
+  const w=world({masters:[one(1,'Album')]});t((await w.api.pressings({artist:'Band',title:nm}))[0]?.id===11,`"${nm}" finds the album`)}
+{const w=world({masters:[one(1,'Album')]});await w.api.pressings({artist:'Band',title:'Album (2011 Remaster)'});t(!w.calls.some(c=>c.op==='find'&&/[()[\]]/.test(c.title)),'no search sent to Discogs has brackets in it');}
+{const w=world({masters:[one(1,'Album'),one(2,'Album (Live)')]});t((await w.api.pressings({artist:'Band',title:'Album (Live)'}))[0]?.id===21,'"(Live)" finds the live album, not the studio one');}
+{const w=world({masters:[one(1,'Album')]});t(await code(w.api.pressings({artist:'Band',title:'Album (Live)'}))==='none','"(Live)" never saves the studio album when the live one isn\'t there');}
+{const w=world({masters:[one(2,'Album (Live)'),one(1,'Album')]});t((await w.api.pressings({artist:'Band',title:'Album'}))[0]?.id===11,'a plain name skips a live album that comes back first');}
+{const w=world({masters:[one(61,"Red (Taylor's Version)",'Taylor Swift'),one(60,'Red','Taylor Swift')]});t((await w.api.pressings({artist:'Taylor Swift',title:'Red'}))[0]?.id===601,'"Red" picks the 2012 album even when the re-recording comes back first');}
+{const w=world({masters:[one(60,'Red','Taylor Swift'),one(61,"Red (Taylor's Version)",'Taylor Swift')]});t((await w.api.pressings({artist:'Taylor Swift',title:"Red (Taylor’s Version) [Deluxe]"}))[0]?.id===611,'"Red (Taylor’s Version) [Deluxe]" picks the re-recording');}
+{const w=world({masters:[one(5,'Album','Artist A')]});t((await w.api.pressings({artist:'Artist A & Artist B',title:'Album'}))[0]?.id===51,'two artists on Spotify, one on Discogs: still found');}
+{const w=world({masters:[one(7,'Album: The Story')]});t((await w.api.pressings({artist:'Band',title:'Album'}))[0]?.id===71,'Discogs adds a subtitle after a colon: still found');}
+{const w=world({masters:[one(8,'Who? What!')]});t((await w.api.pressings({artist:'Band',title:'Who? What!'}))[0]?.id===81,'question and exclamation marks in a name still search fine');}
+{const w=world({masters:[one(60,'Red','Taylor Swift'),one(61,"Red (Taylor's Version)",'Taylor Swift')]});t((await w.api.byMaster({artist:'Taylor Swift',title:"Red (Taylor's Version)",umaster:60}))[0]?.id===611,'an AI master number for "Red" is ignored for "Red (Taylor\'s Version)"');}
