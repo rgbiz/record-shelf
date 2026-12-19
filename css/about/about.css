@@ -208,14 +208,14 @@ details p{padding:0 0 22px;color:var(--soft);max-width:40em}
 .rph .trk{position:absolute;inset:0 0 auto;height:300%;transition:transform .7s cubic-bezier(.6,.05,.2,1)}
 .rph .sl{position:relative;height:33.3334%;overflow:hidden}
 .rph .sl .bg{position:absolute;inset:-20%;width:140%;height:140%;object-fit:cover;filter:blur(22px) brightness(.45);transform:scale(1.1)}
-.rph .sl .cv{position:absolute;left:7%;right:7%;top:14%;width:86%;aspect-ratio:1;border-radius:6px;box-shadow:0 10px 26px #0008}
-.rph .meta{position:absolute;left:7%;right:30%;top:66%;margin:0;color:#fff;font-size:clamp(10px,1vw,13px);line-height:1.3;opacity:.85}
+.rph .sl .cv{position:absolute;left:7%;top:10%;width:70%;aspect-ratio:1;border-radius:6px;box-shadow:0 10px 26px #0008}
+.rph .meta{position:absolute;left:7%;right:27%;top:57%;margin:0;color:#fff;font-size:clamp(10px,1vw,13px);line-height:1.3;opacity:.85}
 .rph .meta b{display:block;font:400 clamp(13px,1.35vw,17px)/1.15 "Dela Gothic One",sans-serif;opacity:1;margin-bottom:2px}
 .rph .meta small{display:block;margin-top:4px;opacity:.8}
-.rph .rbt{list-style:none;margin:0;padding:0;position:absolute;right:5%;top:52%;display:grid;gap:7px;justify-items:center}
+.rph .rbt{list-style:none;margin:0;padding:0;position:absolute;right:4%;top:38%;display:grid;gap:6px;justify-items:center}
 .rph .rbt li{display:grid;justify-items:center;gap:2px;color:#fff;font-size:clamp(7px,.7vw,9px);font-weight:700;white-space:nowrap}
 .rph .rbt i{display:grid;place-items:center;width:clamp(22px,2.3vw,30px);aspect-ratio:1;border-radius:50%;background:#000a;font-style:normal;font-size:clamp(11px,1.1vw,14px);transition:background .3s,color .3s,transform .3s}
-.rph .burst{position:absolute;left:50%;top:32%;font-size:clamp(46px,5vw,72px);color:var(--gold);transform:translate(-50%,-50%) scale(.2);opacity:0;text-shadow:0 4px 18px #0007;pointer-events:none}
+.rph .burst{position:absolute;left:42%;top:30%;font-size:clamp(46px,5vw,72px);color:var(--gold);transform:translate(-50%,-50%) scale(.2);opacity:0;text-shadow:0 4px 18px #0007;pointer-events:none}
 .rph .rmini{position:absolute;left:4%;right:4%;bottom:3.5%;display:grid;grid-template-columns:auto 1fr;gap:3px 8px;align-items:center;padding:7px 9px;border-radius:10px;background:var(--red);color:#fff;font-size:clamp(8px,.8vw,11px);font-weight:700}
 .rph .rd{grid-row:span 2;width:clamp(16px,1.6vw,22px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#e8391f 0 22%,#111 24%);animation:spin 2.4s linear infinite paused}
 .rph .rp{height:3px;border-radius:3px;background:#ffffff55;overflow:hidden}.rph .rp i{display:block;height:100%;width:0;background:#fff}
