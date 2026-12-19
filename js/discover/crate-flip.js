@@ -54,7 +54,7 @@ function flipTap(k,picks){const m=flipMem(),c=fl.card;if(!c)return;if(c.sheet){c
   if(k==='pass'){m.no[A]=(m.no[A]||0)+1;m.a[A]=(m.a[A]||0)-1;fl.passes.push(g);if(fl.passes.length>=3&&fl.passes.slice(-3).every(x=>x===g)){m.g[g]=(m.g[g]||0)-2;fl.passes=[]}}
   else{fl.passes=[];const w=k==='got'?1:.5;m.pile.push(keep1(a,k==='got'?'have':'want'));m.a[A]=(m.a[A]||0)+3*w;m.g[g]=(m.g[g]||0)+w;for(const x of rs)m.r[x.id]=(m.r[x.id]||0)+2*w;if(k==='got')follow3(a)}
   flipKeep(m);flipOn()}
-const keep1=(a,kind)=>({id:a.id,kind,artist:a.artist,title:a.title,year:a.year||null,cover:a.cover||'',appleId:a.appleId,...a.ucat?{ucat:a.ucat}:{},...a.urel?{urel:a.urel}:{},...a.umaster?{umaster:a.umaster}:{},...a.upick?{upick:1}:{}});
+const keep1=(a,kind)=>({id:a.id,kind,artist:a.artist,title:a.title,year:a.year||null,cover:a.cover||'',appleId:a.appleId,...a.ucat?{ucat:a.ucat}:{},...a.urel?{urel:a.urel}:{},...a.umaster?{umaster:a.umaster}:{},...a.upick?{upick:1}:{},...a.ustore?{chk:'Scanned in a store',...a.uname?{pname:a.uname}:{}}:{}});
 // After a Got it, that artist's other albums come up together, to tap all at once.
 async function follow3(a){const A=norm(a.artist);if(fl.followed.has(A)||/various/i.test(a.artist))return;fl.followed.add(A);const src=fl.src,m=flipMem(),seen=new Set([...m.seen,...m.pile.map(p=>p.id)]);
   const l=[...new Set([...[...all.values()].filter(x=>x.listed&&same(x.artist,a.artist)),...await albumsBy(a.artist)])].filter(x=>x!==a&&!x.owned&&!seen.has(x.id)).slice(0,8);

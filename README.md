@@ -31,7 +31,7 @@ It's open source, so the community can shape it too. Code, ideas and bug reports
 
 ## How it works
 
-The front end is plain HTML, CSS and JavaScript, with no framework and no npm dependencies. The server parts are Cloudflare Pages Functions with a small D1 database. Nothing to build.
+The front end is plain HTML, CSS and JavaScript, with no framework and no npm dependencies. The one piece of outside code, a barcode reader for shopping mode on iPhone, is copied into `vendor/` once with its license and checked so it can't change (see `vendor/README.md`). The server parts are Cloudflare Pages Functions with a small D1 database. Nothing to build.
 
 ### Where things live
 
