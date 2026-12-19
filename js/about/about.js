@@ -92,4 +92,6 @@ if(!still&&matchMedia('(max-width:640px)').matches&&'IntersectionObserver'in win
   ['pointerdown','touchstart','wheel'].forEach(e=>row.addEventListener(e,stop,{passive:true}));
   row.addEventListener('scroll',()=>{if(auto)return;const x=row.scrollLeft,k=cards.reduce((a,c,n)=>Math.abs(c.offsetLeft-cards[0].offsetLeft-x)<Math.abs(cards[a].offsetLeft-cards[0].offsetLeft-x)?n:a,0);if(k!==i){i=k;paint()}},{passive:true});
   new IntersectionObserver(es=>es.forEach(e=>{seen=e.isIntersecting;if(seen){paint();next()}else{clearTimeout(t);paint()}}),{threshold:.5}).observe(row);paint()});
+// Discover's three games take turns being lit, beside the crate and on it.
+if(!still){const g=document.querySelector('[data-games]'),c=document.querySelector('[data-gchips]');if(g&&c){let k=0;const n=g.children.length;setInterval(()=>{if(document.hidden)return;k=(k+1)%n;[...g.children,...c.children].forEach((e,i)=>e.classList.toggle('on',i%n===k))},5200)}}
 })();

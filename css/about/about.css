@@ -288,3 +288,10 @@ details p{padding:0 0 22px;color:var(--soft);max-width:40em}
 .pyst .toast{left:7%;bottom:9%;top:auto;background:var(--gold)}.pyst.on4 .toast{transform:none;opacity:1}
 @media(max-width:860px){.pyst{aspect-ratio:1/1}}
 @media(prefers-reduced-motion:reduce){.pyst .q .nw{opacity:1;transform:none}}
+/* Discover's three games: the list beside the crate and chips on it take turns */
+.games{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px}
+.games li{padding:12px 14px;border-radius:14px;background:#ffffff0f;border:1px solid #ffffff22;color:#ffffffb0;font-size:15px;line-height:1.35;transition:background .4s,border-color .4s,color .4s}.games b{display:block;color:#fff;font-size:16px}
+.games li.on{background:#ffcf3f1f;border-color:var(--gold);color:#fff}.games li.on b{color:var(--gold)}
+.gchips{position:absolute;left:0;right:0;top:3.5%;z-index:5;display:flex;justify-content:center;gap:6px;pointer-events:none}
+.gchips span{padding:6px 11px;border-radius:999px;background:#1b1b1e14;color:var(--ink);font-weight:700;font-size:clamp(11px,1.1vw,13px);transition:background .4s,color .4s}.gchips span.on{background:var(--ink);color:#fff}
+.swst .crhost{inset:11% 0 4%}
