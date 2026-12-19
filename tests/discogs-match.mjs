@@ -19,7 +19,7 @@ function world({masters=[],releases=[]}){const calls=[];
     if(op==='master'){const x=masters.find(x=>x.id===m.id);if(!x)throw oops('none');return{id:x.id,title:x.title,artists:[{name:x.artist}],main_release:x.main}}
     throw oops('discogs')};
   const oops=c=>Object.assign(Error(c),{code:c});
-  const api=new Function('ds','oops',src+';return{pressings,discogsLook,byMaster,mxCut}')(ds,oops);return{api,calls}}
+  const api=new Function('ds','oops',src+';return{pressings,discogsLook,byMaster,mxCut,masterOf}')(ds,oops);return{api,calls,ds}}
 const code=async p=>{try{await p;return'ok'}catch(e){return e.code}};
 
 {const w=world({masters:[{id:10,artist:'Refused',title:'The Shape Of Punk To Come (A Chimerical Bombination In 12 Bursts)',main:102,vinyl:[{id:101,year:'1998'},{id:102,year:'1998'}]}]});
@@ -61,3 +61,22 @@ for(const nm of['Album (2011 Remaster)','Album [Remastered]','Album (Bonus Track
 {const w=world({masters:[one(7,'Album: The Story')]});t((await w.api.pressings({artist:'Band',title:'Album'}))[0]?.id===71,'Discogs adds a subtitle after a colon: still found');}
 {const w=world({masters:[one(8,'Who? What!')]});t((await w.api.pressings({artist:'Band',title:'Who? What!'}))[0]?.id===81,'question and exclamation marks in a name still search fine');}
 {const w=world({masters:[one(60,'Red','Taylor Swift'),one(61,"Red (Taylor's Version)",'Taylor Swift')]});t((await w.api.byMaster({artist:'Taylor Swift',title:"Red (Taylor's Version)",umaster:60}))[0]?.id===611,'an AI master number for "Red" is ignored for "Red (Taylor\'s Version)"');}
+
+// The album page's Pressings and Credits: in the browser (masterOf) and on our server (lib/albums.js), which must pick the same album.
+const {masters:srvMasters}=await import('../lib/albums.js');
+async function server(wd,artist,title){const w=world(wd),real=globalThis.fetch;
+  globalThis.fetch=async u=>{const x=new URL(u),p=x.searchParams,m=p.has('q')?{artist:p.get('q'),title:'',wide:1}:{artist:p.get('artist'),title:p.get('release_title')};return new Response(JSON.stringify(await w.ds('find',m)),{status:200})};
+  try{const l=await srvMasters({DISCOGS_KEY:'k',DISCOGS_SECRET:'s'},artist,title),vin=l.find(r=>(wd.masters.find(x=>x.id===r.id)?.vinyl||[]).length);return(vin||l[0])?.id??null}finally{globalThis.fetch=real}}
+const cases=[
+  ['"(Deluxe Edition)"',{masters:[{id:10,artist:'Refused',title:'The Shape Of Punk To Come (A Chimerical Bombination In 12 Bursts)',vinyl:[{id:101}]}]},'Refused','The Shape Of Punk To Come (Deluxe Edition)',10],
+  ['"(2011 Remaster)"',{masters:[one(1,'Siamese Dream','The Smashing Pumpkins')]},'The Smashing Pumpkins','Siamese Dream (2011 Remaster)',1],
+  ['" - 2019 Remaster"',{masters:[one(1,'Abbey Road','The Beatles')]},'The Beatles','Abbey Road - 2019 Remaster',1],
+  ['an album page without vinyl comes first',{masters:[{id:30,artist:'Blink-182',title:'Enema Of The State',vinyl:[]},one(31,'Enema Of The State','Blink-182')]},'blink-182','Enema Of The State',31],
+  ['"Red" with the re-recording first',{masters:[one(61,"Red (Taylor's Version)",'Taylor Swift'),one(60,'Red','Taylor Swift')]},'Taylor Swift','Red',60],
+  ['"Red (Taylor\'s Version)"',{masters:[one(60,'Red','Taylor Swift'),one(61,"Red (Taylor's Version)",'Taylor Swift')]},'Taylor Swift',"Red (Taylor's Version)",61],
+  ['"(Live)" with only the studio album',{masters:[one(1,'Album')]},'Band','Album (Live)',null],
+  ['two artists',{masters:[one(5,'Album','Artist A')]},'Artist A & Artist B','Album',5],
+  ['a colon subtitle on Discogs',{masters:[one(7,'Album: The Story')]},'Band','Album',7],
+  ['not on Discogs',{masters:[]},'Nobody','Nothing (Deluxe)',null]];
+for(const[m,wd,artist,title,want]of cases){const b=await world(wd).api.masterOf({artist,title}),sv=await server(wd,artist,title);t(b===want&&sv===want,`album page, ${m}: the browser and our server both pick ${want??'nothing'}`)}
+{const w=world({masters:[one(1,'Siamese Dream','The Smashing Pumpkins')]});await w.api.masterOf({artist:'The Smashing Pumpkins',title:'Siamese Dream (2011 Remaster)'});t(!w.calls.some(c=>c.op==='find'&&/[()[\]]/.test(c.title)),'the album page sends no brackets to Discogs either');}
