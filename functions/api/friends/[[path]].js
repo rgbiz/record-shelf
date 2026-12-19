@@ -19,7 +19,12 @@ export const CARDV=2;const CARD='CREATE TABLE IF NOT EXISTS cards(name TEXT PRIM
 // Their own browser works them out and sends them here, and only while their Discogs collection is public, so followers' feeds can show
 // them without anyone's browser reading everyone's Discogs. Newest 20 days, 30 covers each (n still counts them all). Gone when the profile goes private.
 const DAYS='CREATE TABLE IF NOT EXISTS pastdays(name TEXT PRIMARY KEY,days TEXT NOT NULL,at INTEGER NOT NULL)';
-let made=false;const spinT=async db=>{if(!made){await db.batch([db.prepare(SPIN),db.prepare(CARD),db.prepare(DAYS)]);made=true}};
+// Blocks: who blocked whom. A blocked person is taken off your followers (and you off theirs) and can't follow you again until you unblock them.
+const BLK='CREATE TABLE IF NOT EXISTS blocks(who TEXT NOT NULL,whom TEXT NOT NULL,at INTEGER NOT NULL,PRIMARY KEY(who,whom))';
+// The founder: everyone who joins follows the founder and the founder follows them back, both at the moment they join.
+// Each side sees the other as a new follower on their Friends badge. env.FOUNDER overrides it (tests use that).
+export const FOUNDER='hellobiz';
+let made=false;const spinT=async db=>{if(!made){await db.batch([db.prepare(SPIN),db.prepare(CARD),db.prepare(DAYS),db.prepare(BLK)]);made=true}};
 // A JPEG of exactly 1200 by 630, read from its own header. Nothing else is taken.
 export const jpegSize=b=>{if(b.length<4||b[0]!==0xFF||b[1]!==0xD8)return null;let i=2;while(i+9<b.length){if(b[i]!==0xFF)return null;const m=b[i+1],n=b[i+2]<<8|b[i+3];if(m>=0xC0&&m<=0xCF&&m!==0xC4&&m!==0xC8&&m!==0xCC)return{h:b[i+5]<<8|b[i+6],w:b[i+7]<<8|b[i+8]};i+=2+n}return null};
 const b64=b=>{let s='';for(let i=0;i<b.length;i+=0x8000)s+=String.fromCharCode(...b.subarray(i,i+0x8000));return btoa(s)};
@@ -75,14 +80,17 @@ export async function onRequest({request:q,env}){const db=env.DB,u=new URL(q.url
     return say({feed:out.sort((a,b)=>b.at-a.at).slice(0,60)})}
   if(what==='me'){
     if(q.method==='GET'){const p=await row(db,me),l=(await db.prepare('SELECT f.whom AS name,COALESCE(p.avatar,\'\') AS avatar,COALESCE(p.private,0) AS private FROM follows f LEFT JOIN profiles p ON p.name=f.whom WHERE f.who=? ORDER BY f.at DESC').bind(me).all()).results;
-      const sr=await spinRow(db,me),cd=await cardOf(db,me);return say({name:me,joined:!!p,hauls:cleanHauls(js(p?.hauls,[])),avatar:p?.avatar||'',private:!!p?.private,spinShare:sr?!!sr.share:true,card:{v:CARDV,ok:fresh(cd)},following:l.map(x=>({name:x.name,avatar:x.avatar,private:!!x.private})),followers:(await db.prepare(FOLL).bind(me).all()).results.map(x=>({name:x.name,avatar:avatar(x.avatar),at:+x.at||0}))})}
+      const sr=await spinRow(db,me),cd=await cardOf(db,me);return say({name:me,joined:!!p,hauls:cleanHauls(js(p?.hauls,[])),avatar:p?.avatar||'',private:!!p?.private,spinShare:sr?!!sr.share:true,card:{v:CARDV,ok:fresh(cd)},following:l.map(x=>({name:x.name,avatar:x.avatar,private:!!x.private})),followers:(await db.prepare(FOLL).bind(me).all()).results.map(x=>({name:x.name,avatar:avatar(x.avatar),at:+x.at||0})),blocked:(await db.prepare('SELECT b.whom AS name,COALESCE(p.avatar,\'\') AS avatar FROM blocks b LEFT JOIN profiles p ON p.name=b.whom WHERE b.who=? ORDER BY b.at DESC LIMIT 500').bind(me).all()).results.map(x=>({name:x.name,avatar:avatar(x.avatar)}))})}
     if(q.method==='PUT'){const x=await q.text();if(x.length>400_000)return no('big',413);let b;try{b=JSON.parse(x)}catch{return no('json')}if(!b||typeof b!=='object')return no('json');
       // Hauls are taken only from pages that read the account's hauls first (hv 2). An older page could send a new browser's empty list and wipe them.
       const p=await row(db,me),hs=b.hauls!==undefined&&b.hv===2?JSON.stringify(cleanHauls(b.hauls)):p?.hauls??null;if(hs&&hs.length>350_000)return no('big',413);
       await db.prepare('INSERT INTO profiles(name,avatar,private,hauls,at) VALUES(?,?,?,?,?) ON CONFLICT(name) DO UPDATE SET avatar=excluded.avatar,private=excluded.private,hauls=excluded.hauls,at=excluded.at')
         .bind(me,b.avatar!==undefined?avatar(b.avatar):p?.avatar||'',b.private!==undefined?(b.private?1:0):p?.private||0,hs,Date.now()).run();
-      if(b.private)await db.batch([db.prepare('DELETE FROM cards WHERE name=?').bind(me),db.prepare('DELETE FROM pastdays WHERE name=?').bind(me)]);return say({ok:true})}
-    if(q.method==='DELETE'){await db.batch([db.prepare('DELETE FROM profiles WHERE name=?').bind(me),db.prepare('DELETE FROM follows WHERE who=?').bind(me),db.prepare('DELETE FROM spinning WHERE name=?').bind(me),db.prepare('DELETE FROM cards WHERE name=?').bind(me),db.prepare('DELETE FROM pastdays WHERE name=?').bind(me)]);return say({ok:true})}}
+      // Joining: a brand-new profile and the founder follow each other, if the founder has joined and hasn't blocked them.
+      const fo=(env.FOUNDER??FOUNDER).toLowerCase();let met='';if(!p&&fo&&fo!==me&&await row(db,fo)&&!await db.prepare('SELECT 1 AS y FROM blocks WHERE (who=? AND whom=?) OR (who=? AND whom=?)').bind(fo,me,me,fo).first()){const n=Date.now();
+        await db.batch([db.prepare('INSERT OR IGNORE INTO follows(who,whom,at) VALUES(?,?,?)').bind(me,fo,n),db.prepare('INSERT OR IGNORE INTO follows(who,whom,at) VALUES(?,?,?)').bind(fo,me,n)]);met=fo}
+      if(b.private)await db.batch([db.prepare('DELETE FROM cards WHERE name=?').bind(me),db.prepare('DELETE FROM pastdays WHERE name=?').bind(me)]);return say({ok:true,...met&&{met}})}
+    if(q.method==='DELETE'){await db.batch([db.prepare('DELETE FROM profiles WHERE name=?').bind(me),db.prepare('DELETE FROM follows WHERE who=? OR whom=?').bind(me,me),db.prepare('DELETE FROM blocks WHERE who=?').bind(me),db.prepare('DELETE FROM spinning WHERE name=?').bind(me),db.prepare('DELETE FROM cards WHERE name=?').bind(me),db.prepare('DELETE FROM pastdays WHERE name=?').bind(me)]);return say({ok:true})}}
   // What you're spinning. now: a record went on (a turntable spin goes in Activity right away). heard: you've stayed with a
   // Spotify album for a few songs, and every album of one listening session goes in one Activity entry. off: you put it away.
   if(what==='spin'){const r=await spinRow(db,me),share=r?!!r.share:true,n=Date.now();
@@ -106,6 +114,14 @@ export async function onRequest({request:q,env}){const db=env.DB,u=new URL(q.url
     await db.prepare('INSERT INTO cards(name,img,avatar,v,at) VALUES(?,?,?,?,?) ON CONFLICT(name) DO UPDATE SET img=excluded.img,avatar=excluded.avatar,v=excluded.v,at=excluded.at').bind(me,b64(x),p.avatar||'',v,Date.now()).run();return say({ok:true})}
   if(what==='follow'){if(!NAME.test(who))return no('name');if(who===me)return no('self');
     // Only people who have joined can be followed, so a shelf someone looked up is never saved here.
-    if(q.method==='POST'){if(!await row(db,who))return no('notjoined',409);const n=(await db.prepare('SELECT COUNT(*) AS n FROM follows WHERE who=?').bind(me).first())?.n||0;if(n>=MAXF)return no('many',429);await db.prepare('INSERT OR IGNORE INTO follows(who,whom,at) VALUES(?,?,?)').bind(me,who,Date.now()).run();return say({ok:true})}
+    if(q.method==='POST'){if(!await row(db,who))return no('notjoined',409);if(await db.prepare('SELECT 1 AS y FROM blocks WHERE (who=? AND whom=?) OR (who=? AND whom=?)').bind(who,me,me,who).first())return no('blocked',403);const n=(await db.prepare('SELECT COUNT(*) AS n FROM follows WHERE who=?').bind(me).first())?.n||0;if(n>=MAXF)return no('many',429);await db.prepare('INSERT OR IGNORE INTO follows(who,whom,at) VALUES(?,?,?)').bind(me,who,Date.now()).run();return say({ok:true})}
     if(q.method==='DELETE'){await db.prepare('DELETE FROM follows WHERE who=? AND whom=?').bind(me,who).run();return say({ok:true})}}
+  // Remove a follower: they stop following you. Nobody is told, and they can follow you again (block them to stop that).
+  if(what==='follower'&&q.method==='DELETE'){if(!NAME.test(who))return no('name');await db.prepare('DELETE FROM follows WHERE who=? AND whom=?').bind(who,me).run();return say({ok:true})}
+  // Block: takes them off your followers and you off theirs, and neither can follow the other until you unblock. Nobody is told.
+  // Their public profile stays public, like any profile. Unblocking lets them follow again; it doesn't put anyone back.
+  if(what==='block'){if(!NAME.test(who))return no('name');if(who===me)return no('self');
+    if(q.method==='POST'){const n=(await db.prepare('SELECT COUNT(*) AS n FROM blocks WHERE who=?').bind(me).first())?.n||0;if(n>=MAXF)return no('many',429);
+      await db.batch([db.prepare('INSERT OR IGNORE INTO blocks(who,whom,at) VALUES(?,?,?)').bind(me,who,Date.now()),db.prepare('DELETE FROM follows WHERE (who=? AND whom=?) OR (who=? AND whom=?)').bind(who,me,me,who)]);return say({ok:true})}
+    if(q.method==='DELETE'){await db.prepare('DELETE FROM blocks WHERE who=? AND whom=?').bind(me,who).run();return say({ok:true})}}
   return no('method',405)}
