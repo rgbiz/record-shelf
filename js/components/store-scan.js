@@ -143,7 +143,7 @@ function shopArt(){const a=SHOP.cur;if(!a)return;if(SHOP.tap&&Date.now()-SHOP.ta
 function shopBottom(){const s=$('#shop');if(!s||s.hidden)return;const h=[...document.querySelectorAll('nav[aria-label="Browse"],#mini[data-on]')].map(e=>e.getBoundingClientRect()).filter(r=>r.height&&r.top>innerHeight/2).reduce((m,r)=>Math.max(m,innerHeight-r.top),0);s.style.setProperty('--shb',h+'px');const f=s.querySelector('.shfd');if(f)requestAnimationFrame(()=>f.style.setProperty('--h',f.clientHeight+'px'))}
 addEventListener('resize',()=>shopBottom());
 // The scan page for an address or an Unsaved record: from Unsaved, this visit's scans, or any album the site knows.
-async function shopAt(k){for(const p of flipMem().pile)piled(p);let a=albumAt(k);if(!a){const x=shopMem().list.find(x=>slug(x.artist+' '+x.title)===k);if(x)a=all.get(x.id)||await albumFrom(x).catch(()=>null)}if(!a||!SHOP.on)return false;shopShow(a);return true}
+async function shopAt(k){for(const p of flipMem().pile)piled(p);let a=albumAt(k);if(!a){const x=shopMem().list.find(x=>slug(x.artist+' '+x.title)===k);if(x)a=all.get(x.id)||await albumFrom(x).catch(()=>null)}if(!a||!SHOP.on)return false;a.ustore??=SHOP.mode;if(!a.uname){const p=flipMem().pile.find(p=>p.id===a.id),x=shopMem().list.find(x=>x.id===a.id);const n=p?.pname||x?.pname;if(n)a.uname=n}shopShow(a);return true}
 // Opening an Unsaved record (Rob, Dec 19): its scan page, with the camera off until you tap Scan another.
 function shopOpen(a){if(!SHOP.on||SHOP.mode!=='store')shopGo('store',shopKey(a));shopShow(a)}
 function shopRes(k){const a=SHOP.cur,s=$('#shop');if(!a||!s)return;
