@@ -61,12 +61,12 @@ function fyPrune(m){const now=Date.now();for(const[id,t]of Object.entries(m.pt||
 // ---------- Swipes saved under an anonymous ID (Rob, Dec 19) ----------
 // So that, once enough people have dug, the site can learn "people who want X also want Y". A random ID made in this browser, never your
 // Discogs name, never anything else about you. Settings can wipe it. Previews and test modes send nothing.
-const FY_ID='going-gold.anon',fyId=()=>{let v=SAFE.get(FY_ID);if(!/^[A-Za-z0-9]{22}$/.test(v||'')){const c='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789',r=crypto.getRandomValues(new Uint8Array(22));v=[...r].map(x=>c[x%62]).join('');SAFE.set(FY_ID,v)}return v};
+// The ID itself is the shared one in js/components/anon-id.js.
 let fyQ=[],fyTm=0;function fyLog(a,k,where){if(!live||TEST||PARTY||!a?.id)return;fyQ.push([String(a.id).slice(0,160),k,where,Date.now()]);if(fyQ.length>=40)return fySend();clearTimeout(fyTm);fyTm=setTimeout(fySend,8e3)}
-function fySend(){clearTimeout(fyTm);if(!fyQ.length)return;const ev=fyQ.splice(0,50);fetch('/api/taste',{method:'POST',keepalive:true,headers:{'content-type':'application/json'},body:JSON.stringify({id:fyId(),ev})}).catch(()=>{});if(fyQ.length)fyTm=setTimeout(fySend,1e3)}
+function fySend(){clearTimeout(fyTm);if(!fyQ.length)return;const ev=fyQ.splice(0,50);fetch('/api/taste',{method:'POST',keepalive:true,headers:{'content-type':'application/json'},body:JSON.stringify({id:anonId(),ev})}).catch(()=>{});if(fyQ.length)fyTm=setTimeout(fySend,1e3)}
 addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')fySend()});
 // Wipes what Home has learned in this browser and the swipes saved under its anonymous ID, then starts a fresh ID.
-async function fyReset(){const m=flipMem();Object.assign(m,{a:{},g:{},r:{},no:{},s:{},sp:{},pt:{},seen:[]});flipKeep(m);fyT=null;fyQ=[];const id=SAFE.get(FY_ID);SAFE.set(FY_ID,null);
+async function fyReset(){const m=flipMem();Object.assign(m,{a:{},g:{},r:{},no:{},s:{},sp:{},pt:{},seen:[]});flipKeep(m);fyT=null;fyQ=[];const id=anonNew();
   if(live&&!TEST&&id)try{await fetch('/api/taste',{method:'DELETE',headers:{'content-type':'application/json'},body:JSON.stringify({id})})}catch{}}
 // ---------- The Home crate ----------
 const FY_NAME={foryou:'For you',collector:"Collector's edition",friends:'Borrowed Tastes'};
