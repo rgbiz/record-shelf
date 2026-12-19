@@ -30,7 +30,7 @@
 @media(max-width:700px){#in>.frtab{margin-left:12px;margin-right:12px;display:flex}.frtab a{flex:1;justify-content:center;padding:0 10px}.frs .frtab{display:flex}}
 .frnew{font:800 12px/1 system-ui,sans-serif;background:#ffd23f;color:#111;border-radius:99px;padding:4px 7px;margin-left:2px}
 /* Person cards with buttons: the name row on top, the buttons in a second row under the name. Block asks first, in that row. */
-.frt2{flex-direction:column;align-items:stretch;gap:0}.frr{display:flex;align-items:center;gap:8px;min-width:0}.frt2 .frd{display:inline-flex}
+.frt2{flex-direction:column;align-items:stretch;gap:0}.frr{flex:1;display:flex;align-items:center;gap:8px;min-width:0}.frt2 .frd{display:inline-flex}
 .fra{display:flex;flex-wrap:wrap;gap:8px;padding:2px 0 8px 68px}.fra1,.fra2{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.fra2{display:none}.frt.ask .fra1{display:none}.frt.ask .fra2{display:flex}
 .fra2 small{flex-basis:100%;opacity:.8;font-size:13px}
 .fbt{min-height:36px;padding:0 14px;border-radius:99px;border:1px solid #ffffff38;background:none;color:inherit;font:inherit;font-size:14px;font-weight:700;cursor:pointer}.fbt:hover{background:#ffffff14}.fbt:disabled{opacity:.5}
