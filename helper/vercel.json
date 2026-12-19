@@ -1,4 +1,5 @@
 {
  "crons": [{"path": "/api/daily", "schedule": "0 10 * * *"}],
- "functions": {"api/daily.js": {"maxDuration": 300}}
+ "functions": {"api/daily.js": {"maxDuration": 300}},
+ "git": {"deploymentEnabled": {"claude/**": false}}
 }

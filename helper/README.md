@@ -42,3 +42,5 @@ their past Discogs days. So a friend's Discogs adds show in followers' Activity 
 - The site starts at most one run every 20 hours, so opening `/api/daily` again does nothing.
 - On a preview copy only, `/api/daily?dry=name` shows what Discogs gives for that member, without saving anything.
 - To switch it off, remove the `crons` line from `helper/vercel.json`.
+- `vercel.json` also stops Claude's working branches (`claude/...`) from starting a Vercel deployment on every push. Those builds were
+  skipped anyway, but each still counted toward Vercel's free limit of 100 deployments a day.
