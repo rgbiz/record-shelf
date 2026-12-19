@@ -95,7 +95,7 @@ if(!still&&matchMedia('(max-width:640px)').matches&&'IntersectionObserver'in win
 // Phones: the How it works tab lands on the swipe row itself, so the whole card fits under the header.
 if(matchMedia('(max-width:640px)').matches){const land=()=>{const el=document.querySelector('.how .sbars')||document.querySelector('.feats');if(el)el.scrollIntoView({block:'start'})};
   document.querySelectorAll('a[href="#how"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();history.replaceState(history.state,'','#how');land()}));
-  if(location.hash==='#how')requestAnimationFrame(()=>requestAnimationFrame(land))}
+  if(location.hash==='#how'){const once=()=>setTimeout(land,120);document.readyState==='complete'?once():addEventListener('load',once,{once:true})}}
 // Discover's three games take turns being lit, beside the crate and on it.
 if(!still){const g=document.querySelector('[data-games]'),c=document.querySelector('[data-gchips]');if(g&&c){let k=0;const n=g.children.length;setInterval(()=>{if(document.hidden)return;k=(k+1)%n;[...g.children,...c.children].forEach((e,i)=>e.classList.toggle('on',i%n===k))},5200)}}
 })();
