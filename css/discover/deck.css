@@ -33,3 +33,5 @@
 @media(max-width:420px){.fyrow .crf{order:0;flex:0 1 auto}.fyrow .crf button{padding:0 10px;font-size:12.5px}}
 /* Home is a page, not a crate you opened: no Back button and no "Home / For you" label over it. */
 .one.fyon #nowx,.one.fyon #cwhere{display:none}
+/* Home's save button: gold once picks wait, the count pops each time it grows (the bar redraws only when the count changes). */
+.one #sleeve .bar .fysave.gs{background:#e6b422;color:#111}.fysave b{display:inline-block;margin-left:6px}.fysave.gs b{animation:fypop .45s ease-out}@keyframes fypop{0%{transform:scale(1.7)}100%{transform:scale(1)}}@media(prefers-reduced-motion:reduce){.fysave.gs b{animation:none}}

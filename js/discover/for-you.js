@@ -36,7 +36,7 @@ const fyPassed=(m,id)=>{const t=m.pt?.[id];return!!t&&Date.now()-t<FY_BACK};
 // The next record for a Home crate: whatever's queued (more by an artist you just marked), else the best score, with a little luck.
 // About one deal in five is a deliberate surprise from a genre you haven't seen lately, so it never gets stuck.
 function fyNext(m,seen,gone){const T=fyTaste(),G=fl.G,mode=fl.from,known=mode==='foryou'&&fyKnown(),recent=fl.recent||(fl.recent=[]),bt=new Map(BT.of===me?BT.l.map(x=>[x.a.id,x.who]):[]);
-  const ok=a=>a&&!gotIt(a)&&!seen.has(a.id)&&!fyPassed(m,a.id)&&!gone(a)&&(a.cover||a.spotify||a.appleId||a.listed);
+  const ok=a=>a&&!gotIt(a)&&!seen.has(a.id)&&!fyPassed(m,a.id)&&!gone(a)&&a.cover;// No cover, no deal: Home only shows records with a picture.
   const L=[...fyPool(mode)].filter(ok);if(!L.length)return null;
   if(Math.random()<.2&&recent.length>=3){const fresh=L.filter(a=>!recent.slice(-5).includes(G(a)));if(fresh.length){const a=fresh[Math.floor(Math.random()*fresh.length)],g=G(a);recent.push(g);return{a,why:gName(g)?`Something different: ${gName(g)}`:'Something different'}}}
   let best=null,top=-1e9,why='';for(const a of L){const A=norm(a.artist),g=G(a),st=fyStyles(a),rs=runsOf(a),pl=T.play.has(A+'|'+norm(a.title)),fr=bt.get(a.id);
@@ -77,7 +77,10 @@ function fyStart(mode){if(!fl)flipRoom();fyStyGet();if(mode==='friends'){fl.pick
   const m=flipMem();m.mode=mode;flipKeep(m);Object.assign(fl,{pick:'',view:'',from:mode,src:'you',q:[],card:null,deck:null,recent:[]});
   if(mode==='foryou'&&(mine.length||taste().length)&&!fl.warm){fl.warm=1;warmAlley()}
   if(mode==='foryou'&&me&&plOK()&&SOON.friends&&!fl.btw){fl.btw=1;setTimeout(()=>btLoad()?.catch?.(()=>{}),8e3)}
+  if(!fl.cov?.[mode]){(fl.cov||={})[mode]=1;setTimeout(()=>fyCov(mode),1500)}
   fl.deck={k:'x',l:flipDeal(12)};if(!fl.deck.l.length){fl.deck=null;fl.last=mode;return flipDraw()}fl.last=mode;flipOpen()}
+// Records with no cover yet look one up on Apple a batch at a time while you flip, so they can join later deals.
+function fyCov(mode,n=0){const l=[...fyPool(mode)].filter(a=>!a.cover&&!a.noArt);if(!l.length||n>8)return;Promise.resolve(fill(l.slice(0,24))).then(()=>setTimeout(()=>isHome()&&fyCov(mode,n+1),4e3),()=>{})}
 // The Home tab's own page, under the crate: the same chips, how it learns, and Unsaved. Entering Home opens the crate right away.
 // Each visit starts on For you; a chip you tap holds for the rest of the visit.
 function fyHome(pile){if(FYAUTO){FYAUTO=0;setTimeout(()=>{if(room==='flip'&&fl&&!fl.pick&&!fl.view&&!box.open){fyOpen();if(box.open)flipDraw()}})}const last=FY_MODES.includes(fl.last)&&fl.last!=='friends'?fl.last:'foryou',open=isHome()&&box.open,known=fyKnown();

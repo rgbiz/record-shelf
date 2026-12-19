@@ -46,3 +46,6 @@ const deal=(w,n,act)=>{const out=[];for(let i=0;i<n;i++){const m=w.mem(),seen=ne
 // Collector's edition sticks to the Legends and Grails, even for someone we know.
 {const w=world({plays:[{id:'p1',artist:'A',title:'B'}]});w.fl.from='collector';const l=deal(w,30);
   t(l.every(c=>c.a.listed),"Collector's edition deals only Legends and Grails",l.filter(c=>!c.a.listed).map(c=>c.a.id))}
+// A record with no cover never gets dealt in Home.
+{const w=world();const bare=w.crates[0].five[0];delete bare.cover;const l=deal(w,60);
+  t(!l.some(c=>c.a===bare),'a record with no cover is never dealt')}
