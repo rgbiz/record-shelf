@@ -46,7 +46,7 @@ function fdTop(){if(!FD?.el)return;const n=pileN(),s=FD.el.querySelector('.fdsv'
 // Which record is on screen. Landing on a new one plays its preview; going forward past a record you didn't mark counts as a pass.
 function fdWatch(){FD.obs?.disconnect();const l=$('#fdl');FD.obs=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){const j=FD.l.findIndex(x=>x.k==e.target.dataset.k);if(j>=0)fdLand(j)}},{root:l,threshold:.6});l.querySelectorAll('.fds[data-k]').forEach(s=>FD.obs.observe(s))}
 function fdLand(j,first){if(!FD||(!first&&j===FD.i))return;if(j>FD.i){for(let x=FD.i;x<j;x++){const a=FD.l[x]?.a;if(a&&!fl.mark?.has(a.id))flipMark(a,'pass')}sessionStorage.setItem(FD_HINT,'1');FD.el?.querySelector('.fdhint')?.remove()}
-  FD.i=j;if(FD.l.length-j<5)fdAdd(fdMore(6));const x=FD.l[j];if(x?.a){fdPlay(x.a);const nx=FD.l.slice(j+1,j+3).filter(y=>y.a);for(const y of nx)fdPrev(y.a)}else fdHush()}
+  FD.i=j;if(FD.l.length-j<5)fdAdd(fdMore(6));const x=FD.l[j];clearTimeout(FD.hearT);if(x?.a){fdPlay(x.a);fdHear(x.a);const nx=FD.l.slice(j+1,j+3).filter(y=>y.a);for(const y of nx)fdPrev(y.a)}else fdHush()}
 function fdAdd(got){if(!got.length||!FD.el)return;const l=$('#fdl');l.insertAdjacentHTML('beforeend',got.map(fdSlide).join(''));fdBg(l);got.forEach(x=>{const s=l.querySelector(`[data-k="${x.k}"]`);if(s)FD.obs.observe(s)})}
 // Scroll only the feed itself, never the page around it.
 const fdTo=(j,smooth)=>{const l=$('#fdl'),s=l?.querySelectorAll('.fds')[j];if(s)l.scrollTo({top:s.offsetTop-l.firstElementChild.offsetTop,behavior:smooth&&!matchMedia('(prefers-reduced-motion: reduce)').matches?'smooth':'auto'})};
@@ -59,6 +59,8 @@ async function fdPlay(a){const tok=FD.tok=(FD.tok||0)+1,au=fdAu();au.pause();con
   const s=FD.el.querySelector(`.fds[data-k="${FD.l[FD.i]?.k}"]`);s?.querySelector('.fdnone')?.toggleAttribute('hidden',!!url);if(!url)return;
   if(au.src!==url){au.src=url}au.currentTime=0;au.muted=fdMuted();au.play().catch(()=>{au.muted=true;FD.blocked=1;au.play().catch(()=>{});fdPill(1)})}
 function fdPill(on){const t=FD?.el?.querySelector('.fdtb');if(!t)return;let p=t.querySelector('.fdtap');if(on&&!p&&!fdMuted())t.insertAdjacentHTML('afterbegin','<button class="fdtap" data-fdgo="sound">Tap for sound</button>');else if(!on)p?.remove()}
+// Listening is a signal too (Rob, Dec 19): 10 seconds of a record's preview with the sound on counts as a light like, the same as playing it.
+function fdHear(a){FD.hearT=setTimeout(()=>{const au=FD?.au;if(FD.l[FD.i]?.a===a&&fdLive()&&au&&!au.paused&&!au.muted)fyLike(a,'hear')},10e3)}
 // The first touch anywhere in the feed lets the browser play sound.
 function fdUnblock(){if(!FD?.blocked)return;FD.blocked=0;fdPill(0);if(FD.au&&!fdMuted()){FD.au.muted=false;FD.au.play().catch(()=>{})}}
 function fdMute(off){SAFE.set(FD_MUTE,off?1:null);if(FD?.au){FD.au.muted=off;if(!off&&FD.au.paused&&FD.au.src)FD.au.play().catch(()=>{})}fdPill(0);fdTop()}
