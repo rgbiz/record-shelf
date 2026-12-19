@@ -4,3 +4,6 @@
 .fk{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 16px}.fk .btn{flex:1 1 0;margin:0;min-width:0;padding-inline:10px}.fk p{flex-basis:100%;margin:0}.fk .fkp{flex-basis:100%;text-align:left;margin-top:2px}.flc .crates{max-width:420px;grid-template-columns:1fr}.flc .fmode{margin:0 0 12px}
 :where(svg[viewBox="0 0 24 24"]){fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}:where(svg[viewBox="0 0 24 24"] .f){fill:currentColor;stroke:none}.dk svg,#recv svg,#tmini svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.dk svg .f,#recv svg .f{fill:currentColor;stroke:none}
 .one[data-view=crate] #space{display:flex;flex-wrap:wrap;align-items:center;gap:0 14px}.one[data-view=crate] #nowx{order:-1;margin:0}.one[data-view=crate] #cwhere{margin:0;flex:1;min-width:0}.one[data-view=crate] #cwhere b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:18px}.one #sleeve{flex-basis:100%}
+
+/* Very narrow phones: a little less padding so Browse's four tabs (Discover, Search, Record store, Unsaved) fit without sliding. */
+@media(max-width:400px){.one #tabs button{padding:0 clamp(6px,1.8vw,8px)}}
