@@ -2,7 +2,7 @@
 // The haul remembers how far each record got, so moving around the site or switching tabs doesn't stop it. If the page closes,
 // the next visit asks to finish: nothing is sent again without a tap, and a record that may already be on Discogs is checked first so it never lands twice.
 // A record Discogs turns down goes back to Unsaved with the reason. Only one tab sends at a time.
-// The bar at the bottom (#pilebar) shows it everywhere: how far along, the record going now, roughly how long is left, and how it ended.
+// The saving icon in the top bar (save-dot.js) shows it everywhere: tap it for how far along, the record going now, roughly how long is left, and how it ended.
 const SVEACH=7,SVBEAT=5000,SVSTALE=20000,SVQ={last:null,stop:'',other:false,hide:0,mine:''};
 // Test mode only: ?savefail=1 makes the second record fail, so the "didn't save" path can be seen without Discogs.
 const SVFAIL=TEST&&new URLSearchParams(location.search).get('savefail')==='1';
@@ -52,14 +52,17 @@ function svEnd(id){const h=svHaul(id);if(!h)return pileUI();const ok=h.ps.filter
   const here=room==='haul'&&HV===id;SVQ.last={id:ok.length?id:'',ok:ok.length,bad:bad.map(p=>p.title),at:Date.now()};
   if(!ok.length){haulsKeep(hauls().filter(x=>x.id!==id));if(here){openPile();fl.note=`None of these made it onto Discogs, so they're back in Unsaved. Each one says why.`;flipDraw()}return pileUI()}
   const clean=ok.map(svClean);Object.assign(h,{ps:clean,kind:Object.fromEntries(clean.map(p=>[p.id,p.kind])),fail:bad.length,st:'in',seen:here});delete h.beat;h.cert=haulCols(clean.map(piled),new Set(clean.filter(p=>p.kind!=='want').map(p=>p.id))).cols.filter(c=>c.cert).map(c=>c.x.name);haulSave(h);
-  if(here)haulRedraw();if(!bad.length)SVQ.hide=setTimeout(()=>{if(SVQ.last?.id===id&&!SVQ.last.bad.length){SVQ.last=null;pileUI()}},12000)}
+  // All saved: the icon turns gold and stays until you tap it (it opens the haul). Already looking at this haul? Nothing more to show.
+  if(here)haulRedraw();if(!bad.length&&here)SVQ.last=null;
+  // Still on Unsaved after tapping Submit? Its "Saving…" line is done now.
+  if(room==='flip'&&fl?.view==='pile'&&/^Saving /.test(fl.note||'')){fl.note='';try{flipDraw()}catch{}}pileUI()}
 // Put back in Unsaved: what didn't go returns to Unsaved untouched. What already went stays as a haul.
 function saveBack(id){const h=svHaul(id);if(!h||SUB.run===id)return;const ok=h.ps.filter(p=>p.s==='ok'),un=h.ps.filter(p=>p.s!=='ok').map(svClean),m=flipMem();m.pile=[...un,...m.pile.filter(x=>!un.some(u=>u.id===x.id))];flipKeep(m);SVQ.stop='';
   if(ok.length){const c=ok.map(svClean);Object.assign(h,{ps:c,kind:Object.fromEntries(c.map(p=>[p.id,p.kind])),fail:0,st:'in',seen:true});delete h.beat;haulSave(h)}else haulsKeep(hauls().filter(x=>x.id!==id));
   if(room==='haul'&&HV===id)openPile();else{pileUI();if(room==='flip'&&fl?.view==='pile')flipDraw()}}
 // The light redraw: the bar and the haul page's bar move in place; a record finishing redraws the haul page.
 function svPaint(id){const h=svHaul(id);if(!h)return;const{n,d,left}=svCount(h),pct=n?d/n*100:0;SUB.pct=pct;
-  for(const b of document.querySelectorAll('[data-svbar]'))b.style.width=pct+'%';for(const b of document.querySelectorAll('[data-svpb]'))b.setAttribute('aria-valuenow',Math.round(pct));
+  for(const b of document.querySelectorAll('[data-svbar]'))b.style.width=pct+'%';for(const b of document.querySelectorAll('[data-svpb]'))b.setAttribute('aria-valuenow',Math.round(pct));for(const r of document.querySelectorAll('[data-svring]'))r.style.strokeDasharray=`${pct} 100`;
   for(const s of document.querySelectorAll('[data-svsay]'))s.textContent=SUB.say||'Asking Discogs';for(const s of document.querySelectorAll('[data-svn]'))s.textContent=`${d} of ${n}`;for(const s of document.querySelectorAll('[data-sveta]'))s.textContent=svEta(left)}
 function svDraw(id){svPaint(id);pileUI();if(room==='haul'&&HV===id)haulRedraw()}
 // What the bar should say right now, or null to leave it to the Unsaved count.
@@ -75,7 +78,7 @@ function svBarHTML(s){const n=s.n,left=s.left,rec=x=>plural(x,'record'),x='<butt
   if(s.k==='stalled')return`<span class="svt"><b>${left===n?`Your save of ${rec(n)} didn't finish.`:`${left} of ${rec(n)} didn't finish saving.`}</b><small>The page closed before Discogs got ${left===1?'it':'them'}. Nothing was lost.</small></span><span class="svbt"><button class="btn" data-sv="go">Finish saving</button><button class="lk" data-sv="back">Put back in Unsaved</button></span>`;
   if(s.k==='done'&&!s.bad.length)return`<span class="svt"><b>✓ ${rec(s.ok)} saved to Discogs.</b></span><span class="svbt">${s.id?'<button class="btn" data-sv="see">See your haul</button>':''}${x}</span>`;
   const b=s.bad,names=b.length<=2?b.join(' and '):`${b.slice(0,2).join(', ')} and ${b.length-2} more`;
-  return`<span class="svt"><b>${s.ok?`${rec(s.ok)} saved. `:''}${b.length===1?`${esc(names)} didn't save.`:`${esc(names)} didn't save.`}</b><small>${b.length===1?"It's":"They're"} back in Unsaved with the reason.</small></span><span class="svbt"><button class="btn" data-sv="why">See why</button>${x}</span>`}
+  return`<span class="svt"><b>${s.ok?`${rec(s.ok)} saved. `:''}${b.length===1?`${esc(names)} didn't save.`:`${esc(names)} didn't save.`}</b><small>${b.length===1?"It's":"They're"} back in Unsaved with the reason.</small></span><span class="svbt"><button class="btn" data-sv="why">See why</button>${s.id?'<button class="lk" data-sv="see">See your haul</button>':''}${x}</span>`}
 document.addEventListener('click',e=>{const b=e.target.closest?.('[data-sv]');if(!b)return;const k=b.dataset.sv,s=saveState(),id=s?.h?.id||s?.id||'';
   if(k==='go'&&id){if(room==='flip'&&fl?.view==='pile')openHaul(id);return saveRun(id)}if(k==='back'&&id)return saveBack(id);if(k==='see'&&id)return openHaul(id);if(k==='why'){SVQ.last=null;return openPile()}if(k==='x'){clearTimeout(SVQ.hide);SVQ.last=null;pileUI()}});
 // Another tab saving (or finishing) shows up here too.
