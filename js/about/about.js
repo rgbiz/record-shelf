@@ -26,7 +26,7 @@ function swiper(el){const cards=[...el.querySelectorAll('.card')].sort((a,b)=>a.
     t=setTimeout(()=>{top.dataset.pos=a;stack.shift();gone.push(top);lay();
       // A record that left two moves ago goes quietly back under the pile, so the deck never runs out.
       if(gone.length>1){const old=gone.shift();stack.push(old);old.dataset.pos='3'}
-      t=setTimeout(()=>{mark('');t=setTimeout(next,450)},650)},800)};
+      t=setTimeout(()=>{mark('');t=setTimeout(next,800)},300)},800)};
   return{start(){if(run)return;run=true;t=setTimeout(next,500)},stop(){run=false;clearTimeout(t)},end(){mark('')}}}
 
 const demos=[...document.querySelectorAll('[data-demo]')].map(el=>{const k=el.dataset.demo;
@@ -34,7 +34,7 @@ const demos=[...document.querySelectorAll('[data-demo]')].map(el=>{const k=el.da
   if(d)d.el=el;return d}).filter(Boolean);
 
 if(still)demos.forEach(d=>d.end());
-else if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>es.forEach(e=>{const d=demos.find(x=>x.el===e.target);if(!d)return;e.isIntersecting?d.start():d.stop()}),{threshold:.35});demos.forEach(d=>io.observe(d.el))}
+else if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>es.forEach(e=>{const d=demos.find(x=>x.el===e.target);if(!d)return;e.isIntersecting?d.start():d.stop()}),{threshold:.25});demos.forEach(d=>io.observe(d.el))}
 else demos.forEach(d=>d.start());
 document.addEventListener('visibilitychange',()=>{if(document.hidden)demos.forEach(d=>d.stop())});
 
