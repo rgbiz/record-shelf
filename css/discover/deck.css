@@ -28,3 +28,6 @@
 #dkhint{position:absolute;left:50%;top:34%;translate:-50% 0;display:flex;flex-direction:column;align-items:center;gap:8px;background:#000d;padding:14px 18px;border-radius:14px;pointer-events:none;z-index:70;text-align:center;width:220px;transition:opacity .3s}#dkhint .dhand{animation:dhs 1.5s ease-in-out infinite}#dkhint.bye{opacity:0}
 @keyframes dhs{0%,100%{transform:translateY(26px)}50%{transform:translateY(-26px)}}
 #dkdemo{position:absolute;inset:0;z-index:80;background:#141416f7;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:18px;text-align:left;transition:opacity .22s}#dkdemo.bye{opacity:0}#dkdemo .btn{background:#fff;color:#111;min-width:180px;justify-content:center}
+/* Home's crate: the three chips sit on their own row above the crate (js/discover/for-you.js). */
+.one #sleeve .bar .fyrow{order:-1;flex:1 0 100%;display:flex;justify-content:center}.fyrow .crf,.fyh .crf{grid-auto-columns:auto}.fyh .crf{margin:4px 0 14px}.fyh .fyg{margin:14px 0 6px}
+@media(max-width:420px){.fyrow .crf{order:0;flex:0 1 auto}.fyrow .crf button{padding:0 10px;font-size:12.5px}}

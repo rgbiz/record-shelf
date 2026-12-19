@@ -78,7 +78,7 @@ function fyStart(mode){if(!fl)flipRoom();fyStyGet();if(mode==='friends'){fl.pick
   if(mode==='foryou'&&me&&plOK()&&SOON.friends&&!fl.btw){fl.btw=1;setTimeout(()=>btLoad()?.catch?.(()=>{}),8e3)}
   fl.deck={k:'x',l:flipDeal(12)};if(!fl.deck.l.length){fl.deck=null;fl.last=mode;return flipDraw()}fl.last=mode;flipOpen()}
 // The Home tab's own page, under the crate: the same chips, how it learns, and Unsaved. Entering Home opens the crate right away.
-function fyHome(pile){if(FYAUTO){FYAUTO=0;fyOpen()}const last=FY_MODES.includes(fl.last)?fl.last:FY_MODES.includes(flipMem().mode)&&flipMem().mode!=='friends'?flipMem().mode:'foryou',open=isHome()&&box.open,known=fyKnown();
+function fyHome(pile){if(FYAUTO){FYAUTO=0;setTimeout(()=>{if(room==='flip'&&fl&&!fl.pick&&!fl.view&&!box.open){fyOpen();if(box.open)flipDraw()}})}const last=FY_MODES.includes(fl.last)?fl.last:FY_MODES.includes(flipMem().mode)&&flipMem().mode!=='friends'?flipMem().mode:'foryou',open=isHome()&&box.open,known=fyKnown();
   const say=known?'It deals from everything: your playlists, more by artists you own, friends\' crates, Legends, runs and Grails. Every swipe sharpens it.':'It starts with the Legends, runs and Grails, one genre at a time, and learns from every swipe. Sign in with Discogs or add a playlist and it knows you from the first flip.';
   body(`<h2 class="sr">Home</h2><div class="flc fyh">${fyChips(open?fl.from:'','fyh')}<p class="note">Swipe left for the ones you want, right for the ones you own, down to pass. It never deals a record you already own or want.</p><p class="note fwhy">${say}</p>${open?'':`<div class="fyg"><button class="btn" data-fyh="${last}">Start flipping ${esc(FY_NAME[last])}</button></div>`}${pile}</div>`)}
 
