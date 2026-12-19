@@ -55,8 +55,8 @@ ck('pages on other sites can\'t read profiles',(await onRequest({request:new Req
     ck('signed out can\'t send past days',(await c('PUT','days',{days:[day]})).s===401);
     ck('your past Discogs days save to your own profile',(await c('PUT','days',{days:[day]},'Sam')).kept===1);
     let r=await c('GET','feed',undefined,'Rob'),d=r.feed.find(h=>h.id===day.id);
-    ck('a friend\'s past Discogs days reach your feed, trimmed to 30 covers',d&&d.who==='sam'&&d.ps.length===30&&d.n===45&&d.cat&&d.ps[0].cover===''&&d.ps[1].f==='legend'&&d.ps[2].f===''&&r.stored.includes('sam'),d);
-    await c('PUT','me',{private:true},'Sam');r=await c('GET','feed',undefined,'Rob');ck('going private clears them from feeds',!r.feed.some(h=>h.id===day.id)&&!r.stored.includes('sam'));await c('PUT','me',{private:false},'Sam');
+    ck('a friend\'s past Discogs days reach your feed, trimmed to 30 covers',d&&d.who==='sam'&&d.ps.length===30&&d.n===45&&d.cat&&d.ps[0].cover===''&&d.ps[1].f==='legend'&&d.ps[2].f==='',d);
+    await c('PUT','me',{private:true},'Sam');r=await c('GET','feed',undefined,'Rob');ck('going private clears them from feeds',!r.feed.some(h=>h.id===day.id));await c('PUT','me',{private:false},'Sam');
     ck('public again, they save again',(await c('PUT','days',{days:[day]},'Sam')).kept===1);await c('PUT','days',{days:[]},'Sam');
     ck('an empty list clears them (a private Discogs collection)',!(await c('GET','feed',undefined,'Rob')).feed.some(h=>h.id===day.id))}
   ck('put away, it\'s last spun',(await c('POST','spin',{ev:'off'},'Sam')).ok&&(p=await c('GET','u/sam')).spinning.now===null&&p.spinning.last.a.id==='r2',p.spinning);

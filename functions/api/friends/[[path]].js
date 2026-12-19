@@ -69,10 +69,10 @@ export async function onRequest({request:q,env}){const db=env.DB,u=new URL(q.url
     // Spins from the same people, if they share what they're spinning.
     const sl=(await db.prepare('SELECT s.name AS name,s.log AS log,COALESCE(p.avatar,\'\') AS avatar FROM spinning s LEFT JOIN profiles p ON p.name=s.name WHERE s.share=1 AND (s.name=? OR (COALESCE(p.private,0)=0 AND s.name IN (SELECT whom FROM follows WHERE who=?)))').bind(me,me).all()).results;
     for(const r of sl)for(const x of cleanSpins(js(r.log,[])))out.push({...x,who:r.name,avatar:r.avatar||''});
-    // Past Discogs days of the people you follow (yours come from your own browser). stored names whose days are here, so the page only reads the rest live.
+    // Past Discogs days of the people you follow, as each of them posted them (yours come from your own browser).
     const dl=(await db.prepare('SELECT d.name AS name,d.days AS days,COALESCE(p.avatar,\'\') AS avatar FROM pastdays d JOIN profiles p ON p.name=d.name WHERE p.private=0 AND d.name IN (SELECT whom FROM follows WHERE who=?)').bind(me).all()).results;
     for(const r of dl)for(const x of cleanDays(js(r.days,[])))out.push({...x,who:r.name,avatar:r.avatar||''});
-    return say({feed:out.sort((a,b)=>b.at-a.at).slice(0,60),stored:dl.map(r=>r.name)})}
+    return say({feed:out.sort((a,b)=>b.at-a.at).slice(0,60)})}
   if(what==='me'){
     if(q.method==='GET'){const p=await row(db,me),l=(await db.prepare('SELECT f.whom AS name,COALESCE(p.avatar,\'\') AS avatar,COALESCE(p.private,0) AS private FROM follows f LEFT JOIN profiles p ON p.name=f.whom WHERE f.who=? ORDER BY f.at DESC').bind(me).all()).results;
       const sr=await spinRow(db,me),cd=await cardOf(db,me);return say({name:me,joined:!!p,hauls:cleanHauls(js(p?.hauls,[])),avatar:p?.avatar||'',private:!!p?.private,spinShare:sr?!!sr.share:true,card:{v:CARDV,ok:fresh(cd)},following:l.map(x=>({name:x.name,avatar:x.avatar,private:!!x.private})),followers:(await db.prepare(FOLL).bind(me).all()).results.map(x=>({name:x.name,avatar:avatar(x.avatar),at:+x.at||0}))})}
