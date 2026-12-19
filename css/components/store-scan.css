@@ -42,4 +42,4 @@ body.shopon{overflow:hidden}
 /* Record store's own search bar, above the crates */
 .stq{padding:0 24px 18px;max-width:760px}.stq input{width:100%;font:inherit;font-size:17px;padding:13px 16px;border:0;border-radius:4px;background:#fff;color:#111}
 .sres{padding-top:0}
-@media(max-width:860px){.stq{padding:0 0 16px}}
+@media(max-width:860px){.stq{padding:0 16px 16px}}
