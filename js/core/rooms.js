@@ -1,6 +1,6 @@
 // Every page (room) and how to open one.
 const rooms={
-  crates(){if(!mine.length&&PARTY&&party)return partyNone();if(!mine.length)return ONE?oneStart():cobwebs('Your crates');tone();body(`<h2 class="sr">My crates</h2>${ONE?TOPB(me&&!PROF&&!PARTY?myStats():''):''}${inParty()?findBox():''}${PARTY&&!me&&live?`<p class="note">These are ${esc(shelf)}'s crates, straight from Discogs. <a href="${signin()}">Sign in with Discogs</a> to pick from yours.</p>`:''}${featB()}<div class="crates">${crates.filter(c=>c.have.length).map(c=>crateTile(c,c.have,plural(c.have.length,'record'))).join('')}</div>${credit}`)},
+  crates(){if(!mine.length&&PARTY&&party)return partyNone();if(!mine.length)return ONE?oneStart():cobwebs('Your crates');tone();body(`<h2 class="sr">My crates</h2>${ONE?TOPB(me&&!PROF&&!PARTY?myStats():''):''}${inParty()?findBox():''}${PARTY&&!me&&live?`<p class="note">These are ${esc(shelf)}'s crates, straight from Discogs. <a href="${signin()}">Sign in with Discogs</a> to pick from yours.</p>`:''}${featB()}<div class="crates">${PARTY||PROF||elsewhere()?'':fyTile()}${crates.filter(c=>c.have.length).map(c=>crateTile(c,c.have,plural(c.have.length,'record'))).join('')}</div>${credit}`)},
   party:()=>partyRoom(),
   flip(){tone();set=[];bin=null;flipRoom()},
   // Taste profile: everything Going Gold knows about what you like, in one place. None of it goes to Discogs.

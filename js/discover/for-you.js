@@ -92,7 +92,9 @@ function fyEnd(){const n=pileN(),mode=fl.from,other=mode==='foryou'?'collector':
   dkSay(`That's all ${set.length}`,n?`${plural(n,'record')} ${n===1?'is':'are'} unsaved. Nothing goes to Discogs until you submit.`:'Nothing caught your eye this time. Keep going and it keeps learning.',[...n?[['Review and submit','',openPile]]:[],['Keep flipping',n?'o':'',again],[`Flip ${FY_NAME[other]}`,'o',()=>fyStart(other)]])}
 // Chips: on the crate itself, and on the Home page below it.
 box.addEventListener('click',e=>{const b=e.target.closest('[data-fyc]');if(!b)return;e.stopPropagation();if(b.getAttribute('aria-pressed')==='true')return;fyStart(b.dataset.fyc)},true);
-drawer.addEventListener('click',e=>{const b=e.target.closest('[data-fyh]');if(!b||room!=='flip')return;e.preventDefault();e.stopImmediatePropagation();fyStart(b.dataset.fyh)},true);
+drawer.addEventListener('click',e=>{const b=e.target.closest('[data-fyh]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();if(room!=='flip'){if(!fl)flipRoom();fl.last=b.dataset.fyh;box.close();enter('flip');oneView('browse');return scrollTo({top:0,behavior:'auto'})}fyStart(b.dataset.fyh)},true);
+// The For you crate as the first crate in your Library (Rob, Dec 19: it takes the place of the Discover button). A tap opens it in Home.
+const fyTile=()=>{const l=crates.filter(c=>c.five).flatMap(c=>c.five).filter(a=>a.cover&&!gotIt(a)),pick=[...Array(4)].map((_,i)=>l[(localDay()*7+i*13)%Math.max(1,l.length)]).filter(Boolean);return crateTile({id:'fy',name:'For you',bg:'#3a2f5c',ink:'#fff'},pick,'Swipe to find your next record').replace('data-c="fy"','data-fyh="foryou"')};
 // Entering Home deals its crate straight away (the chip you used last, For you the first time).
 {const f=rooms.flip;rooms.flip=function(){FYAUTO=1;try{f()}finally{FYAUTO=0}}}
 // Closing the crate leaves Home's own page showing, with a button to start flipping again.
