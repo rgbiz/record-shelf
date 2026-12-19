@@ -53,4 +53,4 @@ $('#pv').onclick=e=>{const g=e.target.closest('[data-gap]');if(g)return gapTap(g
 // A legend you own sits in a gold glow. Its own vinyl is never recolored.
 const aura=a=>{const k=auraOf(a);deck.classList.toggle('mine1',k==='ps');deck.classList.toggle('aura',k==='g'||k==='gs');deck.classList.toggle('gsp',k==='gs');deck.classList.toggle('plat1',k==='ps'||!!a?.plat)};$('#glit').innerHTML=SPARK;
 const face=a=>{if(!$('#tube')||on!==a)$('#cv').innerHTML=cover(a,'wrap');$('#t').textContent=a.title;$('#w').textContent=a.artist+(a.year?', '+a.year:'')};
-function swap(a){on=a;aura(a);paint(a.bg,a.ink);$('#rec').innerHTML=disc(a.pressing,lab(a),a.id,'',inked(a));$('#ny').hidden=a.owned;face(a)}
+function swap(a){on=a;aura(a);paint(a.bg,a.ink);$('#rec').innerHTML=disc(a.pressing,lab(a),a.id,'',inked(a));$('#ny').hidden=youOwn(a);face(a)}
