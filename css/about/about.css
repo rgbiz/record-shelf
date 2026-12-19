@@ -296,3 +296,6 @@ details p{padding:0 0 22px;color:var(--soft);max-width:40em}
 .gchips{position:absolute;left:0;right:0;top:3.5%;z-index:5;display:flex;justify-content:center;gap:6px;pointer-events:none}
 .gchips span{padding:6px 11px;border-radius:999px;background:#1b1b1e14;color:var(--ink);font-weight:700;font-size:clamp(11px,1.1vw,13px);transition:background .4s,color .4s}.gchips span.on{background:var(--ink);color:#fff}
 .swst .crhost{inset:11% 0 4%}
+/* Hero buttons sit right under the headline. Sign in looks like Discogs' own dark style, with a plain record mark (not their logo). */
+.hct{margin:22px 0 22px}.hcopy .lede{margin-top:0}
+.cta.dg{background:#111;color:#fff;gap:10px}.cta.dg svg{width:22px;height:22px;fill:#fff;stroke:#111;stroke-width:1.2}.cta.dg svg circle:nth-child(2){stroke:#555}
