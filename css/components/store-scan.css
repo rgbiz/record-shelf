@@ -50,3 +50,4 @@ body.shopon{overflow:hidden}
 @media(max-width:700px){.qrow.scr .qbt>.shopq{flex:none;width:44px}}
 .qrow.scr.pad{padding:0 24px}
 @media(max-width:860px){.qrow.scr.pad{padding-inline:16px}}
+@media(max-width:860px){.qrow.scr.srch{padding-inline:0}.qrow.scr.srch .qbt{flex:none}.qrow.scr.srch .qbt>*{flex:none;width:auto}.qrow.scr.srch .qbt>.sb{padding:0 22px}}
