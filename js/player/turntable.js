@@ -28,7 +28,7 @@ function stop(){deck.classList.remove('down');lift();setTimeout(()=>{if(!playing
 const paint=(bg,ink)=>{document.documentElement.style.setProperty('--bg',bg);document.documentElement.style.setProperty('--ink',ink);$('meta[name=theme-color]').content=bg};
 let rack=null;const label=()=>{$('#k').hidden=!on&&!!rack;$('#k').textContent=!on?'Nothing on yet':playing?'Now playing':'On the turntable';$('#lamp').setAttribute('fill',playing?'#e8391f':'#b9b09d')};
 function heard(d){if(!on||d.duration===0)return;spinNote(d);if(d.frac!=null)along=d.frac;const now=Date.now();if(!d.isPaused&&last)spun+=Math.min(now-last,2000);if(!d.isPaused&&!spun)spun=1;last=d.isPaused?0:now;
-  if(playing===d.isPaused){playing=!d.isPaused;document.body.classList.toggle('albumon',playing);if(playing){uncue();if(typeof CLIP!=='undefined')CLIP.au?.pause();deck.classList.add('on','down');spin(1,500);oneAuto=0;}else if(ducked)deck.classList.remove('down');else stop();label();if(ONE)oneMini()}
+  if(playing===d.isPaused){playing=!d.isPaused;if(playing){uncue();if(typeof CLIP!=='undefined')CLIP.au?.pause();deck.classList.add('on','down');spin(1,500);oneAuto=0;}else if(ducked)deck.classList.remove('down');else stop();label();if(ONE)oneMini()}
   if(playing)track()}
 // Changes the record without touching the music, for when Spotify itself has moved on.
 // What to say when a mode can't play the whole album. The other mode is one tap away, and only a tap switches.

@@ -121,7 +121,7 @@ function shopShow(a,demo='',had=''){const s=$('#shop');if(!s)return;if(SHOP.cur!
   const tip=!sessionStorage.getItem('going-gold.scantip');
   s.querySelector('.shres').innerHTML=`<div class="fd shfd"><section class="fds" data-cov="${esc(a.cover||'')}"><div class="fdbg"${a.cover?` style="background-image:url(${esc(JSON.stringify(a.cover))})"`:''}></div>
     <div class="fdin"><div class="fdart" data-shop="art" role="button" aria-label="Open the album page">${cover(a,'wrap')}<span class="fdburst" aria-hidden="true">${ICO.want}</span><button type="button" class="shinfo" data-shop="view" aria-label="Album details" title="Album details">${ICO.info}</button></div>
-    <div class="fdmeta"><h3><button class="lk" data-shop="view">${esc(a.title)}</button></h3><p>${esc(a.artist)}${a.year?' · '+esc(a.year):''}</p>${badges(a)}<p class="fdwhy">${esc(demo)}${note}</p><a class="fdam shcred" target="_blank" rel="noopener" hidden>Preview from Apple Music ↗</a><button class="cab fdpv" data-shop="pv" aria-label="Play a 30-second preview">${CLIP_ICO.play}<span>Preview</span></button></div></div>
+    <div class="fdmeta"><h3><button class="lk" data-shop="view">${esc(a.title)}</button></h3><p>${esc(a.artist)}${a.year?' · '+esc(a.year):''}</p>${badges(a)}<p class="fdwhy">${esc(demo)}${note}</p><a class="fdam shcred" target="_blank" rel="noopener" hidden>Preview from Apple Music ↗</a></div></div>
     ${k==='own'?'':`<div class="fdr"><button class="fdb wt" data-shop="mark:want" aria-pressed="${k==='want'}">${ICO.want}<span>Want it</span></button><button class="fdb own" data-shop="mark:have" aria-pressed="${k==='have'}">${ICO.have}<span>Own it</span></button><button class="fdb no" data-shop="skip" aria-pressed="${!k}">${ICO.pass}<span>Don't save</span></button></div>`}</section></div>
     <div class="shacts">${tip?'<p class="shtip">Tap ▶ on the player below to hear a 30-second preview. <span aria-hidden="true">↓</span></p>':''}<button class="btn shnext" data-shop="next">Next scan</button>${n?`<button class="btn o shrev" data-shop="review">View saved records</button>`:''}</div>`;
   shopCred();oneMini();shopBottom();routeSoon();if(typeof svDotUI==='function')svDotUI()}
@@ -130,7 +130,7 @@ function shopHush(){CLIP.au?.pause()}
 function shopCred(){const a=SHOP.cur,c=$('#shop .shcred');if(!a||!c)return;const pl=CLIP.au&&!CLIP.au.paused&&CLIP.au.src===a.prev;if(pl){c.dataset.on='1';try{sessionStorage.setItem('going-gold.scantip','1')}catch{}$('#shop .shtip')?.remove()}
   if(a.prevAt)c.href=a.prevAt;c.hidden=!(a.prevAt&&c.dataset.on)}
 // The scan page is a clip host: while it shows, the mini player runs its record's preview, and tapping the bar opens the album page, as in Home.
-clipHost({live:()=>!!SHOP.on&&!!$('#shop')?.classList.contains('res')&&!(playing&&on),rec:()=>SHOP.cur,open:a=>recOpen(a),play:()=>{const au=clipAudio();au.muted=false;au.play().catch(()=>{})},resize:()=>requestAnimationFrame(shopBottom)});
+clipHost({live:()=>!!SHOP.on&&!!$('#shop')?.classList.contains('res'),rec:()=>SHOP.cur,open:a=>recOpen(a),play:()=>{const au=clipAudio();au.muted=false;au.play().catch(()=>{})},resize:()=>requestAnimationFrame(shopBottom)});
 for(const ev of['play','pause'])clipAudio().addEventListener(ev,()=>shopCred());
 // Playing the album in the real player (Spotify, from its album page) stops the clip. As in Home, the mini player keeps showing the scanned record: play runs its clip, a tap opens its album page, never the turntable.
 {const f=load;load=function(...x){if(SHOP.on)shopHush();return f.apply(this,x)}}
@@ -153,7 +153,6 @@ function shopRes(k){const a=SHOP.cur,s=$('#shop');if(!a||!s)return;
   if(k==='art')return shopArt();
   if(k==='view')return recOpen(a);
   if(k==='review'){shopHush();return shopDone()}
-  if(k==='pv'){music?.x?.pause();const au=clipAudio();if(a.prev&&au.src!==a.prev)au.src=a.prev;au.muted=false;au.play().catch(()=>{});return}
   if(k==='next'){shopHush();s.classList.remove('res');SHOP.cur=null;oneMini();routeSoon();shopSay('Point your camera at the next barcode.');if(SHOP.stream)return shopLoop();if(!shopSeen()){s.classList.add('first');s.querySelector('.shfirst').innerHTML=shopIntro(1)+shopGoBtns('Start scanning');return}return shopCam()}}
 // Back from a scan page (the browser's Back, or the address without an album) returns to the camera.
 function shopRoute(mode,k){if(!SHOP.on||SHOP.mode!==mode)return shopGo(mode,k);if(k){if(!SHOP.cur||shopKey(SHOP.cur)!==k)shopAt(k);return}if($('#shop')?.classList.contains('res'))shopRes('next')}

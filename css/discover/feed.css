@@ -54,5 +54,3 @@
 @keyframes fdcin{from{opacity:0;transform:translateY(-6px)}}
 @keyframes fdcpulse{50%{transform:scale(1.18);filter:drop-shadow(0 0 8px #ffd23f)}}
 @media(prefers-reduced-motion:reduce){#fdcoach,.svdot.coach{animation:none}}
-/* While a full album plays, Home and scans don't start previews by themselves: each record shows a Preview button instead (Rob, Dec 19). */
-.fdpv{display:none;margin-top:10px;background:#ffffff26!important;color:#fff}.fdpv svg{fill:currentColor;stroke:none}body.albumon .fdpv{display:inline-flex}
