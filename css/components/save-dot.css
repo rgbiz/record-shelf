@@ -21,6 +21,8 @@
 .svdot:is([data-k=stalled],[data-k=login]) .svr1{stroke:#ffd23f;opacity:.5}
 .svdot:is([data-k=stalled],[data-k=login]) svg{animation:svnudge 1.1s ease-in-out 3}
 /* Done: the record goes gold, with a quick shine and a little pop. */
+/* Waiting in Unsaved: still record, no ring, count in the corner. */
+.svdot[data-k=wait] .svr1{opacity:0}
 .svdot[data-k=done] .svdisc{fill:#e8b923;stroke:#fff6}
 .svdot[data-k=done] .svgr{stroke:#8a640066}
 .svdot[data-k=done] .svlab{fill:#fff3c2}
