@@ -4,7 +4,6 @@
 // Every FD_SAVE picks, one card in the stream offers to save them; flip past it and it's gone.
 const FD_MUTE='going-gold.feed-muted',FD_HINT='going-gold.feed-hint',FD_SAVE=8;
 const FD_SND={on:SV('<path d="M4 9.5v5h3.5L12 18V6L7.5 9.5z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/>'),off:SV('<path d="M4 9.5v5h3.5L12 18V6L7.5 9.5z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/>')};
-const FD_TT=SV('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/><path d="M18 4.5l-3.5 5"/>');
 let FD=null,fdKey=0,FD_SEED=null;
 const fdMuted=()=>!!SAFE.get(FD_MUTE);
 const fdLive=()=>!!(FD?.el?.isConnected&&room==='flip'&&!document.hidden);
@@ -36,7 +35,7 @@ function fdSlide(x){if(x.end)return fdEndSlide(x);if(x.save)return`<section clas
   const a=x.a,k=fl.mark?.get(a.id);return`<section class="fds" data-k="${x.k}" data-cov="${esc(a.cover||'')}"><div class="fdbg"></div>
     <div class="fdin"><div class="fdart" data-fdart>${cover(a,'wrap')}<span class="fdburst" aria-hidden="true">${ICO.want}</span><span class="fdnone" hidden>No preview for this one</span></div>
     <div class="fdmeta"><h3><button class="lk" data-fdgo="view">${esc(a.title)}</button></h3><p>${esc(a.artist)}${a.year?' · '+esc(a.year):''}</p>${badges(a)}${x.why?`<p class="fdwhy">${esc(x.why)}</p>`:''}<a class="fdam" target="_blank" rel="noopener" hidden>Preview from Apple Music ↗</a></div></div>
-    <div class="fdr"><button class="fdb wt" data-fdgo="want" aria-pressed="${k==='want'}">${ICO.want}<span>Want it</span></button><button class="fdb own" data-fdgo="got" aria-pressed="${k==='got'}">${ICO.have}<span>Own it</span></button><button class="fdb no" data-fdgo="no" aria-pressed="${k==='no'}">${ICO.pass}<span>Not for me</span></button><button class="fdb" data-fdgo="spin">${FD_TT}<span>Turntable</span></button><button class="fdb" data-fdgo="share">${ICO.share}<span>Share</span></button></div></section>`}
+    <div class="fdr"><button class="fdb wt" data-fdgo="want" aria-pressed="${k==='want'}">${ICO.want}<span>Want it</span></button><button class="fdb own" data-fdgo="got" aria-pressed="${k==='got'}">${ICO.have}<span>Own it</span></button><button class="fdb no" data-fdgo="no" aria-pressed="${k==='no'}">${ICO.pass}<span>Not for me</span></button><button class="fdb" data-fdgo="share">${ICO.share}<span>Share</span></button></div></section>`}
 function fdEndSlide(x){const o=fyChipsOK().filter(k=>k!==FD.mode),t=x.end==='nofriends'?'Follow a few friends first':x.end==='out'?`That's everything ${FY_NAME[FD.mode]} has right now`:'Nothing from friends\' crates yet',p=x.end==='nofriends'?'Borrowed Tastes looks through the crates of people you follow.':x.end==='out'?'You\'ve flipped every record it can deal. It keeps learning, so check back soon.':'It finds albums in your friends\' crates with songs on your playlists. None turned up this time.';
   return`<section class="fds fdmsg" data-k="${x.k}"><div class="fdcard"><h3>${esc(t)}</h3><p>${esc(p)}</p><div class="ctl">${o.map(k=>`<button class="btn o" data-fdc="${k}">${esc(FY_NAME[k])}</button>`).join('')}<button class="btn o" data-fdgo="search">Search</button></div></div></section>`}
 // Each record's own colours fill the screen behind it: its cover, blurred.
@@ -93,7 +92,7 @@ drawer.addEventListener('click',e=>{if(!FD?.el?.contains(e.target))return;fdUnbl
   if(art){// One tap opens the album page over the feed (close it and you're on the same record, still playing); two taps want it.
     if(FD.tap&&Date.now()-FD.tap<300){clearTimeout(FD.tapT);FD.tap=0;if(fl.mark?.get(a.id)!=='want')fdMark(j,'want');fdBurst(j);return}FD.tap=Date.now();FD.tapT=setTimeout(()=>{FD.tap=0;recOpen(a)},300);return}
   const k=b.dataset.fdgo;if(k==='want'||k==='got'||k==='no')return fdMark(j,k);if(k==='share')return a&&fdShare(a,b);if(k==='mute')return fdMute(!fdMuted());if(k==='sound')return fdMute(false);
-  if(k==='help'){sessionStorage.removeItem(FD_HINT);FD.el.querySelector('.fdhint')?.remove();return FD.el.insertAdjacentHTML('beforeend','<div class="fdhint" role="note"><b>Swipe up</b> for the next record, down to go back<br><b>Double-tap</b> the cover to want it<br><b>Tap</b> it for the album page<br><b>Not for me</b> means never show it again<br><b>Turntable</b> plays the whole album<br><b>Speaker button</b> mutes or unmutes<br>Nothing goes to Discogs until you save</div>')}
+  if(k==='help'){sessionStorage.removeItem(FD_HINT);FD.el.querySelector('.fdhint')?.remove();return FD.el.insertAdjacentHTML('beforeend','<div class="fdhint" role="note"><b>Swipe up</b> for the next record, down to go back<br><b>Double-tap</b> the cover to want it<br><b>Tap</b> it for the album page (and the full album on the turntable)<br><b>Not for me</b> means never show it again<br><b>Speaker button</b> mutes or unmutes<br>Nothing goes to Discogs until you save</div>')}
   if(k==='view')return a&&recOpen(a);fdHush();if(k==='pile')return openPile();if(k==='search')return enter('search');if(!a)return;if(k==='spin')return spinIt(a)},true);
 // Starting a record in the real player (Spotify), from anywhere, stops the preview.
 {const f=load;load=function(...x){fdHush();return f.apply(this,x)}}
