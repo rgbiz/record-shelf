@@ -32,13 +32,15 @@ function dkGo(k,from){const a=all.get(cur);if(!a)return;const t=box.querySelecto
   t.classList.add('go');t.style.transform='';t.classList.add(out);setTimeout(act,230)}
 box.addEventListener('click',e=>{if(!ONE)return;const b=e.target.closest('[data-dk]'),c=e.target.closest('.dc.dtop');if(!b&&!c)return;e.stopPropagation();if(dkDrag?.m)return;const a=all.get(cur);if(!a)return;
   if(c&&!b)return recOpen(a);const k=b.dataset.dk;
-  if(k==='view')return recOpen(a);if(k==='spin')return spinIt(a);if(k==='help'){if(isFlip())return dkDemo(1);$('#swipe')?.remove();return box.querySelector('.dks')?dkNudge(1):swipeHint()}
+  if(k==='view')return recOpen(a);if(k==='spin')return spinIt(a);if(k==='help'){$('#swipe')?.remove();return box.querySelector('.dks')?dkNudge(1):dkDemo(1)}
   if(k==='haul')return unboxDone();
   if(k==='pile'){if(!fl)flipRoom();fl.view='pile';fl.note='';fl.back=box.open?1:0;if(room!=='flip')fl.backRoom=room;box.close();enter('flip');oneView('browse');return oneTop()}
-  if(k==='undo'){const j=set.indexOf(a.id)-1;if(j<0)return;const p=all.get(set[j]),m=flipMem();fl?.haul?.out.delete(p.id);m.pile=m.pile.filter(x=>x.id!==p.id);m.seen=m.seen.filter(x=>x!==p.id);flipKeep(m);fl.mark?.delete(p.id);box._in='in-r';return show(p.id)}
+  if(k==='undo')return dkUndo();
   if(k==='unown'||k==='unwant')return dropAsk(a,k==='unown'?'have':'want');if(k==='want'&&youWant(a)&&!isFlip())return;
   if(!isFlip()&&(k==='want'||k==='have')){pileTog(a,k);return show(a.id,true)}
   dkGo(k)},true);
+// Undo in Discover: back to the last record, and whatever you swiped on it comes back out of Unsaved. The Undo button and a swipe up both land here.
+function dkUndo(){const a=all.get(cur),j=a?set.indexOf(a.id)-1:-1;if(j<0)return swSay('Nothing to undo yet.');const p=all.get(set[j]),m=flipMem();fl?.haul?.out.delete(p.id);m.pile=m.pile.filter(x=>x.id!==p.id);m.seen=m.seen.filter(x=>x!==p.id);flipKeep(m);fl?.mark?.delete(p.id);box._in='in-r';show(p.id)}
 // Swiping: the card follows your finger, and stamps show what letting go will do.
 let dkDrag=null;const dkWant=()=>fl?.src!=='want'&&!all.get(cur)?.want;
 box.addEventListener('pointerdown',e=>{if(!ONE||e.button)return;const c=e.target.closest('.dc.dtop');if(!c||e.target.closest('[data-dk]'))return;dkDrag={x:e.clientX,y:e.clientY,c,m:false,dx:0,dy:0}});
@@ -49,11 +51,11 @@ const dkUp=e=>{const g=dkDrag;if(!g)return;if(!g.m){dkDrag=null;return}g.c.class
   if(k==='got'||k==='pass'||k==='want'||k==='next'&&set[set.indexOf(cur)+1]){g.c.style.transform='';g.c.style.cssText=g.c.style.cssText.replace(/--(own|no|wt):[^;]*;?/g,'');dkGo(k,1)}else{g.c.style.transform='';for(const v of['--own','--no','--wt'])g.c.style.removeProperty(v);if(k==='prev')dkGo('prev',1)}
   setTimeout(()=>dkDrag=null)};
 box.addEventListener('click',e=>{if(e.target.closest('[data-gedit]')){e.stopPropagation();box.close();fl.pick='mix';fl.mix=null;return room==='flip'?flipDraw():enter('flip')}const b=e.target.closest('[data-crf]');if(!b||b.disabled)return;e.stopPropagation();if(crApply(b.dataset.crf))show(set.includes(cur)?cur:set[0])},true);box.addEventListener('pointerup',dkUp);box.addEventListener('pointercancel',dkUp);
-// Before the first Crate Flip card: a little demo of the three swipes. The (i) button brings it back.
-function dkDemo(again){if(box.querySelector('#dkdemo'))return;const d=document.createElement('div');d.id='dkdemo';d.setAttribute('role','dialog');d.setAttribute('aria-label','How Discover works');
-  d.innerHTML=`<div class="ddc"><div class="ddk"><span class="dcv"></span><b class="dst own">I own it</b><b class="dst no">Pass</b><b class="dst wt">Want it</b><span class="dhand">${SV('<path d="M9 13V5.5a1.8 1.8 0 0 1 3.6 0V11l4.6 1.1a2.8 2.8 0 0 1 2 3.1L18.6 20a2.4 2.4 0 0 1-2.4 2h-5a2.8 2.8 0 0 1-2.2-1L4.6 16a1.7 1.7 0 0 1 2.4-2.4z" class="f"/>')}</span></div></div>
-    <ul><li><i class="wt">${ICO.want}</i><span><b>Flick the record right</b> if you want it</span></li><li><i class="no">${ICO.pass}</i><span><b>Flick it left</b> to pass</span></li><li><i class="own">${ICO.have}</i><span><b>Flick it up</b> if you own it</span></li><li><i>${ICO.view}</i><span><b>Tap it</b> to see the record</span></li></ul>
-    <p class="fine">${fl?.haul&&fl.from==='unbox'?'Everything stays in your haul. Nothing goes to Discogs until you tap Add.':'Everything waits in Unsaved. Nothing goes to Discogs until you tap Submit.'}</p><button class="btn" data-dd>${again?'Got it':'Start flipping'}</button>`;
+// Before the first Discover card, and behind the (i) button in every crate: a little demo of the four swipes.
+function dkDemo(again){if(box.querySelector('#dkdemo'))return;const fc=isFlip(),d=document.createElement('div');d.id='dkdemo';d.setAttribute('role','dialog');d.setAttribute('aria-label',fc?'How Discover works':'How swiping works');
+  d.innerHTML=`<div class="ddc"><div class="ddk"><span class="dcn"></span><span class="dcv"></span><b class="dst wt">Want it</b><b class="dst own">Own it</b><b class="dst no">Pass</b><b class="dst un">${fc?'Undo':'Back'}</b><span class="dhand">${SV('<path d="M9 13V5.5a1.8 1.8 0 0 1 3.6 0V11l4.6 1.1a2.8 2.8 0 0 1 2 3.1L18.6 20a2.4 2.4 0 0 1-2.4 2h-5a2.8 2.8 0 0 1-2.2-1L4.6 16a1.7 1.7 0 0 1 2.4-2.4z" class="f"/>')}</span></div></div>
+    <ul><li><i class="wt">${ICO.want}</i><span><b>Swipe left</b> if you want it</span></li><li><i class="own">${ICO.have}</i><span><b>Swipe right</b> if you own it</span></li><li><i class="no">${ICO.pass}</i><span><b>Swipe down</b> to pass${fc?'':' to the next record'}</span></li><li><i>${ICO.undo}</i><span><b>Swipe up</b> ${fc?'to go back and undo it':'to go back one'}</span></li><li><i>${ICO.view}</i><span><b>Tap it</b> to see the record</span></li></ul>
+    <p class="fine">${fl?.haul&&fl.from==='unbox'&&fc?'Everything stays in your haul. Nothing goes to Discogs until you tap Add.':'Everything waits in Unsaved. Nothing goes to Discogs until you tap Submit.'} Swipes only add. To take a record off, tap Owned or On wish list.</p><button class="btn" data-dd>${again?'Got it':'Start flipping'}</button>`;
   (box.querySelector('.open')||box).append(d);d.querySelector('[data-dd]').onclick=e=>{e.stopPropagation();try{sessionStorage.setItem(DEMO,1)}catch{}d.classList.add('bye');setTimeout(()=>d.remove(),220)};d.querySelector('[data-dd]').focus({preventScroll:true})}
 // A card over the deck with a question and up to three buttons. Used for the halfway check and the end of a deal.
 function dkSay(h,p,btns){box.querySelector('#dkdemo')?.remove();const d=document.createElement('div');d.id='dkdemo';d.className='dsay';d.setAttribute('role','dialog');d.setAttribute('aria-label',h);
