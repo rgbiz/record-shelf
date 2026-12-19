@@ -6,3 +6,6 @@
 .gstat span::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,#ff5f6d,#ffc371,#5ee7a0,#4facfe,#b06ab3)}
 .gstat b{font-family:'Dela Gothic One','Arial Black',sans-serif;font-size:22px;line-height:1.1;font-weight:400}.gstat small{font-size:12px;opacity:.8;line-height:1.3}
 .gcut{margin:6px 0 0;font-size:12px;opacity:.7;font-weight:400}#mkp .gstw{margin:0}.gwhy1{margin:0;font-size:13px;opacity:.85}
+/* Picking a record by hand when Discogs didn't match its name: a search box and the vinyl it finds. */
+.glk{margin:12px 0 0;line-height:1.4}.glook{display:flex;gap:8px;margin-top:10px}.glook input{flex:1;min-width:0;font:inherit;font-size:16px;padding:10px 12px;border-radius:10px;border:1px solid #ffffff40;background:#ffffff10;color:inherit}.glook input:focus-visible{outline:2px solid #ffcf3f}
+.uvers button[role=radio][aria-checked=true]{border-color:#ffcf3f;background:#ffcf3f1f}.ctl .btn[disabled]{opacity:.45;cursor:default}

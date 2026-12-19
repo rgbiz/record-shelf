@@ -100,9 +100,10 @@ drawer.addEventListener('click',e=>{const b=e.target.closest('[data-hv],[data-hr
   if(d.hr||d.hk==='flip'){const l=h.ps.map(piled);return oneCrate({id:'haul',name:'Your haul',sub:when(h.at),bg:'#2a2016',ink:'#fff',l},d.hr)}
   if(d.hd!=null){h.need.splice(+d.hd,1);haulSave(h);return haulRedraw()}
   if(d.hm!=null){const x=h.need[+d.hm];if(!x)return;matchGo(+d.hm,h.id)}});
-// A master number from the AI is used only when the master's artist or title matches the row; otherwise the usual search runs.
-async function byMaster(a){const core=x=>bare(String(x).replace(/[([].*?[)\]]/g,' '));let main;try{main=await ds('master',{id:a.umaster})}catch(e){if(e.code==='busy'||e.code==='login')throw e;main=null}
-  if(!main||!(same(String(main.artists?.[0]?.name||'').replace(/\s\(\d+\)$/,''),a.artist)||core(main.title)===core(a.title)))return a.ucat?byCat(a):pressings(a);return verOf(a.umaster,main)}
+// A master number from the AI is used only when the master's name matches the row (the artist alone could be any of their albums),
+// and only when it has vinyl. Otherwise the usual search runs.
+async function byMaster(a){let main;try{main=await ds('master',{id:a.umaster})}catch(e){if(e.code==='busy'||e.code==='login')throw e;main=null}
+  const fall=()=>a.ucat?byCat(a):pressings(a);if(!main||mxCore(main.title)!==mxCore(mxCut(a.title)||a.title))return fall();try{return await verOf(a.umaster,main)}catch(e){if(e.code==='novinyl')return fall();throw e}}
 async function byCat(a){const core=x=>bare(String(x).replace(/[([].*?[)\]]/g,' '));let d;try{d=await ds('catno',{catno:a.ucat,artist:a.artist})}catch(e){if(e.code==='busy'||e.code==='login')throw e;return pressings(a)}
   const r=(d.results||[]).find(r=>{const[n,...t]=String(r.title).split(' - ');return same(n.replace(/\s\(\d+\)$/,'').replace(/\*$/,''),a.artist)||core(t.join(' - '))===core(a.title)});if(!r)return pressings(a);return[{id:r.id,year:r.year||'',country:r.country||'',label:r.label?.[0]||'',cat:r.catno||'',format:(r.format||[]).join(', ')}]}
 drawer.addEventListener('click',e=>{const h=e.target.closest('[data-how]'),b=e.target.closest('[data-bub]'),c=e.target.closest('[data-dgclr]');if(!h&&!b&&!c)return;e.stopPropagation();
