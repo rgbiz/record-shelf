@@ -45,7 +45,7 @@ main{display:flex;flex-direction:column}main>*{order:4}
 /* The idea */
 .vs{display:grid;gap:14px}.vcard{background:#fff;border-radius:20px;padding:24px 26px;box-shadow:0 1px 0 var(--lip)}.vcard b{font:400 22px/1.15 "Dela Gothic One","Arial Black",sans-serif;display:block;margin-bottom:8px}.vcard p{color:var(--soft)}
 /* The idea: one Grail up top shows what a holographic-card record looks like (Rob, Dec 19) */
-.idgr{display:block;padding:6px 0 18px}.idgr .egr{max-width:330px;margin:0 auto}.idgr .slv{width:62%}
+.idgr{display:block;padding:0 0 22px}.idgr .egr{width:min(100%,380px);margin:0 auto}.idgr .slv{width:56%;margin-left:9%}.idgr figcaption{font-size:16px}
 .vcard.gold{background:var(--gold)}.vcard.gold p{color:var(--ink)}.vs .fine{color:var(--soft);opacity:1}
 
 /* Four ways in */
