@@ -54,14 +54,19 @@ const shopLoad=src=>new Promise((ok,no)=>{if(window.Quagga)return ok();const s=d
 async function shopReader(){if(SHOP.read)return SHOP.read;
   if('BarcodeDetector'in window)try{const f=await BarcodeDetector.getSupportedFormats(),want=['ean_13','upc_a','ean_8','upc_e'].filter(x=>f.includes(x));if(want.length){const d=new BarcodeDetector({formats:want});return SHOP.read=async v=>(await d.detect(v))[0]?.rawValue||''}}catch{}
   await shopLoad(SHOPQ);SHOP.q=true;const cv=document.createElement('canvas');
-  return SHOP.read=v=>new Promise(ok=>{const w=Math.min(960,v.videoWidth||0);if(!w)return ok('');const h=Math.round(w*v.videoHeight/v.videoWidth);cv.width=w;cv.height=h;cv.getContext('2d').drawImage(v,0,0,w,h);
-    try{Quagga.decodeSingle({src:cv.toDataURL('image/jpeg',.85),numOfWorkers:0,locate:true,inputStream:{size:w},decoder:{readers:['ean_reader','upc_reader','ean_8_reader','upc_e_reader']}},r=>ok(r?.codeResult?.code||''))}catch{ok('')}})}
+  // Every other frame reads only the yellow box, cut out and enlarged (best when the barcode is lined up, and glare elsewhere doesn't matter);
+  // the frames between search the whole picture for a barcode at any angle. Records use 12 or 13 digit barcodes, so the short kinds are left out here:
+  // they misread pieces of a long barcode.
+  let n=0;const q=(src,locate,size)=>new Promise(ok=>{try{Quagga.decodeSingle({src,numOfWorkers:0,locate,inputStream:{size},locator:{patchSize:'medium',halfSample:true},decoder:{readers:['ean_reader','upc_reader']}},r=>ok(r?.codeResult?.code||''))}catch{ok('')}});
+  return SHOP.read=async v=>{const W=v.videoWidth||0,H=v.videoHeight||0;if(!W)return'';const x=cv.getContext('2d');
+    if(n++%2===0){const sx=W*.08,sy=H*.28,sw=W*.84,sh=H*.44,w=1000,h=Math.round(w*sh/sw);cv.width=w;cv.height=h;x.drawImage(v,sx,sy,sw,sh,0,0,w,h);return q(cv.toDataURL('image/jpeg',.9),false,w)}
+    const w=Math.min(960,W),h=Math.round(w*H/W);cv.width=w;cv.height=h;x.drawImage(v,0,0,w,h);return q(cv.toDataURL('image/jpeg',.85),true,w)}}
 // A barcode's last digit checks the others, so a misread is thrown away instead of looked up.
 const gtinOK=c=>{if(!/^(\d{8}|\d{12}|\d{13}|\d{14})$/.test(c))return false;const d=[...c].map(Number),k=d.pop();let s=0;d.reverse().forEach((x,i)=>s+=x*(i%2?1:3));return(10-s%10)%10===k};
 function shopLoop(){clearTimeout(SHOP.t);if(!SHOP.on)return;SHOP.t=setTimeout(async()=>{const v=$('#shop video');if(SHOP.busy||document.body.classList.contains('rvon')||document.hidden||!v||v.readyState<2)return shopLoop();
   let c='';try{c=String(await(await shopReader())(v)||'').replace(/\D/g,'')}catch(e){console.warn(e);if(e.message==='reader')return shopSay('The barcode reader didn\'t load. Type the number under the barcode instead.',1)}
   // Quagga reads a frame at a time, so it has to see the same number twice in a row. The browser's own reader is sure the first time.
-  if(gtinOK(c)){if(!SHOP.q||c===SHOP.prev){SHOP.prev='';return shopGot(c)}SHOP.prev=c}else SHOP.prev='';shopLoop()},SHOP.q?300:220)}
+  if(gtinOK(c)){if(!SHOP.q||c===SHOP.prev){SHOP.prev='';return shopGot(c)}SHOP.prev=c;SHOP.prevAt=Date.now()}else if(Date.now()-(SHOP.prevAt||0)>1500)SHOP.prev='';shopLoop()},SHOP.q?200:220)}
 function shopBeep(){try{navigator.vibrate?.(60)}catch{}try{const x=SHOP.ac||=new(window.AudioContext||window.webkitAudioContext)(),o=x.createOscillator(),g=x.createGain();o.frequency.value=1250;g.gain.setValueAtTime(.12,x.currentTime);g.gain.exponentialRampToValueAtTime(.001,x.currentTime+.12);o.connect(g).connect(x.destination);o.start();o.stop(x.currentTime+.13)}catch{}}
 // Discogs keeps a record's barcode as printed. A UPC can read with an extra 0 in front (as EAN-13), or without it, so both are tried.
 // Signed in, this browser asks Discogs itself. Signed out, our server asks for it (functions/api/barcode.js), so scanning needs no account.
@@ -77,8 +82,8 @@ async function shopGot(code,typed){if(!typed&&code===SHOP.last&&Date.now()-SHOP.
     const a=await albumFrom(r);a.ustore=SHOP.mode;SHOP.last=code;SHOP.lastAt=Date.now();const m=shopMem();m.list=[{id:a.id,code,artist:a.artist,title:a.title,cover:a.cover||r.cover||'',rel:r.rel,master:r.master,pname:r.pname},...m.list.filter(x=>x.id!==a.id)].slice(0,40);shopKeep(m);
     const i=$('#shop .shtype input');if(i)i.value='';
     // From Library: straight into Unsaved as Own it. A record already on your shelf is left alone.
-    if(SHOP.mode==='shelf'){const had=youOwn(a)?'own':inPile(a);if(!had||had==='want')pileTog(a,'have');shopDraw();return shopSay(had==='own'?`${a.title} is already on your shelf. Scan the next one.`:had==='have'?`${a.title} is already waiting in Unsaved. Scan the next one.`:`Added ${a.title} as Own it. Scan the next one.`)}
-    shopDraw();shopSay('Point your camera at the next barcode.');recOpen(a)}
+    const demo=TEST&&TEST!=='real'?`Read ${code}. Test mode always shows the same sample album. `:'';if(SHOP.mode==='shelf'){const had=youOwn(a)?'own':inPile(a);if(!had||had==='want')pileTog(a,'have');shopDraw();return shopSay(demo+(had==='own'?`${a.title} is already on your shelf. Scan the next one.`:had==='have'?`${a.title} is already waiting in Unsaved. Scan the next one.`:`Added ${a.title} as Own it. Scan the next one.`))}
+    shopDraw();shopSay(demo+'Point your camera at the next barcode.');recOpen(a)}
   catch(e){shopSay(e.code==='login'?'Your Discogs sign-in ran out. Sign in again, or sign out to keep scanning.':e.code==='busy'?'Discogs is busy. Wait a few seconds, then scan again.':'Couldn\'t reach Discogs. Check your signal and scan again.',1)}
   finally{SHOP.busy=false;shopLoop()}}
 // Back from an album page: show what was marked on it.
