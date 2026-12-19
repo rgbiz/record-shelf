@@ -1,4 +1,5 @@
-// The saving icon in the top bar. While records go to Discogs a small record spins there, with a ring that fills as they land.
+// The saving icon in the top bar. Before a save, while records wait in Unsaved, it sits still with the count on it and a tap opens Unsaved.
+// The saving part: While records go to Discogs a small record spins there, with a ring that fills as they land.
 // Tap it to see how the save is going (the same words the old bottom bar had), tap again or anywhere else to fold it back.
 // A save that stopped shows the record still, with a yellow "!": the panel has Finish saving and Put back in Unsaved.
 // When it's done the record turns gold; one tap opens the finished haul. If some didn't save, the panel says which and why.
@@ -14,7 +15,11 @@ function svdHosts(){const top=$('.top'),sp=$('#space');
 const svdLabel=s=>s.k==='run'?`Saving to Discogs, ${s.d} of ${s.n}. Tap to see progress`:s.k==='other'?'Saving to Discogs in another tab':s.k==='login'?`${plural(s.left,'record')} still to save. Tap to finish`:s.k==='stalled'?`Your save didn't finish. Tap to finish it`:s.bad?.length?`${s.bad.length} didn't save. Tap to see why`:`${plural(s.ok,'record')} saved to Discogs. Tap to open your haul`;
 // Called from pbarUI every time the save moves on. The panel only redraws when something changes, so a button never moves under your finger.
 function svDotUI(){const s=typeof saveState==='function'&&ONE&&!PARTY?saveState():null,L=svdHosts(),ok=s?.k==='done'&&!s.bad.length;
-  if(!s){for(const b of L)b.hidden=true;SVD.k='';return svdShut()}
+  if(!s){svdShut();SVD.k='';
+    // Nothing saving, but records wait in Unsaved: the same record sits still with the count on it, and a tap opens Unsaved.
+    const n=typeof pileN==='function'?pileN():0,here=room==='flip'&&fl?.view==='pile'||room==='unbox'||room==='haul';
+    for(const b of L){b.hidden=!n||here;if(b.hidden)continue;b.dataset.k='wait';b.classList.remove('pop','bad');b.querySelector('.svbdg').textContent=n>99?'99+':String(n);b.setAttribute('aria-label',`${plural(n,'record')} unsaved, not on Discogs yet. Tap to review and submit`);b.removeAttribute('aria-expanded')}
+    return svdRing(0)}
   const bdg=s.k==='stalled'||s.k==='login'?'!':s.k==='done'?(s.bad.length?String(s.bad.length):'✓'):'';
   const k=s.k+':'+(s.n||0)+':'+(s.left??'')+':'+(s.bad?.length||0)+':'+(s.ok||0);
   for(const b of L){b.hidden=false;if(b.dataset.k!==s.k){b.dataset.k=s.k;b.classList.remove('pop');if(s.k==='done'||s.k==='run'){void b.offsetWidth;b.classList.add('pop')}}
@@ -34,7 +39,7 @@ function svdShut(){SVD.open=false;const p=$('#svpanel');if(p)p.hidden=true;for(c
 // Done and all saved: the tap opens the haul and the icon goes away.
 function svdDone(s){clearTimeout(SVQ.hide);SVQ.last=null;svdShut();pileUI();if(s.id)openHaul(s.id)}
 document.addEventListener('click',e=>{const d=e.target.closest?.('[data-svdot]');
-  if(d){const s=saveState();if(!s)return;if(s.k==='done'&&!s.bad.length)return svdDone(s);return SVD.open&&SVD.from===d?svdShut():svdOpen(d)}
+  if(d){const s=saveState();if(!s)return d.dataset.k==='wait'?openPile():void 0;if(s.k==='done'&&!s.bad.length)return svdDone(s);return SVD.open&&SVD.from===d?svdShut():svdOpen(d)}
   if(e.target.closest?.('[data-svfold]'))return svdShut();
   // Any button in the panel does its thing (save-bar.js handles it) and the panel folds away.
   if(e.target.closest?.('#svpanel')){if(e.target.closest('[data-sv]'))setTimeout(svdShut);return}

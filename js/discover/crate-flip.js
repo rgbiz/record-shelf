@@ -86,7 +86,7 @@ function pileUI(){tabBadges();const b=$('.top .pileb'),hb=$('.top .haulb');if(!b
   hb.innerHTML=box2+(SUB.run||nu?'<b class="pbn"></b>':'');hb.setAttribute('aria-label',SUB.run?'Your hauls, one is sending to Discogs':nu?'Your hauls, a new one is in':'Your hauls');pbarUI()}
 // Picks you haven't submitted follow you around: a bar above the player until you submit or clear the pile.
 // A save to Discogs doesn't use this bar any more: it shows as the small icon in the top bar (save-dot.js).
-// Saving shows as the record icon in the top bar (save-dot.js). Records waiting in Unsaved show as the count on Browse and on the Unsaved tab, so there's no bar along the bottom.
+// The record icon in the top bar (save-dot.js) shows both records waiting in Unsaved and a save under way, so there is no bar along the bottom.
 function pbarUI(){if(!ONE||PARTY)return;svDotUI()}
 function openPile(){if(!fl)flipRoom();fl.view='pile';fl.note='';fl.back=box.open?1:0;if(room!=='flip'&&room!=='unbox'&&room!=='haul')fl.backRoom=room;box.close();enter('flip');oneView('browse');oneTop()}
 let HV='';function openHaul(id){HV=id||hauls()[0]?.id||'';if(SVQ.last?.id&&SVQ.last.id===HV&&!SVQ.last.bad.length){clearTimeout(SVQ.hide);SVQ.last=null}if(fl){fl.view='';fl.back=0}box.close();enter(HV?'haul':'hauls');oneView('browse');oneTop()}
