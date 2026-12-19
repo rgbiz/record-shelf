@@ -114,7 +114,7 @@ document.addEventListener('click',e=>{if(e.target.closest?.('.shopt a[href^="/au
 // Want it, Own it (picked already) and Don't save. Tapping the cover or the title opens the album page, songs and all; closing it comes back here.
 // Double-tapping the cover wants it, as in Home. The 30-second clip plays from the mini player. Don't save isn't a dislike: you scanned it, so it caught your eye.
 const shopKey=a=>slug(a.artist+' '+a.title);
-function shopShow(a,demo='',had=''){const s=$('#shop');if(!s)return;if(SHOP.cur!==a){shopHush();SHOP.spun=false}SHOP.cur=a;s.classList.add('res');s.classList.remove('first');const k=youOwn(a)?'own':inPile(a),n=shopWaiting();
+function shopShow(a,demo='',had=''){const s=$('#shop');if(!s)return;if(SHOP.cur!==a)shopHush();SHOP.cur=a;s.classList.add('res');s.classList.remove('first');const k=youOwn(a)?'own':inPile(a),n=shopWaiting();
   // The clip waits in the mini player, paused: a record store is no place for sound that starts by itself.
   clipFind(a).then(u=>{if(SHOP.cur!==a||!SHOP.on)return;const au=clipAudio();if(u&&au.src!==u){au.pause();au.src=u}shopCred();oneMini()});
   const note=k==='own'?'Already on your shelf.':!k?'Not saved.':had==='have'?'Already waiting in Unsaved.':`In Unsaved as ${k==='want'?'Want it':'Own it'}. Nothing goes to Discogs until you Submit.`;
@@ -130,12 +130,10 @@ function shopHush(){CLIP.au?.pause()}
 function shopCred(){const a=SHOP.cur,c=$('#shop .shcred');if(!a||!c)return;const pl=CLIP.au&&!CLIP.au.paused&&CLIP.au.src===a.prev;if(pl){c.dataset.on='1';try{sessionStorage.setItem('going-gold.scantip','1')}catch{}$('#shop .shtip')?.remove()}
   if(a.prevAt)c.href=a.prevAt;c.hidden=!(a.prevAt&&c.dataset.on)}
 // The scan page is a clip host: while it shows, the mini player runs its record's preview, and tapping the bar opens the album page, as in Home.
-clipHost({live:()=>!!SHOP.on&&!SHOP.spun&&!!$('#shop')?.classList.contains('res'),rec:()=>SHOP.cur,open:a=>recOpen(a),play:()=>{const au=clipAudio();au.muted=false;au.play().catch(()=>{})},resize:()=>requestAnimationFrame(shopBottom)});
+clipHost({live:()=>!!SHOP.on&&!!$('#shop')?.classList.contains('res'),rec:()=>SHOP.cur,open:a=>recOpen(a),play:()=>{const au=clipAudio();au.muted=false;au.play().catch(()=>{})},resize:()=>requestAnimationFrame(shopBottom)});
 for(const ev of['play','pause'])clipAudio().addEventListener(ev,()=>shopCred());
-// Playing the album in the real player (Spotify, from its album page) stops the clip, and the mini player follows the song you played until the next scan.
-{const f=load;load=function(...x){if(SHOP.on){shopHush();SHOP.spun=true;const m=$('#mini');if(m)delete m.dataset.a;$('#shop .shtip')?.remove()}return f.apply(this,x)}}
-// Once the song is playing, the mini player's tap goes to the turntable, so the scanner steps aside for it.
-document.addEventListener('click',e=>{if(SHOP.on&&SHOP.spun&&e.target.closest?.('#mini')&&!e.target.closest('.mpl'))shopStop()},true);
+// Playing the album in the real player (Spotify, from its album page) stops the clip. As in Home, the mini player keeps showing the scanned record: play runs its clip, a tap opens its album page, never the turntable.
+{const f=load;load=function(...x){if(SHOP.on)shopHush();return f.apply(this,x)}}
 // One tap on the cover opens the album page; two taps want it (Home's gesture).
 function shopArt(){const a=SHOP.cur;if(!a)return;if(SHOP.tap&&Date.now()-SHOP.tap<300){clearTimeout(SHOP.tapT);SHOP.tap=0;if(inPile(a)!=='want')pileTog(a,'want');shopDraw();shopShow(a);const b=$('#shop .fdburst');b?.classList.remove('on');void b?.offsetWidth;b?.classList.add('on');return}
   SHOP.tap=Date.now();SHOP.tapT=setTimeout(()=>{SHOP.tap=0;recOpen(a)},300)}
@@ -153,7 +151,7 @@ function shopRes(k){const a=SHOP.cur,s=$('#shop');if(!a||!s)return;
   if(k==='art')return shopArt();
   if(k==='view')return recOpen(a);
   if(k==='review'){shopHush();return shopDone()}
-  if(k==='next'){shopHush();SHOP.spun=false;s.classList.remove('res');SHOP.cur=null;oneMini();routeSoon();shopSay('Point your camera at the next barcode.');if(SHOP.stream)return shopLoop();if(!shopSeen()){s.classList.add('first');s.querySelector('.shfirst').innerHTML=shopIntro(1)+shopGoBtns('Start scanning');return}return shopCam()}}
+  if(k==='next'){shopHush();s.classList.remove('res');SHOP.cur=null;oneMini();routeSoon();shopSay('Point your camera at the next barcode.');if(SHOP.stream)return shopLoop();if(!shopSeen()){s.classList.add('first');s.querySelector('.shfirst').innerHTML=shopIntro(1)+shopGoBtns('Start scanning');return}return shopCam()}}
 // Back from a scan page (the browser's Back, or the address without an album) returns to the camera.
 function shopRoute(mode,k){if(!SHOP.on||SHOP.mode!==mode)return shopGo(mode,k);if(k){if(!SHOP.cur||shopKey(SHOP.cur)!==k)shopAt(k);return}if($('#shop')?.classList.contains('res'))shopRes('next')}
 document.addEventListener('click',e=>{const b=e.target.closest?.('#shop .shres [data-shop]');if(!b)return;e.stopImmediatePropagation();shopRes(b.dataset.shop)},true);
