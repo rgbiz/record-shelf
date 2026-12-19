@@ -29,14 +29,14 @@
 .svdot[data-k=done] .svr1{stroke:#ffd23f;stroke-dasharray:100 100}
 .svdot[data-k=done] .svbdg{background:#fff;color:#111}
 .svdot[data-k=done].bad .svbdg{background:#ff8a80}
-.svdot[data-k=done]::after{content:"";position:absolute;inset:-4px;border-radius:50%;box-shadow:0 0 0 0 #ffd23f99;animation:svglow 2.2s ease-out infinite}
+.svdot[data-k=done]::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 0 #ffd23f99;animation:svglow 2.2s ease-out infinite}
 .svdot.pop svg{animation:svpop .7s cubic-bezier(.2,1.6,.4,1)}
 .svdot.pop .svshine{animation:svshine 1.2s ease-out .2s 2}
 @keyframes svspin{to{transform:rotate(360deg)}}
 @keyframes svnudge{0%,100%{transform:rotate(0)}25%{transform:rotate(-14deg)}50%{transform:rotate(10deg)}75%{transform:rotate(-5deg)}}
 @keyframes svpop{0%{transform:scale(.4) rotate(-120deg)}60%{transform:scale(1.18)}100%{transform:scale(1) rotate(0)}}
 @keyframes svshine{0%{opacity:0}30%{opacity:1}100%{opacity:0}}
-@keyframes svglow{0%{box-shadow:0 0 0 0 #ffd23f99}70%,100%{box-shadow:0 0 0 10px #ffd23f00}}
+@keyframes svglow{0%{box-shadow:0 0 0 0 #ffd23f99}70%,100%{box-shadow:0 0 0 7px #ffd23f00}}
 @media(prefers-reduced-motion:reduce){.svdot *,.svdot svg,.svdot::after{animation:none!important}}
 /* Phone: the icon sits between Turntable/Spotify and the menu button. */
 @media(max-width:600px){
