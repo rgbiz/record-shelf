@@ -75,6 +75,10 @@ function shopBeep(){try{navigator.vibrate?.(60)}catch{}try{const x=SHOP.ac||=new
 // Signed in, this browser asks Discogs itself. Signed out, it asks MusicBrainz (free, no key, one ask a second per person), because Discogs
 // turns away our server: Cloudflare's addresses are shared with lots of other sites (Rob, Dec 19). The barcode rides along, so the exact
 // Discogs pressing is found from it at Submit, once they've signed in. Our server is only a last try.
+// One barcode can cover several pressings: a US copy and the Japanese one with its obi often share it (Rob's Midnights, Dec 19).
+// Pick the vinyl copy from your own country first, then a big Western release, and a copy named in another script last.
+const BCREG=(navigator.language||'').split('-')[1]?.toUpperCase()||'US',bcScore=r=>{const c=r.country||'',t=String(r.title||'');return((r.format||[]).some(f=>/vinyl|\blp\b/i.test(f))?100:0)+(c===BCREG||c==='UK'&&BCREG==='GB'?20:0)+(/^(US|UK|Europe|Worldwide|UK & Europe|USA & Europe|Canada)$/.test(c)?10:0)-(c==='Japan'&&BCREG!=='JP'?20:0)-(/[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af\u0400-\u04ff]/.test(t)?30:0)};
+const bcPick=l=>l.map((r,i)=>[r,bcScore(r)-i*.01]).sort((a,b)=>b[1]-a[1])[0]?.[0];
 const bcTries=c=>[c,...c.length===13&&c[0]==='0'?[c.slice(1)]:c.length===12?['0'+c]:[]];
 const mbAsk=async c=>{let r;try{r=await fetch('https://musicbrainz.org/ws/2/release?fmt=json&limit=10&query='+encodeURIComponent('barcode:'+c),{headers:{Accept:'application/json'}})}catch{throw oops('net')}if(r.status===503)throw oops('busy');if(!r.ok)throw oops('discogs');const d=await r.json().catch(()=>({}));
   return(d.releases||[]).filter(x=>x.title&&x['artist-credit']?.length).map(x=>({mb:1,title:x['artist-credit'].map(a=>(a.name||a.artist?.name||'')+(a.joinphrase||'')).join('').trim()+' - '+x.title,year:(x.date||'').slice(0,4),country:x.country||'',label:(x['label-info']||[]).map(l=>l.label?.name).filter(Boolean).slice(0,1),format:(x.media||[]).map(m=>m.format||'').filter(Boolean),cover_image:''}))};
@@ -82,7 +86,7 @@ const shopAsk=async c=>{if(me&&!TEST)return(await ds('barcode',{code:c})).result
   let r;try{r=await fetch('/api/barcode?code='+c)}catch{throw err||oops('net')}const d=await r.json().catch(()=>({}));if(!r.ok){if(err)throw err;return[]}return d.results||[]};
 async function shopLook(code){if(TEST){try{return await shopLook1(code)}catch(e){return{...SHOPDEMO,demo:String(e.why||e.message||'no answer')}}}return shopLook1(code)}
 async function shopLook1(code){const tries=me&&!TEST?bcTries(code):[code];
-  for(const c of tries){const l=await shopAsk(c);if(!l.length)continue;const r=l.find(r=>(r.format||[]).some(f=>/vinyl/i.test(f)))||l[0];
+  for(const c of tries){const l=await shopAsk(c);if(!l.length)continue;const r=bcPick(l);
     return{...dgSplit(r.title),year:r.year||'',cover:/spacer\.gif/.test(r.cover_image||'')?'':r.cover_image||'',rel:r.mb?0:r.id,master:r.mb?0:r.master_id||0,pname:r.mb?'':[r.year,r.country,r.label?.[0]].filter(Boolean).join(' · '),ubc:code,mb:r.mb||0}}return null}
 // Test modes on the preview look barcodes up for real through our server. Only if Discogs can't be reached does every barcode become this record, so the screens can still be checked.
 const SHOPDEMO={artist:'Refused',title:'The Shape Of Punk To Come',year:'1998',cover:'',rel:0,master:0,pname:''};

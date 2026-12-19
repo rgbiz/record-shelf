@@ -12,7 +12,7 @@ t(gtinOK('036000291452')&&gtinOK('0036000291452')&&gtinOK('4006381333931')&&gtin
 t(!gtinOK('036000291453')&&!gtinOK('12345')&&!gtinOK(''),'a misread or short number is thrown away');
 // Looking a barcode up on a pretend Discogs.
 const dgLine=pick(from,/^const dgArtist=/)+'\n'+pick(from,/^const dgSplit=/);
-const look=scan.match(/const bcTries=[\s\S]*?return null\}/)[0],ask='';
+const look=scan.match(/const BCREG=[\s\S]*?return null\}/)[0],ask='';
 const mk=(db,me='rob',test='',mbdb={})=>{const calls=[];const ds=async(op,m)=>{calls.push(m.code);return{results:db[m.code]||[]}};
   const fetch=async u=>{const x=new URL(u,'https://x');if(x.hostname==='musicbrainz.org'){const c=x.searchParams.get('query').replace('barcode:','');calls.push('mb:'+c);return{ok:true,status:200,json:async()=>({releases:mbdb[c]||[]})}}const c=x.searchParams.get('code');calls.push('server:'+c);return{ok:true,json:async()=>({results:db[c]||[]})}};
   return{calls,fn:new Function('ds','TEST','me','fetch','oops',dgLine+'\nconst SHOPDEMO={demo:0};'+ask+'\n'+look+';return shopLook')(ds,test,me,fetch,c=>Error(c))}};
@@ -27,6 +27,9 @@ const mk=(db,me='rob',test='',mbdb={})=>{const calls=[];const ds=async(op,m)=>{c
 // Signed out: MusicBrainz from the visitor's own browser, and the barcode rides along for Submit.
 {const w=mk({},'','',{'602445790067':[{title:'The Shape Of Punk To Come',date:'2010-06-01',country:'US','artist-credit':[{name:'Refused'}],media:[{format:'12" Vinyl'}],'label-info':[{label:{name:'Epitaph'}}]}]});const r=await w.fn('602445790067');t(r&&r.artist==='Refused'&&r.title==='The Shape Of Punk To Come'&&r.year==='2010'&&!r.rel&&r.ubc==='602445790067'&&w.calls.join()==='mb:602445790067','signed out: MusicBrainz names the album, no Discogs pressing yet, barcode kept for Submit')}
 {const w=mk({},'','',{'0602445790067':[{title:'X','artist-credit':[{name:'A',joinphrase:' & '},{name:'B'}]}]});const r=await w.fn('602445790067');t(r&&r.artist==='A & B'&&w.calls.join()==='mb:602445790067,mb:0602445790067','signed out: tries the barcode with an extra 0 too, and joins two artists')}
+
+// One barcode, several pressings: the Japanese copy (named in Japanese) loses to the US one, even when Discogs lists it first.
+{const w=mk({'602445790067':[{id:9,title:'テイラー・スウィフト - Midnights = ミッドナイツ',format:['Vinyl','LP'],country:'Japan',year:'2024'},{id:8,title:'Taylor Swift - Midnights',format:['Vinyl','LP'],country:'US',year:'2022'},{id:7,title:'Taylor Swift - Midnights',format:['CD'],country:'US'}]});const r=await w.fn('602445790067');t(r&&r.rel===8&&r.artist==='Taylor Swift','one barcode for US and Japanese pressings: the US vinyl wins, named in English')}
 {const w=mk({});t(await w.fn('0045778654220')===null,'a barcode Discogs doesn\'t know says so instead of guessing')}
 {const w=mk({'036000291452':[{id:7,title:'Artist - Album',format:['Vinyl']}]},'');const r=await w.fn('036000291452');t(r&&r.rel===7&&w.calls.join()==='mb:036000291452,mb:0036000291452,server:036000291452','signed out and MusicBrainz has nothing: our server is the last try, no sign-in needed')}
 {const w=mk({'0720642442524':[{id:9,title:'Nirvana (2) - Nevermind*',format:['Vinyl'],cover_image:'https://s.discogs.com/spacer.gif'}]});const r=await w.fn('720642442524');t(r&&r.artist==='Nirvana'&&r.cover==='','a 12-digit UPC also tries with a 0 in front; Discogs\' number suffixes and blank covers are dropped')}
