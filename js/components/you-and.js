@@ -14,7 +14,7 @@ async function yaRows(kind){try{const c=JSON.parse(sessionStorage.getItem(SHELVE
 const yaFake=()=>({have:mine.filter((a,i)=>i%3===0),want:mine.filter((a,i)=>i%4===1),cap:false});
 async function yaLoad(){if(YA.of===me&&YA.st)return;Object.assign(YA,{of:me,st:'busy'});
   try{if(TEST)Object.assign(YA,yaFake());else{const h=await yaRows('records'),w=await yaRows('wants');Object.assign(YA,{have:h.rows,want:w.rows,cap:h.cap||w.cap})}YA.st='ok'}catch(e){YA.st='err';YA.err=e?.code||'discogs'}
-  for(const el of document.querySelectorAll('[data-ya]'))el.outerHTML=youAnd(el.dataset.ya);const s=yaShare(mine,YA.have,YA.want),miss=[...s.common,...s.wants].slice(0,YAN*2).filter(a=>!a.cover);if(miss.length)setTimeout(()=>fill(miss))}
+  for(const el of document.querySelectorAll('[data-ya]'))el.outerHTML=youAnd(el.dataset.ya);const s=yaShare(mine,YA.have,YA.want),miss=[...s.common,...s.wants].slice(0,YAN*2).filter(a=>!a.cover);if(miss.length)setTimeout(()=>fill(miss));msRedraw()}
 const yaRow=(t,l)=>l.length?`<div class="yar"><small>${t}</small><div class="yacv">${l.slice(0,YAN).map(a=>`<a class="yac" href="${esc(albumPath(a))}" data-rvo title="${esc(a.title+' · '+a.artist)}">${cover(a,'wrap')}</a>`).join('')}</div></div>`:'';
 // The one spot under the top of a profile.
 function youAnd(n){if(!PROF||PARTY||ownP()||shutP()||!mine.length)return'';const her=esc(n),p=FR.prof||{},nj=p.joined===false;
