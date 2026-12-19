@@ -46,6 +46,6 @@ body.shopon{overflow:hidden}
 .shrow b{font-size:14px;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.shrow small{font-size:13px;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .shrow em{font-style:normal;font-size:12px;font-weight:700;align-self:flex-start;padding:2px 7px;border-radius:3px;background:#ffffff22}.shrow em.own{background:#ffcf3f;color:#111}.shrow em.want{background:#fff;color:#111}
 .shn{margin:12px 0 0;font-size:15px;opacity:.9}
-@media(max-width:860px){.shopc{margin:0 16px 18px;flex-wrap:wrap}.shopgo{flex:1 1 100%}.shopb{width:100%}.shopb .aiqb{flex:1;justify-content:center}.shcam{aspect-ratio:3/4;max-height:46dvh}}
+@media(max-width:860px){.shopc{margin:0 16px 18px;flex-wrap:wrap}.shopgo{flex:1 1 100%}.shopb{width:100%}.shcam{aspect-ratio:3/4;max-height:46dvh}}
 /* A pasted link: one line above the results. */
 #plink{margin:0 0 16px;padding:10px 14px;border-radius:8px;background:#0000002e;font-weight:700;max-width:760px}#plink.warn{background:#ffcf3f;color:#111}
