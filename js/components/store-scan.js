@@ -35,10 +35,11 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-shop]');if
   if(k.startsWith('open:')){const x=shopMem().list[+k.slice(5)];if(!x)return;const a=all.get(x.id);if(a)return recOpen(a);albumFrom(x).then(recOpen)}});
 const shopSay=(t,warn)=>{const p=$('#shop .shsay');if(!p)return;p.textContent=t;p.classList.toggle('warn',!!warn)};
 // Signed out and the free lookup didn't know it: signing in with Discogs finds it, or they can type the name.
-const shopSayIn=t=>{const p=$('#shop .shsay');if(!p)return;p.classList.add('warn');p.innerHTML=`${esc(t)} <a class="lk" href="${esc(signin(location.pathname))}">Sign in with Discogs</a> to look it up, or type the album name into Search.`};
+const shopSayIn=t=>{const p=$('#shop .shsay');if(!p)return;p.classList.add('warn');p.innerHTML=`${esc(t)} <a class="lk" href="${esc(signin(shopHere()))}">Sign in with Discogs</a> to look it up, or type the album name into Search.`};
 // How it works shows first, before the camera opens: once a visit when signed out, once ever when signed in (Rob, Dec 19). After that the steps sit under the camera.
 // Signed out: Discogs sign-in first, for the exact pressing as you scan (Rob, Dec 19). Skipping it scans with the free lookup, and the exact pressing is matched at Submit.
-const shopGoBtns=go=>me&&TEST!=='out'?`<button class="btn shstart" data-shop="start">${go}</button>`:`<a class="btn shstart" href="${esc(signin(location.pathname))}">Sign in with Discogs for exact pressings</a><p class="shskip"><button type="button" class="lk" data-shop="start">Scan without signing in</button>, and we'll match the exact pressing when you sign in to submit.</p>`;
+const shopHere=()=>SHOP.mode==='shelf'?'/scan':'/store/scan';
+const shopGoBtns=go=>me&&TEST!=='out'?`<button class="btn shstart" data-shop="start">${go}</button>`:`<div class="shopts"><div class="shopt"><a class="btn shstart" href="${esc(signin(shopHere()))}">Sign in with Discogs</a><small>Get the exact pressing as you scan.</small></div><div class="shopt"><button type="button" class="btn shalt" data-shop="start">Scan without signing in</button><small>We'll match the exact pressing when you sign in to submit.</small></div></div>`;
 const SHOPHK='going-gold.scanhow',shopSeen=()=>me&&TEST!=='out'?!!SAFE.get(SHOPHK):!!sessionStorage.getItem(SHOPHK),shopSaw=()=>{try{sessionStorage.setItem(SHOPHK,'1')}catch{}if(me&&TEST!=='out')SAFE.set(SHOPHK,1)};
 function shopGo(mode){SHOP.mode=mode;setTimeout(()=>typeof routeSoon==='function'&&routeSoon());const s=shopUI();s.querySelector('.shtl b').textContent=mode==='shelf'?'Scan your records':'Scan records';s.setAttribute('aria-label',mode==='shelf'?'Scan your records':'Scan records');s.hidden=false;document.body.classList.add('shopon');SHOP.on=true;shopDraw();shopSay(mode==='shelf'?'Point your camera at the barcode on a record you own.':'Point your camera at the barcode on the back of a sleeve.');const first=!shopSeen();s.classList.toggle('first',first);if(first){s.querySelector('.shfirst').innerHTML=shopIntro(1)+shopGoBtns('Start scanning');return}shopCam()}
 function shopStop(){SHOP.on=false;setTimeout(()=>typeof routeSoon==='function'&&routeSoon());clearTimeout(SHOP.t);SHOP.stream?.getTracks().forEach(t=>t.stop());SHOP.stream=null;const s=$('#shop');if(s){s.hidden=true;s.querySelector('video').srcObject=null}document.body.classList.remove('shopon')}
@@ -103,3 +104,6 @@ async function shopGot(code,typed){if(!typed&&code===SHOP.last&&Date.now()-SHOP.
 // Back from an album page: show what was marked on it.
 new MutationObserver(()=>{if(SHOP.on&&!document.body.classList.contains('rvon'))shopDraw()}).observe(document.body,{attributes:true,attributeFilter:['class']});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&SHOP.on){SHOP.stream?.getTracks().forEach(t=>t.stop());SHOP.stream=null}else if(SHOP.on&&!SHOP.stream)shopCam()});
+
+// Signing in from How it works: they've read it, so the scanner opens straight away when Discogs sends them back.
+document.addEventListener('click',e=>{if(e.target.closest?.('.shopt a[href^="/auth/start"]')){try{sessionStorage.setItem(SHOPHK,'1')}catch{}SAFE.set(SHOPHK,1)}},true);
