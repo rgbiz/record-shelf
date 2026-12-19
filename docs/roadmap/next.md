@@ -17,7 +17,7 @@ Changed December 16, 2026: YouTube is no longer a way to listen to your own reco
 
 - Everyday listening is Spotify's own player. On a phone, a small "Open in Spotify" link takes you to the whole album in the Spotify app.
 - The big "Play in the Spotify app" button is gone.
-- YouTube stays only at a Needle Drop, filling in when Spotify can't. Radio, when it's built, is planned on YouTube too: decide that again before building it.
+- YouTube stays only at a Needle Drop, filling in when Spotify can't.
 
 ## 3. Crate Flip, and building your collection by swiping
 
@@ -32,7 +32,6 @@ Still worth a second look: Garbage's two albums (the band is credited, and Butch
 ## Later
 
 - **Needle Drop.** Built and hidden. Open `/?try=party` to try it. It needs one real test first: a laptop, a friend's phone and three songs. Check that each song starts by itself and that full songs play, not previews.
-- **Radio.** Stations that play from YouTube, with everyone hearing about the same thing at once.
 - **Community runs.** The Hauls feed (Activity) and following friends are built.
 - **Borrowed Tastes, a friends crate in Discover.** Replaces Surprise me (Rob, December 17, 2026). Built December 19, 2026 (`js/discover/borrowed.js`): your browser reads the crates of up to 12 friends you follow (newest 300 records each) from Discogs, keeps the albums that are on your Spotify playlists and that you don't own or want, and deals the most-owned first. Each card says whose crate it came from. Friends with a private Discogs crate are skipped and counted. Discover now has three crates: For you, Borrowed Tastes and the Legends mix.
 - **Google sign-in.** Low priority.

@@ -20,7 +20,7 @@ Planning notes only. Not decided, and nothing is being built yet.
 
 **No in-app music player.** Embeds inside an app run in a browser that isn't signed in to Spotify, so they play previews only. Play hands off to the Spotify app with a deep link.
 
-**Desktop web is the listening room:** full player, Radio, hosting a Needle Drop.
+**Desktop web is the listening room:** full player and hosting a Needle Drop.
 
 ## Limits to know about
 
