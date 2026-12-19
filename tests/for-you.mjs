@@ -14,7 +14,7 @@ function world({owned=[],wants=[],plays=[]}={}){
     flipMem:()=>mem,flipKeep:m=>{mem=m},runsOf:()=>[],runName:x=>x.name,gName:g=>crates.find(c=>c.id===g)?.name||'',btWhy:w=>'In '+w[0]+"'s crate",
     fromDigi:d=>{let a=all.get(d.id);if(!a){a={...d,cover:'x'};all.set(d.id,a)}return a},gotIt:a=>!!(a.owned||a.want||mem.pile.some(p=>p.id===a.id)),
     isFlip:()=>true,get:()=>Promise.resolve({}),SAFE:{get:()=>null,set:noop},box:{addEventListener:noop},drawer:{addEventListener:noop},rooms:{flip:noop},addEventListener:noop,document:{}};
-  vm.createContext(ctx);vm.runInContext(src+'\n;this.fyNext=fyNext;this.fyMark=fyMark;this.fyStyles=fyStyles;this.fyNo=fyNo;this.fyEra=fyEra;this.fyNewShare=fyNewShare;',ctx);
+  vm.createContext(ctx);vm.runInContext(src+'\n;this.fyNext=fyNext;this.fyMark=fyMark;this.fyStyles=fyStyles;this.fyNo=fyNo;this.fyEra=fyEra;this.fyNewShare=fyNewShare;this.fyShare=fyShare;',ctx);
   ctx.fl={from:'foryou',extra:new Map(),G:a=>a.crate||'',recent:[]};ctx.mem=()=>mem;return ctx}
 const deal=(w,n,act)=>{const out=[];for(let i=0;i<n;i++){const m=w.mem(),seen=new Set(m.seen),c=w.fyNext(m,seen,a=>(m.no[norm(a.artist)]||0)>=2);if(!c)break;out.push(c);m.seen.push(c.a.id);if(act)act(c.a,w)}return out};
 
@@ -62,3 +62,6 @@ const deal=(w,n,act)=>{const out=[];for(let i=0;i<n;i++){const m=w.mem(),seen=ne
 {const w=world();t(Math.abs(w.fyNewShare({})-.25)<1e-9,'new music starts at 1 in 4',w.fyNewShare({}));
   const fan=w.fyNewShare({fs:{nn:20,nw:8,on:40,ow:4}}),skip=w.fyNewShare({fs:{nn:30,nw:0,on:40,ow:8}});
   t(fan>.45,'someone who wants new records more often gets more of them',fan);t(skip<=.13,'someone who skips new records gets 1 in 8',skip)}
+// Sharing counts almost as much as Want it, and only once.
+{const w=world(),x=w.crates[2].five[0];w.fyShare(x);w.fyShare(x);const m=w.mem();t(Math.abs((m.a[norm(x.artist)]||0)-1.2)<1e-9,'sharing a record lifts its artist almost as much as Want it, once',m.a[norm(x.artist)]);
+  t(!deal(w,60).some(c=>c.a===x),'and the shared record is not dealt again')}

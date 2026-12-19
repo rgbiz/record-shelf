@@ -104,6 +104,11 @@ function fyNo(a,undo){const m=flipMem(),A=norm(a.artist),d=undo?-1:1;m.s??={};m.
   if(undo){m.rj=m.rj.filter(x=>x!==a.id);m.seen=m.seen.filter(x=>x!==a.id)}else{m.rj.push(a.id);if(m.rj.length>3000)m.rj.shift();m.seen.push(a.id);fyLog(a,'reject','d')}flipKeep(m);fyT=null}
 // A light like: playing it, putting it on the turntable, or opening its album page. Counted once per record per visit.
 const fyLiked=new Set();function fyLike(a,how){if(!a?.id||PARTY||fyLiked.has(a.id))return;fyLiked.add(a.id);const m=flipMem(),A=norm(a.artist);m.s??={};m.a[A]=(m.a[A]||0)+.5;for(const s of fyStyles(a))m.s[s]=(m.s[s]||0)+.3*fyW(s);{const e=fyEra(a);if(e){m.e??={};m.e[e]=(m.e[e]||0)+.3}}fyNewCount(m,a,0,.5);flipKeep(m);fyT=null;fyLog(a,how||'like','o')}
+// Sharing a record is a strong yes (Rob, Dec 19: "almost as high as want and own"): it counts nearly as much as Want it, once per record,
+// it doesn't go into Unsaved, and moving on after a share isn't a skip.
+const fyShared=new Set();function fyShare(a){if(!a?.id||PARTY||fyShared.has(a.id))return;fyShared.add(a.id);const m=flipMem(),A=norm(a.artist),g=fl?.G?.(a);m.s??={};
+  m.a[A]=(m.a[A]||0)+1.2;if(g)m.g[g]=(m.g[g]||0)+.4;for(const x of runsOf(a))m.r[x.id]=(m.r[x.id]||0)+.8;for(const s of fyStyles(a))m.s[s]=(m.s[s]||0)+.5*fyW(s);
+  {const e=fyEra(a);if(e){m.e??={};m.e[e]=(m.e[e]||0)+.5;m.ep??={};m.ep[e]=0}}if(!m.seen.includes(a.id))m.seen.push(a.id);fyNewCount(m,a,1,.8);flipKeep(m);fyT=null;fyLog(a,'share','o')}
 // Old passes drop out of the seen list once they may come back, and the score lists stay small.
 function fyPrune(m){const now=Date.now();for(const[id,t]of Object.entries(m.pt||{}))if(now-t>FY_BACK){delete m.pt[id];m.seen=m.seen.filter(x=>x!==id)}const ids=Object.keys(m.pt||{});if(ids.length>3000)for(const id of ids.sort((x,y)=>m.pt[x]-m.pt[y]).slice(0,ids.length-3000))delete m.pt[id]}
 // ---------- Swipes saved under an anonymous ID (Rob, Dec 19) ----------

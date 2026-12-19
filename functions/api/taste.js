@@ -5,7 +5,7 @@
 // GET says how many people have swiped and how many swipes there are, nothing more.
 import {say,no} from '../../lib/discogs.js';
 const T='CREATE TABLE IF NOT EXISTS taste(who TEXT NOT NULL,album TEXT NOT NULL,k TEXT NOT NULL,w TEXT NOT NULL,at INTEGER NOT NULL)',IX='CREATE INDEX IF NOT EXISTS taste_who ON taste(who)';
-const ID=/^[A-Za-z0-9]{22}$/,ALB=/^[\w.'&+!-]{1,160}$/,KINDS=new Set(['pass','want','got','view','spin','like','hear','reject']),PER=5000,DAY=864e5;
+const ID=/^[A-Za-z0-9]{22}$/,ALB=/^[\w.'&+!-]{1,160}$/,KINDS=new Set(['pass','want','got','view','spin','like','hear','reject','share']),PER=5000,DAY=864e5;
 let made=false;const table=async db=>{if(!made){await db.batch([db.prepare(T),db.prepare(IX)]);made=true}};
 export async function onRequest({request:q,env}){const db=env.DB,u=new URL(q.url);if(!db)return no('off',503);
   if(q.method!=='GET'&&q.headers.get('origin')!==u.origin&&q.headers.get('sec-fetch-site')!=='same-origin')return no('origin',403);
