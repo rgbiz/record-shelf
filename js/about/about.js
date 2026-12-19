@@ -78,15 +78,15 @@ if(!still&&'IntersectionObserver'in window){const els=document.querySelectorAll(
 // only the text when the link is passed separately. Without a share sheet, the message and link are copied.
 {const url='https://goinggoldvinyl.com/',title='Going Gold Vinyl: your records deserve an audience',text='Check out Going Gold: flip through your records like a crate, show off your rarest pressings and see what friends spin. Free and built on Discogs.';
   document.querySelectorAll('[data-share]').forEach(b=>{b.hidden=false;b.onclick=()=>shareMenu(b,{url,title,text})})}
-// Phones: the card rows play like stories. Each card shows for a few seconds, then the row slides on; a touch stops it for good
+// Phones: the card rows play like stories. Each card shows for a few seconds (How it works cards stay until their demo has played), then the row slides on; a touch stops it for good
 // and the bars just show where you are.
 if(!still&&matchMedia('(max-width:640px)').matches&&'IntersectionObserver'in window)document.querySelectorAll('.cards4,.all .grid,.prom,.feats').forEach(row=>{
-  const cards=[...row.children],D=row.classList.contains('feats')?7500:4500,bars=document.createElement('div');bars.className='sbars';bars.setAttribute('aria-hidden','true');
+  const cards=[...row.children],feats=row.classList.contains('feats'),Ds=cards.map(c=>{const p=feats&&PLANS[c.querySelector('[data-demo]')?.dataset.demo];return feats?Math.max(7500,p?p.reduce((a,b)=>a+b,0)+800:0):4500}),bars=document.createElement('div');bars.className='sbars';bars.setAttribute('aria-hidden','true');
   bars.innerHTML=cards.map(()=>'<i><b></b></i>').join('');row.before(bars);const bs=[...bars.children];
   let i=0,t=0,auto=true,seen=false;
-  const paint=()=>bs.forEach((b,k)=>{b.className=auto?(k<i?'done':k===i&&seen?'on':''):(k===i?'cur':'');if(k===i&&auto&&seen){b.style.setProperty('--d',D+'ms');void b.offsetWidth}});
+  const paint=()=>bs.forEach((b,k)=>{b.className=auto?(k<i?'done':k===i&&seen?'on':''):(k===i?'cur':'');if(k===i&&auto&&seen){b.style.setProperty('--d',Ds[k]+'ms');void b.offsetWidth}});
   const go=k=>{i=k;row.scrollTo({left:cards[k].offsetLeft-cards[0].offsetLeft,behavior:'smooth'});paint()};
-  const next=()=>{clearTimeout(t);if(!auto||!seen)return;t=setTimeout(()=>{go((i+1)%cards.length);next()},D)};
+  const next=()=>{clearTimeout(t);if(!auto||!seen)return;t=setTimeout(()=>{go((i+1)%cards.length);next()},Ds[i])};
   const stop=()=>{if(!auto)return;auto=false;clearTimeout(t);paint()};
   ['pointerdown','touchstart','wheel'].forEach(e=>row.addEventListener(e,stop,{passive:true}));
   row.addEventListener('scroll',()=>{if(auto)return;const x=row.scrollLeft,k=cards.reduce((a,c,n)=>Math.abs(c.offsetLeft-cards[0].offsetLeft-x)<Math.abs(cards[a].offsetLeft-cards[0].offsetLeft-x)?n:a,0);if(k!==i){i=k;paint()}},{passive:true});
