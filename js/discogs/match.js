@@ -21,15 +21,22 @@ const MX='deluxe|expanded|anniversary|remaster(?:ed)?|reissue|bonus|edition|expl
   mxHits=(d,a,t0)=>{const w=(String(a.title).match(/[([]([^)\]]*)[)\]]/g)||[]).join(' ').toLowerCase().match(/[a-z0-9]{3,}/g)||[],sc=r=>w.filter(x=>String(r.title).toLowerCase().includes(x)).length;
     return(d.results||[]).filter(r=>mxBy(r,a)&&mxIn(r,t0,a)).map((r,i)=>[r,sc(r),i]).sort((x,y)=>y[1]-x[1]||x[2]-y[2]).map(x=>x[0])},
   mxRel=r=>({id:r.id,year:String(r.year||''),country:r.country||'',label:r.label?.[0]||'',cat:r.catno||'',format:(r.format||[]).join(', ')});
-async function pressings(a){const names=mxNames(a),q={artist:a.artist},tried=new Set();let novinyl=false;
+// The searches to try, in order: the name as it is, without the extras, the same wider, the part before a colon, then the first of two artists.
+const mxLooks=a=>{const names=mxNames(a),q={artist:a.artist},c=mxCut(a.title)||names[0],f=mxFirst(a);
+  return[{...q,title:names[0]},...c!==names[0]?[{...q,title:c}]:[],{...q,title:c,wide:1},...names.filter(n=>n!==names[0]&&n!==c).map(title=>({...q,title})),...f&&norm(f)!==norm(a.artist)?[{artist:f,title:c}]:[]]};
+async function pressings(a){const names=mxNames(a),tried=new Set();let novinyl=false;
   // Each search in turn, and each album it matches, until one has vinyl. At most four albums are opened, so a miss stays quick.
-  const c=mxCut(a.title)||names[0],f=mxFirst(a),looks=[{...q,title:names[0]},...c!==names[0]?[{...q,title:c}]:[],{...q,title:c,wide:1},...names.filter(n=>n!==names[0]&&n!==c).map(title=>({...q,title})),...f&&norm(f)!==norm(a.artist)?[{artist:f,title:c}]:[]];
-  for(const s of looks){if(tried.size>=4)break;const d=await ds('find',{...s,artist:mxQ(s.artist),title:mxQ(s.title)});for(const m of mxHits(d,a,s.title)){if(tried.has(m.id)||tried.size>=4)continue;tried.add(m.id);
+  for(const s of mxLooks(a)){if(tried.size>=4)break;const d=await ds('find',{...s,artist:mxQ(s.artist),title:mxQ(s.title)});for(const m of mxHits(d,a,s.title)){if(tried.has(m.id)||tried.size>=4)continue;tried.add(m.id);
       try{return await verOf(m.id)}catch(e){if(e.code!=='novinyl'&&e.code!=='none')throw e;novinyl=true}}}
   // No album with vinyl: look for vinyl releases by name. The earliest comes first, like the original pressing would.
   for(const title of names.slice(0,2)){const l=mxHits(await ds('find',{artist:mxQ(a.artist),title:mxQ(title),release:1}),a,title).map(mxRel);
     if(l.length)return l.sort((x,y)=>(x.year||'9999').localeCompare(y.year||'9999')).filter((x,i,s)=>s.findIndex(y=>y.id===x.id)===i)}
   throw oops(novinyl?'novinyl':'none')}
+// The album page's Pressings and Credits find their Discogs album the same way saving does. The first match with vinyl wins; with none, the first match.
+async function masterOf(a){const tried=new Set();let first=null;
+  for(const s of mxLooks(a)){if(tried.size>=4)break;const d=await ds('find',{...s,artist:mxQ(s.artist),title:mxQ(s.title)});for(const m of mxHits(d,a,s.title)){if(tried.has(m.id)||tried.size>=4)continue;tried.add(m.id);first??=m.id;
+      if(((await ds('versions',{id:m.id})).versions||[]).length)return m.id}}
+  return first}
 // The vinyl pressings of one Discogs album. The main pressing comes first when it's on vinyl, otherwise the earliest one that is.
 async function verOf(id,main){const v=await ds('versions',{id}),l=(v.versions||[]).map(x=>({id:x.id,year:String(x.released||'').slice(0,4),country:x.country||'',label:x.label||'',cat:x.catno||'',format:x.format||'',own:+x.stats?.community?.in_collection||0}));if(!l.length)throw oops('novinyl');
   main??=await ds('master',{id});const i=l.findIndex(x=>x.id===main.main_release);if(i>0)l.unshift(...l.splice(i,1));else if(i<0)l.sort((x,y)=>(x.year||'9999').localeCompare(y.year||'9999'));return l}

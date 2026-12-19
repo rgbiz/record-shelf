@@ -48,9 +48,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-tracks]'),
 const PRESS=new Map(),pkey=a=>a.master||a.umaster||norm(a.artist)+'|'+norm(a.title),pressing2=new Map();
 // When the site's server is out of Discogs allowance (its address is shared), this browser asks Discogs itself with its own allowance.
 // Signed in, every look-up is signed with your Discogs login. Signed out, Discogs shows master and release pages without a login, but searching needs one.
-async function pressHere(a){const nm=s=>norm(String(s||'').replace(/\s\(\d+\)$/,'').replace(/\*$/,'')),cl=n=>String(n||'').replace(/\s\(\d+\)$/,'').replace(/\*$/,'');
+async function pressHere(a){const cl=n=>String(n||'').replace(/\s\(\d+\)$/,'').replace(/\*$/,'');
   if(!me)throw oops('login');const open=(op,id)=>ds(op,{id});
-  let id=a.master||a.umaster;if(!id){const hit=d=>(d.results||[]).find(r=>{const[n,...t]=String(r.title).split(' - ');return nm(n)===nm(a.artist)&&nm(t.join(' - '))===nm(a.title)});const m=hit(await ds('find',{artist:a.artist,title:a.title}))||hit(await ds('find',{artist:a.artist,title:a.title,wide:1}));if(!m)return{none:true};id=m.id}
+  let id=a.master||a.umaster;if(!id){id=await masterOf(a);if(!id)return{none:true}}
   const m=await open('master',id),v=await open('versions',id);let main=null;try{main=m.main_release?await open('release',m.main_release):null}catch{}
   const ppl=[...(main?.extraartists||[]),...(main?.tracklist||[]).flatMap(t=>t.extraartists||[])].filter(x=>/\bproduc/i.test(x.role||'')&&!/executive|co-produc|assistant/i.test(x.role||'')).map(x=>cl(x.name));
   return{master:+id,year:m.year||null,count:v.pagination?.items??(v.versions||[]).length,more:(v.pagination?.pages||1)>1,versions:(v.versions||[]).map(x=>({id:x.id,year:String(x.released||'').slice(0,4),country:x.country||'',label:cl(x.label),format:x.format||''})),
