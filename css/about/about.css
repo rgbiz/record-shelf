@@ -218,7 +218,7 @@ details p{padding:0 0 22px;color:var(--soft);max-width:40em}
   .feats .stage{order:-1;width:min(100%,36svh);justify-self:center;flex:none;aspect-ratio:1/1}
   .feats{align-items:stretch}.feats>.feat{height:min(calc(100svh - 196px),600px);overflow:hidden;gap:14px}.feats h3{font-size:22px}
   .feats .fcopy p{font-size:15px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
-  .feats .two{grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.feats .two p{padding:9px 12px;font-size:14px;-webkit-line-clamp:3}.feats .two b{margin-bottom:2px}.feats .fcopy{order:0;padding:0 6px}.feats .games,.feats .dirs{display:none}.feats .fcopy p{font-size:16px}.feats .fn{display:none}
+  .feats .two{grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.feats .fcopy .two p{padding:9px 11px;font-size:13.5px;line-height:1.4;display:block;-webkit-line-clamp:unset;overflow:visible}.feats .two b{margin-bottom:2px}.feats .fcopy{order:0;padding:0 6px}.feats .games,.feats .dirs{display:none}.feats .fcopy p{font-size:16px}.feats .fn{display:none}
   .feats .crhost{pointer-events:none}.how .sbars{margin-top:-10px;scroll-margin-top:12px}
   .gc.party{display:block}.gc.party .pv{margin-top:18px;height:190px}
   .cards4,.prom{margin-top:0}
