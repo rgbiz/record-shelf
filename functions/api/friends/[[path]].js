@@ -15,7 +15,11 @@ const SPIN='CREATE TABLE IF NOT EXISTS spinning(name TEXT PRIMARY KEY,share INTE
 // picture and Discogs name on the site's card) and sends it here, because the server has no way to draw. v is the card's design;
 // a card drawn from an older design, or from a picture they've since changed, isn't used. Gone when the profile goes private.
 export const CARDV=2;const CARD='CREATE TABLE IF NOT EXISTS cards(name TEXT PRIMARY KEY,img TEXT NOT NULL,avatar TEXT NOT NULL DEFAULT \'\',v INTEGER NOT NULL,at INTEGER NOT NULL)';
-let made=false;const spinT=async db=>{if(!made){await db.batch([db.prepare(SPIN),db.prepare(CARD)]);made=true}};
+// Each profile's past Discogs days for Activity: when records went onto their Discogs, grouped by day, the same days their profile shows.
+// Their own browser works them out and sends them here, and only while their Discogs collection is public, so followers' feeds can show
+// them without anyone's browser reading everyone's Discogs. Newest 20 days, 30 covers each (n still counts them all). Gone when the profile goes private.
+const DAYS='CREATE TABLE IF NOT EXISTS pastdays(name TEXT PRIMARY KEY,days TEXT NOT NULL,at INTEGER NOT NULL)';
+let made=false;const spinT=async db=>{if(!made){await db.batch([db.prepare(SPIN),db.prepare(CARD),db.prepare(DAYS)]);made=true}};
 // A JPEG of exactly 1200 by 630, read from its own header. Nothing else is taken.
 export const jpegSize=b=>{if(b.length<4||b[0]!==0xFF||b[1]!==0xD8)return null;let i=2;while(i+9<b.length){if(b[i]!==0xFF)return null;const m=b[i+1],n=b[i+2]<<8|b[i+3];if(m>=0xC0&&m<=0xCF&&m!==0xC4&&m!==0xC8&&m!==0xCC)return{h:b[i+5]<<8|b[i+6],w:b[i+7]<<8|b[i+8]};i+=2+n}return null};
 const b64=b=>{let s='';for(let i=0;i<b.length;i+=0x8000)s+=String.fromCharCode(...b.subarray(i,i+0x8000));return btoa(s)};
@@ -24,6 +28,7 @@ export const fresh=c=>!!c&&!c.private&&c.v===CARDV&&c.avatar===(c.now||'');
 const alb=a=>a&&typeof a==='object'&&t(a.id,120)?{id:t(a.id,120),artist:t(a.artist,200),title:t(a.title,200),year:+a.year||null,cover:img(a.cover)}:null,js=(x,d)=>{try{return x?JSON.parse(x):d}catch{return d}};
 // Spinning now means a spin heard from in the last 20 minutes. The page checks in every 10 while the record plays.
 const FRESH=20*6e4,one=x=>x&&alb(x.a)?{a:alb(x.a),m:x.m==='vinyl'?'vinyl':'spotify',at:Math.max(0,+x.at||0)}:null;
+export const cleanDays=l=>(Array.isArray(l)?l:[]).slice(0,20).filter(h=>h&&typeof h==='object'&&Array.isArray(h.ps)&&t(h.id,60)).map(h=>({id:t(h.id,60),at:Math.max(0,+h.at||0),src:'discogs',day:1,n:Math.min(1e6,Math.max(0,Math.floor(+h.n||0))),cat:!!h.cat,ps:h.ps.slice(0,30).filter(p=>p&&typeof p==='object'&&t(p.id,120)).map(p=>({id:t(p.id,120),artist:t(p.artist,200),title:t(p.title,200),year:+p.year||null,cover:img(p.cover),k:p.k==='want'?'want':'have',f:p.f==='plat'||p.f==='legend'?p.f:''}))})).filter(h=>h.ps.length).map(h=>({...h,n:Math.max(h.n,h.ps.length)}));
 export const cleanSpins=l=>(Array.isArray(l)?l:[]).slice(0,30).filter(h=>h&&typeof h==='object'&&Array.isArray(h.ps)).map(h=>({id:t(h.id,60),kind:'spin',m:h.m==='vinyl'?'vinyl':'spotify',at:Math.max(0,+h.at||0),ps:h.ps.slice(0,12).map(alb).filter(Boolean)})).filter(h=>h.ps.length);
 export const spinOf=r=>{if(!r||!r.share)return null;const c=one(js(r.cur,null));return{now:c&&Date.now()-c.at<FRESH?c:null,last:one(js(r.prev,null))}};
 const spinRow=(db,n)=>db.prepare('SELECT name,share,cur,prev,log FROM spinning WHERE name=?').bind(n).first();
@@ -64,7 +69,10 @@ export async function onRequest({request:q,env}){const db=env.DB,u=new URL(q.url
     // Spins from the same people, if they share what they're spinning.
     const sl=(await db.prepare('SELECT s.name AS name,s.log AS log,COALESCE(p.avatar,\'\') AS avatar FROM spinning s LEFT JOIN profiles p ON p.name=s.name WHERE s.share=1 AND (s.name=? OR (COALESCE(p.private,0)=0 AND s.name IN (SELECT whom FROM follows WHERE who=?)))').bind(me,me).all()).results;
     for(const r of sl)for(const x of cleanSpins(js(r.log,[])))out.push({...x,who:r.name,avatar:r.avatar||''});
-    return say({feed:out.sort((a,b)=>b.at-a.at).slice(0,40)})}
+    // Past Discogs days of the people you follow (yours come from your own browser). stored names whose days are here, so the page only reads the rest live.
+    const dl=(await db.prepare('SELECT d.name AS name,d.days AS days,COALESCE(p.avatar,\'\') AS avatar FROM pastdays d JOIN profiles p ON p.name=d.name WHERE p.private=0 AND d.name IN (SELECT whom FROM follows WHERE who=?)').bind(me).all()).results;
+    for(const r of dl)for(const x of cleanDays(js(r.days,[])))out.push({...x,who:r.name,avatar:r.avatar||''});
+    return say({feed:out.sort((a,b)=>b.at-a.at).slice(0,60),stored:dl.map(r=>r.name)})}
   if(what==='me'){
     if(q.method==='GET'){const p=await row(db,me),l=(await db.prepare('SELECT f.whom AS name,COALESCE(p.avatar,\'\') AS avatar,COALESCE(p.private,0) AS private FROM follows f LEFT JOIN profiles p ON p.name=f.whom WHERE f.who=? ORDER BY f.at DESC').bind(me).all()).results;
       const sr=await spinRow(db,me),cd=await cardOf(db,me);return say({name:me,joined:!!p,hauls:cleanHauls(js(p?.hauls,[])),avatar:p?.avatar||'',private:!!p?.private,spinShare:sr?!!sr.share:true,card:{v:CARDV,ok:fresh(cd)},following:l.map(x=>({name:x.name,avatar:x.avatar,private:!!x.private})),followers:(await db.prepare(FOLL).bind(me).all()).results.map(x=>({name:x.name,avatar:avatar(x.avatar),at:+x.at||0}))})}
@@ -73,8 +81,8 @@ export async function onRequest({request:q,env}){const db=env.DB,u=new URL(q.url
       const p=await row(db,me),hs=b.hauls!==undefined&&b.hv===2?JSON.stringify(cleanHauls(b.hauls)):p?.hauls??null;if(hs&&hs.length>350_000)return no('big',413);
       await db.prepare('INSERT INTO profiles(name,avatar,private,hauls,at) VALUES(?,?,?,?,?) ON CONFLICT(name) DO UPDATE SET avatar=excluded.avatar,private=excluded.private,hauls=excluded.hauls,at=excluded.at')
         .bind(me,b.avatar!==undefined?avatar(b.avatar):p?.avatar||'',b.private!==undefined?(b.private?1:0):p?.private||0,hs,Date.now()).run();
-      if(b.private)await db.prepare('DELETE FROM cards WHERE name=?').bind(me).run();return say({ok:true})}
-    if(q.method==='DELETE'){await db.batch([db.prepare('DELETE FROM profiles WHERE name=?').bind(me),db.prepare('DELETE FROM follows WHERE who=?').bind(me),db.prepare('DELETE FROM spinning WHERE name=?').bind(me),db.prepare('DELETE FROM cards WHERE name=?').bind(me)]);return say({ok:true})}}
+      if(b.private)await db.batch([db.prepare('DELETE FROM cards WHERE name=?').bind(me),db.prepare('DELETE FROM pastdays WHERE name=?').bind(me)]);return say({ok:true})}
+    if(q.method==='DELETE'){await db.batch([db.prepare('DELETE FROM profiles WHERE name=?').bind(me),db.prepare('DELETE FROM follows WHERE who=?').bind(me),db.prepare('DELETE FROM spinning WHERE name=?').bind(me),db.prepare('DELETE FROM cards WHERE name=?').bind(me),db.prepare('DELETE FROM pastdays WHERE name=?').bind(me)]);return say({ok:true})}}
   // What you're spinning. now: a record went on (a turntable spin goes in Activity right away). heard: you've stayed with a
   // Spotify album for a few songs, and every album of one listening session goes in one Activity entry. off: you put it away.
   if(what==='spin'){const r=await spinRow(db,me),share=r?!!r.share:true,n=Date.now();
@@ -88,6 +96,10 @@ export async function onRequest({request:q,env}){const db=env.DB,u=new URL(q.url
       if(ev==='now'){cur=prev={a,m,at:n};if(m==='vinyl'&&!log.some(h=>h.m==='vinyl'&&h.ps[0]?.id===a.id&&n-h.at<3*36e5))log.unshift({id:'v'+n,kind:'spin',m,at:n,ps:[a]})}
       if(ev==='heard'&&m==='spotify'){const id='s'+(ss||n);let h=log.find(y=>y.id===id);if(!h){h={id,kind:'spin',m,at:n,ps:[]};log.unshift(h)}if(!h.ps.some(p=>p.id===a.id))h.ps=[a,...h.ps].slice(0,12);h.at=n;log.sort((x,y)=>y.at-x.at)}
       await db.prepare('INSERT INTO spinning(name,share,cur,prev,log,at) VALUES(?,1,?,?,?,?) ON CONFLICT(name) DO UPDATE SET cur=excluded.cur,prev=excluded.prev,log=excluded.log,at=excluded.at').bind(me,cur?JSON.stringify(cur):null,prev?JSON.stringify(prev):null,JSON.stringify(log.slice(0,30)),n).run();return say({ok:true})}}
+  // Your past Discogs days. Only from you, only for a public profile; an empty list clears them (your browser sends that when your Discogs collection is private).
+  if(what==='days'&&q.method==='PUT'){const x=await q.text();if(x.length>300_000)return no('big',413);let b;try{b=JSON.parse(x)}catch{return no('json')}const p=await row(db,me),d=cleanDays(b?.days);
+    if(!p||p.private||!d.length){await db.prepare('DELETE FROM pastdays WHERE name=?').bind(me).run();return say({ok:true,kept:0})}
+    await db.prepare('INSERT INTO pastdays(name,days,at) VALUES(?,?,?) ON CONFLICT(name) DO UPDATE SET days=excluded.days,at=excluded.at').bind(me,JSON.stringify(d),Date.now()).run();return say({ok:true,kept:d.length})}
   // Your link card. Only for a public profile, only from you, and only a 1200 by 630 JPEG.
   if(what==='card'&&q.method==='PUT'){const p=await row(db,me);if(!p||p.private)return no('private',409);const v=+u.searchParams.get('v');if(v!==CARDV)return no('old',409);
     const x=new Uint8Array(await q.arrayBuffer());if(x.length>500_000)return no('big',413);const d=jpegSize(x);if(!d||d.w!==1200||d.h!==630)return no('image');

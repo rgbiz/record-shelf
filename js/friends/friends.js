@@ -113,6 +113,13 @@ const pastOut=(of,hs)=>PAST&&of&&PAST.of===of?pastDays(PAST.have,PAST.want,hs):[
 const FDMAX=8,fdAlb=r=>{const m=idx.get(norm(r.artist)+'|'+norm(r.title));return{id:m?m.id:slug(r.artist+' '+r.title),artist:r.artist,title:r.title,year:r.year||null,cover:m?.cover||r.art||'',category:m?.category,platinum:!!m&&[r,...r.more||[]].some(x=>isPlat(m,x))}};
 // Previews only: made-up friends get a catalog day four days ago and a small haul from Discogs nine days ago, so the mixed feed can be checked.
 async function fdRows(kind,n){if(!TEST)return pull(kind,n);if(kind!=='records')return[];const L=[...all.values()].filter(a=>a.listed&&a.cover),o=n.length*7,at=d=>new Date(Date.now()-d*864e5).toISOString(),r=(a,d)=>({artist:a.artist,title:a.title,year:a.year,art:a.cover,added:at(d)});return[...L.slice(o,o+30).map(a=>r(a,4)),...L.slice(o+30,o+33).map(a=>r(a,9))]}
+// Your own past Discogs days go to your profile, like your hauls, so followers' feeds read them from there (stored with you, the author).
+// Only while Discogs shows your collection to anyone: checked the way a stranger would, signed out. A private collection sends an empty list, which clears them.
+// Newest 20 days and 30 covers each. Sent only when they change. Nothing goes while your Going Gold profile is private.
+const DSENT='going-gold.days-sent';async function daysSync(){if(!me||TEST||PARTY||!API||!PAST||PAST.of!==me||FR.me?.private)return;
+  let pub=false;try{pub=(await fetch(pubDs('records',{user:me,page:1}).url.replace('per_page=100','per_page=1'))).ok}catch{return}
+  const d=pub?pastDays(PAST.have,PAST.want,haulsOut()).slice(0,20).map(h=>({...h,ps:h.ps.slice(0,30)})):[],k=me+'|'+JSON.stringify(d);if(k===SAFE.get(DSENT))return;
+  try{await fapi('PUT','days',{days:d});SAFE.set(DSENT,k)}catch{}}
 async function friendDays(fl,F){const out=[];for(const f of fl.slice(0,FDMAX)){const n=f.name;let have=[],want=[];
     try{have=(await fdRows('records',n)).flatMap(r=>{const a=fdAlb(r);return[r,...r.more||[]].map(x=>[a,x.added])})}catch(e){if(e?.code==='busy')break;continue}
     try{want=(await fdRows('wants',n)).map(r=>[fdAlb(r),r.added])}catch{}
@@ -149,13 +156,14 @@ function actList(H,feed,miss){const E=[];for(const h0 of H){if(h0.cat){E.push({.
 if(ONE&&!PARTY){TABS.listen=[['friends','Friends'],...TABS.listen];
   rooms.feed=async function(){tone();set=[];bin=null;const hd=`<h2 class="sr">Activity</h2><p class="note pfn">Hauls, wish list updates, spins, certifications and finds from you and the friends you follow, newest first.</p>`;
     if(!me)return body(`${hd}${live?`<section class="hero1 frin"><h3>See what your friends bring home</h3><p>Sign in with Discogs, follow a few friends, and their hauls show up here next to yours.</p><div class="ctl"><a class="btn lk2" href="${esc(signin('/activity'))}">Sign in with Discogs</a></div></section>`:''}`);
-    let F=[];try{F=(await fapi('GET','feed')).feed||[]}catch{}if(room!=='feed')return;set=[];
+    let F=[],ST=[];try{const r=await fapi('GET','feed');F=r.feed||[];ST=r.stored||[]}catch{}if(room!=='feed')return;set=[];
     let mine=haulsOut();if(TEST&&!mine.length)mine=fxData(me+'.mine').hauls.slice(1).map(h=>({...h,at:Date.now()-3*36e5}));// a test account with no hauls of its own still shows one, so the mixed feed can be checked
-    mine=[...mine,...pastOut(me,mine)];// your own past Discogs days; friends' stay on their profiles
+    mine=[...mine,...pastOut(me,mine)];// your own past Discogs days, worked out here; friends' come saved on their profiles (or live, below)
     const H0=[...mine.map(h=>({...h,who:me,avatar:myAv()})),...F.filter(h=>h.who!==me||h.kind==='spin')],draw=D=>{set=[];const H=[...H0,...D].sort((a,b)=>b.at-a.at).slice(0,40),miss=[];
       body(`${hd}${H.length?actList(H,true,miss):`<p class="note">Nothing yet. Send a haul to Discogs, or follow a friend on the Friends page, and it shows up here.</p>`}`);colAll();if(miss.length)setTimeout(()=>fill(miss))};
-    // Friends' past Discogs days come straight from Discogs, so they can take a moment: if they aren't back quickly, the feed shows first and they join it when they are.
-    const fl=(FR.me?.following||[]).filter(f=>!f.private),fd=fl.length?friendDays(fl,F).catch(()=>[]):Promise.resolve([]),D=await Promise.race([fd,wait(1200).then(()=>null)]);if(room!=='feed')return;
+    // Friends' past Discogs days mostly come with the feed, saved on their profiles. Anyone whose days aren't saved yet (they haven't opened the site since)
+    // is read live from Discogs, up to 8 of them. That can take a moment: if it isn't back quickly, the feed shows first and they join it when they are.
+    const fl=(FR.me?.following||[]).filter(f=>!f.private&&!ST.includes(f.name)),fd=fl.length?friendDays(fl,F).catch(()=>[]):Promise.resolve([]),D=await Promise.race([fd,wait(1200).then(()=>null)]);if(room!=='feed')return;
     draw(D||[]);if(!D)fd.then(D2=>{if(room==='feed'&&D2.length)draw(D2)})};
   rooms.friends=function(){tone();set=[];bin=null;const F=FR.me?.following||[],FL=FR.me?.followers||[],fol=!!me&&FRTAB==='followers',NF=new Set(newFol().map(f=>f.name));if(fol&&NF.size)setTimeout(folSeen);const jump=FR.jump||location.pathname==='/followers'&&!FR.jumped;FR.jump=0;FR.jumped=1;if(jump&&me)setTimeout(()=>{const t=$('.frs .frtab');if(!t)return;const own=drawer.scrollHeight>drawer.clientHeight+4;if(own)drawer.scrollTo({top:drawer.scrollTop+t.getBoundingClientRect().top-drawer.getBoundingClientRect().top-under()-12,behavior:'auto'});else scrollTo({top:scrollY+t.getBoundingClientRect().top-under()-12,behavior:'auto'})},250);let y=0;try{y=+sessionStorage.getItem(FRY)||0;sessionStorage.removeItem(FRY)}catch{}if(y)setTimeout(()=>scrollTo({top:y,behavior:'auto'}),60);
     body(`<h2 class="sr">Friends</h2>${me?profCard():live?`<section class="hero1 frin"><h3>Follow your friends' crates</h3><p>Sign in with Discogs to follow friends and get a profile of your own to share.</p><div class="ctl"><a class="btn lk2" href="${esc(signin('/friends'))}">Sign in with Discogs</a></div></section>`:''}
@@ -183,5 +191,5 @@ if(ONE&&!PARTY){TABS.listen=[['friends','Friends'],...TABS.listen];
   document.addEventListener('click',e=>{const a=e.target.closest('[data-frtab]');if(!a||e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();const k=a.dataset.frtab;
     if(PROF){enter(k==='followers'?'p-followers':'p-following');return}FRTAB=k==='followers'?'followers':'';rooms.friends();routeSoon()});
   document.addEventListener('change',async e=>{const c=e.target.closest('[data-spinshare]');if(!c)return;const v=c.checked;c.disabled=true;try{await fapi('PUT','spin',{share:v});if(FR.me)FR.me.spinShare=v;if(FR.prof&&ownP()){FR.prof.spinShare=v;if(!v){FR.prof.spinning=null;FR.prof.spins=[]}}spSent={};shToast(v?'Friends can see what you spin again':'Not sharing what you spin. What was shared is cleared.');rooms[room]?.()}catch{c.checked=!v;c.disabled=false;shToast("Couldn't change that just now. Try again.")}});
-  document.addEventListener('change',async e=>{const c=e.target.closest('[data-priv]');if(!c)return;const v=c.checked;c.disabled=true;try{await fapi('PUT','me',{private:v});if(FR.me){FR.me.private=v;if(!v)cardStale()}shToast(v?'Your profile is private now':'Your profile is public again');rooms[room]?.()}catch{c.checked=!v;c.disabled=false;shToast("Couldn't change that just now. Try again.")}});
+  document.addEventListener('change',async e=>{const c=e.target.closest('[data-priv]');if(!c)return;const v=c.checked;c.disabled=true;try{await fapi('PUT','me',{private:v});if(FR.me){FR.me.private=v;if(!v){cardStale();SAFE.set(DSENT,null);daysSync()}}shToast(v?'Your profile is private now':'Your profile is public again');rooms[room]?.()}catch{c.checked=!v;c.disabled=false;shToast("Couldn't change that just now. Try again.")}});
 }

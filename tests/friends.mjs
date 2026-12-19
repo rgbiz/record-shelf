@@ -50,7 +50,15 @@ ck('pages on other sites can\'t read profiles',(await onRequest({request:new Req
   p=await c('GET','u/sam');const sp=p.spins.find(h=>h.m==='spotify');ck('one Spotify session is one entry',p.spins.length===2&&sp.ps.length===2&&sp.ps[0].cover===''&&sp.ps[1].title==='Two',p.spins);
   await c('POST','spin',{ev:'heard',m:'spotify',a:A,sid:'s2'},'Sam');ck('a new session is a new entry',(await c('GET','u/sam')).spins.filter(h=>h.m==='spotify').length===2);
   let f=(await c('GET','feed',undefined,'Rob')).feed;ck('friends see your spins in Activity',f.filter(h=>h.kind==='spin'&&h.who==='sam').length===3,f);
-  await c('PUT','me',{hauls:[{id:'hx',at:Date.now(),src:'pile',ps:[{...A,k:'have'}]}]},'Sam');f=(await c('GET','feed',undefined,'Rob')).feed;ck('a friend\'s new haul lands in your Activity, next to theirs and yours',f.some(h=>h.id==='hx'&&h.who==='sam'&&h.ps[0].id==='r1'),f);
+  await c('PUT','me',{hauls:[{id:'hx',at:Date.now(),src:'pile',ps:[{...A,k:'have'}]}],hv:2},'Sam');f=(await c('GET','feed',undefined,'Rob')).feed;ck('a friend\'s new haul lands in your Activity, next to theirs and yours',f.some(h=>h.id==='hx'&&h.who==='sam'&&h.ps[0].id==='r1'),f);
+  {const day={id:'dg-have-2026-12-15',at:Date.now()-864e5,src:'discogs',day:1,n:45,cat:true,ps:Array.from({length:40},(_,n)=>({id:'d'+n,artist:'A',title:'T'+n,cover:n?'https://i.discogs.com/x.jpg':'https://evil.test/x.png',k:'have',f:n===1?'legend':'bogus'}))};
+    ck('signed out can\'t send past days',(await c('PUT','days',{days:[day]})).s===401);
+    ck('your past Discogs days save to your own profile',(await c('PUT','days',{days:[day]},'Sam')).kept===1);
+    let r=await c('GET','feed',undefined,'Rob'),d=r.feed.find(h=>h.id===day.id);
+    ck('a friend\'s past Discogs days reach your feed, trimmed to 30 covers',d&&d.who==='sam'&&d.ps.length===30&&d.n===45&&d.cat&&d.ps[0].cover===''&&d.ps[1].f==='legend'&&d.ps[2].f===''&&r.stored.includes('sam'),d);
+    await c('PUT','me',{private:true},'Sam');r=await c('GET','feed',undefined,'Rob');ck('going private clears them from feeds',!r.feed.some(h=>h.id===day.id)&&!r.stored.includes('sam'));await c('PUT','me',{private:false},'Sam');
+    ck('public again, they save again',(await c('PUT','days',{days:[day]},'Sam')).kept===1);await c('PUT','days',{days:[]},'Sam');
+    ck('an empty list clears them (a private Discogs collection)',!(await c('GET','feed',undefined,'Rob')).feed.some(h=>h.id===day.id))}
   ck('put away, it\'s last spun',(await c('POST','spin',{ev:'off'},'Sam')).ok&&(p=await c('GET','u/sam')).spinning.now===null&&p.spinning.last.a.id==='r2',p.spinning);
   ck('your own profile says sharing is on',(await c('GET','u/sam',undefined,'Sam')).spinShare===true&&(await c('GET','me',undefined,'Sam')).spinShare===true);
   await c('PUT','me',{private:true},'Sam');ck('a private profile keeps spins out of Activity',!(await c('GET','feed',undefined,'Rob')).feed.some(h=>h.kind==='spin')&&!(await c('GET','u/sam')).spinning);await c('PUT','me',{private:false},'Sam');
