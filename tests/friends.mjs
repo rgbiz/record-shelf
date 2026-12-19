@@ -11,7 +11,7 @@ ck('bad names refused',(await c('POST','follow/..%2Fx',undefined,'Rob')).s===400
 ck('can\'t follow yourself',(await c('POST','follow/rob',undefined,'Rob')).s===400);
 ck('can\'t follow someone who hasn\'t joined',(await c('POST','follow/Sam',undefined,'Rob')).s===409&&(await c('GET','me',undefined,'Rob')).following.length===0);
 await c('PUT','me',{},'Sam');ck('follow',(await c('POST','follow/Sam',undefined,'Rob')).ok);ck('follow twice is fine',(await c('POST','follow/sam',undefined,'Rob')).ok);
-await c('PUT','me',{avatar:'https://i.discogs.com/a.jpg',hauls:[{id:'h1',at:5,src:'unbox',ps:[{id:'x',artist:'A',title:'B',year:1970,cover:'https://evil.test/x.png',k:'want'},{id:'y',artist:'C',title:'D',cover:'https://is1-ssl.mzstatic.com/a.jpg'}]},{id:'empty',ps:[]}],private:false},'Sam');
+await c('PUT','me',{avatar:'https://i.discogs.com/a.jpg',hauls:[{id:'h1',at:5,src:'unbox',ps:[{id:'x',artist:'A',title:'B',year:1970,cover:'https://evil.test/x.png',k:'want'},{id:'y',artist:'C',title:'D',cover:'https://is1-ssl.mzstatic.com/a.jpg'}]},{id:'empty',ps:[]}],hv:2,private:false},'Sam');
 let m=await c('GET','me',undefined,'Rob');ck('following list has their picture',m.following.length===1&&m.following[0].name==='sam'&&m.following[0].avatar==='https://i.discogs.com/a.jpg',m);
 let p=await c('GET','u/sam');ck('anyone can see a public profile',p.s===200&&p.hauls.length===1&&p.followers===1&&!p.following,p);
 ck('only safe covers are kept',p.hauls[0].ps[0].cover===''&&p.hauls[0].ps[1].cover.startsWith('https://is1')&&p.hauls[0].ps[0].k==='want'&&p.hauls[0].ps[1].k==='have',p.hauls);
@@ -23,6 +23,8 @@ await c('PUT','me',{private:true},'Sam');p=await c('GET','u/sam',undefined,'Rob'
 ck('you still see that you follow a private profile',p.following===true&&(await c('GET','u/sam')).following===false);
 p=await c('GET','u/sam',undefined,'Sam');ck('you always see your own',p.self&&p.hauls.length===1,p);
 ck('a picture change keeps private and hauls',(await c('PUT','me',{avatar:'https://i.discogs.com/b.jpg'},'Sam')).ok&&(await c('GET','u/sam',undefined,'Sam')).private&&(await c('GET','u/sam',undefined,'Sam')).hauls.length===1);
+ck('an older page can\'t wipe hauls',(await c('PUT','me',{hauls:[]},'Sam')).ok&&(await c('GET','u/sam',undefined,'Sam')).hauls.length===1);
+p=await c('GET','me',undefined,'Sam');ck('your own hauls come back with you, for Hauls on any browser',p.hauls?.length===1&&p.hauls[0].id==='h1',p);
 {const n=await c('GET','u/newbie');ck('someone who never came by: a lookup, marked not joined, nothing kept',n.s===200&&n.joined===false&&n.followers===0)}
 // Stats bar: follower and following counts and lists, public profiles only.
 {await c('PUT','me',{private:false},'Sam');await c('PUT','me',{},'Kim');await c('POST','follow/sam',undefined,'Kim');await c('PUT','me',{private:true},'Kim');await c('POST','follow/sam',undefined,'Rob');await c('POST','follow/kim',undefined,'Sam');
