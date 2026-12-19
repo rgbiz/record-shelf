@@ -1,7 +1,7 @@
 // The swipe deck: own, want, pass.
 // Have it and Want it wait in the pile, the same pile Crate Flip fills. Nothing reaches Discogs until you look it over.
 const inPile=a=>flipMem().pile.find(p=>p.id===a.id)?.kind||'';
-function pileTog(a,kind){const m=flipMem(),had=m.pile.find(p=>p.id===a.id);m.pile=m.pile.filter(p=>p.id!==a.id);if(!had||had.kind!==kind)m.pile.push(keep1(a,kind));flipKeep(m)}
+function pileTog(a,kind){const m=flipMem(),had=m.pile.find(p=>p.id===a.id);m.pile=m.pile.filter(p=>p.id!==a.id);if(!had||had.kind!==kind){m.pile.push(keep1(a,kind));fyLog(a,kind==='have'?'got':'want','o')}flipKeep(m)}
 const isFlip=()=>!!(fl&&bin&&set===bin.set&&bin.c.flip);
 const dkCard=(a,j,why)=>{if(!a.cover)setTimeout(()=>fill([a]));return`<article class="dc${j?'':' dtop'}" data-dc="${esc(a.id)}" style="--d:${j}" ${j?'aria-hidden="true"':''}><div class="dcv">${cover(a,'wrap')}</div><div class="dcm"><h3>${esc(a.title)}</h3><p>${esc(a.artist)}${a.year?' · '+esc(a.year):''}</p>${badges(a)}${why?`<p class="dcw${fl?.haul?.flag.has(a.id)?' ulow':''}">${esc(why)}</p>`:''}</div>${j?'':'<b class="dst own">I own it</b><b class="dst no">Pass</b><b class="dst wt">Want it</b>'}</article>`};
 function dkActs(a){const fc=isFlip(),k=fc&&fl.mark?.get(a.id),p=inPile(a),ib=(d,ic,t,on,cls='')=>`<button class="dib ${cls}" data-dk="${d}" aria-label="${t}" title="${t}"${on!=null?` aria-pressed="${!!on}"`:''}>${ICO[ic]}</button>`;
@@ -63,7 +63,7 @@ function dkSay(h,p,btns){box.querySelector('#dkdemo')?.remove();const d=document
   (box.querySelector('.open')||box).append(d);d.addEventListener('click',e=>{const b=e.target.closest('[data-dd]');if(!b)return;e.stopPropagation();d.remove();btns[+b.dataset.dd][2]?.()});d.querySelector('[data-dd]').focus({preventScroll:true})}
 const pileN=()=>flipMem().pile.filter(p=>!SUB.ids.has(p.id)).length;
 function dkAsk(){const n=pileN();dkSay(`${plural(n,'record')} unsaved`,'Nothing goes to Discogs until you submit. Do it now, or keep flipping and submit at the end.',[['Review and submit','',openPile],['Keep flipping','o']])}
-function dkEnd(){const n=pileN(),again=()=>{fl.deck={k:'x',l:flipDeal(12)};if(!fl.deck.l.length){fl.deck=null;return dkSay('That\'s every record in this crate','You\'ve flipped them all. Pick another crate on Discover.',[...n?[['Review and submit','',openPile]]:[],['Back to Discover',n?'o':'',()=>{box.close();enter('flip')}]])}flipOpen()};
+function dkEnd(){if(isHome())return fyEnd();const n=pileN(),again=()=>{fl.deck={k:'x',l:flipDeal(12)};if(!fl.deck.l.length){fl.deck=null;return dkSay('That\'s every record in this crate','You\'ve flipped them all. Pick another crate on Discover.',[...n?[['Review and submit','',openPile]]:[],['Back to Discover',n?'o':'',()=>{box.close();enter('flip')}]])}flipOpen()};
   dkSay(`That's all ${set.length}`,n?`${plural(n,'record')} ${n===1?'is':'are'} unsaved. Nothing goes to Discogs until you submit.`:'Nothing caught your eye this time. Deal another mix?',[...n?[['Review and submit','',openPile]]:[],['Deal a new mix',n?'o':'',again],['Back to Discover','o',()=>{box.close();enter('flip')}]])}
 // In any other crate: a hand shows the swipe for a moment, then gets out of the way.
 function dkNudge(again){box.querySelector('#dkhint')?.remove();const s=box.querySelector('.dks');if(!s)return;const h=document.createElement('div');h.id='dkhint';h.setAttribute('role','status');

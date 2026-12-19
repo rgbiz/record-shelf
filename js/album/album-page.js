@@ -1,6 +1,6 @@
 // The album page: info, tracks, pressings, credits, share.
 // The record: header, Spin it, then the good stuff. Opening it never touches what's playing.
-function recOpen(a){const r=$('#recv');if(!r||!a)return;r._a=a;recDraw();if(r.hidden){r.hidden=false;r.scrollTop=0;requestAnimationFrame(()=>{if(document.body.classList.contains('rvon')&&r._a===a)r.classList.add('in')})}document.body.classList.add('rvon');r.querySelector('.rvx').focus({preventScroll:true})}
+function recOpen(a){const r=$('#recv');if(!r||!a)return;if(navigator.userActivation?.hasBeenActive!==false)fyLike(a,'view');r._a=a;recDraw();if(r.hidden){r.hidden=false;r.scrollTop=0;requestAnimationFrame(()=>{if(document.body.classList.contains('rvon')&&r._a===a)r.classList.add('in')})}document.body.classList.add('rvon');r.querySelector('.rvx').focus({preventScroll:true})}
 // The one share button: big, top right of a record's header, on the album page and on the turntable alike.
 function shToast(m,u){let t=$('#shtoast');if(!t){t=document.createElement('div');t.id='shtoast';t.setAttribute('role','status');document.body.append(t)}t.textContent=m;if(u){const b=document.createElement('button');b.type='button';b.textContent='Undo';b.onclick=()=>{t.classList.remove('on');u()};t.append(b)}t.style.pointerEvents=u?'auto':'';t.classList.add('on');clearTimeout(t.t);t.t=setTimeout(()=>{t.classList.remove('on');t.style.pointerEvents=''},u?7000:2200)}
 const shareB=k=>PARTY?'':`<button class="shr" data-share="${k}" aria-label="Share this record" title="Share">${ICO.share}</button>`;
