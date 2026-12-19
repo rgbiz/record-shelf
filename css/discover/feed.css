@@ -35,3 +35,7 @@
 @media(min-width:861px){.fdtop{justify-content:flex-start;padding:14px 16px}}
 /* The feed starts right under the top bar: no empty drawer header above it. */
 .one #drawer:has(#in.fdpage) .dh{display:none}.one #drawer:has(#in.fdpage){background:transparent}
+/* The sound prompt: big and in the middle, over the record, until the first tap. */
+.fd .fdtap{position:absolute;left:50%;top:42%;translate:-50% -50%;z-index:5;display:flex;flex-direction:column;align-items:center;gap:10px;padding:22px 26px;border-radius:20px;background:#000b;color:#fff;font-size:16px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);animation:fdtap 1.6s ease-in-out infinite}
+.fd .fdtap svg{width:44px;height:44px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@keyframes fdtap{50%{scale:1.05}}@media(prefers-reduced-motion:reduce){.fd .fdtap{animation:none}}

@@ -25,7 +25,7 @@ function fdMore(n){if(!FD||FD.l.some(x=>x.end))return[];const got=flipDeal(n).fi
 function fdDraw(){if(!FD)return fdStart(FY_MODES.includes(fl?.last)&&fl.last!=='friends'?fl.last:'foryou');if(FD.el?.isConnected&&!FD.wait&&FD.el.dataset.m===FD.mode){fdTop();return}
   body(`<h2 class="sr">Home</h2><div class="fd" id="fd" data-m="${FD.mode}"><div class="fdtop">${fyChips(FD.mode,'fdc')}<div class="fdtb"><span class="fdsv"></span><button class="fdi" data-fdgo="mute"></button><button class="fdi" data-fdgo="help" aria-label="How it works">${ICO.info}</button></div></div>
     <div class="fdl" id="fdl" tabindex="-1">${FD.wait?`<section class="fds fdmsg"><div class="fdcard"><h3>Looking through your friends' crates</h3><p>For albums with songs on your playlists that you don't own or want yet.</p></div></section>`:FD.l.map(fdSlide).join('')}</div>
-    ${sessionStorage.getItem(FD_HINT)?'':`<div class="fdhint" role="note"><b>Swipe up</b> for the next record<br><b>Double-tap</b> the cover to want it<br><b>Tap</b> it to mute</div>`}</div>`,'fdpage');
+    ${sessionStorage.getItem(FD_HINT)?'':`<div class="fdhint" role="note"><b>Swipe up</b> for the next record<br><b>Double-tap</b> the cover to want it<br><b>Tap</b> it for the album</div>`}</div>`,'fdpage');
   FD.el=$('#fd');fdSize();fdBg(FD.el);fdTop();fdWatch();if(FD.i)fdTo(FD.i);if(!FD.wait)setTimeout(()=>fdLand(FD.i,1),60)}
 function fdSlide(x){if(x.end)return fdEndSlide(x);if(x.save)return`<section class="fds fdsave" data-k="${x.k}"><div class="fdcard"><p class="fdbig">${x.save}</p><h3>picks waiting</h3><p>Nothing goes to Discogs until you save.</p>${me?`<button class="btn" data-fdgo="pile">Save to Discogs</button>`:live?`<a class="btn" href="${esc(signin('/?flip=pile'))}">Sign in to keep them</a>`:`<button class="btn" data-fdgo="pile">See your picks</button>`}<p class="fine">Or keep swiping.</p></div></section>`;
   const a=x.a,k=fl.mark?.get(a.id);return`<section class="fds" data-k="${x.k}" data-cov="${esc(a.cover||'')}"><div class="fdbg"></div>
@@ -58,7 +58,8 @@ async function fdPrev(a){if(a.prev!==undefined)return a.prev;try{const h=a.hear|
 async function fdPlay(a){const tok=FD.tok=(FD.tok||0)+1,au=fdAu();au.pause();const url=await fdPrev(a);if(!FD||tok!==FD.tok||!fdLive())return;
   const s=FD.el.querySelector(`.fds[data-k="${FD.l[FD.i]?.k}"]`);s?.querySelector('.fdnone')?.toggleAttribute('hidden',!!url);if(!url)return;
   if(au.src!==url){au.src=url}au.currentTime=0;au.muted=fdMuted();au.play().catch(()=>{au.muted=true;FD.blocked=1;au.play().catch(()=>{});fdPill(1)})}
-function fdPill(on){const t=FD?.el?.querySelector('.fdtb');if(!t)return;let p=t.querySelector('.fdtap');if(on&&!p&&!fdMuted())t.insertAdjacentHTML('afterbegin','<button class="fdtap" data-fdgo="sound">Tap for sound</button>');else if(!on)p?.remove()}
+// Phones won't play sound until you touch the screen, so a big prompt sits over the record until you do (Rob: the small button was easy to miss).
+function fdPill(on){const t=FD?.el;if(!t)return;let p=t.querySelector('.fdtap');if(on&&!p&&!fdMuted())t.insertAdjacentHTML('beforeend',`<button class="fdtap" data-fdgo="sound">${FD_SND.off}<span>Tap for sound</span></button>`);else if(!on)p?.remove()}
 // Listening is a signal too (Rob, Dec 19): 10 seconds of a record's preview with the sound on counts as a light like, the same as playing it.
 function fdHear(a){FD.hearT=setTimeout(()=>{const au=FD?.au;if(FD.l[FD.i]?.a===a&&fdLive()&&au&&!au.paused&&!au.muted)fyLike(a,'hear')},10e3)}
 // The first touch anywhere in the feed lets the browser play sound.
@@ -80,11 +81,13 @@ function fdBurst(j){const s=FD.el.querySelector(`[data-k="${FD.l[j]?.k}"] .fdbur
 drawer.addEventListener('click',e=>{if(!FD?.el?.contains(e.target))return;fdUnblock();const c=e.target.closest('[data-fdc]');if(c){e.preventDefault();e.stopPropagation();if(c.dataset.fdc!==FD.mode||FD.l.some(x=>x.end))fdStart(c.dataset.fdc);return}
   const b=e.target.closest('[data-fdgo]'),art=e.target.closest('[data-fdart]');if(!b&&!art)return;if(b?.closest('.dcp'))return;e.preventDefault();e.stopPropagation();
   const sec=e.target.closest('.fds'),j=sec?FD.l.findIndex(x=>x.k==sec.dataset.k):FD.i,a=FD.l[j]?.a;
-  if(art){// One tap mutes, two taps want it (Reels: tap for sound, double-tap to like).
-    if(FD.tap&&Date.now()-FD.tap<300){clearTimeout(FD.tapT);FD.tap=0;if(fl.mark?.get(a.id)!=='want')fdMark(j,'want');fdBurst(j);return}FD.tap=Date.now();FD.tapT=setTimeout(()=>{FD.tap=0;fdMute(!fdMuted())},300);return}
+  if(art){// One tap opens the album page over the feed (close it and you're on the same record, still playing); two taps want it.
+    if(FD.tap&&Date.now()-FD.tap<300){clearTimeout(FD.tapT);FD.tap=0;if(fl.mark?.get(a.id)!=='want')fdMark(j,'want');fdBurst(j);return}FD.tap=Date.now();FD.tapT=setTimeout(()=>{FD.tap=0;recOpen(a)},300);return}
   const k=b.dataset.fdgo;if(k==='want'||k==='got')return fdMark(j,k);if(k==='mute')return fdMute(!fdMuted());if(k==='sound')return fdMute(false);
-  if(k==='help'){sessionStorage.removeItem(FD_HINT);FD.el.querySelector('.fdhint')?.remove();return FD.el.insertAdjacentHTML('beforeend','<div class="fdhint" role="note"><b>Swipe up</b> for the next record, down to go back<br><b>Double-tap</b> the cover to want it<br><b>Tap</b> it to mute or unmute<br>Nothing goes to Discogs until you save</div>')}
-  fdHush();if(k==='pile')return openPile();if(k==='search')return enter('search');if(!a)return;if(k==='spin')return spinIt(a);if(k==='view')return recOpen(a)},true);
+  if(k==='help'){sessionStorage.removeItem(FD_HINT);FD.el.querySelector('.fdhint')?.remove();return FD.el.insertAdjacentHTML('beforeend','<div class="fdhint" role="note"><b>Swipe up</b> for the next record, down to go back<br><b>Double-tap</b> the cover to want it<br><b>Tap</b> it for the album page<br><b>Speaker button</b> mutes or unmutes<br>Nothing goes to Discogs until you save</div>')}
+  if(k==='view')return a&&recOpen(a);fdHush();if(k==='pile')return openPile();if(k==='search')return enter('search');if(!a)return;if(k==='spin')return spinIt(a)},true);
+// Starting a record in the real player (Spotify), from anywhere, stops the preview.
+{const f=load;load=function(...x){fdHush();return f.apply(this,x)}}
 drawer.addEventListener('click',e=>{const h=e.target.closest?.('.fdhint');if(h){sessionStorage.setItem(FD_HINT,'1');h.remove()}});
 document.addEventListener('keydown',e=>{if(!fdLive()||e.target.closest?.('input,textarea,select')||box.open||e.metaKey||e.ctrlKey)return;const k=e.key;
   if(k==='ArrowDown'||k==='j'){e.preventDefault();fdGo(1)}else if(k==='ArrowUp'||k==='k'){e.preventDefault();fdGo(-1)}else if(k==='m')fdMute(!fdMuted())});
