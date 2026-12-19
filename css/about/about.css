@@ -105,7 +105,7 @@ details p{padding:0 0 22px;color:var(--soft);max-width:40em}
 .card[data-pos="0"]{z-index:4}.card[data-pos="1"]{z-index:3;transform:translateY(5%) scale(.94)}.card[data-pos="2"]{z-index:2;transform:translateY(10%) scale(.88)}.card[data-pos="3"]{z-index:1;transform:translateY(14%) scale(.82);opacity:0}
 .card[data-pos="tl"]{z-index:6;transform:translateX(-16%) rotate(-7deg)}.card[data-pos="tr"]{z-index:6;transform:translateX(16%) rotate(7deg)}.card[data-pos="td"]{z-index:6;transform:translateY(12%) rotate(2deg)}
 .card[data-pos="l"]{z-index:6;transform:translateX(-170%) rotate(-24deg);opacity:0}.card[data-pos="r"]{z-index:6;transform:translateX(170%) rotate(24deg);opacity:0}.card[data-pos="d"]{z-index:6;transform:translateY(150%) rotate(6deg);opacity:0}
-.swst .stamp{position:absolute;top:10%;left:50%;translate:-50% 0;z-index:9;padding:8px 16px;border-radius:10px;font:400 clamp(15px,1.6vw,20px)/1 "Dela Gothic One",sans-serif;background:#fff;box-shadow:0 0 0 3px currentColor;opacity:0;transform:scale(.5) rotate(-6deg);transition:transform .35s cubic-bezier(.3,1.6,.5,1),opacity .2s}
+.swst .stamp{position:absolute;top:5%;left:50%;translate:-50% 0;z-index:9;padding:8px 16px;border-radius:10px;font:400 clamp(15px,1.6vw,20px)/1 "Dela Gothic One",sans-serif;background:#fff;box-shadow:0 0 0 3px currentColor;opacity:0;transform:scale(.5) rotate(-6deg);transition:transform .35s cubic-bezier(.3,1.6,.5,1),opacity .2s}
 .stamp[data-s="l"]{color:#c48a00}.stamp[data-s="r"]{color:#1f9e57}.stamp[data-s="d"]{color:#d9361c}.stamp[data-s="u"]{color:#2f6fd6}.stamp.on{opacity:1;transform:scale(1) rotate(-6deg)}
 .finger{position:absolute;left:50%;top:56%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:#1b1b1e33;box-shadow:0 0 0 3px #1b1b1e55;z-index:8;opacity:0;transition:transform .55s cubic-bezier(.2,.8,.2,1),opacity .3s}
 .swst[data-f] .finger{opacity:1}.swst[data-f="l"] .finger{transform:translateX(-110%)}.swst[data-f="r"] .finger{transform:translateX(110%)}.swst[data-f="d"] .finger{transform:translateY(90%)}.swst[data-f="u"] .finger{transform:translateY(-90%)}
@@ -124,7 +124,7 @@ details p{padding:0 0 22px;color:var(--soft);max-width:40em}
 .found img{width:clamp(40px,4.4vw,56px);aspect-ratio:1;flex:none}.found span{flex:1;font-size:clamp(13px,1.2vw,16px);line-height:1.2;color:var(--soft)}.found span b{display:block;color:var(--ink)}
 .found em{font-style:normal;width:30px;height:30px;border-radius:50%;background:#1f9e57;color:#fff;display:grid;place-items:center;font-weight:700;flex:none}
 .unst.on3 .found li{opacity:1;transform:none}.unst.on3 .found li:nth-child(2){transition-delay:.25s}.unst.on3 .found li:nth-child(3){transition-delay:.5s}
-.unst .saved{bottom:7%;left:50%;translate:-50% 0;background:var(--gold)}.unst.on4 .saved{transform:none;opacity:1}
+.unst .saved{top:7%;right:7%;background:var(--gold)}.unst.on4 .saved{transform:none;opacity:1}
 
 /* Go gold: five Legends fill in and the crate goes gold */
 .ggst{display:grid;align-content:center;justify-items:center;gap:6%;padding:6%;transition:background .8s}
@@ -165,7 +165,7 @@ details p{padding:0 0 22px;color:var(--soft);max-width:40em}
 .arm{position:absolute;right:8%;top:10%;width:9%;aspect-ratio:1;border-radius:50%;background:var(--lip);box-shadow:inset 0 0 0 10px #1b1b1e33;transform-origin:50% 50%;transform:rotate(-24deg);transition:transform 1.1s cubic-bezier(.4,.1,.2,1)}
 .arm i{position:absolute;left:44%;top:50%;width:12%;height:640%;background:#c9ccd1;border-radius:6px;transform-origin:50% 0;transform:rotate(14deg);box-shadow:0 0 0 2px #9aa0a8}
 .arm i::after{content:"";position:absolute;left:-90%;bottom:-6%;width:280%;height:13%;background:var(--ink);border-radius:4px}
-.ttst.on1 .arm{transform:rotate(6deg)}.ttst.on2 .rec{animation-play-state:running}
+.ttst.on1 .arm{transform:rotate(31deg)}.ttst.on2 .rec{animation-play-state:running}
 .ttst .now{bottom:7%;left:50%;translate:-50% 0}.ttst.on3 .now{transform:none;opacity:1}
 
 @media(max-width:860px){.stage{aspect-ratio:1/1}.hstage{aspect-ratio:1/1}.ttst,.fdst,.unst{aspect-ratio:1/1}}
