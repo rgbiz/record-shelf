@@ -12,3 +12,5 @@
 .flp,.flp>*,.fcard>*,.fgo .btn{min-width:0}.fcard{grid-template-columns:minmax(0,1fr)}.fgo .btn{padding-left:8px;padding-right:8px}@media(max-width:699px){.fart{width:min(100%,44vh);justify-self:center}}@media(min-width:700px){.fcard{grid-template-columns:250px minmax(0,1fr);align-items:end}}@media(max-width:620px){.fsheet .fgrid{grid-template-columns:repeat(3,minmax(0,1fr))}.fbot small{display:none}}@media(prefers-reduced-motion:reduce){.fcard{transition:none}}
 
 .fpile .pchk{display:block;font-style:normal;font-size:12px;font-weight:700;color:var(--gold,#f2b705);margin-top:2px}
+/* A record Discogs didn't match by name: one calm line and one button that opens the search. */
+.fpile .pmiss{display:block;font-style:normal;font-size:12px;font-weight:700;color:var(--gold,#f2b705);margin-top:2px;line-height:1.3}.fpile .pfind{display:inline-flex;align-items:center;min-height:0;margin-top:8px;padding:9px 14px;font-size:13px;line-height:1.2}

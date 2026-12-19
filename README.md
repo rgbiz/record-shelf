@@ -23,7 +23,7 @@ Think pulling a holographic Pokémon card and showing it off at lunch, but for r
 - **Chase Legends and runs.** Each genre has five Legends to guide what to get next. Own five records from a label, producer or award list and that run is certified gold. A Grail is the rarest or strangest pressing of an album (a Scarce or Novelty pressing). Albums with a Grail get a rainbow dashed outline; own the Grail pressing itself and it gets the full rainbow aura.
 - **Find your next record.** Flip through Discover crates, or For you (albums from your Spotify playlists you don't own yet). Every album has a page with its songs, and its pressings and credits once you connect Discogs.
 - **Your Discogs stays yours.** Add to your collection or wish list, or take a record off, with one tap. Nothing changes on your Discogs unless you tap.
-- **Coming later.** Needle Drop, where your laptop plays and friends add picks from their phones (try it at `/?try=party`), and Radio.
+- **Coming later.** Needle Drop, where your laptop plays and friends add picks from their phones (try it at `/?try=party`).
 
 ## Open source
 
