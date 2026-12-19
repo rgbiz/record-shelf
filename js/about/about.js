@@ -77,7 +77,30 @@ if(!still&&'IntersectionObserver'in window){const els=document.querySelectorAll(
 // Share this page with a ready-made message. The link goes inside the message itself, because some share targets on iPhone keep
 // only the text when the link is passed separately. Without a share sheet, the message and link are copied.
 {const url='https://goinggoldvinyl.com/',title='Going Gold Vinyl: your records deserve an audience',text='Check out Going Gold: flip through your records like a crate, show off your rarest pressings and see what friends spin. Free and built on Discogs.';
-  document.querySelectorAll('[data-share]').forEach(b=>{b.hidden=false;b.onclick=()=>shareMenu(b,{url,title,text})})}
+  document.querySelectorAll('[data-share]').forEach(b=>{b.hidden=false;b.onclick=()=>shareMenu(b,{url,title,text})});
+// Top bar: the same buttons and account menu as the rest of the site, with Share inside the menu (Rob, Dec 19).
+// Signed in or not comes from the same place the app asks (/api/discogs/me). On previews it follows the app's "Test as" switch.
+// On phones the site's own menu component (hamburger.js) folds the buttons and the account into one side menu.
+  const who=document.getElementById('who2'),menu=document.getElementById('menu'),bar=document.querySelector('.abar'),FACE=who.innerHTML;
+  window.$??=q=>document.querySelector(q);window.esc??=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  bar.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{location.href=b.dataset.go});
+  let me='';
+  const avatar=()=>{try{const a=JSON.parse(localStorage.getItem('going-gold.avatar'));return a&&a.of===me&&/^https:\/\/([\w-]+\.)*(discogs\.com|gravatar\.com)\//.test(a.url||'')?a.url:''}catch{return''}};
+  const draw=()=>{const av=avatar(),u=encodeURIComponent(me);
+    who.innerHTML=me?(av?`<img src="${esc(av)}" alt="" referrerpolicy="no-referrer">`:`<b aria-hidden="true">${esc(me[0].toUpperCase())}</b>`):FACE;
+    who.classList.toggle('in',!!me);who.setAttribute('aria-label',me?`Your account, ${me}`:'Account and settings');
+    menu.innerHTML=(me?`<p class="mh"><b>${esc(me)}</b><small>Signed in with Discogs</small></p><a class="ml" href="/u/${u}">Your profile</a><a class="ml" data-s="friends" href="/friends">Friends</a><a class="ml" data-s="badges" href="/certified">My wall</a>`:'<a class="btn" href="/auth/start?back=%2F">Sign in with Discogs</a>')
+      +'<a class="ml" data-s="taste" href="/taste">Taste profile</a><a class="ml" data-s="set" href="/settings">Settings and privacy</a><button type="button" class="ml" data-s="share">Share Going Gold</button>'
+      +(me?'<button type="button" class="ml" data-s="bye">Sign out of Discogs</button>':'')};
+  menu.addEventListener('click',e=>{const t=e.target.closest('[data-s]');if(!t)return;const k=t.dataset.s;
+    if(k==='share'){e.preventDefault();menu.hidePopover?.();const at=[who,bar.querySelector('.hamb')].find(b=>b&&b.offsetParent)||who;shareMenu(at,{url,title,text})}
+    else if(k==='bye'){e.preventDefault();try{for(const x of Object.keys(sessionStorage))if(x.startsWith('going-gold.shelf.'))sessionStorage.removeItem(x)}catch{}fetch('/auth/out',{method:'POST'}).catch(()=>{}).finally(()=>{location.href='/'})}
+    else setTimeout(()=>menu.hidePopover?.())});
+  menu.addEventListener('toggle',e=>{const open=e.newState==='open';who.setAttribute('aria-expanded',open);if(open){const r=who.getBoundingClientRect();menu.style.top=r.bottom+8+'px';menu.style.right=innerWidth-r.right+'px'}});
+  draw();if(typeof hamburger==='function')hamburger(bar);
+  const PREV=/\.pages\.dev$/.test(location.hostname);let tm='real';try{tm=PREV?JSON.parse(localStorage.getItem('going-gold.test'))||'out':'real'}catch{tm=PREV?'out':'real'}
+  if(tm!=='real'){me=tm==='out'?'':'tester';draw()}
+  else fetch('/api/discogs/me').then(r=>r.ok?r.json():{}).then(d=>{me=String(d.name||'').toLowerCase();draw()}).catch(()=>{})}
 // Phones: the card rows play like stories. Each card shows for a few seconds (How it works cards stay until their demo has played), then the row slides on; a touch stops it for good
 // and the bars just show where you are.
 if(!still&&matchMedia('(max-width:640px)').matches&&'IntersectionObserver'in window)document.querySelectorAll('.cards4,.all .grid,.prom,.feats').forEach(row=>{

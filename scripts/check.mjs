@@ -19,7 +19,7 @@ for(const f of [...APP,...STYLES])if(!on(f))say('index.html',`loads ${f}, which 
 const about=text('about.html'),ABOUT=[...about.matchAll(/<(?:script src|link rel="stylesheet" href)="\/((?:js|css)\/[^"]+)"/g)].map(m=>m[1]);
 for(const f of ABOUT)if(!on(f))say('about.html',`loads ${f}, which is not there`);
 // It may share files that stand alone (the crate's motion and the share menu need nothing else), but nothing else from the app, which needs the whole page.
-const ALONE=['js/components/crate-motion.js','js/components/share-menu.js'];
+const ALONE=['js/components/crate-motion.js','js/components/share-menu.js','js/components/hamburger.js'];
 for(const f of ABOUT.filter(f=>f.startsWith('js/')&&!f.startsWith('js/about/')))if(!ALONE.includes(f))say('about.html',`must not load the app's own ${f}`);
 for(const f of ABOUT.filter(f=>f.endsWith('.js')&&on(f))){const p=join(tmp,'about.js');writeFileSync(p,text(f));parses(f,p)}
 for(const f of [...walk('js'),...walk('css')])if(!APP.includes(f)&&!STYLES.includes(f)&&!ABOUT.includes(f))say(f,'is not loaded by index.html or about.html');

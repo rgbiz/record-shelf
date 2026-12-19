@@ -44,6 +44,8 @@ main{display:flex;flex-direction:column}main>*{order:4}
 
 /* The idea */
 .vs{display:grid;gap:14px}.vcard{background:#fff;border-radius:20px;padding:24px 26px;box-shadow:0 1px 0 var(--lip)}.vcard b{font:400 22px/1.15 "Dela Gothic One","Arial Black",sans-serif;display:block;margin-bottom:8px}.vcard p{color:var(--soft)}
+/* The idea: one Grail up top shows what a holographic-card record looks like (Rob, Dec 19) */
+.idgr{display:block;padding:6px 0 18px}.idgr .egr{max-width:330px;margin:0 auto}.idgr .slv{width:62%}
 .vcard.gold{background:var(--gold)}.vcard.gold p{color:var(--ink)}.vs .fine{color:var(--soft);opacity:1}
 
 /* Four ways in */
@@ -375,4 +377,23 @@ details p{padding:0 0 22px;color:var(--soft);max-width:40em}
 .hct{margin:22px 0 22px;display:grid;gap:10px;width:min(100%,340px)}.hct .cta{width:100%}.hcopy .lede{margin-top:0}
 .cta.dg{position:relative;background:#000;color:#fff;border-radius:12px;min-height:58px;min-width:min(100%,320px);padding:0 28px 0 64px;font-size:18px}.cta.dg svg{position:absolute;left:16px;top:50%;width:32px;height:32px;transform:translateY(-50%)}.cta.dg span{flex:1;text-align:center}.cta.dg:hover{background:#1c1c1c}.ctas .cta.dg+.cta{border-radius:12px;min-height:58px}
 
-.abar .shr{width:40px;padding:0;justify-content:center}.abar .shr span{display:none}
+
+
+/* Top bar: the same as the rest of the site (search, Snap your shelf, Scan barcode, account menu), plus Explore. On phones the
+   site's own menu component (js/components/hamburger.js) folds the buttons and the account into one menu, as it does in the app. */
+.abar .rooms{display:flex;gap:8px;margin-left:auto}
+.abar .tb,.abar .hamb{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 13px;border:0;border-radius:3px;background:none;color:#fff;box-shadow:inset 0 0 0 2px #fff;font:700 15px/1 "Familjen Grotesk",system-ui,sans-serif;white-space:nowrap;cursor:pointer}
+.abar .tb.find{width:44px;padding:0}.abar .tb svg,.abar .hamb svg{width:20px;height:20px;flex:none}
+.abar .tb:hover,.abar .hamb:hover{background:#ffffff1a}
+.abar .xpl{height:44px;margin-left:4px}
+#who2{flex:none;width:46px;height:46px;border:0;border-radius:50%;display:grid;place-items:center;background:none;color:#fff;box-shadow:inset 0 0 0 2px #fff;cursor:pointer;padding:0}
+#who2:hover,#who2[aria-expanded=true]{background:#fff;color:var(--red)}
+#who2.in{background:#fff;color:var(--red);box-shadow:none}#who2 b{font:400 21px/1 "Dela Gothic One","Arial Black",sans-serif}#who2 img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+#menu{position:fixed;inset:auto;margin:0;border:0;width:min(310px,calc(100vw - 32px));padding:16px;border-radius:8px;background:#141416;color:#fff;box-shadow:0 14px 40px #0007;font:16px/1.3 "Familjen Grotesk",system-ui,sans-serif}
+#menu:popover-open{display:grid;gap:6px}
+#menu .btn{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:8px;background:#fff;color:#111;font-weight:700;text-decoration:none;margin-bottom:6px}
+#menu .mh{margin:0 0 6px}#menu .mh b{display:block;font-size:20px}#menu .mh small{display:block;font-size:15px}
+#menu .ml{display:flex;align-items:center;min-height:46px;border:0;border-top:1px solid #ffffff33;background:none;color:inherit;font:inherit;font-weight:700;width:100%;text-align:left;text-decoration:none;cursor:pointer;padding:0}
+#menu .ml:hover{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:860px){.abar .tb .ubl{display:none}.abar .tb{width:44px;padding:0}}
+@media(max-width:600px){.abar.hb{gap:8px}.abar.hb .xpl{margin-left:auto}.abar.hb .hamb:not([hidden]){margin-left:0!important;width:44px;padding:0}}

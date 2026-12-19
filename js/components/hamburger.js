@@ -11,6 +11,7 @@ const HB_ICON={
   set:'<circle cx="12" cy="12" r="3"/><path d="M19.400 13.500a7.600 7.600 0 0 0 0-3l2-1.600-2-3.400-2.400 1a7.500 7.500 0 0 0-2.600-1.500L14 2.500h-4l-.4 2.500A7.500 7.500 0 0 0 7 6.500l-2.400-1-2 3.400 2 1.600a7.600 7.600 0 0 0 0 3l-2 1.600 2 3.400 2.400-1a7.500 7.500 0 0 0 2.600 1.500l.4 2.500h4l.4-2.500a7.500 7.500 0 0 0 2.600-1.500l2.400 1 2-3.400z"/>',
   about:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.500v.1"/>',
   x:'<path d="M6 6l12 12M18 6L6 18"/>',
+  share:'<path d="M12 15V3.5M7.5 8 12 3.5 16.5 8M5 12v7.5h14V12"/>',
   bye:'<path d="M14 4h4.500A1.500 1.500 0 0 1 20 5.500v13a1.500 1.500 0 0 1-1.500 1.500H14M10 8l-4 4 4 4M6 12h10"/>',
 };
 const hbSvg=k=>`<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.900" stroke-linecap="round" stroke-linejoin="round">${HB_ICON[k]||''}</svg>`;
