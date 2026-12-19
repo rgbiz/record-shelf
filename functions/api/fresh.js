@@ -3,7 +3,7 @@
 // Apple's own public chart, no key. Kept at the edge for six hours, so each visit doesn't ask again.
 const say=(d,s=200,age=0)=>new Response(JSON.stringify(d),{status:s,headers:{'content-type':'application/json','cache-control':age?`public, max-age=3600, s-maxage=${age}`:'no-store','x-content-type-options':'nosniff'}});
 const FEEDS=['https://rss.marketingtools.apple.com','https://rss.applemarketingtools.com'].map(h=>h+'/api/v2/us/music/most-played/100/albums.json'),CAP={pop:5,country:3,'hip-hop/rap':6,'k-pop':2,christian:1},ART=/^https:\/\/[\w-]+\.mzstatic\.com\//;
-export async function onRequestGet({request:q,waitUntil}){const from=q.headers.get('sec-fetch-site');if(from&&from!=='same-origin')return say({error:'origin'},403);
+export async function onRequestGet({request:q,waitUntil}){const from=q.headers.get('sec-fetch-site');if(from&&!['same-origin','none'].includes(from))return say({error:'origin'},403);
   const key=new Request('https://cache.local/fresh1'),box=caches.default;try{const hit=await box.match(key);if(hit)return hit}catch{}
   let l=[];for(const u of FEEDS){try{const r=await fetch(u,{cf:{cacheEverything:true,cacheTtl:21600}});if(!r.ok)throw Error('Apple '+r.status);l=(await r.json())?.feed?.results||[];if(l.length)break}catch(e){console.error('fresh: '+e.message)}}if(!l.length)return say({error:'busy',albums:[]},503);
   const cut=Date.now()-3*365*864e5,n={},out=[];
