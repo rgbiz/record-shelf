@@ -15,7 +15,7 @@ async function load(a,as){if(inParty())return;if(a&&navigator.userActivation?.is
     // The record you picked goes on the platter while the question is up, so a restored one never looks stuck there.
     if(ONE){rack=a;keepOn(a);aura(a);$('#rec').innerHTML=disc(a.pressing,lab(a),a.id,'',inked(a));$('#rec').classList.add('in');face(a);$('#ready').hidden=true;oneInfo();oneMini()}welcome();return lsnSheet(1)}
   const me=++run;uncue();short();$('#k').hidden=false;ducked=false;quiet();platter.src=HUSH;platter.play().catch(()=>{});music?.kill();music=null;box.open&&box.close();drawer.open&&drawer.close();scrollTo({top:0,behavior:'smooth'});
-  const was0=on||rack,had=was0!==a&&was0;rack=null;if(playing){playing=false;lift()}deck.classList.remove('on','down');arm(REST);if(had)spin(0,600);const R=$('#rec');
+  const was0=on||rack,had=was0!==a&&was0;rack=null;if(playing){playing=false;document.body.classList.remove('albumon');lift()}deck.classList.remove('on','down');arm(REST);if(had)spin(0,600);const R=$('#rec');
   // With sound effects off, the music doesn't wait for the record swap or the needle drop. Both still animate alongside it.
   const fast=!sndOn;if(had){aura();R.classList.remove('in');if(!fast){await wait(650);if(me!==run)return}}
   on=a;keepOn(a);sign2(a);spun=0;last=0;along=null;hop=0;at0=OUT;paint(a.bg,a.ink);const put=()=>{R.innerHTML=disc(a.pressing,lab(a),a.id,'',inked(a));R.offsetWidth;R.classList.add('in')};if(had&&fast)setTimeout(()=>{if(me===run)put()},650);else put();$('#ny').hidden=youOwn(a);aura(a);face(a);if(ONE)oneInfo();$('#ctl').hidden=false;$('#k').textContent='Putting it on';document.body.classList.add('has');
