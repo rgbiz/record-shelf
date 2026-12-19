@@ -81,8 +81,8 @@ if(!still&&'IntersectionObserver'in window){const els=document.querySelectorAll(
     b.onclick=async()=>{try{if(navigator.share)await navigator.share({title,text:msg});else{await navigator.clipboard.writeText(msg);lab.textContent='Copied';setTimeout(()=>lab.textContent=was,2200)}}catch{}}})}
 // Phones: the card rows play like stories. Each card shows for a few seconds, then the row slides on; a touch stops it for good
 // and the bars just show where you are.
-if(!still&&matchMedia('(max-width:640px)').matches&&'IntersectionObserver'in window)document.querySelectorAll('.cards4,.all .grid,.prom').forEach(row=>{
-  const cards=[...row.children],D=4500,bars=document.createElement('div');bars.className='sbars';bars.setAttribute('aria-hidden','true');
+if(!still&&matchMedia('(max-width:640px)').matches&&'IntersectionObserver'in window)document.querySelectorAll('.cards4,.all .grid,.prom,.feats').forEach(row=>{
+  const cards=[...row.children],D=row.classList.contains('feats')?7500:4500,bars=document.createElement('div');bars.className='sbars';bars.setAttribute('aria-hidden','true');
   bars.innerHTML=cards.map(()=>'<i><b></b></i>').join('');row.before(bars);const bs=[...bars.children];
   let i=0,t=0,auto=true,seen=false;
   const paint=()=>bs.forEach((b,k)=>{b.className=auto?(k<i?'done':k===i&&seen?'on':''):(k===i?'cur':'');if(k===i&&auto&&seen){b.style.setProperty('--d',D+'ms');void b.offsetWidth}});
