@@ -1,11 +1,11 @@
 // The saving icon in the top bar. While records go to Discogs a small record spins there, with a ring that fills as they land.
-// While it saves, the count (3/6) sits next to the record. Tap it to see how the save is going (the same words the old bottom bar had), tap again or anywhere else to fold it back.
+// Tap it to see how the save is going (the same words the old bottom bar had), tap again or anywhere else to fold it back.
 // A save that stopped shows the record still, with a yellow "!": the panel has Finish saving and Put back in Unsaved.
 // When it's done the record turns gold; one tap opens the finished haul. If some didn't save, the panel says which and why.
 // On a phone's crate view the top bar is hidden, so the same icon sits at the end of the Back row instead.
 // What it says comes from saveState() and svBarHTML() in save-bar.js, so the words live in one place.
 const SVD={open:false,k:'',seen:''};
-const svdIcon='<svg viewBox="0 0 40 40" aria-hidden="true"><circle class="svr0" cx="20" cy="20" r="18"/><circle class="svr1" data-svring cx="20" cy="20" r="18" pathLength="100"/><g class="svrec"><circle class="svdisc" cx="20" cy="20" r="13"/><circle class="svgr" cx="20" cy="20" r="10.5"/><circle class="svgr" cx="20" cy="20" r="8"/><path class="svshine" d="M11 13a11 11 0 0 1 7-5"/><circle class="svlab" cx="20" cy="20" r="4.6"/><circle class="svhole" cx="20" cy="20" r="1.2"/></g></svg><span class="svn" aria-hidden="true"></span><b class="svbdg" aria-hidden="true"></b>';
+const svdIcon='<svg viewBox="0 0 40 40" aria-hidden="true"><circle class="svr0" cx="20" cy="20" r="18"/><circle class="svr1" data-svring cx="20" cy="20" r="18" pathLength="100"/><g class="svrec"><circle class="svdisc" cx="20" cy="20" r="13"/><circle class="svgr" cx="20" cy="20" r="10.5"/><circle class="svgr" cx="20" cy="20" r="8"/><path class="svshine" d="M11 13a11 11 0 0 1 7-5"/><circle class="svlab" cx="20" cy="20" r="4.6"/><circle class="svhole" cx="20" cy="20" r="1.2"/></g></svg><b class="svbdg" aria-hidden="true"></b>';
 // The two places the icon can sit: the top bar (left of the other buttons, so it grows into empty space and nothing moves when it comes and goes) and, for a phone's crate view, the Back row.
 function svdHosts(){const top=$('.top'),sp=$('#space');
   if(top&&!top.querySelector('.svdot'))(top.querySelector('.rooms')||top.querySelector('#who2'))?.insertAdjacentHTML('beforebegin',`<button type="button" class="svdot" data-svdot hidden>${svdIcon}</button>`);
@@ -18,7 +18,7 @@ function svDotUI(){const s=typeof saveState==='function'&&ONE&&!PARTY?saveState(
   const bdg=s.k==='stalled'||s.k==='login'?'!':s.k==='done'?(s.bad.length?String(s.bad.length):'✓'):'';
   const k=s.k+':'+(s.n||0)+':'+(s.left??'')+':'+(s.bad?.length||0)+':'+(s.ok||0);
   for(const b of L){b.hidden=false;if(b.dataset.k!==s.k){b.dataset.k=s.k;b.classList.remove('pop');if(s.k==='done'||s.k==='run'){void b.offsetWidth;b.classList.add('pop')}}
-    b.classList.toggle('bad',s.k==='done'&&!!s.bad.length);b.querySelector('.svbdg').textContent=bdg;b.querySelector('.svn').textContent=s.k==='run'?`${s.d}/${s.n}`:'';b.classList.toggle('cnt',s.k==='run');b.setAttribute('aria-label',svdLabel(s));b.setAttribute('aria-expanded',String(SVD.open&&!ok))}
+    b.classList.toggle('bad',s.k==='done'&&!!s.bad.length);b.querySelector('.svbdg').textContent=bdg;b.setAttribute('aria-label',svdLabel(s));b.setAttribute('aria-expanded',String(SVD.open&&!ok))}
   svdRing(s.k==='run'?SUB.pct:s.k==='done'?100:s.n?s.d/s.n*100:0);
   if(ok&&SVD.open)return svdShut();
   if(SVD.open&&SVD.k!==k){const p=$('#svpanel');if(p){p.innerHTML=svdPanel(s);svdPlace()}}SVD.k=k}
