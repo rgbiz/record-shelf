@@ -40,8 +40,9 @@ jobs:
         if: steps.ready.outputs.go
         env: {CLOUDFLARE_API_TOKEN: '${{ secrets.CLOUDFLARE_API_TOKEN }}', CLOUDFLARE_ACCOUNT_ID: 57c92a12f27de54c7261d63f2f924553, WRANGLER_SEND_METRICS: 'false'}
         run: |
-          mkdir _site && cp -r index.html _headers css js favicon.ico img data _site/
+          mkdir _site && cp -r index.html about.html _headers css js favicon.ico img data _site/
           scripts/stamp.sh _site/index.html
+          scripts/stamp.sh _site/about.html
           .github/deploy/node_modules/.bin/wrangler pages deploy _site --project-name goinggoldrecords --branch main
   # A look before publishing: run this by hand on any other branch and it goes to a private preview address on Cloudflare,
   # never to goinggoldvinyl.com. Previews have no database or keys, so signing in and parties don't work there.
@@ -76,8 +77,9 @@ jobs:
           ALIAS="${ALIAS:-preview}"
           case "$ALIAS" in main|production|*[!a-z0-9-]*|-*|*-) echo "::error::preview name must be lowercase letters, numbers and dashes"; exit 1;; esac
           [ "${#ALIAS}" -le 28 ] || { echo "::error::preview name is too long"; exit 1; }
-          mkdir _site && cp -r index.html _headers css js favicon.ico img data _site/
+          mkdir _site && cp -r index.html about.html _headers css js favicon.ico img data _site/
           scripts/stamp.sh _site/index.html
+          scripts/stamp.sh _site/about.html
           .github/deploy/node_modules/.bin/wrangler pages deploy _site --project-name goinggoldrecords --branch "$ALIAS"
   # The old address. It only sends people to goinggoldvinyl.com.
   old-address:
@@ -90,8 +92,9 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: {persist-credentials: false}
       - run: |
-          mkdir _site && cp -r index.html _headers css js favicon.ico img data _site/
+          mkdir _site && cp -r index.html about.html _headers css js favicon.ico img data _site/
           scripts/stamp.sh _site/index.html
+          scripts/stamp.sh _site/about.html
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
       - id: d
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
