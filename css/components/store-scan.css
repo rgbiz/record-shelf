@@ -43,3 +43,6 @@ body.shopon{overflow:hidden}
 .stq{padding:0 24px 18px;max-width:760px}.stq input{width:100%;font:inherit;font-size:17px;padding:13px 16px;border:0;border-radius:4px;background:#fff;color:#111}
 .sres{padding-top:0}
 @media(max-width:860px){.stq{padding:0 16px 16px}}
+/* First visit: how it works fills the scan screen until Start scanning */
+#shop .shfirst{display:none}#shop.first .shfirst{display:block;padding-top:8px}#shop.first .shcam,#shop.first .shsay,#shop.first .shtype,#shop.first .shlist{display:none}
+.shstart{margin-top:20px;width:100%;max-width:360px}

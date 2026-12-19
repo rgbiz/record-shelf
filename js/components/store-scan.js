@@ -23,6 +23,7 @@ function shopIntro(){const sh=SHOP.mode==='shelf',out=!me||TEST==='out';
 // The camera screen. It sits under the album page, so closing an album brings you back to scanning.
 function shopUI(){let s=$('#shop');if(s)return s;s=document.createElement('div');s.id='shop';s.hidden=true;s.setAttribute('role','dialog');s.setAttribute('aria-label','Shopping mode');
   s.innerHTML=`<div class="shtop"><span class="shtl">${SCANI}<b></b></span><button class="btn" data-shop="done">Done</button></div>
+    <div class="shfirst"></div>
     <div class="shcam"><video playsinline muted autoplay></video><i class="shbox"></i><i class="shlaser"></i></div>
     <p class="shsay" aria-live="polite"></p>
     <form class="shtype"><input inputmode="numeric" autocomplete="off" enterkeyhint="search" placeholder="Or type the number under the barcode" aria-label="Barcode number"><button class="btn o">Look up</button></form>
@@ -30,10 +31,12 @@ function shopUI(){let s=$('#shop');if(s)return s;s=document.createElement('div')
   document.body.append(s);
   s.querySelector('.shtype').addEventListener('submit',e=>{e.preventDefault();const i=e.target.querySelector('input'),c=i.value.replace(/\D/g,'');if(c.length<8)return shopSay('A record barcode has 12 or 13 digits. Check the number and try again.',1);i.blur();SHOP.last='';shopGot(c,1)});
   return s}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-shop]');if(!b)return;const k=b.dataset.shop;if(k==='go')return shopGo('store');if(k==='shelf')return shopGo('shelf');if(k==='photo'){shopStop();enter('unbox');oneView('browse');return}if(k==='done')return shopDone();
+document.addEventListener('click',e=>{const b=e.target.closest('[data-shop]');if(!b)return;const k=b.dataset.shop;if(k==='go')return shopGo('store');if(k==='shelf')return shopGo('shelf');if(k==='photo'){shopStop();enter('unbox');oneView('browse');return}if(k==='done')return shopDone();if(k==='start'){shopSaw();$('#shop').classList.remove('first');return shopCam()}
   if(k.startsWith('open:')){const x=shopMem().list[+k.slice(5)];if(!x)return;const a=all.get(x.id);if(a)return recOpen(a);albumFrom(x).then(recOpen)}});
 const shopSay=(t,warn)=>{const p=$('#shop .shsay');if(!p)return;p.textContent=t;p.classList.toggle('warn',!!warn)};
-function shopGo(mode){SHOP.mode=mode;setTimeout(()=>typeof routeSoon==='function'&&routeSoon());const s=shopUI();s.querySelector('.shtl b').textContent=mode==='shelf'?'Scan your records':'Scan records';s.setAttribute('aria-label',mode==='shelf'?'Scan your records':'Scan records');s.hidden=false;document.body.classList.add('shopon');SHOP.on=true;shopDraw();shopSay(mode==='shelf'?'Point your camera at the barcode on a record you own.':'Point your camera at the barcode on the back of a sleeve.');shopCam()}
+// How it works shows first, before the camera opens: once a visit when signed out, once ever when signed in (Rob, Dec 19). After that the steps sit under the camera.
+const SHOPHK='going-gold.scanhow',shopSeen=()=>me&&TEST!=='out'?!!SAFE.get(SHOPHK):!!sessionStorage.getItem(SHOPHK),shopSaw=()=>{try{sessionStorage.setItem(SHOPHK,'1')}catch{}if(me&&TEST!=='out')SAFE.set(SHOPHK,1)};
+function shopGo(mode){SHOP.mode=mode;setTimeout(()=>typeof routeSoon==='function'&&routeSoon());const s=shopUI();s.querySelector('.shtl b').textContent=mode==='shelf'?'Scan your records':'Scan records';s.setAttribute('aria-label',mode==='shelf'?'Scan your records':'Scan records');s.hidden=false;document.body.classList.add('shopon');SHOP.on=true;shopDraw();shopSay(mode==='shelf'?'Point your camera at the barcode on a record you own.':'Point your camera at the barcode on the back of a sleeve.');const first=!shopSeen();s.classList.toggle('first',first);if(first){s.querySelector('.shfirst').innerHTML=shopIntro()+'<button class="btn shstart" data-shop="start">Start scanning</button>';return}shopCam()}
 function shopStop(){SHOP.on=false;setTimeout(()=>typeof routeSoon==='function'&&routeSoon());clearTimeout(SHOP.t);SHOP.stream?.getTracks().forEach(t=>t.stop());SHOP.stream=null;const s=$('#shop');if(s){s.hidden=true;s.querySelector('video').srcObject=null}document.body.classList.remove('shopon')}
 // Done: the camera goes off. Anything you marked is waiting in Unsaved, so that's where you land.
 function shopDone(){shopStop();if(shopWaiting())openPile()}
@@ -41,7 +44,7 @@ const shopWaiting=()=>flipMem().pile.filter(p=>!SUB.ids.has(p.id)).length;
 // This visit's scans, newest first, each with what you marked. Tap one to see it again.
 function shopDraw(){const s=$('#shop');if(!s)return;const l=shopMem().list,n=shopWaiting(),st=x=>{const a=all.get(x.id),k=a&&youOwn(a)?'have':flipMem().pile.find(p=>p.id===x.id)?.kind;return k==='have'?'<em class="own">Own it</em>':k==='want'?'<em class="want">Want it</em>':'<em>Looked</em>'};
   s.querySelector('.shlist').innerHTML=l.length?`<h3>${SHOP.mode==='shelf'?'Scanned':'This visit'}</h3><div class="shrow">${l.map((x,i)=>`<button data-shop="open:${i}">${x.cover?`<img src="${esc(x.cover)}" alt="" loading="lazy">`:'<span class="shnc"></span>'}<b>${esc(x.title)}</b><small>${esc(x.artist)}</small>${st(x)}</button>`).join('')}</div>${n?`<p class="shn">${n} waiting in Unsaved. ${SHOP.mode==='shelf'?'Tap Done, then Submit.':'Tap Done when you\'re ready, then Submit.'}</p>`:''}`:shopIntro()}
-async function shopCam(){const v=$('#shop video');if(!navigator.mediaDevices?.getUserMedia)return shopSay('This browser can\'t use the camera here. Type the number under the barcode instead.',1);
+async function shopCam(){if($('#shop')?.classList.contains('first'))return;const v=$('#shop video');if(!navigator.mediaDevices?.getUserMedia)return shopSay('This browser can\'t use the camera here. Type the number under the barcode instead.',1);
   try{SHOP.stream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}}})}
   catch(e){$('#shop').classList.add('nocam');return shopSay(e.name==='NotAllowedError'?'The camera is blocked for this site. Allow it in your browser settings, or type the number under the barcode.':'No camera found. Type the number under the barcode instead.',1)}
   if(!SHOP.on){SHOP.stream.getTracks().forEach(t=>t.stop());SHOP.stream=null;return}$('#shop').classList.remove('nocam');v.srcObject=SHOP.stream;await v.play().catch(()=>{});shopLoop()}
