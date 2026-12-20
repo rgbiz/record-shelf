@@ -4,7 +4,7 @@ import fs from 'node:fs';import vm from 'node:vm';
 const dir=new URL('.',import.meta.url).pathname,src=fs.readFileSync(dir+'../js/discover/for-you.js','utf8'),G=JSON.parse(fs.readFileSync(dir+'../data/must-haves.json','utf8'));
 const t=(ok,m,x='')=>console.log(`${ok?'ok':'FAIL'} ${m}`,ok?'':JSON.stringify(x));
 const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim().replace(/^the /,'');
-function world({owned=[],wants=[],plays=[]}={}){
+function world({owned=[],wants=[],plays=[],ts=[],shelf=[]}={}){
   const all=new Map(),crates=[];for(const g of G){const five=g.albums.map(a=>({...a,crate:g.id,listed:true,cover:'x'}));five.forEach(a=>all.set(a.id,a));crates.push({id:g.id,name:g.name,five})}
   const mine=[];for(const[id,sty]of owned){const a=all.get(id)||{id,artist:id,title:id,cover:'x'};a.owned=true;a.sty=sty;all.set(id,a);mine.push(a)}for(const id of wants){const a=all.get(id);a.want=true}
   let mem={a:{},g:{},r:{},no:{},seen:[],pile:[],mode:'foryou'};const noop=()=>{};
@@ -13,7 +13,7 @@ function world({owned=[],wants=[],plays=[]}={}){
     BT:{of:'x',l:[]},norm,dg2:()=>plays,taste:()=>[],tasteOK:()=>mine.length+wants.length>=10||plays.length>0,plOK:()=>plays.length>0,
     flipMem:()=>mem,flipKeep:m=>{mem=m},runsOf:()=>[],runName:x=>x.name,gName:g=>crates.find(c=>c.id===g)?.name||'',btWhy:w=>'In '+w[0]+"'s crate",
     fromDigi:d=>{let a=all.get(d.id);if(!a){a={...d,cover:'x'};all.set(d.id,a)}return a},gotIt:a=>!!(a.owned||a.want||mem.pile.some(p=>p.id===a.id)),
-    isFlip:()=>true,get:()=>Promise.resolve({}),SAFE:{get:()=>null,set:noop},box:{addEventListener:noop},drawer:{addEventListener:noop},rooms:{flip:noop},addEventListener:noop,document:{}};
+    isFlip:()=>true,tsGenres:()=>new Set(ts),tsPicks:()=>({g:ts}),tsPool:()=>shelf,get:()=>Promise.resolve({}),SAFE:{get:()=>null,set:noop},box:{addEventListener:noop},drawer:{addEventListener:noop},rooms:{flip:noop},addEventListener:noop,document:{}};
   vm.createContext(ctx);vm.runInContext(src+'\n;this.fyNext=fyNext;this.fyMark=fyMark;this.fyStyles=fyStyles;this.fyNo=fyNo;this.fyEra=fyEra;this.fyNewShare=fyNewShare;this.fyShare=fyShare;this.fyHear=fyHear;this.fySkip=fySkip;this.fySkipped=fySkipped;this.fyForgive=fyForgive;this.fyForgiveStep=fyForgiveStep;',ctx);
   ctx.fl={from:'foryou',extra:new Map(),G:a=>a.crate||'',recent:[]};ctx.mem=()=>mem;return ctx}
 const deal=(w,n,act)=>{const out=[];for(let i=0;i<n;i++){const m=w.mem(),seen=new Set(m.seen),c=w.fyNext(m,seen,a=>(m.no[norm(a.artist)]||0)>=2);if(!c)break;out.push(c);m.seen.push(c.a.id);if(act)act(c.a,w)}return out};
@@ -85,3 +85,11 @@ const deal=(w,n,act)=>{const out=[];for(let i=0;i<n;i++){const m=w.mem(),seen=ne
   t(v.fvq.length===1&&v.fvq[0]==='apple-123'&&!Object.keys(v.sp).length,'an artist not known yet waits, and the passes-in-a-row counts start fresh',v);
   w.all.set('apple-123',{id:'apple-123',artist:'New Band'});v.a['new band']=-1;w.fyForgiveStep();t(w.mem().a['new band']===0&&!w.mem().fvq.length,'and is refunded once its artist is known',w.mem());
   const before=JSON.stringify(w.mem());w.fyForgive();t(JSON.stringify(w.mem())===before,'it only ever runs once',w.mem())}
+
+// The start screen (taste-start.js): picking Country means the first ten records are all country, back to back, and the starter shelf leads.
+{const shelf=['Garth Brooks|No Fences','Shania Twain|Come On Over','Chris Stapleton|Traveller'].map((x,i)=>{const[artist,title]=x.split('|');return{id:'pk-c'+i,artist,title,year:1995,cover:'x',fg:'country',start:'country',sty:['country pop']}}),
+  w=world({ts:['country'],shelf});w.fl.G=a=>a.crate||a.fg||'';const l=deal(w,10),g=l.map(c=>c.a.crate||c.a.fg);
+  t(g.slice(0,8).every(x=>x==='country'),'with Country picked, the 8 country records there are come first, back to back',g);
+  t(l.slice(0,3).some(c=>c.a.start),'a starter record is among the first three',l.map(c=>c.a.title))}
+// Nobody picked anything: the start screen changes nothing about the spread.
+{const w=world({ts:[]}),g=deal(w,10).map(c=>c.a.crate);t(new Set(g).size>=7,'with no picks, the first ten still spread across genres',g)}

@@ -46,9 +46,38 @@ After 5 flicks in a row in the same style (or era), that style starts easing off
 - `js/discover/for-you.js`: the scores. `fyHear` (listen), `fySkip` and `FY_SKIP` (free skip, 30 days), `fyMark` (styles and eras for own, want and flick), `fyNo` (Not for me), `fyShare`, `fyLike` (light yes), `FY_EASE` (5 in a row), `FY_BACK` (180 days).
 - `js/discover/discover.js`: `flipMark` adds the artist, genre and run scores for own, want and flick. A Home flick passes `soft`, so it never hides the artist the way two crate passes do.
 - `functions/api/taste.js`: saves each move under an anonymous ID, never your Discogs name, so the site can later learn "people who want X also want Y".
+- `js/components/taste-start.js`: the start screen and round 2 (below).
 - `tests/for-you.mjs`: checks that a listen counts like Want it, that a free skip changes nothing, and that a skipped record comes back after 30 days.
 
 Everything except the anonymous log stays in your own browser. Settings can wipe it.
+
+## Starting out: the start screen and one sharper round (Dec 20, 2026)
+
+**The rule: every tap here and every swipe after turns the same dials: genre, sub-genre (Discogs styles), decade, and the artist.** The picks only set where the dials start.
+
+**Who sees it.** Someone Discover knows nothing about: no playlist, no Discogs records, fewer than 10 records owned or wanted, and no swipes yet. It's tap only and Skip is always there. Anyone can redo it from Taste profile ("Pick your genres and decades again", which opens `/discover?start=1`).
+
+**Round 1, the start screen.** Pick 1 to 3 genres (the 27 genre crates). Each genre picked opens its sub-genre chips (optional). Then any decades.
+
+**Round 2, one card in the feed.** About 15 records in, once, for someone who did round 1 and still isn't known (below). Its chips come from the styles they've liked so far, filled in with the rest of their genres' sub-genres, plus the decade row. Done or Not now, and it never comes back.
+
+**When we stop asking ("known").** A playlist, or Discogs records, or 10 strong yeses: records owned or wanted plus 10-second listens and shares. Someone slow or picky who hasn't reached 10 by record 15 gets round 2; someone who has gets no round 2. After round 2 nobody gets more chips.
+
+| Tap | Genre | Styles | Era |
+|---|---|---|---|
+| A genre | +2 (same as a genre "yes" in the genre mix) | +0.4 on each of its sub-genres' styles | |
+| A sub-genre chip | | +1.2 on each of its styles (about two Want its) | |
+| A decade | | | +1.5 |
+| Round 2 sub-genre / decade | | +1.2 | +1.5 |
+| Skip | nothing | nothing | nothing |
+
+**The first 10 records** come only from the genres picked (their Legends, the starter shelf and new albums in that genre on Apple's charts), with no "something different" surprises and no penalty for the same genre twice in a row. After that, a picked genre still gets a much smaller repeat penalty than other genres.
+
+**The starter shelf** (`data/starters.json`): 341 well-known records, about 12 per genre, spread across the decades, each tagged with its sub-genres, so someone new sees names they know first. It's in the pool for the genres picked, or every genre for someone unknown who skipped. Covers come from Apple Music in the browser. It counts toward nothing else on the site.
+
+**Also changed:** a record's genre now counts on every record (0.5), not only on records with no styles. Before, a genre pick barely moved styled records.
+
+Code: `js/components/taste-start.js` (`tsNeed`, `tsApply`, `tsKnown`, `tsPool`, round 2 `tsR2*`), `data/start.json` (top genres and sub-genre chips), `js/discover/for-you.js` (`fyNext`: `TSG`, `early`), `js/discover/feed.js` (`fdMore` slots in round 2). Tests: `tests/for-you.mjs`.
 
 ## Moves logged before these rules (backfilled Dec 20, 2026)
 

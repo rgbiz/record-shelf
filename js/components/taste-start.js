@@ -5,10 +5,20 @@
 // What each tap adds is in tsApply. Genres and sub-genre chips come from data/start.json; the genre names are the crates in data/must-haves.json.
 const TSK='going-gold.start',TS_MAX=3,TS_DEC=[['60s',"’60s & before"],['70s','’70s'],['80s','’80s'],['90s','’90s'],['00s','2000s'],['10s','2010s'],['20s','2020s']];
 let TS=null,TSD=null,tsLoad=null,tsForce=new URLSearchParams(location.search).get('start')==='1';
-const tsData=()=>tsLoad??=get('start.json').then(d=>{if(d?.subs)TSD=d}).catch(()=>{});
+const tsData=()=>tsLoad??=Promise.all([get('start.json').then(d=>{if(d?.subs)TSD=d}),get('starters.json').then(d=>{if(d?.genres)TS_RAW=d.genres})]).catch(()=>{});
+// The starter shelf (data/starters.json): well-known records per genre, so someone new sees names they know first (Rob, Dec 20: the cold start had few artists anyone would say they like).
+// Each becomes a record the same way critics' picks do (fyPick), with its sub-genres and genre attached; Apple Music finds the cover.
+let TS_RAW=null,TS_SHELF=null;
+function tsShelf(){if(TS_SHELF||!TS_RAW||typeof fyPick!=='function')return TS_SHELF||{};TS_SHELF={};
+  for(const[gid,l]of Object.entries(TS_RAW))TS_SHELF[gid]=l.map(x=>{const a=fyPick({artist:x.artist,title:x.title,date:String(x.year)});if(a.id.startsWith('pk-')&&!a.pick){a.sty=x.sty;a.fg=gid;a.start=gid;a.year=x.year}return a});return TS_SHELF}
+const tsGenres=()=>new Set(SAFE.get(TSK)?.g||[]);
+// What the starter shelf adds to Discover: the genres picked; or, for someone we know nothing about who skipped, every genre.
+function tsPool(){if(!TS_RAW){tsData();return[]}const S=tsShelf(),g=tsGenres();if(g.size)return[...g].flatMap(id=>S[id]||[]);return fyKnown()?[]:Object.values(S).flat()}
+// When we know enough to stop asking (Rob, Dec 20): a playlist, Discogs records, or 10 strong yeses: records owned or wanted, plus 10-second listens and shares (m.ny).
+const tsKnown=()=>tasteOK()||tasteN()+(flipMem().ny||0)>=10;
 const tsName=id=>crates.find(c=>c.id===id)?.name||id;
 // New to Discover: nothing to go on yet, and they haven't answered (or skipped) this screen.
-function tsNeed(){if(tsForce)return true;if(SAFE.get(TSK)||tasteOK())return false;const m=flipMem();return!Object.keys(m.a||{}).length&&!Object.keys(m.s||{}).length&&!(m.pile||[]).length}
+function tsNeed(){if(tsForce)return true;if(SAFE.get(TSK)||tsKnown())return false;const m=flipMem();return!Object.keys(m.a||{}).length&&!Object.keys(m.s||{}).length&&!(m.pile||[]).length}
 function tsDraw(){if(!TSD){tsData().then(()=>{if(room==='flip')fdDraw()});return body('<h2 class="sr">Home</h2><div class="ts"><p class="tsload">One moment</p></div>','fdpage')}
   TS??={g:[],s:[],e:[],more:false};const top=TSD.top.filter(id=>crates.some(c=>c.id===id)),rest=crates.filter(c=>c.five&&!top.includes(c.id)).map(c=>c.id),
     full=TS.g.length>=TS_MAX,chip=(k,v,label,on,off)=>`<button type="button" class="tsc${on?' on':''}" data-ts="${k}" data-v="${esc(v)}" aria-pressed="${on}"${off?' aria-disabled="true"':''}>${esc(label)}</button>`,
@@ -27,7 +37,32 @@ function tsApply(){const m=flipMem();m.g??={};m.s??={};m.e??={};const add=(o,k,v
   for(const k of TS.s){const[id,l]=k.split('|'),x=(TSD.subs[id]||[]).find(y=>y[0]===l);if(x&&TS.g.includes(id))for(const s of x[1])add(m.s,s,1.2)}
   for(const e of TS.e)add(m.e,e,1.5);flipKeep(m);SAFE.set(TSK,{g:TS.g,s:TS.s.filter(k=>TS.g.includes(k.split('|')[0])),e:TS.e,at:Date.now()});fyT=null}
 const tsPicks=()=>SAFE.get(TSK)||{};
-function tsDone(skip){if(skip)SAFE.set(TSK,{skip:1,at:Date.now()});else tsApply();TS=null;tsForce=false;if(/[?&]start=1/.test(location.search))history.replaceState(history.state,'',location.pathname);FD=null;fdStart('foryou')}
+// Start digging looks up the covers of the first starter records for the genres picked (up to 3 seconds), so the first cards are ready.
+async function tsDone(skip){if(skip)SAFE.set(TSK,{skip:1,at:Date.now()});else{tsApply();const b=$('#ts .tsgo');if(b){b.disabled=true;b.textContent='Finding records you’ll know'}
+    const g=TS.g,S=tsShelf(),l=g.flatMap(id=>(S[id]||[]).filter(a=>!a.cover)).slice(0,18);if(l.length)await Promise.race([Promise.all([0,1,2].map(i=>fill(l.filter((_,j)=>j%3===i)))).catch(()=>{}),new Promise(r=>setTimeout(r,3000))])}
+  TS=null;tsForce=false;if(/[?&]start=1/.test(location.search))history.replaceState(history.state,'',location.pathname);FD=null;fdStart('foryou')}
+// Round 2 (Rob, Dec 20): about 15 records in, one card in the feed with sharper chips, built from what they liked so far. Once, and only for someone
+// who did the start screen and hasn't reached tsKnown yet. After it, no more chips: swipes do the rest.
+const tsR2Due=()=>{const p=SAFE.get(TSK);return!!(p?.g?.length&&!p.r2&&!tsKnown()&&TSD)};
+function tsR2Seen(){const p=SAFE.get(TSK);if(p&&!p.r2)SAFE.set(TSK,{...p,r2:'seen'})}
+function tsR2Opts(){const p=SAFE.get(TSK)||{},picked=new Set((p.s||[]).map(k=>k.split('|')[1].toLowerCase())),m=flipMem(),liked=Object.entries(m.s||{}).filter(([s,v])=>v>.5&&!FY_BROAD.has(s)&&!picked.has(s)).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
+  const fromSubs=(p.g||[]).flatMap(id=>(TSD.subs[id]||[]).filter(([l])=>!picked.has(l.toLowerCase())).map(([l,st])=>[l,st]));
+  // Sub-genres from what they liked lead; the rest of their genres' sub-genres fill in, up to 6. Each chip stands for its Discogs styles.
+  const out=[],seen=new Set();for(const s of liked){const hit=fromSubs.find(([,st])=>st.includes(s));const o=hit||[s.replace(/(^|[\s-])\p{L}/gu,c=>c.toUpperCase()),[s]];if(!seen.has(o[0])){seen.add(o[0]);out.push(o)}if(out.length>=6)break}
+  for(const o of fromSubs){if(out.length>=6)break;if(!seen.has(o[0])){seen.add(o[0]);out.push(o)}}
+  const eras=Object.entries(m.e||{}).sort((a,b)=>b[1]-a[1]).slice(0,2).filter(x=>x[1]>.5).map(x=>x[0]);return{subs:out,eras}}
+function tsR2Slide(x){const o=tsR2Opts();TS2={subs:o.subs,s:[],e:[]};
+  return`<section class="fds fdmsg ts2" data-k="${x.k}"><div class="fdcard ts2c" id="ts2"><h3>Getting closer</h3><p>From what you’ve liked so far. Tap any that fit.</p>
+  <div class="tscs">${o.subs.map(([l],i)=>`<button type="button" class="tsc" data-t2="s" data-v="${i}" aria-pressed="false">${esc(l)}</button>`).join('')}</div>
+  <p class="ts2d">Decades${o.eras.length?`: mostly ${o.eras.map(e=>TS_DEC.find(d=>d[0]===e)?.[1]).join(' and ')} so far`:''}</p><div class="tscs">${TS_DEC.map(([k,l])=>`<button type="button" class="tsc" data-t2="e" data-v="${k}" aria-pressed="false">${esc(l)}</button>`).join('')}</div>
+  <div class="ctl"><button type="button" class="btn tsgo" data-t2="go">Done</button><button type="button" class="lk tsskip" data-t2="no">Not now</button></div></div></section>`}
+let TS2=null;
+// Round 2's taps count the same as the start screen's: a sub-genre +1.2 on its styles, a decade +1.5.
+function tsR2Done(go){const p=SAFE.get(TSK)||{},c=$('#ts2');if(go&&TS2){const m=flipMem();m.s??={};m.e??={};for(const i of TS2.s)for(const st of TS2.subs[i]?.[1]||[])m.s[st]=(m.s[st]||0)+1.2;for(const e of TS2.e)m.e[e]=(m.e[e]||0)+1.5;flipKeep(m);fyT=null}
+  SAFE.set(TSK,{...p,r2:go?'done':'no',r2s:go?(TS2?.s||[]).map(i=>TS2.subs[i]?.[0]).filter(Boolean):[],r2e:go?TS2?.e||[]:[]});if(c)c.innerHTML=`<h3>${go?'Got it':'No problem'}</h3><p>${go?'Sharper picks from here on. Swipe up.':'Your swipes will keep tuning it. Swipe up.'}</p>`}
+drawer.addEventListener('click',e=>{const b=e.target.closest?.('[data-t2]');if(!b||!b.closest('#ts2'))return;e.preventDefault();e.stopPropagation();const k=b.dataset.t2,v=b.dataset.v;
+  if(k==='go')return tsR2Done(1);if(k==='no')return tsR2Done(0);if(!TS2)return;const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);b.classList.toggle('on',on);
+  const L=k==='s'?TS2.s:TS2.e,x=k==='s'?+v:v;if(on)L.push(x);else L.splice(L.indexOf(x),1)});
 drawer.addEventListener('click',e=>{const b=e.target.closest?.('[data-ts]');if(!b||!b.closest('#ts')||!TS)return;e.preventDefault();const k=b.dataset.ts,v=b.dataset.v,y=scrollY,box=$('#ts .tsin')?.scrollTop||0;
   if(k==='go')return TS.g.length&&tsDone();if(k==='skip')return tsDone(1);if(k==='more')TS.more=true;
   else if(k==='g'){if(TS.g.includes(v)){TS.g=TS.g.filter(x=>x!==v);TS.s=TS.s.filter(x=>!x.startsWith(v+'|'))}else if(TS.g.length<TS_MAX)TS.g.push(v);else return}
