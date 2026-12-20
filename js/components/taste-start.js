@@ -46,9 +46,11 @@ function tsArtists(gid){const S=tsShelf()[gid]||[],subs=(TSD?.subs[gid]||[]).map
 const tsIni=n=>esc(String(n).split(/\s+/).filter(w=>/^\p{L}/u.test(w)).slice(0,2).map(w=>w[0]).join('').toUpperCase()||'♪');
 const tsTile=(a,on,k,v)=>`<button type="button" class="tsa${on?' on':''}" data-ts="${k}" data-v="${esc(v)}" aria-pressed="${on}" aria-label="${esc(a.artist)}"><span class="tsai" data-id="${esc(a.id||'')}">${a.cover?`<img src="${esc(a.cover)}" alt="" loading="lazy">`:`<i>${tsIni(a.artist)}</i>`}</span><span class="tsan">${esc(a.artist)}</span></button>`;
 // Covers for the artist tiles: three lookups at a time, each tile updates as its cover arrives.
-let tsCovRun=0;function tsTileCovers(){const l=[...new Set(TS.g.flatMap(tsArtists))].filter(a=>!a.cover&&!a.noArt);if(!l.length)return;const me=++tsCovRun;
-  const put=a=>{if(!a.cover)return;const el=$(`#ts .tsai[data-id="${CSS.escape(a.id)}"]`);if(el&&!el.querySelector('img'))el.innerHTML=`<img src="${esc(a.cover)}" alt="">`};
-  Promise.all([0,1,2].map(async i=>{for(const a of l.filter((_,j)=>j%3===i)){if(me!==tsCovRun||TS?.step!==2)return;await fill([a]).catch(()=>{});put(a)}})).then(()=>tsCovKeep())}
+let tsCovRun=0;function tsTileCovers(){const l=[...new Set(TS.g.flatMap(tsArtists))].filter(a=>!a.cover&&!a.tileArt&&!a.tried);l.forEach(a=>a.tried=1);if(!l.length)return;const me=++tsCovRun;
+  const put=a=>{const c=a.cover||a.tileArt;if(!c)return;const el=$(`#ts .tsai[data-id="${CSS.escape(a.id)}"]`);if(el&&!el.querySelector('img'))el.innerHTML=`<img src="${esc(c)}" alt="">`};
+  // When Apple can't find that exact album, the tile shows another of the artist's albums (the record itself keeps looking for its own cover).
+  const art=async a=>{try{const r=(await apple('search?entity=album&limit=10&term='+encodeURIComponent(a.artist))).find(x=>norm(x.artistName||'')===norm(a.artist)&&x.artworkUrl100);if(r)a.tileArt=r.artworkUrl100.replace(/\/\d+x\d+bb\./,'/300x300bb.')}catch{}};
+  Promise.all([0,1,2].map(async i=>{for(const a of l.filter((_,j)=>j%3===i)){if(me!==tsCovRun||TS?.step!==2)return;await fill([a]).catch(()=>{});if(!a.cover)await art(a);put(a)}})).then(()=>tsCovKeep())}
 function tsDraw(){if(!TSD){tsData().then(()=>{if(room==='flip')fdDraw()});return body('<h2 class="sr">Home</h2><div class="ts"><p class="tsload">One moment</p></div>','fdpage')}
   TS??={step:1,g:[],s:[],a:[],add:[],e:[],more:false};const chip=(k,v,label,on,off)=>`<button type="button" class="tsc${on?' on':''}" data-ts="${k}" data-v="${esc(v)}" aria-pressed="${on}"${off?' aria-disabled="true"':''}>${esc(label)}</button>`;
   if(TS.step===2){const picked=TS.a.length+TS.add.length;
@@ -68,10 +70,11 @@ function tsDraw(){if(!TSD){tsData().then(()=>{if(room==='flip')fdDraw()});return
 // Add an artist: Apple's album search, grouped by artist; each result brings one of their albums (cover, year), which joins the first records.
 let tsQT=0,tsQN=0,TSQ=[];
 async function tsFind(q){const me=++tsQN,box=$('#tsqr');if(!box)return;if(q.length<2){TSQ=[];box.innerHTML='';return}
-  let r=[];try{r=await apple('search?entity=album&limit=25&term='+encodeURIComponent(q))}catch{}if(me!==tsQN)return;const seen=new Set();
+  let r=[];try{r=await apple('search?entity=album&limit=25&term='+encodeURIComponent(q))}catch{}if(me!==tsQN)return;const seen=new Set(),w=norm(q).split(' ').filter(Boolean),hit=x=>w.every(t=>norm(x.artistName).includes(t));
+  if(r.some(hit))r=r.filter(hit);// Artists whose name matches what was typed, so tribute and cover albums drop out.
   TSQ=r.filter(x=>x.artistName&&x.collectionName&&!/ - (Single|EP)$/.test(x.collectionName)).filter(x=>{const k=norm(x.artistName);if(seen.has(k)||TS.add.some(a=>norm(a.artist)===k))return false;seen.add(k);return true}).slice(0,5)
     .map(x=>({artist:x.artistName,title:x.collectionName,year:+String(x.releaseDate||'').slice(0,4)||0,cover:(x.artworkUrl100||'').replace(/\/\d+x\d+bb\./,'/300x300bb.')}));
-  box.innerHTML=TSQ.length?TSQ.map((a,i)=>`<button type="button" class="tsqi" role="listitem" data-ts="add" data-v="${i}">${a.cover?`<img src="${esc(a.cover)}" alt="">`:''}<span><b>${esc(a.artist)}</b><small>${esc(a.title)}</small></span><em>Add</em></button>`).join(''):'<p class="tsqn">No artist found. Try another spelling.</p>'}
+  box.innerHTML=TSQ.length?TSQ.map((a,i)=>`<button type="button" class="tsqi" role="listitem" data-ts="add" data-v="${i}">${a.cover?`<img src="${esc(a.cover)}" alt="">`:''}<span><b>${esc(a.artist)}</b><small>${esc(a.title)}</small></span><em>Add</em></button>`).join(''):'<p class="tsqn">No artist found. Try another spelling.</p>';box.scrollIntoView({block:'nearest',behavior:'smooth'})}
 drawer.addEventListener('input',e=>{if(e.target.id!=='tsq')return;clearTimeout(tsQT);const q=e.target.value.trim();tsQT=setTimeout(()=>tsFind(q),300)});
 // What the picks teach, on the same dials a swipe turns (flipMem: a artist, g genre, s styles, e era). A genre counts like a genre "yes" in the genre mix (+2),
 // and leans a little toward all of its sub-genres (+0.4 each), so styled records in it rise too. An artist tapped counts like a Want it on them (+2),
