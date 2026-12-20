@@ -17,7 +17,7 @@ function aiInfo(t='',msg=''){let d=$('#aidlg');if(!d){d=document.createElement('
 <h4>Got a list instead?</h4><p class="fine">If the link doesn't open, copy the code block your AI gave you and paste it here.</p><textarea id="utext" rows="4" placeholder="artist|album|year|label|…" aria-label="Paste the list from your AI">${esc(t)}</textarea><button type="button" class="btn" data-aigo>Unbox them</button><p role="status" id="usay">${esc(msg)}</p>`;
   if(!d.open)d.showModal()}
 // Paste or link: unboxGo puts the records in Unsaved and opens it. A list it can't read stays in the sheet with what went wrong.
-function aiGo(text){if(!unboxGo(text))return false;$('#aidlg')?.close();return true}
+function aiGo(text,say){if(!unboxGo(text,say))return false;$('#aidlg')?.close();return true}
 // The link back: #h= then the list, percent-encoded. Read once and cleared, so a reload doesn't unbox it twice. The address moves to /unsaved so the page's own routing lands there too. A bad % sequence is left as it is rather than losing the whole list.
 const aiDec=s=>{s=s.replace(/\+/g,' ');try{return decodeURIComponent(s)}catch{return s.replace(/(%[0-9a-f]{2})+/gi,m=>{try{return decodeURIComponent(m)}catch{return m}})}};
 function aiHash(){const m=location.hash.match(/^#h=([\s\S]*)/);if(!m||PARTY)return false;history.replaceState(null,'',location.pathname+location.search);const t=aiDec(m[1]);if(aiGo(t)){if(ONE){if(!routed)PNOTE=fl?.note||'';history.replaceState(null,'','/unsaved'+location.search)}}else{enter('unbox');aiInfo(t,"That link didn't come through whole. Check the list below, or ask your AI for the code block and paste it here.")}return true}
@@ -29,7 +29,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-ai],[data-
   if(d.aii!=null){e.preventDefault();e.stopPropagation();return aiInfo()}
   if(d.aix!=null)return $('#aidlg')?.close();
   if(d.aipx!=null){const p=b.closest('.aipop');if(p)p.hidden=true;return}
-  if(d.aigo!=null)return aiGo($('#utext')?.value||'');
+  if(d.aigo!=null){const w=b.closest('.ubpbox');return w?aiGo(w.querySelector('textarea').value,w.querySelector('.ubsay')):aiGo($('#utext')?.value||'')}
   if(d.ai==='open')return;
   const a=AIS.find(x=>x.k===d.ai),box=b.closest('.aib,.usheet'),say=box?.querySelector('.aisay'),tell=x=>{if(say)say.textContent=x};
   // Gemini: copy first and say so, then the note's own button opens it.

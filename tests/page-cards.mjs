@@ -14,7 +14,7 @@ const get=async(f,path,params={})=>{const r=await(await fn(f)).onRequestGet({req
 const sq=f=>{const b=fs.readFileSync(R+'img/'+f);return b.readUInt32BE(16)===1200&&b.readUInt32BE(20)===630};
 let p=await get('unbox.js','/unbox');
 ck('unbox: html page',p.r.status===200&&/text\/html/.test(p.r.headers.get('content-type')),p.r.status);
-ck('unbox: its own title',/^Unbox: snap your shelf/.test(p.title)&&/<title>Unbox: snap your shelf/.test(p.h),p.title);
+ck('unbox: its own title',/^Snap your shelf/.test(p.title)&&/<title>Snap your shelf/.test(p.h),p.title);
 ck('unbox: says what it does',/photo of your record shelf/.test(p.d)&&p.t('description')===p.d,p.d);
 ck('unbox: the site logo, from the address it was opened on',p.img===O+'/img/logo-banner.png?v=1',p.img);
 ck('unbox: logo banner, link to /unbox',p.tw==='summary_large_image'&&p.wh&&p.url==='https://goinggoldvinyl.com/unbox'&&/rel="canonical" href="https:\/\/goinggoldvinyl.com\/unbox"/.test(p.h),p.url);

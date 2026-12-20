@@ -27,7 +27,7 @@ Put your own keys in a file called `.dev.vars`, which git ignores. The README li
 
 - Run `node scripts/check.mjs`. The same check runs on every pull request.
 - Keep it small: one change per pull request.
-- No new dependencies without talking about it in an issue first. The site has none today.
+- No new dependencies without talking about it in an issue first. The site installs none. The only outside code is one file in `vendor/`, copied in once, pinned by its hash in `scripts/check.mjs`.
 - Never commit secrets, API keys or tokens, even expired ones. If one slips in, revoke it first, then tell us.
 - For anything people can see, include a desktop and a phone screenshot.
 
