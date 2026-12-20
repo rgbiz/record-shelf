@@ -96,6 +96,22 @@ const deal=(w,n,act)=>{const out=[];for(let i=0;i<n;i++){const m=w.mem(),seen=ne
 // An artist tapped on the start screen shows up in the first records.
 {const shelf=['Chris Stapleton|Traveller','Garth Brooks|No Fences','Shania Twain|Come On Over','Patsy Cline|Greatest Hits','Merle Haggard|Mama Tried','Waylon Jennings|Dreaming My Dreams','Lainey Wilson|Bell Bottom Country','Zach Bryan|American Heartbreak'].map((x,i)=>{const[artist,title]=x.split('|');return{id:'pk-x'+i,artist,title,year:2000,cover:'x',fg:'country',start:'country',sty:['country']}}),w=world({ts:['country'],shelf});w.fl.G=a=>a.crate||a.fg||'';const tp=w.tsPicks;w.tsPicks=()=>({g:['country'],a:['Chris Stapleton']});
   let hit=0;for(let r=0;r<20;r++){const w2=world({ts:['country'],shelf:shelf.map(x=>({...x}))});w2.fl.G=w.fl.G;w2.tsPicks=w.tsPicks;if(deal(w2,3).some(c=>c.a.artist==='Chris Stapleton'))hit++}t(hit>=18,'an artist tapped on the start screen is almost always in the first three',hit)}
+// A tapped artist with many albums (Rob, Dec 20: Britney came up 4 times in 6, and ...Baby One More Time twice):
+// no artist twice within 5 records, and one album never twice even when two sources spell it differently.
+{const bs=['...Baby One More Time','...Baby One More Time (Digital Deluxe Version)','Oops!... I Did It Again','Circus','Femme Fatale','Blackout','In the Zone'].map((title,i)=>({id:'pk-b'+i,artist:'Britney Spears',title,year:2000+i,cover:'x',fg:'pop',start:'pop',sty:['pop']})),
+  others=Array.from({length:12},(_,i)=>({id:'pk-o'+i,artist:'Pop Act '+i,title:'Album '+i,year:2001+i%8,cover:'x',fg:'pop',start:'pop',sty:['pop']}));
+  let ok=1,dup=0;for(let r=0;r<10;r++){const w=world({ts:['pop'],shelf:[...bs,...others].map(x=>({...x}))});w.fl.G=a=>a.crate||a.fg||'';w.tsPicks=()=>({g:['pop'],a:['Britney Spears'],ae:['90s','00s']});w.mem().a[norm('Britney Spears')]=2;w.tuLift=a=>a.artist==='Britney Spears'?4:0;if(r%2){w.tuSlot=()=>true;w.tuRound=L=>L.filter(a=>a.artist==='Britney Spears')}
+    const l=deal(w,10).map(c=>c.a);for(let i=0;i<l.length;i++)if(l.slice(Math.max(0,i-5),i).some(x=>x.artist===l[i].artist))ok=0;if(l.filter(x=>/baby one more time/i.test(x.title)).length>1)dup++}
+  t(ok,'a tapped artist never shows twice within 5 records');t(!dup,'the same album never deals twice, even spelled two ways',dup)}
+// Someone who skipped the start screen (enough records): similar artists for their shelf's top artists join the deck (Dec 20).
+{let hit=0,flood=0;for(let r=0;r<10;r++){const own=G.flatMap(g=>g.albums.slice(0,1)).slice(0,12).map(a=>[a.id,['rock']]),w=world({owned:own}),sims=Array.from({length:6},(_,i)=>({id:'sp-s'+i,artist:'Sim Act '+i,title:'Sim '+i,year:2010,cover:'x',tsSim:1}));
+  w.tsSims=()=>sims;const l=deal(w,20),n=l.filter(c=>c.a.tsSim).length;if(n)hit++;if(n>6)flood++}t(hit>=8,'for someone with plenty of records, similar artists to their shelf show up in the first 20',hit);t(!flood,'and they never take over: at most about 2 in every 8',flood)}
+// An album dealt before doesn't come back on a later visit, even from another source with another name (Rob, Dec 20: "sometimes re-showing the same album").
+{const sh=[{id:'pk-r1',artist:'Lady Gaga',title:'The Fame',year:2008,cover:'x',fg:'pop',start:'pop',sty:['pop']},{id:'sp-r1',artist:'Lady Gaga',title:'The Fame (Deluxe Edition)',year:2008,cover:'x',fg:'pop',start:'pop',sty:['pop']},...Array.from({length:10},(_,i)=>({id:'pk-q'+i,artist:'Act '+i,title:'LP '+i,year:2005,cover:'x',fg:'pop',start:'pop',sty:['pop']}))];
+  let bad=0;for(let r=0;r<10;r++){const w=world({ts:['pop'],shelf:sh.map(x=>({...x}))});w.fl.G=a=>a.crate||a.fg||'';w.tsPicks=()=>({g:['pop'],a:['Lady Gaga']});
+    const one=deal(w,6).map(c=>c.a),m=w.mem();m.seen=[];w.fl.ra=[];w.fl.rt=new Set();// a new visit: nothing dealt this visit
+    const two=deal(w,6).map(c=>c.a),all=[...one,...two].filter(a=>/the fame/i.test(a.title));if(all.length>1)bad++}
+  t(!bad,'an album dealt on one visit never comes back on the next, even spelled another way',bad)}
 // Artists tapped from the '90s and 2000s: the first records stay in those decades.
 {const yrs=[1975,1985,1999,2004,2008,2016,2022,1972,1996,2006],shelf=yrs.map((y,i)=>({id:'pk-e'+i,artist:'Pop Act '+i,title:'Album '+i,year:y,cover:'x',fg:'pop',start:'pop',sty:['pop']})),w=world({ts:['pop'],shelf});w.fl.G=a=>a.crate||a.fg||'';w.tsPicks=()=>({g:['pop'],a:[],ae:['90s','00s']});
   const l=deal(w,5).map(c=>c.a.year).filter(y=>y>=1990&&y<2010);t(l.length>=4,"with '90s and 2000s artists tapped, at least 4 of the first 5 records are from those years",l)}

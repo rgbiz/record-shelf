@@ -23,10 +23,11 @@ function fdHush(){if(FD?.au){FD.au.pause();FD.tok=(FD.tok||0)+1}}
 // Start a feed for one of Home's crates. For you and Collector's edition deal from the picker; Borrowed Tastes looks through friends' crates first.
 async function fdStart(mode){if(!fl)flipRoom();fyStyGet();fyFreshGet();tsData();fdHush();const m=flipMem();if(mode!=='friends'){m.mode=mode;flipKeep(m)}
   const au=FD?.au,picks=FD?.picks||0;FD={mode,l:[],i:0,picks,au,el:null};fl.last=mode;
-  Object.assign(fl,{dn:0,ra:[],rp:[],pick:'',view:'',from:mode==='friends'?'':mode,src:'you',q:[],card:null,deck:null,recent:[],cap:1e9});fl.why??=new Map();
+  Object.assign(fl,{dn:0,ra:[],rp:[],rs:[],pick:'',view:'',from:mode==='friends'?'':mode,src:'you',q:[],card:null,deck:null,recent:[],cap:1e9});fl.why??=new Map();
   if(mode==='friends'){FD.wait=1;fdDraw();await btLoad();if(FD?.mode!=='friends')return;FD.wait=0;if(BT.st==='ok')fl.from='friends';else FD.l.push({k:++fdKey,end:BT.st})}
   else{if((mine.length||taste().length)&&!fl.warm){fl.warm=1;warmAlley()}if(!fl.cov?.[mode]){(fl.cov||={})[mode]=1;setTimeout(()=>fyCov(mode),1500)}
     if(mode==='foryou'&&me&&plOK()&&SOON.friends&&!fl.btw){fl.btw=1;setTimeout(()=>btLoad()?.catch?.(()=>{}),8e3)}}
+  if(mode==='foryou'&&fyKnown()&&typeof tsSeedKnown==='function')tsSeedKnown();// Similar artists for your shelf's and playlists' top artists (taste-start.js).
   if(mode==='foryou'&&!tsNeed()&&(tsGenres().size||!fyKnown())){await tsReady();if(FD?.mode!==mode)return}
   if(FD_SEED){FD.l.push({k:++fdKey,a:FD_SEED,why:'Shared with you',seed:1});FD_SEED=null}if(FD.l.length<6)fdMore(6);fdDraw()}
 // A /discover/<album> link puts that record first. If the feed is already open, it slots in where you are.
@@ -35,8 +36,11 @@ function fdSeed(a){if(!a)return;if(!FD?.el?.isConnected){FD_SEED=a;return}if(FD.
 const fdPath=()=>{const a=FD?.el?.isConnected&&FD.l[FD.i]?.a;return a?'/discover/'+albumPath(a).split('/album/')[1]:''};
 // Deal n more records onto the end. When the crate truly has nothing left, the last card says so.
 function fdMore(n){if(!FD||FD.l.some(x=>x.end))return[];const got=flipDeal(n).filter(a=>!FD.l.some(x=>x.a===a)).map(a=>({k:++fdKey,a,why:fl.why?.get(a.id)||''}));if(!got.length)got.push({k:++fdKey,end:'out'});
-  // The second, sharper round of chips (taste-start.js) slots in once, about 15 records in, for someone we still don't know well.
-  else if(FD.mode==='foryou'&&(FD.l.length>=10||tsForce2)&&!FD.l.some(x=>x.ts2)&&tsR2Due())got.splice(1,0,{k:++fdKey,ts2:1});FD.l.push(...got);return got}
+  // About 10 records in, once, for someone we still don't know well: the taste card as "Getting closer" (taste-card.js; it replaced the round-2 chips Dec 20).
+  else if(FD.mode==='foryou'&&(FD.l.length>=10||tsForce2)&&!FD.l.some(x=>x.tc==='r2')&&!FD.l.slice(-6).some(x=>x.tc)&&tsR2Due()&&typeof tcSlide==='function'){FD.tcR=1;got.splice(1,0,{k:++fdKey,tc:'r2'})}
+  // Your taste as a card (taste-card.js): the weekly check-in slots in like round 2; "Not feeling these?" comes from fdLand.
+  if(got[0]&&!got[0].end&&!got.some(x=>x.tc)&&typeof tcDue==='function'&&(FD.l.length>=20||tcForce)){if(tcForce==='cold'&&!FD.tcC){FD.tcC=1;got.splice(1,0,{k:++fdKey,tc:'cold'})}else if(tcDue()){FD.tcR=1;got.splice(1,0,{k:++fdKey,tc:'week'})}}
+  FD.l.push(...got);return got}
 
 // Home's page is the feed. Redraws of the Home page leave a feed that's already on screen alone, so the record and its sound keep going.
 // One feed, no crate chips (Rob, Dec 19): For you already blends in the Legends, Grails, runs and, once we know you, friends' picks.
@@ -46,7 +50,7 @@ function fdDraw(){if(!FD)return fdStart('foryou');if(FD.mode==='foryou'&&tsNeed(
     <div class="fdl" id="fdl" tabindex="-1">${FD.wait?`<section class="fds fdmsg"><div class="fdcard"><h3>Looking through your friends' crates</h3><p>For albums with songs on your playlists that you don't own or want yet.</p></div></section>`:FD.l.map(fdSlide).join('')}</div>
     ${sessionStorage.getItem(FD_HINT)?'':`<div class="fdhint" role="note"><b>Swipe up</b> for the next record. Skipping is free.<br><b>Listening</b> tells us what you like<br><b>Double-tap</b> the cover to want it<br><b>Tap</b> it for the album</div>`}</div>`,'fdpage');
   FD.el=$('#fd');fdSize();fdBg(FD.el);fdTop();fdWatch();if(FD.i)fdTo(FD.i);if(!FD.wait)setTimeout(()=>fdLand(FD.i,1),60)}
-function fdSlide(x){if(x.end)return fdEndSlide(x);if(x.ts2)return tsR2Slide(x);if(x.save)return`<section class="fds fdsave" data-k="${x.k}"><div class="fdcard"><p class="fdbig">${x.save}</p><h3>picks waiting</h3><p>Nothing goes to Discogs until you save.</p>${me?`<button class="btn" data-fdgo="pile">Save to Discogs</button>`:live?`<a class="btn" href="${esc(signin('/?flip=pile'))}">Sign in to keep them</a>`:`<button class="btn" data-fdgo="pile">See your picks</button>`}<p class="fine">Or keep swiping.</p></div></section>`;
+function fdSlide(x){if(x.end)return fdEndSlide(x);if(x.tc)return tcSlide(x);if(x.save)return`<section class="fds fdsave" data-k="${x.k}"><div class="fdcard"><p class="fdbig">${x.save}</p><h3>picks waiting</h3><p>Nothing goes to Discogs until you save.</p>${me?`<button class="btn" data-fdgo="pile">Save to Discogs</button>`:live?`<a class="btn" href="${esc(signin('/?flip=pile'))}">Sign in to keep them</a>`:`<button class="btn" data-fdgo="pile">See your picks</button>`}<p class="fine">Or keep swiping.</p></div></section>`;
   const a=x.a,k=fl.mark?.get(a.id);return`<section class="fds" data-k="${x.k}" data-cov="${esc(a.cover||'')}"><div class="fdbg"></div>
     <div class="fdin"><div class="fdart" data-fdart>${cover(a,'wrap')}<span class="fdburst" aria-hidden="true">${ICO.want}</span><span class="fdnone" hidden>No preview for this one</span></div>
     <div class="fdmeta"><div class="fdtx"><h3 class="fdtt"><button class="lk" data-fdgo="view">${esc(a.title)}</button></h3><p class="fdta">${esc(a.artist)}</p><div class="fdrw">${badges(a)}</div><a class="fdam" target="_blank" rel="noopener" hidden>Preview from Apple Music ↗</a></div></div>
@@ -67,9 +71,9 @@ function fdTop(){if(!FD?.el)return;if(typeof svDotUI==='function')svDotUI();
 // Going forward past a record you didn't mark (Rob, Dec 20): leaving it in under FD_FLICK with no listen is a small no; any slower, it counts nothing.
 const FD_FLICK=2000;
 function fdWatch(){FD.obs?.disconnect();const l=$('#fdl');FD.obs=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){const j=FD.l.findIndex(x=>x.k==e.target.dataset.k);if(j>=0)fdLand(j)}},{root:l,threshold:.6});l.querySelectorAll('.fds[data-k]').forEach(s=>FD.obs.observe(s))}
-function fdLand(j,first){if(!FD||(!first&&j===FD.i))return;if(j>FD.i){const now=Date.now();for(let x=FD.i;x<j;x++){const a=FD.l[x]?.a;if(!a||fl.mark?.has(a.id)||fyShared.has(a.id))continue;
+function fdLand(j,first){if(!FD||(!first&&j===FD.i))return;if(j>FD.i){const now=Date.now();for(let x=FD.i;x<j;x++){const a=FD.l[x]?.a;if(a&&typeof tcPass==='function')tcPass(a);if(!a||fl.mark?.has(a.id)||fyShared.has(a.id))continue;
     const stay=x===FD.i&&FD.at?now-FD.at:0;if(stay<FD_FLICK&&!fyHeard.has(a.id)&&!fyLiked.has(a.id))flipMark(a,'pass',1);else fySkip(a)}sessionStorage.setItem(FD_HINT,'1');FD.el?.querySelector('.fdhint')?.remove()}
-  if(typeof mkShut==='function')mkShut();FD.i=j;FD.at=Date.now();if(FD.l.length-j<5)fdAdd(fdMore(6));const x=FD.l[j];clearTimeout(FD.hearT);fdAddr();if(x?.ts2)tsR2Seen();if(x?.a){fdPlay(x.a);fdHear(x.a);const nx=FD.l.slice(j+1,j+3).filter(y=>y.a);for(const y of nx)fdPrev(y.a).then(u=>{if(u==='')fdSink(y)})}else fdHush()}
+  if(typeof mkShut==='function')mkShut();FD.i=j;FD.at=Date.now();if(FD.l.length-j<5)fdAdd(fdMore(6));if(typeof tcCheck==='function')tcCheck();const x=FD.l[j];clearTimeout(FD.hearT);fdAddr();if(x?.tc)tcSeen(x);if(x?.a){fdPlay(x.a);fdHear(x.a);const nx=FD.l.slice(j+1,j+3).filter(y=>y.a);for(const y of nx)fdPrev(y.a).then(u=>{if(u==='')fdSink(y)})}else fdHush()}
 function fdAdd(got){if(!got.length||!FD.el)return;const l=$('#fdl');l.insertAdjacentHTML('beforeend',got.map(fdSlide).join(''));fdBg(l);got.forEach(x=>{const s=l.querySelector(`[data-k="${x.k}"]`);if(s)FD.obs.observe(s)})}
 function fdAddr(){const p=fdPath();if(!p||!routed||document.body.classList.contains('rvon'))return;if(location.pathname!==p)history.replaceState(history.state,'',p+location.search);const a=FD.l[FD.i].a;document.title=`${a.title} by ${a.artist} | Going Gold Vinyl`}
 // Scroll only the feed itself, never the page around it.

@@ -46,7 +46,7 @@ After 5 flicks in a row in the same style (or era), that style starts easing off
 - `js/discover/for-you.js`: the scores. `fyHear` (listen), `fySkip` and `FY_SKIP` (free skip, 30 days), `fyMark` (styles and eras for own, want and flick), `fyNo` (Not for me), `fyShare`, `fyLike` (light yes), `FY_EASE` (5 in a row), `FY_BACK` (180 days).
 - `js/discover/discover.js`: `flipMark` adds the artist, genre and run scores for own, want and flick. A Home flick passes `soft`, so it never hides the artist the way two crate passes do.
 - `functions/api/taste.js`: saves each move under an anonymous ID, never your Discogs name, so the site can later learn "people who want X also want Y".
-- `js/components/taste-start.js`: the start screen and round 2 (below).
+- `js/components/taste-start.js`: the start screen (below).
 - `tests/for-you.mjs`: checks that a listen counts like Want it, that a free skip changes nothing, and that a skipped record comes back after 30 days.
 
 Everything except the anonymous log stays in your own browser. Settings can wipe it.
@@ -59,12 +59,12 @@ Everything except the anonymous log stays in your own browser. Settings can wipe
 
 **Round 1, the start screen.** Pick 1 to 5 genres (the 27 genre crates; Rob, Dec 20: 3 was too few). Then a second screen, **Who do you like?**: about 9 artists per genre picked, spread across its sub-genres (from the starter shelf), shown as album covers. Rob, Dec 20: people know artists, not sub-genre labels, and one artist tells us the sub-genre and the era at once. "Add an artist" (Apple's search) finds anyone else, and that album joins the first records. Decades only show when no artist is picked. With more than one genre picked, the first records take turns between them, so a fifth genre doesn't wait until record 7.
 
-**Round 2, one card in the feed.** About 15 records in, once, for someone who did round 1 and still isn't known (below). Its chips come from the styles they've liked so far, filled in with the rest of their genres' sub-genres, plus the decade row. Done or Not now, and it never comes back.
+**Then one taste card in the feed.** About 10 records in, once, for someone who isn't known yet: "Getting closer", showing what Discover thinks they're into so far, with Looks right, Add your own and Tune it. It replaced the old round-2 chips on Dec 20, 2026 (Rob: they asked decades again, after the artists already told us, and showed styles that didn't fit the picks). See Taste card below.
 
 **Two bars (Rob, Dec 20: a collection can undersell someone's taste).**
 - *Enough* skips the start screen: 25 albums from Spotify playlists (counted in albums, not playlists), or 25 records owned, wanted or picked (Discogs and Unsaved), or 25 strong yeses (those plus 10-second listens and shares).
-- *Known* stops all chips: enough, **and** at least 3 sub-genres across everything Discover has learned. Someone with enough records but all in one corner gets round 2 once, as "Anything else you spin?", with genres they haven't shown yet (each counts like a genre pick on the start screen). Someone who did the start screen and isn't known by about record 14 gets the sharper "Getting closer" round 2.
-- Someone who skipped the start screen and still isn't known gets one offer at about record 14: "Want sharper picks?" with genre chips.
+- *Known* stops the "Getting closer" card: enough, **and** at least 3 sub-genres across everything Discover has learned.
+- Someone who skipped the start screen and still isn't known gets the same card, about 10 records in.
 - The numbers are `TS_ALB`, `TS_REC`, `TS_YES` and `TS_SPREAD` in taste-start.js.
 
 | Tap | Genre | Styles | Era |
@@ -73,7 +73,6 @@ Everything except the anonymous log stays in your own browser. Settings can wipe
 | An artist tile | | +1.2 on each of that record's styles, and +2 on the artist (like a Want it) | +2 |
 | An artist added by search | | +2 on the artist | +2 |
 | A decade (only with no artists picked) | | | +1.5 |
-| Round 2 sub-genre / decade | | +1.2 | +1.5 |
 | Skip | nothing | nothing | nothing |
 
 Artists tapped or added on the start screen get a lift in the first 10 records, so they show up early. Each artist tapped or added also brings **similar artists** (Rob, Dec 20: the starter shelf alone was far too thin; pop had 4 records from 1990 to 2010): `functions/api/similar.js` asks ListenBrainz (open data, free) who people who play that artist also play, and Spotify for up to 3 albums by each of the top 12. The lookup starts on the tap, answers are kept 30 days, and those albums join the first records with a smaller lift. The tapped artists' own albums come from Tune's artist lookup (`tuArt` in tune.js), the same one Add uses. In those first records, anything outside the decades of the artists tapped sinks (the tapped artists themselves excepted), so Britney and Gaga mean '90s and 2000s pop. **The first 10 records** (15 when artists were tapped or added) come only from the genres picked, those artists and artists like them (their Legends, the starter shelf and new albums in that genre on Apple's charts), with no "something different" surprises and no penalty for the same genre twice in a row. After that, a picked genre still gets a much smaller repeat penalty than other genres.
@@ -82,7 +81,7 @@ Artists tapped or added on the start screen get a lift in the first 10 records, 
 
 **Also changed:** a record's genre now counts on every record (0.5), not only on records with no styles. Before, a genre pick barely moved styled records.
 
-Code: `js/components/taste-start.js` (`tsNeed`, `tsApply`, `tsKnown`, `tsPool`, round 2 `tsR2*`), `data/start.json` (top genres, and the sub-genres the artist tiles spread across; round 2 chips), `js/discover/for-you.js` (`fyNext`: `TSG`, `early`), `js/discover/feed.js` (`fdMore` slots in round 2). Tests: `tests/for-you.mjs`.
+Code: `js/components/taste-start.js` (`tsNeed`, `tsApply`, `tsKnown`, `tsPool`, `tsR2Due` for when the Getting closer card shows), `data/start.json` (top genres, and the sub-genres the artist tiles spread across), `js/discover/for-you.js` (`fyNext`: `TSG`, `early`), `js/discover/feed.js` (`fdMore` slots in round 2). Tests: `tests/for-you.mjs`.
 
 ## Tune your taste (Dec 20, 2026)
 
@@ -111,6 +110,28 @@ Your start-screen picks show as More of chips too, until you remove them.
 Any change re-deals the records still ahead, so the next swipe already follows it: closing the Tune sheet does it right away, and a change on the Taste profile does it when you go back to Home.
 
 Kept in this browser under `going-gold.tune`, like the rest of your taste. Code: `js/components/tune.js` (`tuPanel`, `tuKeep`, `tuLift`, `tuPool`, `TU_MORE`), `js/discover/for-you.js` (`fyPool`, `fyNext`), the Tune button in `js/discover/feed.js`, the Taste profile in `js/core/rooms.js`. Tests: `tests/tune.mjs`.
+
+## No repeats (Dec 20, 2026)
+
+- The same artist never comes up twice within 5 records, unless nothing else is left. (Before, a tapped artist's boosts beat the old rule, so Britney came up 4 times in 6.)
+- An album that was dealt doesn't come up again for 30 days, even after you leave Discover, reload, or when two sources spell it differently ("...Baby One More Time" and its Deluxe Version count as one). Kept in this browser with the rest of your taste (`dk`), so Start over clears it.
+- New music skips tour and live albums ("The Faith Tour", "Live at…", "Unplugged").
+
+## Similar artists for people who skip the start screen (Dec 20, 2026)
+
+People who bring enough records or playlist albums never see the start screen. For them, once a day, their top 5 artists (records owned 1, wanted 0.7, playlist albums 0.5 each; artists they said Not for me to are left out) get the same similar-artist lookup as a tapped artist. Those albums join the pool with +3.5, plus a little more the more you play the artist they came from, but at most about 2 in every 8 records. The card says "People who play X play this too". Code: `tsSeedKnown` in `js/components/taste-start.js`.
+
+## Taste card (Dec 20, 2026)
+
+Discover shows your taste profile as a card in the feed, with the same line and chips as the Taste profile page, and a Tune button that opens it.
+
+| When | Card |
+|---|---|
+| About 10 records in, once, while we don't know you well yet | "Getting closer": what we think you're into, Looks right / Add your own / Tune it |
+| 25 strong yeses, then again only when your top 3 change, at most once a week | "Your taste so far": the line, your top chips, Looks right / Add your own / Tune it |
+| 8 records in a row go by with no yes (no 10-second listen, Want it, Own it or Share), once a visit | "Not feeling these?": what we think you're into, Tune it / Add your own / Keep swiping |
+
+Add your own opens the Taste profile with its Add box up. Seeing the weekly card counts as shown, even if you swipe past. Kept under `going-gold.taste-card`. `?tastecard=1` or `?tastecard=cold` shows one as the second card. Code: `js/components/taste-card.js`, hooks in `js/discover/feed.js` (`fdMore`, `fdLand`, `fdSlide`).
 
 ## Moves logged before these rules (backfilled Dec 20, 2026)
 

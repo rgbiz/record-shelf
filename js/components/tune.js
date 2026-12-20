@@ -118,7 +118,9 @@ function tuBack(){TU.from='';if(TU.add)tuAddClose();if(TU.at&&history.length===T
 async function tuFeed(){TU.dirty=0;tuPool();await Promise.race([tuArtReady(),new Promise(r=>setTimeout(r,3000))]).catch(()=>{});if(!FD?.l)return;if(!FD.el?.isConnected){fyT=null;for(const x of FD.l.splice(FD.i+1))if(x.a)fl?.done?.delete(x.a.id);return}fyT=null;const drop=FD.l.splice(FD.i+1);for(const x of drop){if(x.a)fl.done?.delete(x.a.id);FD.el.querySelector(`[data-k="${x.k}"]`)?.remove()}fdAdd(fdMore(6))}
 
 document.addEventListener('click',e=>{const b=e.target.closest?.('[data-tu],[data-tum],[data-tua],[data-tuopen]');if(!b)return;
-  if(b.hasAttribute('data-tuopen')){e.preventDefault();e.stopPropagation();TU.at=history.length;return tuOpen()}
+  if(b.hasAttribute('data-tuopen')){e.preventDefault();e.stopPropagation();TU.at=history.length;tuOpen();
+    // The taste card's Add your own opens the page with its Add box already up (taste-card.js).
+    if(b.dataset.tuopen==='add'){let n=0;const go=()=>document.getElementById('tprof')?tuAddOpen('more'):n++<40&&setTimeout(go,50);go()}return}
   if(b.dataset.tum!==undefined){const x=TU.menu,d=tuDlg('tumenu');if(x){tuPut(x,b.dataset.tum);tuDraw()}return d.close()}
   if(b.dataset.tua!==undefined){e.preventDefault();const A=TU.add,k=b.dataset.tua;if(!A)return;if(k==='x')return tuAddClose();if(k==='go')return tuAddDone();
     const x=TU.pool?.get(k);if(!x)return;if(A.on.has(k))A.on.delete(k);else A.on.set(k,x);if(x.t==='g')A.g=A.on.has(k)?x.v:A.g===x.v?'':A.g;tuAddDraw();if(x.t==='g'&&A.on.has(k))document.querySelector('#tuaddp .tssub')?.scrollIntoView({block:'nearest',behavior:'smooth'});return}
