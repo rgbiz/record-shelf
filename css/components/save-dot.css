@@ -68,3 +68,17 @@
 #svpanel .btn{background:#ffd23f;color:#111;border-color:#ffd23f;white-space:nowrap;padding:9px 16px}
 #svpanel .lk{color:#fff;font-weight:700;text-decoration:underline;background:none;border:0;padding:6px 0;cursor:pointer;font-size:14px}
 #svpanel>.svpb>.btn{justify-self:start}
+/* The same save card on the Unsaved page, so a save that's going, stuck or waiting on a sign-in is said right where you submitted it. */
+.svcard{display:grid;gap:14px;background:#1c1c20;border:1px solid #ffffff1a;border-left:4px solid #ffd23f;border-radius:14px;padding:16px 18px;margin:14px 0 18px;color:#fff}
+.svcard[role=alert]{border-left-color:#ff8a3d}
+.svcard .svt{display:grid;gap:5px;min-width:0}
+.svcard .svt b{font-weight:800;font-size:16px;line-height:1.3}
+.svcard .svt small{font-size:14px;opacity:.8;line-height:1.45}
+.svcard .svb{display:block;height:6px;border-radius:99px;background:#ffffff22;overflow:hidden;margin-top:8px}
+.svcard .svb b{display:block;height:100%;background:#ffd23f;border-radius:99px;transition:width .4s}
+.svcard .svbt{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
+.svcard .btn{background:#ffd23f;color:#111;border-color:#ffd23f;white-space:nowrap;justify-self:start}
+.svcard .lk{color:#fff;font-weight:700;text-decoration:underline;background:none;border:0;padding:6px 0;cursor:pointer;font-size:14px}
+.svcard .svx{display:none}
+.fask.fin{display:grid;gap:10px;justify-items:start}
+.fask.fin h4{margin:0;font-size:20px;line-height:1.25}
