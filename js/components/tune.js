@@ -9,14 +9,22 @@ const tuGet=()=>{const t=SAFE.get(TUK)||{};return{more:t.more||[],less:t.less||[
 const tuId=x=>x.t+':'+x.v,tuCap=s=>s.replace(/(^|[\s-])\p{L}/gu,c=>c.toUpperCase());
 function tuSave(t){SAFE.set(TUK,{more:t.more,less:t.less,at:Date.now()});fyT=null;TU.dirty=1}
 // Put x in one list (or neither), never both.
-function tuPut(x,where){const t=tuGet(),id=tuId(x);t.more=t.more.filter(y=>tuId(y)!==id);t.less=t.less.filter(y=>tuId(y)!==id);if(where)t[where].push({t:x.t,v:x.v,l:x.l,...x.st?{st:x.st}:{}});tuSave(t)}
+function tuPut(x,where){const t=tuGet(),id=tuId(x);t.more=t.more.filter(y=>tuId(y)!==id);t.less=t.less.filter(y=>tuId(y)!==id);if(where)t[where].push({t:x.t,v:x.v,l:x.l,...x.st?{st:x.st}:{}});tuSave(t);if(where==='more'&&x.t==='a')tuArt(x)}
 // Does a record match a tuned chip?
 function tuHit(a,x){if(x.t==='g')return fl?.G?.(a)===x.v||a.start===x.v;if(x.t==='e')return fyEra(a)===x.v;if(x.t==='a')return norm(a.artist)===x.v;const st=fyStyles(a);return(x.st||[x.v]).some(s=>st.includes(s))}
 // For you: Less of keeps those records out (unless nothing else is left), More of lifts them (tuLift, added to a record's score in fyNext).
 function tuKeep(L){const l=tuGet().less;if(!l.length)return L;const k=L.filter(a=>!l.some(x=>tuHit(a,x)));return k.length?k:L}
 function tuLift(a){const n=tuGet().more.filter(x=>tuHit(a,x)).length;return n?Math.min(TU_CAP,TU_MORE+TU_EACH*(n-1)):0}
 // More of a genre (or one of its sub-genres) brings that genre's starter shelf into the pool, so there are records to show.
-function tuPool(){const g=new Set(tuGet().more.map(x=>x.t==='g'?x.v:x.t==='s'?x.v.split('|')[0]:'').filter(Boolean));if(!g.size||typeof tsShelf!=='function')return[];const S=tsShelf();return[...g].flatMap(id=>S[id]||[])}
+function tuPool(){const t=tuGet(),g=new Set(t.more.map(x=>x.t==='g'?x.v:x.t==='s'?x.v.split('|')[0]:'').filter(Boolean)),S=g.size&&typeof tsShelf==='function'?tsShelf():{};
+  return[...[...g].flatMap(id=>S[id]||[]),...t.more.filter(x=>x.t==='a').flatMap(x=>tuArt(x))]}
+// More of an artist (Rob, Dec 20: "searched Brand New and it didn't come up"): any artist on Apple Music can be added, and their albums join the pool.
+// Albums come from Apple's free catalog (no key), the same way the record store finds one, and are kept for this visit.
+const TU_ART=new Map(),TU_WAIT=new Map();
+function tuArt(x){if(TU_ART.has(x.v))return TU_ART.get(x.v);if(!TU_WAIT.has(x.v)&&typeof apple==='function')TU_WAIT.set(x.v,apple('search?entity=album&attribute=artistTerm&limit=40&term='+encodeURIComponent(x.l)).then(l=>{
+    const out=[],seen=new Set();for(const r of l||[]){if(norm(r.artistName)!==x.v||/ - (single|ep)$/i.test(r.collectionName||'')||(r.trackCount||0)<5)continue;const a=stock(r);if(a&&!seen.has(a.id)){seen.add(a.id);out.push(a)}if(out.length>=12)break}
+    TU_ART.set(x.v,out);fyT=null}).catch(()=>TU_ART.set(x.v,[])));return[]}
+const tuArtReady=()=>Promise.all([...TU_WAIT.values()])
 
 // Discogs style -> the start screen's sub-genre chip it belongs to, so "post-hardcore" shows as the Post-hardcore chip.
 let TU_IDX=null;function tuIdx(){if(TU_IDX||!TSD)return TU_IDX||new Map();TU_IDX=new Map();for(const[g,l]of Object.entries(TSD.subs))for(const[lab,st]of l)for(const s of st)if(!TU_IDX.has(s))TU_IDX.set(s,{t:'s',v:g+'|'+lab,l:lab,st});return TU_IDX}
@@ -65,7 +73,8 @@ const tuKind=x=>x.t==='a'?'Artist':x.t==='e'?'Decade':x.t==='g'?'Genre':'Style';
 function tuAddDraw(){const A=TU.add;if(!A)return;const d=tuDlg('tuadd'),q=A.q.trim().toLowerCase(),on=x=>A.on.has(tuId(x)),
     top=TSD.top.filter(id=>crates.some(c=>c.id===id)),G=[...top,...crates.filter(c=>c.five&&!top.includes(c.id)).map(c=>c.id)],gch=id=>({t:'g',v:id,l:tsName(id)}),
     chip=x=>`<button type="button" class="tsc${on(x)?' on':''}" data-tua="${esc(tuId(x))}" aria-pressed="${on(x)}">${esc(x.l)}</button>`;
-  const hits=q.length>=2?tuAll().filter(x=>x.l.toLowerCase().includes(q)).sort((a,b)=>(b.l.toLowerCase()===q)-(a.l.toLowerCase()===q)||(b.l.toLowerCase().startsWith(q))-(a.l.toLowerCase().startsWith(q))||(a.t==='a')-(b.t==='a')).slice(0,12):[];
+  if(q.length>=2&&A.aq!==q){A.aq=q;clearTimeout(A.at);A.at=setTimeout(()=>tuArtFind(q),250)}
+  const hits=q.length>=2?[...tuAll(),...(A.art?.q===q?A.art.l:[])].filter((x,i,l)=>x.l.toLowerCase().includes(q)&&l.findIndex(y=>tuId(y)===tuId(x))===i).sort((a,b)=>(b.l.toLowerCase()===q)-(a.l.toLowerCase()===q)||(b.l.toLowerCase().startsWith(q))-(a.l.toLowerCase().startsWith(q))||(a.t==='a')-(b.t==='a')).slice(0,12):[];
   TU.pool=new Map([...hits,...G.map(gch),...(A.g?(TSD.subs[A.g]||[]).map(([l,st])=>({t:'s',v:A.g+'|'+l,l,st})):[]),...TS_DEC.map(([v,l])=>({t:'e',v,l})),...A.on.values()].map(x=>[tuId(x),x]));
   const box=d.querySelector('.tuab');const keep=box?.scrollTop||0,had=d.querySelector('.tuq')===document.activeElement;
   d.innerHTML=`<div class="tua"><div class="tuat"><h3>${A.where==='less'?'Add to less of':'Add to more of'}</h3><button type="button" class="tux2" data-tua="x" aria-label="Close">✕</button></div>
@@ -75,13 +84,16 @@ function tuAddDraw(){const A=TU.add;if(!A)return;const d=tuDlg('tuadd'),q=A.q.tr
     <h4>Decades</h4><div class="tscs">${TS_DEC.map(([v,l])=>chip({t:'e',v,l})).join('')}</div>`}</div>
     <div class="tuabar"><button type="button" class="btn tugo" data-tua="go"${A.on.size?'':' disabled'}>${A.on.size?`Add ${A.on.size}`:'Pick or type something'}</button></div></div>`;
   const b=d.querySelector('.tuab');if(b)b.scrollTop=keep;if(had){const i=d.querySelector('.tuq');i.focus({preventScroll:true});i.setSelectionRange(i.value.length,i.value.length)}}
+// Artists by that name on Apple Music, for the typed search. The sheet redraws when they arrive, if the words haven't changed.
+function tuArtFind(q){if(typeof apple!=='function')return;apple('search?entity=musicArtist&limit=6&term='+encodeURIComponent(q)).then(l=>{const A=TU.add;if(!A||A.q.trim().toLowerCase()!==q)return;
+  A.art={q,l:(l||[]).filter(r=>r.artistName).map(r=>({t:'a',v:norm(r.artistName),l:r.artistName}))};tuAddDraw()}).catch(()=>{})}
 function tuAddDone(){const A=TU.add;if(!A?.on.size)return;for(const x of A.on.values())tuPut(x,A.where);TU.add=null;tuDlg('tuadd').close();tuDraw()}
 
 // The Tune sheet over Discover: the same panel, then Done. Closing it re-deals the records still ahead, so the change shows on the next swipe.
 function tuOpen(){TU.dirty=0;const d=tuDlg('tune');d.classList.add('tusheet');d.innerHTML=`<div class="tusht"><div class="tuat"><h3>Tune Discover</h3><button type="button" class="tux2" data-tu="close" aria-label="Close">✕</button></div>${tuPanel()}
   <div class="tuabar"><button type="button" class="btn tugo" data-tu="close">Done</button><a class="lk tumore" href="/taste">Full taste profile</a></div></div>`;if(!d.open)d.showModal();
   if(!d._tu){d._tu=1;d.addEventListener('close',()=>{if(TU.dirty)tuFeed()})}}
-function tuFeed(){TU.dirty=0;if(!FD?.el?.isConnected||!FD.l)return;fyT=null;const drop=FD.l.splice(FD.i+1);for(const x of drop){if(x.a)fl.done?.delete(x.a.id);FD.el.querySelector(`[data-k="${x.k}"]`)?.remove()}fdAdd(fdMore(6))}
+async function tuFeed(){TU.dirty=0;tuPool();await Promise.race([tuArtReady(),new Promise(r=>setTimeout(r,3000))]).catch(()=>{});if(!FD?.el?.isConnected||!FD.l)return;fyT=null;const drop=FD.l.splice(FD.i+1);for(const x of drop){if(x.a)fl.done?.delete(x.a.id);FD.el.querySelector(`[data-k="${x.k}"]`)?.remove()}fdAdd(fdMore(6))}
 
 document.addEventListener('click',e=>{const b=e.target.closest?.('[data-tu],[data-tum],[data-tua],[data-tuopen]');if(!b)return;
   if(b.hasAttribute('data-tuopen')){e.preventDefault();e.stopPropagation();return tuOpen()}
