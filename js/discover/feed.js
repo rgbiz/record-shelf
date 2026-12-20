@@ -60,7 +60,7 @@ function fdEndSlide(x){const o=fyChipsOK().filter(k=>k!==FD.mode),t=x.end==='nof
 // Each record's own colours fill the screen behind it: its cover, blurred.
 function fdBg(r){r.querySelectorAll('.fds[data-cov]:not(.bgd)').forEach(s=>{s.classList.add('bgd');if(s.dataset.cov)s.querySelector('.fdbg').style.backgroundImage=`url(${JSON.stringify(s.dataset.cov)})`})}
 // The feed fills whatever's left of the screen between the top bar and the tab bar.
-function fdSize(){const l=$('#fdl');if(!l)return;const bot=[...document.querySelectorAll('nav[aria-label="Browse"],#mini[data-on]')].map(e=>e.getBoundingClientRect()).filter(b=>b.height&&b.top>innerHeight/2).reduce((m,b)=>Math.max(m,innerHeight-b.top),0);const h=Math.max(360,innerHeight-l.getBoundingClientRect().top-bot);l.style.height=h+'px';l.style.setProperty('--h',h+'px')}
+function fdSize(){const l=$('#fdl');if(!l)return;const h=Math.max(360,roomBelow(l));l.style.height=h+'px';l.style.setProperty('--h',h+'px');if(scrollY&&fdLive())scrollTo(0,0)}
 addEventListener('resize',()=>fdLive()&&fdSize());
 // Saving lives in one place: the record icon in the top bar (save-dot.js), the same as every other page. Home has no save button of its own (Rob, Dec 19).
 function fdTop(){if(!FD?.el)return;if(typeof svDotUI==='function')svDotUI();
