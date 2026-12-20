@@ -104,3 +104,5 @@ document.addEventListener('click',e=>{const b=e.target.closest?.('[data-tu],[dat
   const k=b.dataset.tu;e.preventDefault();if(k==='close')return tuDlg('tune').close();if(k==='add')return tuAddOpen(b.dataset.v);
   if(k==='near'){const x=TU.list?.get(b.dataset.id);if(x){tuPut(x,'more');tuDraw()}return}if(k==='pick')return tuMenu(b.dataset.id)});
 document.addEventListener('input',e=>{if(!e.target.matches?.('#tuadd .tuq')||!TU.add)return;TU.add.q=e.target.value;tuAddDraw()});
+// Artists you asked for more of: their albums are looked up soon after the page opens, so Discover's first cards can include them.
+setTimeout(()=>{try{tuPool()}catch{}},1500);
