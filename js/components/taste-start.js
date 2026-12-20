@@ -95,7 +95,7 @@ function tsApply(){const m=flipMem();m.g??={};m.s??={};m.e??={};m.a??={};const a
   for(const a of pk){add(m.a,norm(a.artist),2);for(const s of a.sty||[])add(m.s,String(s).toLowerCase(),1.2);add(m.e,fyEra(a),2)}
   for(const a of TS.add){add(m.a,norm(a.artist),2);add(m.e,fyEra(a),2)}
   const e=pk.length||TS.add.length?[]:TS.e;for(const x of e)add(m.e,x,1.5);flipKeep(m);
-  SAFE.set(TSK,{g:TS.g,s:[],a:pk.map(a=>a.artist),add:TS.add.slice(0,12),e,at:Date.now()});SAFE.set(TS_SIMK,[]);TS_ADDED=TS_SIMS=null;fyT=null}
+  SAFE.set(TSK,{g:TS.g,s:[],a:pk.map(a=>a.artist),add:TS.add.slice(0,12),e,ae:[...new Set([...pk,...TS.add].map(fyEra).filter(Boolean))],at:Date.now()});SAFE.set(TS_SIMK,[]);TS_ADDED=TS_SIMS=null;fyT=null}
 const tsPicks=()=>SAFE.get(TSK)||{};
 // Start digging looks up the covers of the first starter records for the genres picked (up to 3 seconds), so the first cards are ready.
 async function tsDone(skip){if(skip){SAFE.set(TSK,{skip:1,at:Date.now()});const b=$('#ts .tsskip');if(b)b.textContent='Finding records you’ll know'}else{tsApply();const b=$('#ts .tsgo');if(b){b.disabled=true;b.textContent='Finding records you’ll know'}
