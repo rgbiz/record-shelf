@@ -14,7 +14,7 @@ function world({owned=[],wants=[],plays=[]}={}){
     flipMem:()=>mem,flipKeep:m=>{mem=m},runsOf:()=>[],runName:x=>x.name,gName:g=>crates.find(c=>c.id===g)?.name||'',btWhy:w=>'In '+w[0]+"'s crate",
     fromDigi:d=>{let a=all.get(d.id);if(!a){a={...d,cover:'x'};all.set(d.id,a)}return a},gotIt:a=>!!(a.owned||a.want||mem.pile.some(p=>p.id===a.id)),
     isFlip:()=>true,get:()=>Promise.resolve({}),SAFE:{get:()=>null,set:noop},box:{addEventListener:noop},drawer:{addEventListener:noop},rooms:{flip:noop},addEventListener:noop,document:{}};
-  vm.createContext(ctx);vm.runInContext(src+'\n;this.fyNext=fyNext;this.fyMark=fyMark;this.fyStyles=fyStyles;this.fyNo=fyNo;this.fyEra=fyEra;this.fyNewShare=fyNewShare;this.fyShare=fyShare;',ctx);
+  vm.createContext(ctx);vm.runInContext(src+'\n;this.fyNext=fyNext;this.fyMark=fyMark;this.fyStyles=fyStyles;this.fyNo=fyNo;this.fyEra=fyEra;this.fyNewShare=fyNewShare;this.fyShare=fyShare;this.fyHear=fyHear;this.fySkip=fySkip;this.fySkipped=fySkipped;',ctx);
   ctx.fl={from:'foryou',extra:new Map(),G:a=>a.crate||'',recent:[]};ctx.mem=()=>mem;return ctx}
 const deal=(w,n,act)=>{const out=[];for(let i=0;i<n;i++){const m=w.mem(),seen=new Set(m.seen),c=w.fyNext(m,seen,a=>(m.no[norm(a.artist)]||0)>=2);if(!c)break;out.push(c);m.seen.push(c.a.id);if(act)act(c.a,w)}return out};
 
@@ -65,3 +65,13 @@ const deal=(w,n,act)=>{const out=[];for(let i=0;i<n;i++){const m=w.mem(),seen=ne
 // Sharing counts almost as much as Want it, and only once.
 {const w=world(),x=w.crates[2].five[0];w.fyShare(x);w.fyShare(x);const m=w.mem();t(Math.abs((m.a[norm(x.artist)]||0)-1.2)<1e-9,'sharing a record lifts its artist almost as much as Want it, once',m.a[norm(x.artist)]);
   t(!deal(w,60).some(c=>c.a===x),'and the shared record is not dealt again')}
+
+// Listening counts as much as Want it (Rob, Dec 20): same push for the artist and its styles, once per record, and nothing goes into your picks.
+{const w=world(),m=w.mem();m.s={};const a={id:'h1',artist:'Hear Me',title:'T',sty:['Emo']};w.fyHear(a);w.fyHear(a);
+  const v=w.mem();t(v.a['hear me']===1.5&&Math.abs(v.s['emo']-.6)<1e-9,'a 10-second listen pushes the artist and style up like Want it, once',v);
+  t(!v.pile.length,'a listen adds nothing to your picks',v.pile)}
+// Moving on without a quick flick counts nothing (Rob, Dec 20): no taste change, and the record can come back later, not this month.
+{const w=world(),first=deal(w,3),m=w.mem(),before=JSON.stringify(m.a);for(const c of first)w.fySkip(c.a);m.seen=[];
+  t(JSON.stringify(w.mem().a)===before,'a plain skip changes nothing about your taste',w.mem().a);
+  const again=deal(w,40);t(!again.some(c=>first.some(f=>f.a.id===c.a.id)),'a skipped record stays out for a while',again.map(c=>c.a.id));
+  const m2=w.mem();for(const id in m2.sk)m2.sk[id]-=31*864e5;t(!w.fySkipped(m2,first[0].a.id),'and can come back after 30 days',m2.sk)}
