@@ -22,7 +22,7 @@ const svSettle=a=>{try{settle(a)}catch(e){console.warn(e)}},there0=(p,a)=>p.kind
 const svClean=p=>{const q={...p};for(const k of['s','rel','why','err'])delete q[k];return q};
 // How far along: records done (saved or turned down) out of all of them.
 const svCount=h=>{const n=h.ps.length,d=h.ps.filter(p=>p.s==='ok'||p.s==='bad').length;return{n,d,left:n-d}};
-const svEta=left=>left<=1?'almost done':left*SVEACH<90?'about a minute left':`about ${Math.round(left*SVEACH/60)} min left`;
+const svEta=left=>left<=1?'almost done':left*SVEACH<25?'a few seconds left':left*SVEACH<90?'about a minute left':`about ${Math.round(left*SVEACH/60)} min left`;
 
 // Start or finish a save. One tab at a time: a browser that can't share the job between tabs just runs it here.
 async function saveRun(id){if(SUB.run)return;SVQ.stop='';SVQ.other=false;const go=()=>svLoop(id);
