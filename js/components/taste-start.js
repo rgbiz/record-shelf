@@ -81,9 +81,12 @@ let tsCQ=[],tsCW=0,tsCRd=0;
 function tsTileCovers(){if(!TS)return;for(const a of new Set(TS.g.flatMap(tsArtists)))if(!a.cover&&!a.tileArt&&!a.tried){a.tried=1;tsCQ.push(a)}while(tsCW<3&&tsCQ.length){tsCW++;tsCWork()}}
 async function tsCWork(){
   // When Apple can't find that album, the tile takes its cover from our own album search (the record itself keeps looking for its Apple cover).
-  const art=async a=>{try{const d=await(await fetch('/api/albums?v=2&q='+encodeURIComponent(a.artist+' '+a.title))).json();const x=(d?.albums||[]).find(x=>x.cover&&norm(x.artist.split(', ')[0])===norm(a.artist));if(x)a.tileArt=x.cover}catch{}};
-  while(TS&&tsCQ.length){const a=tsCQ.shift();await fill([a]).catch(()=>{});if(!a.cover)await art(a);const c=a.cover||a.tileArt;
+  // It answers true when the search worked, found or not; false when it couldn't search (busy, or a copy of the site without the keys).
+  const art=async a=>{try{const r=await fetch('/api/albums?v=2&q='+encodeURIComponent(a.artist+' '+a.title));if(!r.ok)return false;const d=await r.json(),x=(d?.albums||[]).find(x=>x.cover&&norm(x.artist.split(', ')[0])===norm(a.artist));if(x)a.tileArt=x.cover;return true}catch{return false}};
+  while(TS&&tsCQ.length){const a=tsCQ.shift();await fill([a]).catch(()=>{});const ok=a.cover||await art(a)||a.noArt;const c=a.cover||a.tileArt;
     if(c){const el=$(`#ts .tsai[data-id="${CSS.escape(a.id)}"]`);if(el&&!el.querySelector('img'))el.innerHTML=`<img src="${esc(c)}" alt="">`}
+    // Neither could search just now (Apple busy, our search busy): the grey square waits and tries again in 15 seconds, up to 3 times.
+    else if(!ok&&(a.tries=(a.tries||0)+1)<3)setTimeout(()=>{if(!TS)return;tsCQ.push(a);while(tsCW<3&&tsCQ.length){tsCW++;tsCWork()}},15000);
     else{a.noTile=1;tsTileCovers();if(TS?.step===2)tsCRedraw()}}
   if(!--tsCW)tsCovKeep()}
 // One redraw for a run of artists dropped, keeping the scroll spot.
