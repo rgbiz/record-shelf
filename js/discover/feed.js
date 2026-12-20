@@ -23,7 +23,7 @@ function fdHush(){if(FD?.au){FD.au.pause();FD.tok=(FD.tok||0)+1}}
 // Start a feed for one of Home's crates. For you and Collector's edition deal from the picker; Borrowed Tastes looks through friends' crates first.
 async function fdStart(mode){if(!fl)flipRoom();fyStyGet();fyFreshGet();tsData();fdHush();const m=flipMem();if(mode!=='friends'){m.mode=mode;flipKeep(m)}
   const au=FD?.au,picks=FD?.picks||0;FD={mode,l:[],i:0,picks,au,el:null};fl.last=mode;
-  Object.assign(fl,{dn:0,ra:[],pick:'',view:'',from:mode==='friends'?'':mode,src:'you',q:[],card:null,deck:null,recent:[],cap:1e9});fl.why??=new Map();
+  Object.assign(fl,{dn:0,ra:[],rp:[],pick:'',view:'',from:mode==='friends'?'':mode,src:'you',q:[],card:null,deck:null,recent:[],cap:1e9});fl.why??=new Map();
   if(mode==='friends'){FD.wait=1;fdDraw();await btLoad();if(FD?.mode!=='friends')return;FD.wait=0;if(BT.st==='ok')fl.from='friends';else FD.l.push({k:++fdKey,end:BT.st})}
   else{if((mine.length||taste().length)&&!fl.warm){fl.warm=1;warmAlley()}if(!fl.cov?.[mode]){(fl.cov||={})[mode]=1;setTimeout(()=>fyCov(mode),1500)}
     if(mode==='foryou'&&me&&plOK()&&SOON.friends&&!fl.btw){fl.btw=1;setTimeout(()=>btLoad()?.catch?.(()=>{}),8e3)}}
@@ -42,6 +42,7 @@ function fdMore(n){if(!FD||FD.l.some(x=>x.end))return[];const got=flipDeal(n).fi
 // One feed, no crate chips (Rob, Dec 19): For you already blends in the Legends, Grails, runs and, once we know you, friends' picks.
 function fdDraw(){if(!FD)return fdStart('foryou');if(FD.mode==='foryou'&&tsNeed()){fdHush();FD.el=null;tsDraw();return tsSize()}if(FD.el?.isConnected&&!FD.wait&&FD.el.dataset.m===FD.mode){fdTop();setTimeout(fdBack);return}
   body(`<h2 class="sr">Home</h2><div class="fd" id="fd" data-m="${FD.mode}">
+    ${FD.mode==='foryou'&&!FD.wait?`<button type="button" class="fdtune" data-tuopen aria-label="Tune what Discover shows you">${TU_ICO}<span>Tune</span></button>`:''}
     <div class="fdl" id="fdl" tabindex="-1">${FD.wait?`<section class="fds fdmsg"><div class="fdcard"><h3>Looking through your friends' crates</h3><p>For albums with songs on your playlists that you don't own or want yet.</p></div></section>`:FD.l.map(fdSlide).join('')}</div>
     ${sessionStorage.getItem(FD_HINT)?'':`<div class="fdhint" role="note"><b>Swipe up</b> for the next record. Skipping is free.<br><b>Listening</b> tells us what you like<br><b>Double-tap</b> the cover to want it<br><b>Tap</b> it for the album</div>`}</div>`,'fdpage');
   FD.el=$('#fd');fdSize();fdBg(FD.el);fdTop();fdWatch();if(FD.i)fdTo(FD.i);if(!FD.wait)setTimeout(()=>fdLand(FD.i,1),60)}

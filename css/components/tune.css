@@ -1,0 +1,43 @@
+/* Tune your taste (js/components/tune.js): the panel on the Taste profile page, which Discover's Tune button opens. Dark chips like Instagram's, gold for the line on top. */
+.tu{color:#fff}
+.tuh{margin:0 0 26px;font:400 clamp(24px,5.6vw,32px)/1.16 "Dela Gothic One","Arial Black",sans-serif;background:linear-gradient(100deg,#ffcf3f 0%,#ff9a3d 48%,#ff5a3c 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-wrap:balance;max-width:22em}
+.tug{margin:0 0 26px}.tug h4{margin:0 0 4px;font-size:18px;font-weight:700}
+.tus{margin:0 0 14px;font-size:14px;color:#a9a9ae}
+.tucs{display:flex;flex-wrap:wrap;gap:10px}
+.tuc{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;background:#242427;color:#fff;font-weight:700;font-size:16px;line-height:1;transition:background .15s,transform .1s}
+.tuc:hover{background:#2f2f33}.tuc:active{transform:scale(.96)}
+.tuc svg{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.tuc.mine svg{fill:currentColor;stroke-width:1.4}
+.tuc.sug{background:none;box-shadow:inset 0 0 0 1.5px #4a4a4f}.tuc.sug:hover{box-shadow:inset 0 0 0 1.5px #8a8a90}
+#tprof .tusec{padding-top:8px}
+.tufine{font-size:14px;color:#a9a9ae;max-width:46em}.tulinks{display:flex;flex-wrap:wrap;gap:6px 18px;margin:6px 0 20px;font-size:14px}.tulinks .lk{color:#c9c9cc;text-decoration:underline;text-underline-offset:3px}
+
+/* The Tune button, top left on Discover's cards. */
+.fdtune{position:absolute;left:12px;top:12px;z-index:4;display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 14px 0 11px;border-radius:999px;background:#0007;color:#fff;font:700 14px/1 inherit;font-family:inherit;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.fdtune svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+@media(min-width:861px){.fdtune{left:16px;top:14px}}
+
+/* Sheets: bottom sheet on phones, a panel on the right on computers. */
+.tudlg{padding:0;border:0;background:#151517;color:#fff;max-width:none;max-height:none;box-shadow:0 -10px 40px #0009}
+.tudlg::backdrop{background:#000a}
+.tudlg .tuat{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 16px}.tudlg h3{font-size:22px;margin:0}
+.tux2{width:38px;height:38px;border-radius:50%;background:#2a2a2d;display:grid;place-items:center;font-size:16px}
+.tuabar{position:sticky;bottom:0;display:flex;align-items:center;gap:16px;padding:12px 0 14px;background:linear-gradient(#15151700,#151517 26%)}
+.tugo{background:#e6b422;color:#111;border-radius:999px;padding:0 30px}.tugo:disabled{background:#3a3a3d;color:#b9b9bc;opacity:1}
+.tuo{background:#2a2a2d;color:#fff;border-radius:999px;padding:0 24px}
+#tumenu{position:fixed;inset:auto 0 0 0;width:100%;border-radius:22px 22px 0 0;margin:0}
+.tum{padding:24px 20px 18px}.tum h3{font-size:24px;margin:0 0 8px}.tum p{margin:0 0 18px;color:#c9c9cc;font-size:15px}.tumb{display:grid;gap:10px}.tumb .btn{width:100%;text-align:center}.tux{justify-self:center;padding:8px 12px;color:#a9a9ae}
+.tua h4{margin:18px 0 10px;font-size:14px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;color:#c9c9cc}.tuab{flex:1}
+.tuq,.tuat{flex:none}.tuq{width:100%;height:48px;padding:0 18px;border-radius:999px;border:0;background:#2a2a2d;color:#fff;font:500 16px/1 inherit;font-family:inherit}.tuq::placeholder{color:#8f8f94}
+.tuhits{display:grid;margin-top:10px}.tuhit{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 6px;border-bottom:1px solid #ffffff14;font-weight:700}.tuhit small{font-weight:500;color:#8f8f94}.tuhit.on{color:#e6b422}.tuhit.on small::after{content:' ✓'}
+@media(min-width:861px){#tumenu{inset:0;margin:auto;width:400px;border-radius:20px}.tuaddp{max-width:640px}}
+
+/* Add is a view on the Taste profile page, not a sheet (typing in a sheet failed on iPhone). The rest of the page hides while it's open. */
+#tprof.tuadding>:not(.tuaddp){display:none}
+.tuaddp{min-height:calc(100dvh - 170px)}
+.tuaddp .tua{display:flex;flex-direction:column;gap:0}
+.tuaddp .tuat{position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 -4px 6px;padding:10px 4px;background:#151517}
+.tuaddp h2{margin:4px 0 16px}
+.tuaddp .tuabar{position:static;padding:0;background:none}.tuaddp .tuabar .btn{min-height:40px;padding:0 20px}
+.tuback{display:inline-block;margin:0 0 10px;font-size:15px;font-weight:700;color:#e9b44c;text-decoration:none}
+.tuaddp .tuback{margin:0}
