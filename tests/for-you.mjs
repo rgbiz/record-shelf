@@ -93,5 +93,8 @@ const deal=(w,n,act)=>{const out=[];for(let i=0;i<n;i++){const m=w.mem(),seen=ne
   t(l.slice(0,3).some(c=>c.a.start),'a starter record is among the first three',l.map(c=>c.a.title))}
 // Several genres picked: the first records take turns between them, so none waits until record 7.
 {const pk=['country','jazz','metal'],w=world({ts:pk});w.fl.G=a=>a.crate||a.fg||'';const g=deal(w,6).map(c=>c.a.crate||c.a.fg);t(pk.every(x=>g.slice(0,3).includes(x))&&pk.every(x=>g.slice(3,6).includes(x)),'with Country, Jazz and Metal picked, each shows up in the first three and again in the next three',g)}
+// An artist tapped on the start screen shows up in the first records.
+{const shelf=['Chris Stapleton|Traveller','Garth Brooks|No Fences','Shania Twain|Come On Over','Patsy Cline|Greatest Hits','Merle Haggard|Mama Tried','Waylon Jennings|Dreaming My Dreams','Lainey Wilson|Bell Bottom Country','Zach Bryan|American Heartbreak'].map((x,i)=>{const[artist,title]=x.split('|');return{id:'pk-x'+i,artist,title,year:2000,cover:'x',fg:'country',start:'country',sty:['country']}}),w=world({ts:['country'],shelf});w.fl.G=a=>a.crate||a.fg||'';const tp=w.tsPicks;w.tsPicks=()=>({g:['country'],a:['Chris Stapleton']});
+  let hit=0;for(let r=0;r<20;r++){const w2=world({ts:['country'],shelf:shelf.map(x=>({...x}))});w2.fl.G=w.fl.G;w2.tsPicks=w.tsPicks;if(deal(w2,3).some(c=>c.a.artist==='Chris Stapleton'))hit++}t(hit>=18,'an artist tapped on the start screen is almost always in the first three',hit)}
 // Nobody picked anything: the start screen changes nothing about the spread.
 {const w=world({ts:[]}),g=deal(w,10).map(c=>c.a.crate);t(new Set(g).size>=7,'with no picks, the first ten still spread across genres',g)}

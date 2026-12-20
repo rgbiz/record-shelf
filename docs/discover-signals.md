@@ -76,7 +76,7 @@ Everything except the anonymous log stays in your own browser. Settings can wipe
 | Round 2 sub-genre / decade | | +1.2 | +1.5 |
 | Skip | nothing | nothing | nothing |
 
-**The first 10 records** come only from the genres picked (their Legends, the starter shelf and new albums in that genre on Apple's charts), with no "something different" surprises and no penalty for the same genre twice in a row. After that, a picked genre still gets a much smaller repeat penalty than other genres.
+Artists tapped or added on the start screen get a lift in the first 10 records, so they show up early. **The first 10 records** come only from the genres picked (their Legends, the starter shelf and new albums in that genre on Apple's charts), with no "something different" surprises and no penalty for the same genre twice in a row. After that, a picked genre still gets a much smaller repeat penalty than other genres.
 
 **The starter shelf** (`data/starters.json`): 341 well-known records, about 12 per genre, spread across the decades, each tagged with its sub-genres, so someone new sees names they know first. It's in the pool for the genres picked, or every genre for someone unknown who skipped. Covers come from Apple Music in the browser. It counts toward nothing else on the site.
 
