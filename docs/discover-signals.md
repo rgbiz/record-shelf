@@ -49,3 +49,12 @@ After 5 flicks in a row in the same style (or era), that style starts easing off
 - `tests/for-you.mjs`: checks that a listen counts like Want it, that a free skip changes nothing, and that a skipped record comes back after 30 days.
 
 Everything except the anonymous log stays in your own browser. Settings can wipe it.
+
+## Moves logged before these rules (backfilled Dec 20, 2026)
+
+Before the 2-second rule went live (Dec 20, 2026, 01:52 UTC), every swipe on in Discover was logged as `pass`. Those 78 rows in the anonymous `taste` table were re-sorted with the same rule, using the time since that browser's previous logged move as the time on screen:
+
+- Under 2 seconds, with no listen, album view, play, want, own or share of that album by the same browser: stays `pass` (a fast flick, small no). 32 rows.
+- Everything else, including the first move a browser ever logged: changed to `skip` (counts nothing). 46 rows.
+
+The original 78 rows are kept in the table `taste_pass_backup_20261220` (with each row's `rowid`), so this can be undone.
