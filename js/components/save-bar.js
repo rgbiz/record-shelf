@@ -24,12 +24,16 @@ const svEta=left=>left<=1?'almost done':left*SVEACH<90?'about a minute left':`ab
 async function saveRun(id){if(SUB.run)return;SVQ.stop='';SVQ.other=false;const go=()=>svLoop(id);
   if(navigator.locks?.request)return navigator.locks.request('going-gold.save',{ifAvailable:true},l=>{if(l)return go();SVQ.other=true;pileUI()});return go()}
 async function svLoop(id){let h=svHaul(id);if(!h||h.st!=='send')return;if(!me||h.who&&h.who!==me){SVQ.stop='login';return pileUI()}
-  SUB.run=id;SVQ.mine=id;SUB.say='';SVQ.last=null;svMark(id,'',{});{const L=hauls(),x=L.find(y=>y.id===id);if(x&&!x.who){x.who=me;SAFE.set(HAULK,L)}}
+  SUB.run=id;SVQ.mine=id;SUB.say='';SVQ.last=null;svStop(id,'');svMark(id,'',{});{const L=hauls(),x=L.find(y=>y.id===id);if(x&&!x.who){x.who=me;SAFE.set(HAULK,L)}}
   const t=setInterval(()=>svBeat(id),SVBEAT);let stop='';
   try{for(const p0 of h.ps){h=svHaul(id)||h;const p=h.ps.find(x=>x.id===p0.id);if(!p||p.s==='ok'||p.s==='bad')continue;const a=piled(p);SUB.say=`Saving ${a.title}`;svDraw(id);
       let r;try{r=await svOne(id,p,a)}catch(e){console.error('save',e);r=there0(p,a)?{s:'ok'}:{s:'bad',why:'discogs'}}if(r.stop){stop=r.stop;break}svMark(id,p.id,r.s==='ok'?{s:'ok'}:{s:'bad',why:r.why})}}
   finally{clearInterval(t)}
-  SUB.run=false;SUB.say='';if(stop){SVQ.stop=stop;svDraw(id);return}svEnd(id)}
+  SUB.run=false;SUB.say='';if(stop){SVQ.stop=stop;svStop(id,stop);svDraw(id);return}svEnd(id)}
+// Keep why a save stopped with the haul, so a reload still tells the truth (not "the page closed").
+function svStop(id,v){const L=hauls(),x=L.find(y=>y.id===id);if(!x||(x.stop||'')===v)return;if(v)x.stop=v;else delete x.stop;SAFE.set(HAULK,L)}
+// After a reload, check once whether Discogs takes the sign-in again (say after signing back in). If it does, the save just needs finishing.
+setTimeout(async()=>{const h=svOpen();if(!me||h?.stop!=='login'||SUB.run||SVQ.stop)return;const ok=TEST?!SVLOGIN:await svWho();if(ok){svStop(h.id,'');svDraw(h.id)}},1200);
 // Discogs turned a request down as if nobody were signed in. That can mean Discogs stopped accepting this sign-in (it does after you sign in
 // again somewhere else), or that it refused just this one record. Asking Discogs who the sign-in belongs to tells them apart: only a sign-in
 // Discogs no longer accepts stops the save. One refused record goes back to Unsaved with the reason, and the rest keep going.
@@ -78,7 +82,7 @@ const svPile=()=>{if(room==='flip'&&fl?.view==='pile')try{flipDraw()}catch(e){co
 function saveState(){const h=SUB.run?svHaul(SUB.run):svOpen();
   if(h&&SUB.run===h.id)return{k:'run',h,...svCount(h)};
   if(h&&(SVQ.other||svOtherTab(h)))return{k:'other',h};
-  if(h)return{k:!me||SVQ.stop==='login'||h.who&&h.who!==me?'login':SVQ.stop==='net'?'paused':'stalled',h,...svCount(h)};
+  if(h){const st=SVQ.stop||h.stop||'';return{k:!me||st==='login'||h.who&&h.who!==me?'login':st==='net'?'paused':'stalled',h,...svCount(h)}}
   if(SVQ.last)return{k:'done',...SVQ.last};return null}
 function svBarHTML(s){const n=s.n,left=s.left,rec=x=>plural(x,'record'),x='<button class="svx" data-sv="x" aria-label="Close">✕</button>';
   if(s.k==='run')return`<span class="svt"><b>Saving to Discogs · <span data-svn>${s.d} of ${n}</span></b><small><span data-svsay>${esc(SUB.say||'Asking Discogs')}</span> · <span data-sveta>${svEta(left)}</span>. Keep browsing, it keeps going.</small><i class="svb" role="progressbar" data-svpb aria-label="Saved so far" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(SUB.pct)}"><b data-svbar style="width:${SUB.pct}%"></b></i></span><button class="btn" data-sv="see">See it</button>`;
