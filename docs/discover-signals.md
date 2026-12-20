@@ -103,7 +103,9 @@ It works like Instagram's "Your algorithm" screen. It's the top of the Taste pro
 | Less of | Records that match are kept out of the pool, unless nothing else is left. |
 | Remove | Back to normal. |
 
-Closing the Tune sheet after a change re-deals the records still ahead, so the next swipe already follows it.
+About 1 record in 3 comes from what you asked for more of, when Discover has any (like the new-music slot), and in your first 10 records those count the same as your start-screen genres.
+
+Any change re-deals the records still ahead, so the next swipe already follows it: closing the Tune sheet does it right away, and a change on the Taste profile does it when you go back to Home.
 
 Kept in this browser under `going-gold.tune`, like the rest of your taste. Code: `js/components/tune.js` (`tuPanel`, `tuKeep`, `tuLift`, `tuPool`, `TU_MORE`), `js/discover/for-you.js` (`fyPool`, `fyNext`), the Tune button in `js/discover/feed.js`, the Taste profile in `js/core/rooms.js`. Tests: `tests/tune.mjs`.
 

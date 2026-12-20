@@ -4,10 +4,14 @@
 // Your swipes keep learning on top. Nothing gets wiped: Start over is still a small link on the Taste profile.
 // What you can tune: a genre (the 27 genre crates), a sub-genre (the start screen's chips, data/start.json), a Discogs style, a decade, or an artist.
 // The chips Discover already sees come from fyTaste (swipes, records, listens), strongest first. Chips you set yourself carry a pencil.
-const TUK='going-gold.tune',TU_MORE=2.5,TU_ART_UP=5,TU_EACH=.5,TU_CAP=3.5;
+const TUK='going-gold.tune',TU_MORE=2.5,TU_ART_UP=5,TU_EACH=1.5,TU_CAP=3.5;
 let TU_C=null;const tuGet=()=>{if(!TU_C){const t=SAFE.get(TUK)||{};TU_C={more:t.more||[],less:t.less||[]}}return{more:[...TU_C.more],less:[...TU_C.less]}};// Read once, kept until a change.
 const tuId=x=>x.t+':'+x.v,tuCap=s=>s.replace(/(^|[\s-])\p{L}/gu,c=>c.toUpperCase());
-function tuSave(t){SAFE.set(TUK,{more:t.more,less:t.less,at:Date.now()});TU_C=null;fyT=null;TU.dirty=1}
+function tuSave(t){SAFE.set(TUK,{more:t.more,less:t.less,at:Date.now()});TU_C=null;fyT=null;TU.dirty=1;
+  // Changed on the Taste profile (Rob, Dec 20: "tuning doesn't take hold"): the records Discover had lined up are dropped, so Home deals fresh ones when you go back.
+  if(typeof FD!=='undefined'&&FD?.l&&!FD.el?.isConnected){for(const x of FD.l.splice(FD.i+1))if(x.a)fl?.done?.delete(x.a.id);TU.dirty=0}}
+// About 1 record in 3 comes from what you asked for more of, when there are any (the same idea as the new-music slot), so a change shows right away.
+const TU_SHARE=.34;function tuSlot(){if(!tuGet().more.length)return false;fl.tacc=(fl.tacc||0)+TU_SHARE;if(fl.tacc>=1){fl.tacc-=1;return true}return false}
 // Put x in one list (or neither), never both.
 function tuPut(x,where){const t=tuGet(),id=tuId(x);t.more=t.more.filter(y=>tuId(y)!==id);t.less=t.less.filter(y=>tuId(y)!==id);if(where)t[where].push({t:x.t,v:x.v,l:x.l,...x.st?{st:x.st}:{}});tuSave(t);if(where==='more'&&x.t==='a')tuArt(x)}
 // Does a record match a tuned chip?
@@ -15,7 +19,10 @@ function tuHit(a,x){if(x.t==='g')return fl?.G?.(a)===x.v||a.start===x.v;if(x.t==
 // For you: Less of keeps those records out (unless nothing else is left), More of lifts them (tuLift, added to a record's score in fyNext).
 function tuKeep(L){const l=tuGet().less;if(!l.length)return L;const k=L.filter(a=>!l.some(x=>tuHit(a,x)));return k.length?k:L}
 // An artist you asked for counts more (TU_ART_UP): their records carry no styles here, so a style lift alone would leave them behind.
-function tuLift(a){const h=tuGet().more.filter(x=>tuHit(a,x));if(!h.length)return 0;return Math.min(TU_CAP+2,(h.some(x=>x.t==='a')?TU_ART_UP:TU_MORE)+TU_EACH*(h.length-1))}
+function tuLift(a){const h=tuGet().more.filter(x=>tuHit(a,x));if(!h.length)return 0;return Math.min(TU_CAP+3,(h.some(x=>x.t==='a')?TU_ART_UP:TU_MORE)+TU_EACH*(h.length-1))}
+// How many of your More of chips a record matches. Pop and 2000s both picked: a 2000s pop record beats a 2000s emo record.
+const tuHits=a=>tuGet().more.filter(x=>tuHit(a,x)).length;
+function tuBest(L){let top=0;const n=new Map();for(const a of L){const k=tuHits(a);if(k){n.set(a,k);if(k>top)top=k}}return top?L.filter(a=>n.get(a)===top):[]}
 // More of a genre (or one of its sub-genres) brings that genre's starter shelf into the pool, so there are records to show.
 function tuPool(){const t=tuGet(),g=new Set(t.more.map(x=>x.t==='g'?x.v:x.t==='s'?x.v.split('|')[0]:'').filter(Boolean)),S=g.size&&typeof tsShelf==='function'?tsShelf():{};
   return[...[...g].flatMap(id=>S[id]||[]),...t.more.filter(x=>x.t==='a').flatMap(x=>tuArt(x))]}
@@ -54,7 +61,7 @@ function tuPanel(){if(!TSD){tsData().then(tuDraw);return'<div class="tu" data-tu
     <div class="tucs">${shown.map(x=>tuChip(x,'pick')).join('')}${t.more.map(x=>tuChip(x,'pick','mine')).join('')}${near.map(x=>tuChip(x,'near','sug')).join('')}<button type="button" class="tuc sug" data-tu="add" data-v="more">${TU_PLUS}<span>Add</span></button></div></section>
     <section class="tug"><h4>What you want less of</h4>${t.less.length?'':'<p class="tus">Nothing yet. Add a style, decade or artist you’d rather skip.</p>'}
     <div class="tucs">${t.less.map(x=>tuChip(x,'pick','mine')).join('')}<button type="button" class="tuc sug" data-tu="add" data-v="less">${TU_PLUS}<span>Add</span></button></div></section></div>`}
-function tuDraw(){document.querySelectorAll('[data-tupanel]').forEach(p=>p.outerHTML=tuPanel())}
+function tuDraw(){const sh=document.querySelector('#tune .tusht'),y=sh?.scrollTop||0,py=scrollY;document.querySelectorAll('[data-tupanel]').forEach(p=>p.outerHTML=tuPanel());if(sh)sh.scrollTop=y;if(scrollY!==py)scrollTo(0,py)}
 
 // One small sheet for a chip: More of this, Less of this, or Remove (back to what your swipes say).
 function tuMenu(id){const x=TU.list?.get(id);if(!x)return;const t=tuGet(),w=t.more.some(y=>tuId(y)===id)?'more':t.less.some(y=>tuId(y)===id)?'less':'';TU.menu=x;
@@ -77,14 +84,14 @@ function tuAddDraw(){const A=TU.add;if(!A)return;const d=tuDlg('tuadd'),q=A.q.tr
   if(q.length>=2&&A.aq!==q){A.aq=q;clearTimeout(A.at);A.at=setTimeout(()=>tuArtFind(q),250)}
   const hits=q.length>=2?[...tuAll(),...(A.art?.q===q?A.art.l:[])].filter((x,i,l)=>x.l.toLowerCase().includes(q)&&l.findIndex(y=>tuId(y)===tuId(x))===i).sort((a,b)=>(b.l.toLowerCase()===q)-(a.l.toLowerCase()===q)||(b.l.toLowerCase().startsWith(q))-(a.l.toLowerCase().startsWith(q))||(a.t==='a')-(b.t==='a')).slice(0,12):[];
   TU.pool=new Map([...hits,...G.map(gch),...(A.g?(TSD.subs[A.g]||[]).map(([l,st])=>({t:'s',v:A.g+'|'+l,l,st})):[]),...TS_DEC.map(([v,l])=>({t:'e',v,l})),...A.on.values()].map(x=>[tuId(x),x]));
-  const box=d.querySelector('.tuab');const keep=box?.scrollTop||0,had=d.querySelector('.tuq')===document.activeElement;
+  const box=d.querySelector('.tua');const keep=box?.scrollTop||0,had=d.querySelector('.tuq')===document.activeElement;
   d.innerHTML=`<div class="tua"><div class="tuat"><h3>${A.where==='less'?'Add to less of':'Add to more of'}</h3><button type="button" class="tux2" data-tua="x" aria-label="Close">✕</button></div>
     <input class="tuq" type="search" placeholder="Type a style, decade or artist" value="${esc(A.q)}" autocomplete="off" enterkeyhint="search">
     <div class="tuab">${q.length>=2?`<div class="tuhits">${hits.length?hits.map(x=>`<button type="button" class="tuhit${on(x)?' on':''}" data-tua="${esc(tuId(x))}" aria-pressed="${on(x)}"><span>${esc(x.l)}</span><small>${tuKind(x)}</small></button>`).join(''):(A.art?.q===q?'<p class="tus">Nothing by that name yet. Try a genre, style or another spelling.</p>':'<p class="tus">Looking…</p>')}</div>`:
     `<h4>Genres</h4><div class="tscs">${G.map(id=>chip(gch(id))).join('')}</div>${A.g?`<div class="tssub"><p><b>${esc(tsName(A.g))}</b>: any in particular?</p><div class="tscs">${(TSD.subs[A.g]||[]).map(([l,st])=>chip({t:'s',v:A.g+'|'+l,l,st})).join('')}</div></div>`:''}
     <h4>Decades</h4><div class="tscs">${TS_DEC.map(([v,l])=>chip({t:'e',v,l})).join('')}</div>`}</div>
     <div class="tuabar"><button type="button" class="btn tugo" data-tua="go"${A.on.size?'':' disabled'}>${A.on.size?`Add ${A.on.size}`:'Pick or type something'}</button></div></div>`;
-  const b=d.querySelector('.tuab');if(b)b.scrollTop=keep;if(had){const i=d.querySelector('.tuq');i.focus({preventScroll:true});i.setSelectionRange(i.value.length,i.value.length)}}
+  const b=d.querySelector('.tua');if(b)b.scrollTop=keep;if(had){const i=d.querySelector('.tuq');i.focus({preventScroll:true});i.setSelectionRange(i.value.length,i.value.length)}}
 // Artists by that name on Apple Music, for the typed search. The sheet redraws when they arrive, if the words haven't changed.
 function tuArtFind(q){if(typeof apple!=='function')return;apple('search?entity=musicArtist&limit=6&term='+encodeURIComponent(q)).then(l=>{const A=TU.add;if(!A||A.q.trim().toLowerCase()!==q)return;
   A.art={q,l:(l||[]).filter(r=>r.artistName).map(r=>({t:'a',v:norm(r.artistName),l:r.artistName}))};tuAddDraw()}).catch(()=>{})}
