@@ -20,9 +20,17 @@ function tsShelf(){if(TS_SHELF||!TS_RAW||typeof fyPick!=='function')return TS_SH
   for(const[gid,l]of Object.entries(TS_RAW))TS_SHELF[gid]=l.map(x=>{const a=fyPick({artist:x.artist,title:x.title,date:String(x.year)});if(a.id.startsWith('pk-')&&!a.pick){a.sty=x.sty;a.fg=gid;a.start=gid;a.year=x.year;if(!a.cover&&/^https:\/\/[\w-]+\.mzstatic\.com\//.test(cv[a.id]||''))a.cover=cv[a.id]}return a});return TS_SHELF}
 const tsGenres=()=>new Set(SAFE.get(TSK)?.g||[]);
 // What the starter shelf adds to Discover: the genres picked; or, for someone we know nothing about who skipped, every genre.
-function tsPool(){if(!TS_RAW){tsData();return[]}const S=tsShelf(),g=tsGenres();if(g.size)return[...g].flatMap(id=>S[id]||[]).concat(tsAdded());return fyKnown()?[]:Object.values(S).flat()}
+function tsPool(){if(!TS_RAW){tsData();return[]}const S=tsShelf(),g=tsGenres();if(g.size)return[...g].flatMap(id=>S[id]||[]).concat(tsAdded(),tsSims());return fyKnown()?[]:Object.values(S).flat()}
 // Artists added by search on the start screen: the album that came with each joins the first records (marked tsAdd, so it counts as picked).
 let TS_ADDED=null;function tsAdded(){if(TS_ADDED)return TS_ADDED;if(typeof fyPick!=='function')return[];TS_ADDED=(SAFE.get(TSK)?.add||[]).filter(x=>x?.artist&&x.title).map(x=>{const a=fyPick({artist:x.artist,title:x.title,date:String(x.year||'')});if(a.id.startsWith('pk-')&&!a.pick){a.tsAdd=1;a.year=x.year;if(!a.cover&&/^https:\/\/[\w-]+\.mzstatic\.com\//.test(x.cover||''))a.cover=x.cover}return a});return TS_ADDED}
+// Similar artists (functions/api/similar.js, Rob Dec 20: the starter shelf alone is far too thin). Each artist tapped or added is looked up the moment
+// it's tapped: the artists people who play them also play (ListenBrainz), with up to 3 albums each (Spotify). Those albums join the first records.
+const TS_SIMK='going-gold.start-sim',TS_SIMQ=new Map(),tsNap=ms=>new Promise(ok=>setTimeout(ok,ms));let TS_SIMS=null;
+function tsSimAsk(name){const k=norm(name||'');if(!k)return Promise.resolve([]);if(TS_SIMQ.has(k))return TS_SIMQ.get(k);
+  const p=fetch('/api/similar?a='+encodeURIComponent(name)).then(r=>r.ok?r.json():null).then(d=>(d?.similar||[]).flatMap(x=>(x.albums||[]).filter(a=>a?.spotify&&a.title&&a.artist).map(a=>({spotify:a.spotify,title:a.title,artist:a.artist,year:a.year,cover:/^https:\/\/i\.scdn\.co\//.test(a.cover||'')?a.cover:''})))).catch(()=>[]);
+  TS_SIMQ.set(k,p);p.then(l=>{if(!l.length)TS_SIMQ.delete(k)});return p}
+function tsSimKeep(l){if(!l?.length)return;const o=SAFE.get(TS_SIMK)||[],have=new Set(o.map(x=>x.spotify));for(const x of l)if(!have.has(x.spotify)){have.add(x.spotify);o.push(x)}SAFE.set(TS_SIMK,o.slice(-240));TS_SIMS=null}
+function tsSims(){if(TS_SIMS)return TS_SIMS;if(typeof stockX!=='function')return[];TS_SIMS=(SAFE.get(TS_SIMK)||[]).filter(x=>x?.spotify&&x.artist&&x.title).map(x=>{const a=stockX(x);a.tsSim=1;return a});return TS_SIMS}
 // When we know enough to stop asking (Rob, Dec 20, "10 feels soft"): any one of
 // 25 albums from playlists (counted in albums, not playlists), 25 records owned, wanted or picked (Discogs and Unsaved),
 // or 25 strong yeses (those records plus 10-second listens and shares, m.ny) that reach at least 3 sub-genres, so we know the shape, not one corner.
@@ -79,18 +87,20 @@ async function tsFind(q){const me=++tsQN,box=$('#tsqr');if(!box)return;if(q.leng
 drawer.addEventListener('input',e=>{if(e.target.id!=='tsq')return;clearTimeout(tsQT);const q=e.target.value.trim();tsQT=setTimeout(()=>tsFind(q),300)});
 // What the picks teach, on the same dials a swipe turns (flipMem: a artist, g genre, s styles, e era). A genre counts like a genre "yes" in the genre mix (+2),
 // and leans a little toward all of its sub-genres (+0.4 each), so styled records in it rise too. An artist tapped counts like a Want it on them (+2),
-// plus that record's sub-genres (+1.2 each) and its decade (+1). An artist added by search counts the same on the artist and decade.
+// plus that record's sub-genres (+1.2 each) and its decade (+2: Rob, Dec 20, two taps on '90s and 2000s artists should clearly mean those years).
+// An artist added by search counts the same on the artist and decade.
 // A decade (shown only with no artists picked) counts +1.5. Swipes then add and take away as usual, so a pick is only a head start.
 function tsApply(){const m=flipMem();m.g??={};m.s??={};m.e??={};m.a??={};const add=(o,k,v)=>{if(k)o[k]=(o[k]||0)+v},S=tsShelf(),pk=TS.g.flatMap(tsArtists).filter(a=>TS.a.includes(a.id));
   for(const id of TS.g){add(m.g,id,2);for(const[,st]of TSD.subs[id]||[])for(const s of st)add(m.s,s,.4)}
-  for(const a of pk){add(m.a,norm(a.artist),2);for(const s of a.sty||[])add(m.s,String(s).toLowerCase(),1.2);add(m.e,fyEra(a),1)}
-  for(const a of TS.add){add(m.a,norm(a.artist),2);add(m.e,fyEra(a),1)}
+  for(const a of pk){add(m.a,norm(a.artist),2);for(const s of a.sty||[])add(m.s,String(s).toLowerCase(),1.2);add(m.e,fyEra(a),2)}
+  for(const a of TS.add){add(m.a,norm(a.artist),2);add(m.e,fyEra(a),2)}
   const e=pk.length||TS.add.length?[]:TS.e;for(const x of e)add(m.e,x,1.5);flipKeep(m);
-  SAFE.set(TSK,{g:TS.g,s:[],a:pk.map(a=>a.artist),add:TS.add.slice(0,12),e,at:Date.now()});TS_ADDED=null;fyT=null}
+  SAFE.set(TSK,{g:TS.g,s:[],a:pk.map(a=>a.artist),add:TS.add.slice(0,12),e,at:Date.now()});SAFE.set(TS_SIMK,[]);TS_ADDED=TS_SIMS=null;fyT=null}
 const tsPicks=()=>SAFE.get(TSK)||{};
 // Start digging looks up the covers of the first starter records for the genres picked (up to 3 seconds), so the first cards are ready.
 async function tsDone(skip){if(skip){SAFE.set(TSK,{skip:1,at:Date.now()});const b=$('#ts .tsskip');if(b)b.textContent='Finding records you’ll know'}else{tsApply();const b=$('#ts .tsgo');if(b){b.disabled=true;b.textContent='Finding records you’ll know'}
-    await tsReady()}
+    // Similar artists' albums: up to 3.5 seconds (the lookups started when each artist was tapped); any that come later still join the deck.
+    const p=tsPicks(),nm=[...(p.a||[]),...(p.add||[]).map(x=>x.artist)];await Promise.all([tsReady(),Promise.race([Promise.all(nm.map(n=>tsSimAsk(n).then(tsSimKeep))),tsNap(3500)])])}
   if(skip)await tsReady();TS=null;tsForce=false;if(/[?&]start=1/.test(location.search))history.replaceState(history.state,'',location.pathname);FD=null;fdStart('foryou')}
 // Round 2 (Rob, Dec 20): about 15 records in, one card in the feed with sharper chips, built from what they liked so far. Once, and only for someone
 // who did the start screen and hasn't reached tsKnown yet. After it, no more chips: swipes do the rest.
@@ -121,8 +131,8 @@ drawer.addEventListener('click',e=>{const b=e.target.closest?.('[data-ts]');if(!
   if(k==='go')return TS.g.length&&tsDone();if(k==='skip')return tsDone(1);if(k==='more')TS.more=true;
   else if(k==='next'){if(!TS.g.length)return;TS.step=2;tsDraw();tsSize();scrollTo(0,0);return}else if(k==='back'){TS.step=1;tsDraw();tsSize();scrollTo(0,0);return}
   else if(k==='g'){if(TS.g.includes(v))TS.g=TS.g.filter(x=>x!==v);else if(TS.g.length<TS_MAX)TS.g.push(v);else return}
-  else if(k==='a')TS.a=TS.a.includes(v)?TS.a.filter(x=>x!==v):[...TS.a,v];
-  else if(k==='add'){const a=TSQ[+v];if(!a)return;TS.add.push(a);TSQ=[]}else if(k==='rm')TS.add.splice(+v,1);
+  else if(k==='a'){if(TS.a.includes(v))TS.a=TS.a.filter(x=>x!==v);else{TS.a=[...TS.a,v];const r=TS.g.flatMap(tsArtists).find(x=>x.id===v);if(r)tsSimAsk(r.artist)}}
+  else if(k==='add'){const a=TSQ[+v];if(!a)return;TS.add.push(a);TSQ=[];tsSimAsk(a.artist)}else if(k==='rm')TS.add.splice(+v,1);
   else if(k==='e')TS.e=TS.e.includes(v)?TS.e.filter(x=>x!==v):[...TS.e,v];
   tsDraw();tsSize();scrollTo(0,y);const i=$('#ts .tsin');if(i)i.scrollTop=box;if(k==='add')$('#tsq')?.focus({preventScroll:true});else $(`#ts [data-ts="${k}"][data-v="${CSS.escape(v||'')}"]`)?.focus({preventScroll:true})});
 drawer.addEventListener('keydown',e=>{if(e.target.id==='tsq'&&e.key==='Enter'){e.preventDefault();clearTimeout(tsQT);tsFind(e.target.value.trim())}});

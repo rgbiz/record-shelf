@@ -70,13 +70,13 @@ Everything except the anonymous log stays in your own browser. Settings can wipe
 | Tap | Genre | Styles | Era |
 |---|---|---|---|
 | A genre | +2 (same as a genre "yes" in the genre mix) | +0.4 on each of its sub-genres' styles | |
-| An artist tile | | +1.2 on each of that record's styles, and +2 on the artist (like a Want it) | +1 |
-| An artist added by search | | +2 on the artist | +1 |
+| An artist tile | | +1.2 on each of that record's styles, and +2 on the artist (like a Want it) | +2 |
+| An artist added by search | | +2 on the artist | +2 |
 | A decade (only with no artists picked) | | | +1.5 |
 | Round 2 sub-genre / decade | | +1.2 | +1.5 |
 | Skip | nothing | nothing | nothing |
 
-Artists tapped or added on the start screen get a lift in the first 10 records, so they show up early. **The first 10 records** come only from the genres picked (their Legends, the starter shelf and new albums in that genre on Apple's charts), with no "something different" surprises and no penalty for the same genre twice in a row. After that, a picked genre still gets a much smaller repeat penalty than other genres.
+Artists tapped or added on the start screen get a lift in the first 10 records, so they show up early. Each artist tapped or added also brings **similar artists** (Rob, Dec 20: the starter shelf alone was far too thin; pop had 4 records from 1990 to 2010): `functions/api/similar.js` asks ListenBrainz (open data, free) who people who play that artist also play, and Spotify for up to 3 albums by each of the top 12. The lookup starts on the tap, answers are kept 30 days, and those albums join the first records with a smaller lift. **The first 10 records** come only from the genres picked (their Legends, the starter shelf and new albums in that genre on Apple's charts), with no "something different" surprises and no penalty for the same genre twice in a row. After that, a picked genre still gets a much smaller repeat penalty than other genres.
 
 **The starter shelf** (`data/starters.json`): 341 well-known records, about 12 per genre, spread across the decades, each tagged with its sub-genres, so someone new sees names they know first. It's in the pool for the genres picked, or every genre for someone unknown who skipped. Covers come from Apple Music in the browser. It counts toward nothing else on the site.
 

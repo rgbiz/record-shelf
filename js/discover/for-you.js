@@ -80,7 +80,7 @@ function fyNext(m,seen,gone){const T=fyTaste(),G=fl.G,mode=fl.from,known=mode===
   const rj=new Set(m.rj||[]),ok=a=>a&&!gotIt(a)&&!rj.has(a.id)&&!seen.has(a.id)&&!fyPassed(m,a.id)&&!fySkipped(m,a.id)&&!gone(a)&&a.cover;// No cover, no deal: Home only shows records with a picture.
   const L0=[...fyPool(mode)].filter(ok);if(!L0.length)return null;const eras=fl.eras||(fl.eras=[]),eraNew=[...T.era.values()].reduce((x,v)=>x+Math.abs(v),0)<3&&!(tsPicks().e?.length||tsPicks().a?.length||tsPicks().add?.length);
   // Picks from the start screen (taste-start.js): the first 10 records come only from the genres picked, when there are enough, and no surprises yet.
-  const TSG=mode==='foryou'?tsGenres():new Set(),early=TSG.size>0&&(fl.dn=(fl.dn||0)+1)<=10,inG=a=>TSG.has(G(a))||TSG.has(a.start)||!!a.tsAdd,TSA=early?new Set([...(tsPicks().a||[]),...(tsPicks().add||[]).map(x=>x?.artist)].filter(Boolean).map(norm)):new Set(),Le=early?L0.filter(inG):[],L=Le.length?Le:L0;
+  const TSG=mode==='foryou'?tsGenres():new Set(),early=TSG.size>0&&(fl.dn=(fl.dn||0)+1)<=10,inG=a=>TSG.has(G(a))||TSG.has(a.start)||!!a.tsAdd||!!a.tsSim,TSA=early?new Set([...(tsPicks().a||[]),...(tsPicks().add||[]).map(x=>x?.artist)].filter(Boolean).map(norm)):new Set(),Le=early?L0.filter(inG):[],L=Le.length?Le:L0;
   // New music gets its own slot (Rob, Dec 19: a good mix of new and old): about every 4th record comes from the new albums (Apple's charts and the critics' picks),
   // the one that best fits your taste. How often follows you (fyNewShare). Otherwise they compete with everything else.
   fl.dacc=(fl.dacc||0)+fyNewShare(m);const slot=fl.dacc>=1;if(slot)fl.dacc-=1;const NW=slot?L0.filter(a=>a.fresh):[],NWg=TSG.size?NW.filter(inG):[],NEW=early||NWg.length>1?NWg:NW,P=NEW.length?NEW:L;
@@ -93,7 +93,7 @@ function fyNext(m,seen,gone){const T=fyTaste(),G=fl.G,mode=fl.from,known=mode===
     {const e=fyEra(a),v=T.era.get(e)||0,n=m.ep?.[e]||0;if(e){s+=1.2*Math.sign(v)*Math.log1p(Math.abs(v));if(n>=FY_EASE)s-=.5*(n-FY_EASE+1);
       if(eraNew){if(e===eras[eras.length-1])s-=1;else if(!eras.slice(-5).includes(e))s+=.6}}}// While we don't know your generation yet, the first records spread across them.
     if(pl)s+=2.5;if(fr)s+=pl?4:1.5;if(known&&fl.extra.has(a.id))s+=1;
-    if(TSA.has(A))s+=2.5;// Artists tapped or added on the start screen show up in the first 10 (Dec 20).
+    if(TSA.has(A))s+=2.5;else if(early&&a.tsSim)s+=1.5;// Artists tapped or added on the start screen show up in the first 10, and so do artists like them (Dec 20).
     if((fl.ra||[]).slice(-5).includes(A))s-=4;// The same artist again within 5 records sinks well down (Dec 20).
     if(early&&TSG.size>1&&(fl.rp||[]).slice(1-TSG.size).includes(TSG.has(a.start)?a.start:g))s-=2.5;// With several genres picked, the first records take turns between them (Dec 20).
     const last=recent[recent.length-1],pk=TSG.has(g);if(g&&g===last)s-=pk?(early?0:.8):known?2.5:3.5;else if(g&&recent.slice(-3).includes(g))s-=pk?(early?0:.3):known?1:1.5;
