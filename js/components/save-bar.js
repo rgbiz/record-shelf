@@ -77,6 +77,8 @@ function svEnd(id){const h=svHaul(id);if(!h)return pileUI();const ok=h.ps.filter
   const clean=ok.map(p=>{const q=svClean(p);delete q.fv;delete q.fs;return q});Object.assign(h,{ps:clean,kind:Object.fromEntries(clean.map(p=>[p.id,p.kind])),fail:bad.length,st:'in',seen:here});delete h.beat;h.cert=haulCols(clean.map(piled),new Set(clean.filter(p=>p.kind!=='want').map(p=>p.id))).cols.filter(c=>c.cert).map(c=>c.x.name);haulSave(h);
   // All saved: the icon turns gold and stays until you tap it (it opens the haul). Already looking at this haul? Nothing more to show.
   if(here)haulRedraw();if(!bad.length&&here)SVQ.last=null;
+  // All saved: the icon goes gold with a check and a Saved note drops in under the top bar; about 5 seconds later both go away (Rob, Dec 20 mocks).
+  if(!bad.length&&!here){clearTimeout(SVQ.hide);if(typeof undoToast==='function')undoToast(`Saved ${ok.length} to Discogs`,()=>{clearTimeout(SVQ.hide);SVQ.last=null;pileUI();openHaul(id)},'View haul','',{ok:true,ms:5000});SVQ.hide=setTimeout(()=>{if(SVQ.last&&!SVQ.last.bad.length){SVQ.last=null;pileUI()}},5000)}
   // Still on Unsaved after tapping Submit? Its "Saving…" line is done now.
   if(/^Saving /.test(fl?.note||''))fl.note='';svPile();pileUI();if(typeof pfKick==='function')pfKick()}
 // Put back in Unsaved: what didn't go returns to Unsaved untouched. What already went stays as a haul.

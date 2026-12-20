@@ -17,7 +17,10 @@ function svdHosts(){const top=$('.top'),sp=$('#space');
 const svdLabel=s=>s.k==='run'?`Saving to Discogs, ${s.d} of ${s.n}. Tap to see progress`:s.k==='other'?'Saving to Discogs in another tab':s.k==='login'?`${plural(s.left,'record')} still to save. Tap to finish`:s.k==='stalled'?`Your save didn't finish. Tap to finish it`:s.bad?.length?`${s.bad.length} didn't save. Tap to see why`:`${plural(s.ok,'record')} saved to Discogs. Tap to open your haul`;
 // Called from pbarUI every time the save moves on. The panel only redraws when something changes, so a button never moves under your finger.
 function svDotUI(){const s=typeof saveState==='function'&&ONE&&!PARTY?saveState():null,L=svdHosts(),ok=s?.k==='done'&&!s.bad.length;
-  if(!s){svdShut();SVD.k='';
+  // A removal Discogs turned down: the record goes red and waits until you open it (take-off.js keeps the list in DQ.bad).
+  const dq=typeof DQ==='object'&&DQ.bad?.length&&!PARTY&&ONE?DQ.bad.length:0;
+  if(!s&&dq){for(const b of L){b.hidden=false;b.dataset.k='dqbad';b.classList.remove('pop');b.classList.add('bad');b.querySelector('.svbdg').textContent='!';b.setAttribute('aria-label',`${plural(dq,'record')} didn't come off Discogs. Tap to see why`);b.setAttribute('aria-expanded',String(SVD.open&&SVD.mode==='dq'))}return svdRing(0)}
+  if(!s){if(SVD.mode!=='dq')svdShut();SVD.k='';
     // Nothing saving, but records wait in Unsaved: the same record sits still with the count on it, and a tap opens Unsaved.
     const n=typeof pileN==='function'?pileN():0,here=room==='flip'&&fl?.view==='pile'||room==='unbox'||room==='haul';
     // A new record waiting makes the icon pop, so it shows the moment a scan or pick lands in Unsaved.
@@ -32,17 +35,22 @@ function svDotUI(){const s=typeof saveState==='function'&&ONE&&!PARTY?saveState(
   if(SVD.open&&SVD.k!==k){const p=$('#svpanel');if(p){p.innerHTML=svdPanel(s);svdPlace()}}SVD.k=k}
 function svdRing(pct){for(const r of document.querySelectorAll('[data-svring]'))r.style.strokeDasharray=`${Math.max(0,Math.min(100,pct))} 100`}
 function svdPanel(s){return`<button type="button" class="svfold" data-svfold aria-label="Fold it back">✕</button><div class="svpb">${svBarHTML(s).replace(/<button class="svx"[^>]*>✕<\/button>/,'<button class="lk" data-sv="x">Clear</button>')}</div>`}
+function svdDqPanel(){const l=DQ.bad,login=l.some(x=>x.why==='login'),n=l.length;
+  return`<button type="button" class="svfold" data-svfold aria-label="Fold it back">✕</button><div class="svpb"><div class="svt"><b>${n>1?`${n} records didn't come off Discogs`:`1 record didn't come off Discogs`}</b></div>${l.slice(0,5).map(x=>`<div class="svt"><b>${esc(x.title)}</b><small>Taking it off your ${x.have?'shelf':'wish list'} didn't go through: ${esc((DG[x.why]||DG.discogs).replace(/\.$/,''))}. It's back on your ${x.have?'shelf':'wish list'}.</small></div>`).join('')}<div class="svbt">${login?`<a class="btn" href="${esc(signin(location.pathname+location.search))}">Sign in with Discogs</a>`:''}<button type="button" class="lk" data-svfold>${login?'Not now':'OK'}</button></div></div>`}
+function svdOpenDq(b){let p=$('#svpanel');if(!p){p=document.createElement('div');p.id='svpanel';p.setAttribute('role','dialog');document.body.append(p)}p.setAttribute('aria-label',"Didn't come off Discogs");SVD.open=true;SVD.mode='dq';SVD.from=b;p.innerHTML=svdDqPanel();p.hidden=false;svdPlace();b.setAttribute('aria-expanded','true');p.querySelector('.btn,.lk')?.focus({preventScroll:true})}
 // The panel hangs under whichever icon you tapped, kept inside the screen.
 function svdPlace(){const p=$('#svpanel'),b=SVD.from;if(!p||!b)return;const r=b.getBoundingClientRect(),w=p.offsetWidth,x=Math.max(10,Math.min(innerWidth-w-10,r.right-w));p.style.left=x+'px';p.style.top=(r.bottom+10)+'px';p.style.setProperty('--tip',Math.max(16,Math.min(w-16,r.left+r.width/2-x))+'px')}
 function svdOpen(b){const s=saveState();if(!s)return;let p=$('#svpanel');if(!p){p=document.createElement('div');p.id='svpanel';p.setAttribute('role','dialog');p.setAttribute('aria-label','Saving to Discogs');document.body.append(p)}
-  SVD.open=true;SVD.from=b;SVD.k='';p.innerHTML=svdPanel(s);p.hidden=false;svdPlace();for(const x of document.querySelectorAll('[data-svdot]'))x.setAttribute('aria-expanded','true');if(s.k==='run')svPaint(s.h.id);p.querySelector('.btn,.lk,[data-svfold]')?.focus({preventScroll:true})}
+  SVD.open=true;SVD.mode='';SVD.from=b;SVD.k='';p.setAttribute('aria-label','Saving to Discogs');p.innerHTML=svdPanel(s);p.hidden=false;svdPlace();for(const x of document.querySelectorAll('[data-svdot]'))x.setAttribute('aria-expanded','true');if(s.k==='run')svPaint(s.h.id);p.querySelector('.btn,.lk,[data-svfold]')?.focus({preventScroll:true})}
 // Opens the panel on whichever icon is showing (used when Submit is tapped while a save is still waiting).
 function svdShow(){svDotUI();const d=[...document.querySelectorAll('[data-svdot]')].find(x=>!x.hidden&&x.offsetParent);if(d&&!SVD.open)svdOpen(d)}
-function svdShut(){SVD.open=false;const p=$('#svpanel');if(p)p.hidden=true;for(const x of document.querySelectorAll('[data-svdot]'))x.setAttribute('aria-expanded','false')}
+function svdShut(){const dq=SVD.mode==='dq';SVD.open=false;SVD.mode='';const p=$('#svpanel');if(p)p.hidden=true;for(const x of document.querySelectorAll('[data-svdot]'))x.setAttribute('aria-expanded','false');
+  // Opened once is seen: the red goes away when the panel folds.
+  if(dq&&typeof DQ==='object'){DQ.bad=[];svDotUI()}}
 // Done and all saved: the tap opens the haul and the icon goes away.
 function svdDone(s){clearTimeout(SVQ.hide);SVQ.last=null;svdShut();pileUI();if(s.id)openHaul(s.id)}
 document.addEventListener('click',e=>{const d=e.target.closest?.('[data-svdot]');
-  if(d){const s=saveState();if(!s)return d.dataset.k==='wait'?openPile():void 0;if(s.k==='done'&&!s.bad.length)return svdDone(s);return SVD.open&&SVD.from===d?svdShut():svdOpen(d)}
+  if(d){if(d.dataset.k==='dqbad')return SVD.open&&SVD.mode==='dq'?svdShut():svdOpenDq(d);const s=saveState();if(!s)return d.dataset.k==='wait'?openPile():void 0;if(s.k==='done'&&!s.bad.length)return svdDone(s);return SVD.open&&SVD.from===d?svdShut():svdOpen(d)}
   if(e.target.closest?.('[data-svfold]'))return svdShut();
   // Any button in the panel does its thing (save-bar.js handles it) and the panel folds away.
   if(e.target.closest?.('#svpanel')){if(e.target.closest('[data-sv]'))setTimeout(svdShut);return}

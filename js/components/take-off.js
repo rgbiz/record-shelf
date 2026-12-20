@@ -6,7 +6,7 @@
 // - while it waits, the record stays off the page, even after a reload;
 // - every copy of the album on the want list comes off, not just the first;
 // - a dropped connection or a busy Discogs is tried again later; only a real no (signed out, or six failed tries) puts the record back, with a note.
-const DROPK='going-gold.drops'+(TEST?'.test-'+TEST:''),DQ={l:[],out:[],t:0,busy:false,retry:0};
+const DROPK='going-gold.drops'+(TEST?'.test-'+TEST:''),DQ={l:[],out:[],t:0,busy:false,retry:0,bad:[]};
 const dqRow=e=>({k:e.k,who:e.who,key:e.key,title:e.title,have:e.have,rest:e.rest,go:e.go,wids:e.wids,at:e.at,tries:e.tries||0});
 function dqSave(){try{const mine=[...DQ.l,...DQ.out].map(dqRow),kept=(SAFE.get(DROPK)||[]).filter(x=>x?.who&&x.who!==me),all=[...kept,...mine];SAFE.set(DROPK,all.length?all:null)}catch{}}
 const dqKey=a=>norm(a.artist)+'|'+norm(a.title);
@@ -18,12 +18,12 @@ function dropDo(a,kind,copies,pick,wids){const have=kind==='have',every=pick==='
   const back=()=>{if(rest)return;Object.assign(a,keep);haulsBack(took);pileUI();settle(a);dropRe(a)};
   DQ.l.push({k:'d'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),who:me,key:dqKey(a),title:a.title,a,have,go,wids:have?[]:[...(wids||[])],rest,at:Date.now(),tries:0,undo:back,back});dqSave();dropToast()}
 function dropToast(){const l=DQ.l,n=l.length,e=l[n-1];if(!n)return;
-  undoToast(n>1?`${n} records removed`:e.rest?`One copy of ${e.a.title} is coming off`:`${e.a.title} is off your ${e.have?'shelf':'wish list'}`,()=>{clearTimeout(DQ.t);for(const x of DQ.l.splice(0).reverse())x.undo();dqSave()},n>1?'Undo all':'Undo',e.rest&&n===1?'1 copy removed':`${n} removed`);
+  undoToast(n>1?`${n} records removed`:e.rest?`One copy of ${e.a.title} is coming off`:`${e.a.title} is off your ${e.have?'shelf':'wish list'}`,()=>{clearTimeout(DQ.t);for(const x of DQ.l.splice(0).reverse())x.undo();dqSave()},n>1?'Undo all':'Undo',e.rest&&n===1?'1 copy removed':`${n} removed`,{gone:dropSend});
   clearTimeout(DQ.t);DQ.t=setTimeout(dropSend,DROPWAIT)}
 // The Undo clock ran out (or you're leaving the page): these go to Discogs now.
 function dropSend(){clearTimeout(DQ.t);if(DQ.l.length){DQ.out.push(...DQ.l.splice(0));dqSave()}dqRun()}
-// Test mode never asks Discogs: ?dropfail=net makes the first try of each fail, to show the retry.
-const dqTest=async(e,op)=>{await wait(1200);if(new URLSearchParams(location.search).get('dropfail')==='net'&&!e.tries)throw oops('net');return op};
+// Test mode never asks Discogs: ?dropfail=net makes the first try of each fail, to show the retry; ?dropfail=login makes Discogs say no, to show the red icon.
+const dqTest=async(e,op)=>{await wait(1200);const f=new URLSearchParams(location.search).get('dropfail');if(f==='net'&&!e.tries)throw oops('net');if(f==='login')throw oops('login');return op};
 async function dqRun(){if(DQ.busy||!DQ.out.length||!me||PARTY)return;if(typeof document!=='undefined'&&document.hidden)return;DQ.busy=true;clearTimeout(DQ.retry);const gaveUp=[];let why='discogs',later=false;
   try{for(const e of[...DQ.out]){if(e.who!==me)continue;try{
       if(e.have)while(e.go.length){const c=e.go[0];await(TEST?dqTest(e):ds('unhave',{id:c.id,instance:c.instance,folder:c.folder}).catch(x=>{if(x.code!=='none')throw x}));e.go.shift();dqSave();if(!TEST)await wait(1100)}
@@ -36,7 +36,8 @@ async function dqRun(){if(DQ.busy||!DQ.out.length||!me||PARTY)return;if(typeof d
   finally{DQ.busy=false}
   forget();
   for(const e of gaveUp)dqBack(e);
-  if(gaveUp.length)shToast(`${gaveUp.length>1?`${gaveUp.length} records`:gaveUp[0].title} couldn't come off Discogs, so ${gaveUp.length>1?'they are':'it is'} back. ${DG[why]||DG.discogs}`);
+  // Failed ones turn the save icon red until you open it, which says what failed and the one fix (Rob, Dec 20 mocks). Pages without the icon get a note.
+  if(gaveUp.length){DQ.bad.push(...gaveUp.map(e=>({title:e.title,have:e.have,why})));if(typeof svDotUI==='function'&&ONE&&!PARTY)svDotUI();else shToast(`${gaveUp.length>1?`${gaveUp.length} records`:gaveUp[0].title} couldn't come off Discogs, so ${gaveUp.length>1?'they are':'it is'} back. ${DG[why]||DG.discogs}`)}
   if(later||DQ.out.some(e=>e.who===me))DQ.retry=setTimeout(dqRun,30000)}
 // Discogs said no: the record comes back where it was (or, after a reload, back on the page as it is on Discogs).
 function dqBack(e){if(e.back)return e.back();const a=idx.get(e.key);if(!a||e.rest)return;if(e.have)a.owned=true;else a.want=true;try{settle(a);dropRe(a)}catch{}}
