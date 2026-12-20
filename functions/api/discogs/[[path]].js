@@ -17,6 +17,8 @@ function plan(b,me){const u=me&&encodeURIComponent(me.u),id=num(b.id),pg=Math.ma
     case'want':return u&&id&&['PUT',`/users/${u}/wants/${id}`];
     case'unwant':return u&&id&&['DELETE',`/users/${u}/wants/${id}`];
     case'have':return u&&id&&['POST',`/users/${u}/collection/folders/1/releases/${id}`];
+    // Who this sign-in belongs to, asked only when Discogs turns a save down, to tell a sign-in Discogs stopped accepting from one record it refused.
+    case'identity':return u&&['GET','/oauth/identity'];
     case'copies':return u&&id&&['GET',`/users/${u}/collection/releases/${id}`];
     case'unhave':return u&&id&&num(b.instance)&&['DELETE',`/users/${u}/collection/folders/${num(b.folder)||1}/releases/${id}/instances/${num(b.instance)}`]}
   return null}
