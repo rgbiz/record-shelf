@@ -60,3 +60,5 @@
   .fdmeta{margin-top:14px}.fdmeta h3{font-size:20px}.fdmeta h3 .lk{-webkit-line-clamp:1}.fdtx>p{margin-top:2px}
   .fdtx>.fdwhy{display:inline;margin:0!important}.fdtx>.fdwhy+.fdam{margin:0 0 0 8px}.fdtx .fdam{margin-top:2px}
   .fdr{margin-top:10px}.fdb{white-space:nowrap;font-size:11px}.fdb svg{width:20px;height:20px;padding:11px}}
+/* Marks in place of the title (Rob, Dec 20): the icons sit where the title was, the Apple Music credit under them. */
+.fdrw{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-height:34px}.fdrw .dcp{margin:0;justify-content:flex-start}.fdyr{font-weight:800;font-size:18px}.fdrw+.fdam{margin-top:8px!important}
