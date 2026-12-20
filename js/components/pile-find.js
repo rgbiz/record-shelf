@@ -6,7 +6,7 @@
 // and when you aren't signed in.
 const PF={on:false,go:0,miss:TEST&&new URLSearchParams(location.search).get('findmiss')==='1',slow:TEST&&new URLSearchParams(location.search).get('findslow')==='1'};
 // A pressing list keeps only what the picker and saving need, up to 40 of them (the picker shows the Grail ones and 40 others).
-const pfKeep=v=>(Array.isArray(v)?v:[]).slice(0,40).map(x=>({id:+x.id,year:String(x.year||''),country:x.country||'',label:x.label||'',cat:x.cat||'',format:x.format||'',...x.own?{own:+x.own}:{},...x.g?{g:1}:{}})).filter(x=>x.id);
+const pfKeep=v=>(Array.isArray(v)?v:[]).slice(0,40).map(x=>({id:+x.id,year:String(x.year||''),country:x.country||'',label:x.label||'',cat:x.cat||'',format:x.format||'',...x.own?{own:+x.own}:{},...x.note?{note:String(x.note).slice(0,80)}:{},...x.qty>1?{qty:+x.qty}:{},...x.g?{g:1}:{}})).filter(x=>x.id);
 // The same lookup saving has always used: a scanned barcode, the pressing you picked, its album, its catalog number, or its name.
 async function pfLookup(a){
   if(!a.urel&&a.ubc&&!a.vers){const l=(await ds('barcode',{code:a.ubc})).results||[],r=typeof bcPick==='function'?bcPick(l):l[0];if(r?.id){a.urel=r.id;a.upick=true;if(r.master_id)a.umaster??=r.master_id}a.ubc=undefined}
