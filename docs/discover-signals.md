@@ -64,6 +64,7 @@ Everything except the anonymous log stays in your own browser. Settings can wipe
 **Two bars (Rob, Dec 20: a collection can undersell someone's taste).**
 - *Enough* skips the start screen: 25 albums from Spotify playlists (counted in albums, not playlists), or 25 records owned, wanted or picked (Discogs and Unsaved), or 25 strong yeses (those plus 10-second listens and shares).
 - *Known* stops all chips: enough, **and** at least 3 sub-genres across everything Discover has learned. Someone with enough records but all in one corner gets round 2 once, as "Anything else you spin?", with genres they haven't shown yet (each counts like a genre pick on the start screen). Someone who did the start screen and isn't known by about record 14 gets the sharper "Getting closer" round 2.
+- Someone who skipped the start screen and still isn't known gets one offer at about record 14: "Want sharper picks?" with genre chips.
 - The numbers are `TS_ALB`, `TS_REC`, `TS_YES` and `TS_SPREAD` in taste-start.js.
 
 | Tap | Genre | Styles | Era |

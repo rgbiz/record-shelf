@@ -58,7 +58,7 @@ async function tsDone(skip){if(skip){SAFE.set(TSK,{skip:1,at:Date.now()});const 
   if(skip)await tsReady();TS=null;tsForce=false;if(/[?&]start=1/.test(location.search))history.replaceState(history.state,'',location.pathname);FD=null;fdStart('foryou')}
 // Round 2 (Rob, Dec 20): about 15 records in, one card in the feed with sharper chips, built from what they liked so far. Once, and only for someone
 // who did the start screen and hasn't reached tsKnown yet. After it, no more chips: swipes do the rest.
-const tsR2Due=()=>{const p=SAFE.get(TSK)||{};return!!TSD&&(tsForce2||!!((p.g?.length||tsEnough())&&!p.r2&&!tsKnown()))};
+const tsR2Due=()=>{const p=SAFE.get(TSK)||{};return!!TSD&&(tsForce2||!!((p.g?.length||p.skip||tsEnough())&&!p.r2&&!tsKnown()))};// Skipped the start screen and still unknown: one offer, later.
 function tsR2Seen(){const p=SAFE.get(TSK);if(p&&!p.r2)SAFE.set(TSK,{...p,r2:'seen'})}
 function tsR2Opts(){const p=SAFE.get(TSK)||{},picked=new Set((p.s||[]).flatMap(k=>{const[id,l]=k.split('|');return[l.toLowerCase(),...((TSD.subs[id]||[]).find(y=>y[0]===l)?.[1]||[])]})),m=flipMem(),liked=Object.entries(m.s||{}).filter(([s,v])=>v>.5&&!FY_BROAD.has(s)&&!picked.has(s)).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
   const fromSubs=(p.g||[]).flatMap(id=>(TSD.subs[id]||[]).filter(([l])=>!picked.has(l.toLowerCase())).map(([l,st])=>[l,st]));
@@ -69,8 +69,8 @@ function tsR2Opts(){const p=SAFE.get(TSK)||{},picked=new Set((p.s||[]).flatMap(k
 // Broaden: for someone who never did round 1 (plenty of records, but in one corner): genres they haven't shown, the popular ones first.
 function tsR2Wide(){const T=fyTaste(),G=[...T.gen].filter(([,v])=>v>0).sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>x[0]),order=[...TSD.top,...crates.filter(c=>c.five).map(c=>c.id)];
   return[...new Set(order)].filter(id=>!G.includes(id)&&crates.some(c=>c.id===id)).slice(0,8).map(id=>[tsName(id),(TSD.subs[id]||[]).flatMap(x=>x[1]).map(st=>[st,.4]),id])}
-function tsR2Slide(x){const wide=!(SAFE.get(TSK)?.g?.length),o=wide?{subs:tsR2Wide(),eras:[]}:tsR2Opts();TS2={subs:o.subs,s:[],e:[],wide};
-  return`<section class="fds fdmsg ts2" data-k="${x.k}"><div class="fdcard ts2c" id="ts2"><h3>${wide?'Anything else you spin?':'Getting closer'}</h3><p>${wide?'Your records show one side of you. Tap any others you’re into.':'From what you’ve liked so far. Tap any that fit.'}</p>
+function tsR2Slide(x){const p=SAFE.get(TSK)||{},wide=!p.g?.length,sk=wide&&p.skip&&!tsEnough(),o=wide?{subs:tsR2Wide(),eras:[]}:tsR2Opts();TS2={subs:o.subs,s:[],e:[],wide};
+  return`<section class="fds fdmsg ts2" data-k="${x.k}"><div class="fdcard ts2c" id="ts2"><h3>${sk?'Want sharper picks?':wide?'Anything else you spin?':'Getting closer'}</h3><p>${sk?'Tap a few genres you’re into, and the next records follow.':wide?'Your records show one side of you. Tap any others you’re into.':'From what you’ve liked so far. Tap any that fit.'}</p>
   <div class="tscs">${o.subs.map(([l],i)=>`<button type="button" class="tsc" data-t2="s" data-v="${i}" aria-pressed="false">${esc(l)}</button>`).join('')}</div>
   <p class="ts2d">Decades${o.eras.length?`: mostly ${o.eras.map(e=>TS_DEC.find(d=>d[0]===e)?.[1]).join(' and ')} so far`:''}</p><div class="tscs">${TS_DEC.map(([k,l])=>`<button type="button" class="tsc" data-t2="e" data-v="${k}" aria-pressed="false">${esc(l)}</button>`).join('')}</div>
   <div class="ctl"><button type="button" class="btn tsgo" data-t2="go">Done</button><button type="button" class="lk tsskip" data-t2="no">Not now</button></div></div></section>`}
