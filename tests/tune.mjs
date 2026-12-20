@@ -18,6 +18,8 @@ const hip=G.find(g=>/hip/.test(g.id)).id,punk=G.find(g=>g.id==='punk').id;
 {let n=0;for(let r=0;r<20;r++)n+=deal(world({more:[],less:[{t:'g',v:punk,l:'Punk'}]}),30).filter(c=>c.a.crate===punk).length;t(n===0,'Less of punk keeps punk records out',n)}
 {const w=world();w.tuPut({t:'g',v:punk,l:'Punk'},'more');w.tuPut({t:'g',v:punk,l:'Punk'},'less');const x=w.tuGet();t(!x.more.length&&x.less.length===1,'a chip sits in one list only',x);
   w.tuPut({t:'g',v:punk,l:'Punk'},'');t(!w.tuGet().less.length,'Remove takes it out of both',w.tuGet())}
+// Each chip gets its turn: an artist you add shows up even when your swipes favor other styles.
+{const w=world({more:[{t:'g',v:hip,l:'Hip-hop'},{t:'a',v:norm('Nirvana'),l:'Nirvana'}],less:[]}),l=deal(w,12);t(l.some(c=>norm(c.a.artist)===norm('Nirvana')),'an artist you add comes up within 12 records',l.map(c=>c.a.artist))}
 // Pop and the '90s both picked: the records Discover leans to are '90s pop, not any '90s record or any pop record.
 {const pop=G.find(g=>g.id==='pop').id;let both=0,n=0;for(let r=0;r<20;r++){const l=deal(world({more:[{t:'g',v:pop,l:'Pop'},{t:'e',v:'90s',l:'90s'},{t:'e',v:'00s',l:'2000s'}],less:[]}),15);for(const c of l){n++;if(c.a.crate===pop&&+c.a.year>=1990&&+c.a.year<2010)both++}}
   const avail=G.find(g=>g.id==='pop').albums.filter(a=>a.year>=1990&&a.year<2010).length;t(both>=Math.min(avail,3)*15,'pop from the 90s and 2000s comes up when both are picked',{both,avail})}

@@ -84,7 +84,7 @@ function fyNext(m,seen,gone){const T=fyTaste(),G=fl.G,mode=fl.from,known=mode===
   const TSG=mode==='foryou'?tsGenres():new Set(),early=TSG.size>0&&(fl.dn=(fl.dn||0)+1)<=10,inG=a=>TSG.has(G(a))||TSG.has(a.start)||tuLift(a)>0,Le=early?L0.filter(inG):[],L=Le.length?Le:L0;
   // New music gets its own slot (Rob, Dec 19: a good mix of new and old): about every 4th record comes from the new albums (Apple's charts and the critics' picks),
   // the one that best fits your taste. How often follows you (fyNewShare). Otherwise they compete with everything else.
-  fl.dacc=(fl.dacc||0)+fyNewShare(m);const slot=fl.dacc>=1;if(slot)fl.dacc-=1;const NW=slot?L0.filter(a=>a.fresh):[],NWg=TSG.size?NW.filter(inG):[],NEW=early||NWg.length>1?NWg:NW,TUN=!NEW.length&&mode==='foryou'&&tuSlot()?tuBest(L):[],P=NEW.length?NEW:TUN.length?TUN:L;
+  fl.dacc=(fl.dacc||0)+fyNewShare(m);const slot=fl.dacc>=1;if(slot)fl.dacc-=1;const NW=slot?L0.filter(a=>a.fresh):[],NWg=TSG.size?NW.filter(inG):[],NEW=early||NWg.length>1?NWg:NW,TUN=!NEW.length&&mode==='foryou'&&tuSlot()?tuRound(L):[],P=NEW.length?NEW:TUN.length?TUN:L;
   if(!NEW.length&&!early&&Math.random()<.2&&recent.length>=3){const fresh=L.filter(a=>!recent.slice(-5).includes(G(a)));if(fresh.length){const a=fresh[Math.floor(Math.random()*fresh.length)],g=G(a);recent.push(g);return{a,why:gName(g)?`Something different: ${gName(g)}`:'Something different'}}}
   let best=null,top=-1e9,why='';for(const a of P){const A=norm(a.artist),g=G(a),st=fyStyles(a),rs=runsOf(a),pl=T.play.has(A+'|'+norm(a.title)),fr=bt.get(a.id);
     let s=(a.category==='crown'?2.5:a.category?2:a.plat?(mode==='collector'?2.5:1.8):a.fresh?1.7:a.listed?1.2:1)+Math.random()*1.5;if(a.fresh&&!T.art.has(A))s+=.3;if(FY_NOPREV.has(a.id))s-=2.5;

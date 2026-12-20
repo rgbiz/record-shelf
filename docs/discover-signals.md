@@ -103,7 +103,9 @@ It works like Instagram's "Your algorithm" screen. It's the top of the Taste pro
 | Less of | Records that match are kept out of the pool, unless nothing else is left. |
 | Remove | Back to normal. |
 
-About 1 record in 3 comes from what you asked for more of, when Discover has any (like the new-music slot), and in your first 10 records those count the same as your start-screen genres.
+About 1 record in 3 comes from what you asked for more of (like the new-music slot). Those turns go through your More of chips one at a time (pop, then the '90s, then Brand New), so each one shows up, and a record that matches more of your chips wins its turn, so pop plus the '90s leans to '90s pop. In your first 10 records they count the same as your start-screen genres.
+
+Your start-screen picks show as More of chips too, until you remove them.
 
 Any change re-deals the records still ahead, so the next swipe already follows it: closing the Tune sheet does it right away, and a change on the Taste profile does it when you go back to Home.
 
