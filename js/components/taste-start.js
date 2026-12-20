@@ -40,7 +40,7 @@ function tsNeed(){if(tsForce)return true;if(SAFE.get(TSK)||tsEnough())return fal
 // "Americana", and one artist tap tells us the sub-genre and the era at once. About 9 artists per genre, spread over its sub-genres, from the
 // starter shelf, shown as album covers. "Add an artist" finds anyone else (Apple's catalog). Decades only show when no artist is picked.
 const TS_PER=9;
-function tsArtists(gid){const S=tsShelf()[gid]||[],subs=(TSD?.subs[gid]||[]).map(([,st])=>st.map(x=>x.toLowerCase())),used=new Set(),out=[],has=(a,st)=>(a.sty||[]).some(x=>st.includes(String(x).toLowerCase())),take=a=>{used.add(norm(a.artist));out.push(a)};
+function tsArtists(gid){const S=(tsShelf()[gid]||[]).filter(a=>!a.noTile||TS?.a?.includes(a.id)),subs=(TSD?.subs[gid]||[]).map(([,st])=>st.map(x=>x.toLowerCase())),used=new Set(),out=[],has=(a,st)=>(a.sty||[]).some(x=>st.includes(String(x).toLowerCase())),take=a=>{used.add(norm(a.artist));out.push(a)};
   for(let r=0;r<3&&out.length<TS_PER;r++)for(const st of subs){if(out.length>=TS_PER)break;const a=S.find(a=>!used.has(norm(a.artist))&&has(a,st));if(a)take(a)}// One from each sub-genre in turn.
   for(const a of S){if(out.length>=TS_PER)break;if(!used.has(norm(a.artist)))take(a)}return out}
 const tsIni=n=>esc(String(n).split(/\s+/).filter(w=>/^\p{L}/u.test(w)).slice(0,2).map(w=>w[0]).join('').toUpperCase()||'♪');
@@ -50,7 +50,8 @@ let tsCovRun=0;function tsTileCovers(){const l=[...new Set(TS.g.flatMap(tsArtist
   const put=a=>{const c=a.cover||a.tileArt;if(!c)return;const el=$(`#ts .tsai[data-id="${CSS.escape(a.id)}"]`);if(el&&!el.querySelector('img'))el.innerHTML=`<img src="${esc(c)}" alt="">`};
   // When Apple can't find that album, the tile takes its cover from our own album search (the record itself keeps looking for its Apple cover).
   const art=async a=>{try{const d=await(await fetch('/api/albums?v=2&q='+encodeURIComponent(a.artist+' '+a.title))).json();const x=(d?.albums||[]).find(x=>x.cover&&norm(x.artist.split(', ')[0])===norm(a.artist));if(x)a.tileArt=x.cover}catch{}};// Our own album search (Spotify) when Apple has nothing or is busy.
-  Promise.all([0,1,2].map(async i=>{for(const a of l.filter((_,j)=>j%3===i)){if(me!==tsCovRun||TS?.step!==2)return;await fill([a]).catch(()=>{});if(!a.cover)await art(a);put(a)}})).then(()=>tsCovKeep())}
+  Promise.all([0,1,2].map(async i=>{for(const a of l.filter((_,j)=>j%3===i)){if(me!==tsCovRun||TS?.step!==2)return;await fill([a]).catch(()=>{});if(!a.cover)await art(a);if(!a.cover&&!a.tileArt)a.noTile=1;put(a)}})).then(()=>{tsCovKeep();// An artist with no cover anywhere gives their spot to the next one.
+    if(me===tsCovRun&&TS?.step===2&&l.some(a=>a.noTile)){const y=$('#ts .tsin')?.scrollTop||0;tsDraw();tsSize();const i=$('#ts .tsin');if(i)i.scrollTop=y}})}
 function tsDraw(){if(!TSD){tsData().then(()=>{if(room==='flip')fdDraw()});return body('<h2 class="sr">Home</h2><div class="ts"><p class="tsload">One moment</p></div>','fdpage')}
   TS??={step:1,g:[],s:[],a:[],add:[],e:[],more:false};const chip=(k,v,label,on,off)=>`<button type="button" class="tsc${on?' on':''}" data-ts="${k}" data-v="${esc(v)}" aria-pressed="${on}"${off?' aria-disabled="true"':''}>${esc(label)}</button>`;
   if(TS.step===2){const picked=TS.a.length+TS.add.length;
