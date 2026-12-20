@@ -40,3 +40,4 @@
 .gsheet .uvers .gpk button.gbd.grail{background:linear-gradient(#2e2347,#2e2347) padding-box,conic-gradient(#ff4fa3,#ffcf3f,#27c4f5,#b14bff,#ff4fa3) border-box;border:2.5px solid transparent;box-shadow:0 0 10px #b14bff88}
 .gsheet .uvers .gpk button.gbd[aria-expanded=true]{box-shadow:0 0 0 2px #fff}.gsheet .uvers .gpk button.gbd.grail[aria-expanded=true]{box-shadow:0 0 0 2px #fff,0 0 10px #b14bff}
 .gsheet .uvers .gpk button.gbd:focus-visible{outline:2px solid #ffcf3f}
+.gsheet .uvers .gpk .gtip{background:#fff;color:#111;text-align:left;opacity:1;filter:none}.gsheet .uvers .gpk .gtip b{color:#111}
