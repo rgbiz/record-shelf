@@ -1,6 +1,9 @@
+// Buttons (Rob, Dec 20): Own it, Want it, Not for me and Share sit in one row under the record, in thumb reach, like Instagram.
+// No "why it's here" line in the feed (Rob, Dec 20: too much). The title and artist already show in the mini player right below, so on phones the card shows
+// only the Legend/Grail mark icons (no year either: it's on the album page). Wider screens, where the mini player is far away, keep the title and artist, then the Apple Music credit. The title stays for screen readers. A mark's popover closes when you swipe on.
 // Home's feed (Rob, Dec 19): one record fills the screen and a 30-second Apple Music preview plays as you land on it, like Reels.
 // Swipe up (or scroll) for the next record, down to go back. Double-tap the cover for Want it, tap it to mute.
-// Moving on without a mark counts as a pass. It never ends: more records are dealt long before you reach the bottom.
+// Moving on counts nothing, unless it's a quick flick (see fdLand). It never ends: more records are dealt long before you reach the bottom.
 // Every FD_SAVE picks, one card in the stream offers to save them; flip past it and it's gone.
 const FD_MUTE='going-gold.feed-muted',FD_HINT='going-gold.feed-hint',FD_SAVE=8;
 const FD_SND={on:SV('<path d="M4 9.5v5h3.5L12 18V6L7.5 9.5z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/>'),off:SV('<path d="M4 9.5v5h3.5L12 18V6L7.5 9.5z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/>')};
@@ -35,13 +38,13 @@ function fdMore(n){if(!FD||FD.l.some(x=>x.end))return[];const got=flipDeal(n).fi
 function fdDraw(){if(!FD)return fdStart('foryou');if(FD.el?.isConnected&&!FD.wait&&FD.el.dataset.m===FD.mode){fdTop();setTimeout(fdBack);return}
   body(`<h2 class="sr">Home</h2><div class="fd" id="fd" data-m="${FD.mode}">
     <div class="fdl" id="fdl" tabindex="-1">${FD.wait?`<section class="fds fdmsg"><div class="fdcard"><h3>Looking through your friends' crates</h3><p>For albums with songs on your playlists that you don't own or want yet.</p></div></section>`:FD.l.map(fdSlide).join('')}</div>
-    ${sessionStorage.getItem(FD_HINT)?'':`<div class="fdhint" role="note"><b>Swipe up</b> for the next record<br><b>Double-tap</b> the cover to want it<br><b>Tap</b> it for the album</div>`}</div>`,'fdpage');
+    ${sessionStorage.getItem(FD_HINT)?'':`<div class="fdhint" role="note"><b>Swipe up</b> for the next record. Skipping is free.<br><b>Listening</b> tells us what you like<br><b>Double-tap</b> the cover to want it<br><b>Tap</b> it for the album</div>`}</div>`,'fdpage');
   FD.el=$('#fd');fdSize();fdBg(FD.el);fdTop();fdWatch();if(FD.i)fdTo(FD.i);if(!FD.wait)setTimeout(()=>fdLand(FD.i,1),60)}
 function fdSlide(x){if(x.end)return fdEndSlide(x);if(x.save)return`<section class="fds fdsave" data-k="${x.k}"><div class="fdcard"><p class="fdbig">${x.save}</p><h3>picks waiting</h3><p>Nothing goes to Discogs until you save.</p>${me?`<button class="btn" data-fdgo="pile">Save to Discogs</button>`:live?`<a class="btn" href="${esc(signin('/?flip=pile'))}">Sign in to keep them</a>`:`<button class="btn" data-fdgo="pile">See your picks</button>`}<p class="fine">Or keep swiping.</p></div></section>`;
   const a=x.a,k=fl.mark?.get(a.id);return`<section class="fds" data-k="${x.k}" data-cov="${esc(a.cover||'')}"><div class="fdbg"></div>
     <div class="fdin"><div class="fdart" data-fdart>${cover(a,'wrap')}<span class="fdburst" aria-hidden="true">${ICO.want}</span><span class="fdnone" hidden>No preview for this one</span></div>
-    <div class="fdmeta"><h3><button class="lk" data-fdgo="view">${esc(a.title)}</button></h3><p>${esc(a.artist)}${a.year?' · '+esc(a.year):''}</p>${badges(a)}${x.why?`<p class="fdwhy">${esc(x.why)}</p>`:''}<a class="fdam" target="_blank" rel="noopener" hidden>Preview from Apple Music ↗</a></div></div>
-    <div class="fdr"><button class="fdb wt" data-fdgo="want" aria-pressed="${k==='want'}">${ICO.want}<span>Want it</span></button><button class="fdb own" data-fdgo="got" aria-pressed="${k==='got'}">${ICO.have}<span>Own it</span></button><button class="fdb no" data-fdgo="no" aria-pressed="${k==='no'}">${ICO.pass}<span>Not for me</span></button><button class="fdb" data-fdgo="share">${ICO.share}<span>Share</span></button></div></section>`}
+    <div class="fdmeta"><div class="fdtx"><h3 class="fdtt"><button class="lk" data-fdgo="view">${esc(a.title)}</button></h3><p class="fdta">${esc(a.artist)}</p><div class="fdrw">${badges(a)}</div><a class="fdam" target="_blank" rel="noopener" hidden>Preview from Apple Music ↗</a></div></div>
+    <div class="fdr"><button class="fdb own" data-fdgo="got" aria-pressed="${k==='got'}">${ICO.have}<span>Own it</span></button><button class="fdb wt" data-fdgo="want" aria-pressed="${k==='want'}">${ICO.want}<span>Want it</span></button><button class="fdb no" data-fdgo="no" aria-pressed="${k==='no'}">${ICO.pass}<span>Not for me</span></button><button class="fdb" data-fdgo="share">${ICO.share}<span>Share</span></button></div></div></section>`}
 function fdEndSlide(x){const o=fyChipsOK().filter(k=>k!==FD.mode),t=x.end==='nofriends'?'Follow a few friends first':x.end==='out'?`That's everything ${FY_NAME[FD.mode]} has right now`:'Nothing from friends\' crates yet',p=x.end==='nofriends'?'Borrowed Tastes looks through the crates of people you follow.':x.end==='out'?'You\'ve flipped every record it can deal. It keeps learning, so check back soon.':'It finds albums in your friends\' crates with songs on your playlists. None turned up this time.';
   return`<section class="fds fdmsg" data-k="${x.k}"><div class="fdcard"><h3>${esc(t)}</h3><p>${esc(p)}</p><div class="ctl">${o.map(k=>`<button class="btn o" data-fdc="${k}">${esc(FY_NAME[k])}</button>`).join('')}<button class="btn o" data-fdgo="search">Search</button></div></div></section>`}
 // Each record's own colours fill the screen behind it: its cover, blurred.
@@ -54,10 +57,13 @@ function fdTop(){if(!FD?.el)return;if(typeof svDotUI==='function')svDotUI();
   const m=FD.el.querySelector('[data-fdgo="mute"]');if(m){const off=fdMuted();m.innerHTML=off?FD_SND.off:FD_SND.on;m.setAttribute('aria-label',off?'Turn sound on':'Mute');m.setAttribute('aria-pressed',off)}
   FD.el.querySelectorAll('[data-fdc]').forEach(b=>b.closest('.fdtop')&&b.setAttribute('aria-pressed',b.dataset.fdc===FD.mode))}
 
-// Which record is on screen. Landing on a new one plays its preview; going forward past a record you didn't mark counts as a pass.
+// Which record is on screen. Landing on a new one plays its preview.
+// Going forward past a record you didn't mark (Rob, Dec 20): leaving it in under FD_FLICK with no listen is a small no; any slower, it counts nothing.
+const FD_FLICK=2000;
 function fdWatch(){FD.obs?.disconnect();const l=$('#fdl');FD.obs=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){const j=FD.l.findIndex(x=>x.k==e.target.dataset.k);if(j>=0)fdLand(j)}},{root:l,threshold:.6});l.querySelectorAll('.fds[data-k]').forEach(s=>FD.obs.observe(s))}
-function fdLand(j,first){if(!FD||(!first&&j===FD.i))return;if(j>FD.i){for(let x=FD.i;x<j;x++){const a=FD.l[x]?.a;if(a&&!fl.mark?.has(a.id)&&!fyShared.has(a.id))flipMark(a,'pass')}sessionStorage.setItem(FD_HINT,'1');FD.el?.querySelector('.fdhint')?.remove()}
-  FD.i=j;if(FD.l.length-j<5)fdAdd(fdMore(6));const x=FD.l[j];clearTimeout(FD.hearT);fdAddr();if(x?.a){fdPlay(x.a);fdHear(x.a);const nx=FD.l.slice(j+1,j+3).filter(y=>y.a);for(const y of nx)fdPrev(y.a).then(u=>{if(u==='')fdSink(y)})}else fdHush()}
+function fdLand(j,first){if(!FD||(!first&&j===FD.i))return;if(j>FD.i){const now=Date.now();for(let x=FD.i;x<j;x++){const a=FD.l[x]?.a;if(!a||fl.mark?.has(a.id)||fyShared.has(a.id))continue;
+    const stay=x===FD.i&&FD.at?now-FD.at:0;if(stay<FD_FLICK&&!fyHeard.has(a.id)&&!fyLiked.has(a.id))flipMark(a,'pass',1);else fySkip(a)}sessionStorage.setItem(FD_HINT,'1');FD.el?.querySelector('.fdhint')?.remove()}
+  if(typeof mkShut==='function')mkShut();FD.i=j;FD.at=Date.now();if(FD.l.length-j<5)fdAdd(fdMore(6));const x=FD.l[j];clearTimeout(FD.hearT);fdAddr();if(x?.a){fdPlay(x.a);fdHear(x.a);const nx=FD.l.slice(j+1,j+3).filter(y=>y.a);for(const y of nx)fdPrev(y.a).then(u=>{if(u==='')fdSink(y)})}else fdHush()}
 function fdAdd(got){if(!got.length||!FD.el)return;const l=$('#fdl');l.insertAdjacentHTML('beforeend',got.map(fdSlide).join(''));fdBg(l);got.forEach(x=>{const s=l.querySelector(`[data-k="${x.k}"]`);if(s)FD.obs.observe(s)})}
 function fdAddr(){const p=fdPath();if(!p||!routed||document.body.classList.contains('rvon'))return;if(location.pathname!==p)history.replaceState(history.state,'',p+location.search);const a=FD.l[FD.i].a;document.title=`${a.title} by ${a.artist} | Going Gold Vinyl`}
 // Scroll only the feed itself, never the page around it.
@@ -87,8 +93,8 @@ const FD_TAP='going-gold.feed-tap';function fdTapOnce(){try{if(sessionStorage.ge
 for(const ev of['pointerdown','pointerup','keydown'])document.addEventListener(ev,e=>{if(!FD?.blocked||!fdLive()||fdHeld()||e.target.closest?.('#mini'))return;fdUnblock()},true);
 // Phones won't play sound until you touch the screen, so a big prompt sits over the record until you do (Rob: the small button was easy to miss).
 function fdPill(on){const t=FD?.el;if(!t)return;let p=t.querySelector('.fdtap');if(on&&!p&&!fdMuted())t.insertAdjacentHTML('beforeend',`<button class="fdtap" data-fdgo="sound">${FD_SND.off}<span>Tap for sound</span></button>`);else if(!on)p?.remove()}
-// Listening is a signal too (Rob, Dec 19): 10 seconds of a record's preview with the sound on counts as a light like, the same as playing it.
-function fdHear(a){FD.hearT=setTimeout(()=>{const au=FD?.au;if(FD.l[FD.i]?.a===a&&fdLive()&&au&&!au.paused&&!au.muted)fyLike(a,'hear')},10e3)}
+// Listening is a strong signal (Rob, Dec 20): 10 seconds of a record's preview playing with the sound on counts as much as Want it (fyHear).
+function fdHear(a){FD.hearT=setTimeout(()=>{const au=FD?.au;if(FD.l[FD.i]?.a===a&&fdLive()&&au&&!au.paused&&!au.muted)fyHear(a)},10e3)}
 // The first touch anywhere in the feed lets the browser play sound.
 function fdUnblock(){if(!FD?.blocked)return;FD.blocked=0;fdPill(0);if(FD.au&&!fdMuted()&&!fdHeld()){FD.au.muted=false;FD.au.play().catch(()=>{if(!FD?.au)return;FD.au.muted=true;FD.blocked=1;FD.au.play().catch(()=>{})})}}
 function fdMute(off){SAFE.set(FD_MUTE,off?1:null);if(FD?.au){FD.au.muted=off;if(!off&&FD.au.paused&&FD.au.src&&!fdHeld())FD.au.play().catch(()=>{})}fdPill(0);fdTop()}
@@ -125,7 +131,7 @@ drawer.addEventListener('click',e=>{if(!FD?.el?.contains(e.target))return;fdUnbl
   if(art){// One tap opens the album page over the feed (close it and you're on the same record, still playing); two taps want it.
     if(FD.tap&&Date.now()-FD.tap<300){clearTimeout(FD.tapT);FD.tap=0;if(fl.mark?.get(a.id)!=='want')fdMark(j,'want');fdBurst(j);return}FD.tap=Date.now();FD.tapT=setTimeout(()=>{FD.tap=0;recOpen(a)},300);return}
   const k=b.dataset.fdgo;if(k==='want'||k==='got'||k==='no')return fdMark(j,k);if(k==='share')return a&&fdShare(a,b);if(k==='mute')return fdMute(!fdMuted());if(k==='sound')return fdMute(false);
-  if(k==='help'){sessionStorage.removeItem(FD_HINT);FD.el.querySelector('.fdhint')?.remove();return FD.el.insertAdjacentHTML('beforeend','<div class="fdhint" role="note"><b>Swipe up</b> for the next record, down to go back<br><b>Double-tap</b> the cover to want it<br><b>Tap</b> it for the album page (and the full album on the turntable)<br><b>Not for me</b> means never show it again<br><b>Speaker button</b> mutes or unmutes<br>Nothing goes to Discogs until you save</div>')}
+  if(k==='help'){sessionStorage.removeItem(FD_HINT);FD.el.querySelector('.fdhint')?.remove();return FD.el.insertAdjacentHTML('beforeend','<div class="fdhint" role="note"><b>Swipe up</b> for the next record, down to go back. Skipping is free<br><b>Listening</b> for a few seconds tells us you like it<br><b>Double-tap</b> the cover to want it<br><b>Tap</b> it for the album page (and the full album on the turntable)<br><b>Not for me</b> means never show it again<br><b>Speaker button</b> mutes or unmutes<br>Nothing goes to Discogs until you save</div>')}
   if(k==='view')return a&&recOpen(a);fdHush();if(k==='pile')return openPile();if(k==='search')return enter('search');if(!a)return;if(k==='spin')return spinIt(a)},true);
 // Starting a record in the real player (Spotify), from anywhere, stops the preview.
 {const f=load;load=function(...x){fdHush();return f.apply(this,x)}}

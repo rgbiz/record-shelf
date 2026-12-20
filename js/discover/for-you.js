@@ -2,8 +2,9 @@
 // For you (learns your taste), Collector's edition (every Legend and Grail, mixed) and Borrowed Tastes (friends' records with songs on your playlists).
 // No AI and no server doing the picking: a running score for each artist, style, genre and run, worked out in this browser.
 //
-// What teaches it (Rob's one rule): in a Home crate every record counts. Want it and Own it push that artist and its styles up,
-// and Pass (or flipping past without marking) pushes the artist down. Anywhere else on the site only owning and wanting count.
+// What teaches it (Rob, Dec 20): Want it, Own it, Share and listening for 10 seconds push that artist and its styles up, and Not for me is a hard no.
+// Moving on counts nothing, unless you flick past in under 2 seconds with nothing tapped and no listen: that's a small no (feed.js fdLand).
+// Anywhere else on the site only owning and wanting count.
 // Playing a record, putting it on the turntable or opening its album page counts as a light like, anywhere.
 // A style only eases off after FY_EASE passes in a row in that style; one want or own in that style starts the count again.
 // A record you pass never comes back in Home, except after FY_BACK days, since taste changes. Flip back in the same sitting and it's still there.
@@ -70,10 +71,13 @@ function fyFreshGet(){if(PARTY||fyFreshAt)return;fyFreshAt=1;fyPicksGet();
     const most=Math.max(0,...L.map(x=>x.length)),flat=[];for(let i=0;i<most;i++)for(const x of L)if(x[i])flat.push(x[i]);fyFreshAdd(flat,'genre')})}
 // A record you passed in Home stays out for FY_BACK days.
 const fyPassed=(m,id)=>{const t=m.pt?.[id];return!!t&&Date.now()-t<FY_BACK};
+// A record you simply moved on from (no flick, no mark) counts nothing, and can come back after FY_SKIP days.
+const FY_SKIP=30*864e5,fySkipped=(m,id)=>{const t=m.sk?.[id];return!!t&&Date.now()-t<FY_SKIP};
+function fySkip(a){if(!a?.id)return;const m=flipMem();m.sk??={};m.sk[a.id]=Date.now();const ids=Object.keys(m.sk);if(ids.length>2000)for(const id of ids.sort((x,y)=>m.sk[x]-m.sk[y]).slice(0,ids.length-2000))delete m.sk[id];flipKeep(m);fyLog(a,'skip','d')}
 // The next record for a Home crate: whatever's queued (more by an artist you just marked), else the best score, with a little luck.
 // About one deal in five is a deliberate surprise from a genre you haven't seen lately, so it never gets stuck.
 function fyNext(m,seen,gone){const T=fyTaste(),G=fl.G,mode=fl.from,known=mode==='foryou'&&fyKnown(),recent=fl.recent||(fl.recent=[]),bt=new Map(BT.of===me?BT.l.map(x=>[x.a.id,x.who]):[]);
-  const rj=new Set(m.rj||[]),ok=a=>a&&!gotIt(a)&&!rj.has(a.id)&&!seen.has(a.id)&&!fyPassed(m,a.id)&&!gone(a)&&a.cover;// No cover, no deal: Home only shows records with a picture.
+  const rj=new Set(m.rj||[]),ok=a=>a&&!gotIt(a)&&!rj.has(a.id)&&!seen.has(a.id)&&!fyPassed(m,a.id)&&!fySkipped(m,a.id)&&!gone(a)&&a.cover;// No cover, no deal: Home only shows records with a picture.
   const L=[...fyPool(mode)].filter(ok);if(!L.length)return null;const eras=fl.eras||(fl.eras=[]),eraNew=[...T.era.values()].reduce((x,v)=>x+Math.abs(v),0)<3;
   // New music gets its own slot (Rob, Dec 19: a good mix of new and old): about every 4th record comes from the new albums (Apple's charts and the critics' picks),
   // the one that best fits your taste. How often follows you (fyNewShare). Otherwise they compete with everything else.
@@ -104,6 +108,11 @@ function fyNo(a,undo){const m=flipMem(),A=norm(a.artist),d=undo?-1:1;m.s??={};m.
   if(undo){m.rj=m.rj.filter(x=>x!==a.id);m.seen=m.seen.filter(x=>x!==a.id)}else{m.rj.push(a.id);if(m.rj.length>3000)m.rj.shift();m.seen.push(a.id);fyLog(a,'reject','d')}flipKeep(m);fyT=null}
 // A light like: playing it, putting it on the turntable, or opening its album page. Counted once per record per visit.
 const fyLiked=new Set();function fyLike(a,how){if(!a?.id||PARTY||fyLiked.has(a.id))return;fyLiked.add(a.id);const m=flipMem(),A=norm(a.artist);m.s??={};m.a[A]=(m.a[A]||0)+.5;for(const s of fyStyles(a))m.s[s]=(m.s[s]||0)+.3*fyW(s);{const e=fyEra(a);if(e){m.e??={};m.e[e]=(m.e[e]||0)+.3}}fyNewCount(m,a,0,.5);flipKeep(m);fyT=null;fyLog(a,how||'like','o')}
+// Listening counts as much as Want it (Rob, Dec 20: "listening to a song for a little is as powerful a signal as wanting it"):
+// 10 seconds of a Home preview with the sound on. It teaches taste the same as Want it, once per record per visit, but adds nothing to your picks.
+const fyHeard=new Set();function fyHear(a){if(!a?.id||PARTY||fyHeard.has(a.id))return;fyHeard.add(a.id);fyLiked.add(a.id);const m=flipMem(),A=norm(a.artist),g=fl?.G?.(a);m.s??={};m.sp??={};
+  m.a[A]=(m.a[A]||0)+1.5;if(g)m.g[g]=(m.g[g]||0)+.5;for(const x of runsOf(a))m.r[x.id]=(m.r[x.id]||0)+1;for(const s of fyStyles(a)){m.s[s]=(m.s[s]||0)+.6*fyW(s);m.sp[s]=0}
+  {const e=fyEra(a);if(e){m.e??={};m.e[e]=(m.e[e]||0)+.6;m.ep??={};m.ep[e]=0}}fyNewCount(m,a,0,1);flipKeep(m);fyT=null;fyLog(a,'hear','o')}
 // Sharing a record is a strong yes (Rob, Dec 19: "almost as high as want and own"): it counts nearly as much as Want it, once per record,
 // it doesn't go into Unsaved, and moving on after a share isn't a skip.
 const fyShared=new Set();function fyShare(a){if(!a?.id||PARTY||fyShared.has(a.id))return;fyShared.add(a.id);const m=flipMem(),A=norm(a.artist),g=fl?.G?.(a);m.s??={};
@@ -119,7 +128,7 @@ let fyQ=[],fyTm=0;function fyLog(a,k,where){if(!live||TEST||PARTY||!a?.id)return
 function fySend(){clearTimeout(fyTm);if(!fyQ.length)return;const ev=fyQ.splice(0,50);fetch('/api/taste',{method:'POST',keepalive:true,headers:{'content-type':'application/json'},body:JSON.stringify({id:anonId(),ev})}).catch(()=>{});if(fyQ.length)fyTm=setTimeout(fySend,1e3)}
 addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')fySend()});
 // Wipes what Home has learned in this browser and the swipes saved under its anonymous ID, then starts a fresh ID.
-async function fyReset(){const m=flipMem();Object.assign(m,{a:{},g:{},r:{},no:{},s:{},sp:{},pt:{},seen:[]});flipKeep(m);fyT=null;fyQ=[];const id=anonNew();
+async function fyReset(){const m=flipMem();Object.assign(m,{a:{},g:{},r:{},no:{},s:{},sp:{},pt:{},sk:{},seen:[]});flipKeep(m);fyT=null;fyQ=[];const id=anonNew();
   if(live&&!TEST&&id)try{await fetch('/api/taste',{method:'DELETE',headers:{'content-type':'application/json'},body:JSON.stringify({id})})}catch{}}
 // ---------- The Home crate ----------
 const FY_NAME={foryou:'For you',collector:"Collector's edition",friends:'Borrowed Tastes'};
