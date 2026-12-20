@@ -1,7 +1,7 @@
 // Featured pick, last on and the greeting.
 // Crate of the day sits at the top of Collect, like a featured playlist. Tapping it opens the crate.
 // On Record store it sits under the add buttons and search, right above the crates (Rob, Dec 20). Other Collect tabs keep it on top.
-function oneFeat(){if(homeOf(room)!=='collect'&&room!=='store')return;const at=room==='store'&&$('#in .scrt');at?at.insertAdjacentHTML('beforebegin',featB()):$('#in').insertAdjacentHTML('afterbegin',featB())}
+function oneFeat(){if(room!=='store')return;const at=room==='store'&&$('#in .scrt');at?at.insertAdjacentHTML('beforebegin',featB()):$('#in').insertAdjacentHTML('afterbegin',featB())}
 // The same card on Library, just above the crates, for everyone.
 const featB=()=>{if(!ONE||!oneRod||PROF)return'';if(oneRod.d!==localDay()){const r=rodPick();if(r)oneRod={c:oneRun(r.x),a:r.a,d:r.d}}const c=oneRod.c,a=oneRod.a;return`<button class="feat" data-feat style="background:${c.bg};color:${c.ink}">${cover(a,'wrap')}<span><small>Crate of the day</small><b>${esc(c.name)}</b><span>${esc(c.sub||'')}</span><span class="go">Flip through it →</span></span></button>`}
 // Record of the day: one record from one of the collections, the same for everyone that day.
