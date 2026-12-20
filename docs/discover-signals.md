@@ -57,7 +57,7 @@ Everything except the anonymous log stays in your own browser. Settings can wipe
 
 **Who sees it.** Someone Discover knows nothing about: no playlist, no Discogs records, fewer than 10 records owned or wanted, and no swipes yet. It's tap only and Skip is always there. Anyone can redo it from Taste profile ("Pick your genres and decades again", which opens `/discover?start=1`).
 
-**Round 1, the start screen.** Pick 1 to 3 genres (the 27 genre crates). Each genre picked opens its sub-genre chips (optional). Then any decades.
+**Round 1, the start screen.** Pick 1 to 5 genres (the 27 genre crates; Rob, Dec 20: 3 was too few). Then a second screen, **Who do you like?**: about 9 artists per genre picked, spread across its sub-genres (from the starter shelf), shown as album covers. Rob, Dec 20: people know artists, not sub-genre labels, and one artist tells us the sub-genre and the era at once. "Add an artist" (Apple's search) finds anyone else, and that album joins the first records. Decades only show when no artist is picked. With more than one genre picked, the first records take turns between them, so a fifth genre doesn't wait until record 7.
 
 **Round 2, one card in the feed.** About 15 records in, once, for someone who did round 1 and still isn't known (below). Its chips come from the styles they've liked so far, filled in with the rest of their genres' sub-genres, plus the decade row. Done or Not now, and it never comes back.
 
@@ -70,18 +70,19 @@ Everything except the anonymous log stays in your own browser. Settings can wipe
 | Tap | Genre | Styles | Era |
 |---|---|---|---|
 | A genre | +2 (same as a genre "yes" in the genre mix) | +0.4 on each of its sub-genres' styles | |
-| A sub-genre chip | | +1.2 on each of its styles (about two Want its) | |
-| A decade | | | +1.5 |
+| An artist tile | | +1.2 on each of that record's styles, and +2 on the artist (like a Want it) | +2 |
+| An artist added by search | | +2 on the artist | +2 |
+| A decade (only with no artists picked) | | | +1.5 |
 | Round 2 sub-genre / decade | | +1.2 | +1.5 |
 | Skip | nothing | nothing | nothing |
 
-**The first 10 records** come only from the genres picked (their Legends, the starter shelf and new albums in that genre on Apple's charts), with no "something different" surprises and no penalty for the same genre twice in a row. After that, a picked genre still gets a much smaller repeat penalty than other genres.
+Artists tapped or added on the start screen get a lift in the first 10 records, so they show up early. Each artist tapped or added also brings **similar artists** (Rob, Dec 20: the starter shelf alone was far too thin; pop had 4 records from 1990 to 2010): `functions/api/similar.js` asks ListenBrainz (open data, free) who people who play that artist also play, and Spotify for up to 3 albums by each of the top 12. The lookup starts on the tap, answers are kept 30 days, and those albums join the first records with a smaller lift. The tapped artists' own albums come from Tune's artist lookup (`tuArt` in tune.js), the same one Add uses. In those first records, anything outside the decades of the artists tapped sinks (the tapped artists themselves excepted), so Britney and Gaga mean '90s and 2000s pop. **The first 10 records** (15 when artists were tapped or added) come only from the genres picked, those artists and artists like them (their Legends, the starter shelf and new albums in that genre on Apple's charts), with no "something different" surprises and no penalty for the same genre twice in a row. After that, a picked genre still gets a much smaller repeat penalty than other genres.
 
 **The starter shelf** (`data/starters.json`): 341 well-known records, about 12 per genre, spread across the decades, each tagged with its sub-genres, so someone new sees names they know first. It's in the pool for the genres picked, or every genre for someone unknown who skipped. Covers come from Apple Music in the browser. It counts toward nothing else on the site.
 
 **Also changed:** a record's genre now counts on every record (0.5), not only on records with no styles. Before, a genre pick barely moved styled records.
 
-Code: `js/components/taste-start.js` (`tsNeed`, `tsApply`, `tsKnown`, `tsPool`, round 2 `tsR2*`), `data/start.json` (top genres and sub-genre chips), `js/discover/for-you.js` (`fyNext`: `TSG`, `early`), `js/discover/feed.js` (`fdMore` slots in round 2). Tests: `tests/for-you.mjs`.
+Code: `js/components/taste-start.js` (`tsNeed`, `tsApply`, `tsKnown`, `tsPool`, round 2 `tsR2*`), `data/start.json` (top genres, and the sub-genres the artist tiles spread across; round 2 chips), `js/discover/for-you.js` (`fyNext`: `TSG`, `early`), `js/discover/feed.js` (`fdMore` slots in round 2). Tests: `tests/for-you.mjs`.
 
 ## Tune your taste (Dec 20, 2026)
 
