@@ -82,10 +82,17 @@ function tsDraw(){if(!TSD){tsData().then(()=>{if(room==='flip')fdDraw()});return
 // Add an artist: Apple's album search, grouped by artist; each result brings one of their albums (cover, year), which joins the first records.
 let tsQT=0,tsQN=0,TSQ=[];
 async function tsFind(q){const me=++tsQN,box=$('#tsqr');if(!box)return;if(q.length<2){TSQ=[];box.innerHTML='';return}
-  let r=[];try{r=await apple('search?entity=album&limit=25&term='+encodeURIComponent(q))}catch{}if(me!==tsQN)return;const seen=new Set(),w=norm(q).split(' ').filter(Boolean),hit=x=>w.every(t=>norm(x.artistName).includes(t));
-  if(r.some(hit))r=r.filter(hit);// Artists whose name matches what was typed, so tribute and cover albums drop out.
-  TSQ=r.filter(x=>x.artistName&&x.collectionName&&!/ - (Single|EP)$/.test(x.collectionName)).filter(x=>{const k=norm(x.artistName);if(seen.has(k)||TS.add.some(a=>norm(a.artist)===k))return false;seen.add(k);return true}).slice(0,5)
-    .map(x=>({artist:x.artistName,title:x.collectionName,year:+String(x.releaseDate||'').slice(0,4)||0,cover:(x.artworkUrl100||'').replace(/\/\d+x\d+bb\./,'/300x300bb.')}));
+  // Artists first (Apple's artist search), so someone with lots of duets, like Jelly Roll, comes up on their own and not only in pairs.
+  // Each artist then brings one of their own albums: from an album search by artist name, or from their own album list.
+  const t=encodeURIComponent(q),[A,B]=await Promise.all([apple('search?entity=musicArtist&limit=6&term='+t).catch(()=>[]),apple('search?entity=album&attribute=artistTerm&limit=50&term='+t).catch(()=>[])]);if(me!==tsQN)return;
+  const w=norm(q).split(' ').filter(Boolean),hit=n=>w.every(x=>norm(n).includes(x)),solo=r=>r&&r.collectionName&&!/ - (Single|EP)$/.test(r.collectionName),have=new Set(TS.add.map(a=>norm(a.artist))),seen=new Set(),names=[];
+  for(const x of A||[])if(x.artistName&&hit(x.artistName))names.push({n:x.artistName,id:x.artistId});
+  for(const x of B||[])if(x.artistName&&hit(x.artistName))names.push({n:x.artistName});
+  const pick=names.filter(x=>{const k=norm(x.n);if(seen.has(k)||have.has(k))return false;seen.add(k);return true}).sort((a,b)=>(/[,&]| x | feat/i.test(a.n)?1:0)-(/[,&]| x | feat/i.test(b.n)?1:0)).slice(0,5);
+  const out=await Promise.all(pick.map(async x=>{let r=(B||[]).filter(solo).find(y=>norm(y.artistName)===norm(x.n));
+    if(!r&&x.id)try{r=(await apple('lookup?entity=album&limit=15&id='+x.id)).filter(y=>y.wrapperType==='collection').find(solo)}catch{}
+    return r&&{artist:x.n,title:r.collectionName,year:+String(r.releaseDate||'').slice(0,4)||0,cover:(r.artworkUrl100||'').replace(/\/\d+x\d+bb\./,'/300x300bb.')}}));if(me!==tsQN)return;
+  TSQ=out.filter(Boolean);
   box.innerHTML=TSQ.length?TSQ.map((a,i)=>`<button type="button" class="tsqi" role="listitem" data-ts="add" data-v="${i}">${a.cover?`<img src="${esc(a.cover)}" alt="">`:''}<span><b>${esc(a.artist)}</b><small>${esc(a.title)}</small></span><em>Add</em></button>`).join(''):'<p class="tsqn">No artist found. Try another spelling.</p>';box.scrollIntoView({block:'nearest',behavior:'smooth'})}
 drawer.addEventListener('input',e=>{if(e.target.id!=='tsq')return;clearTimeout(tsQT);const q=e.target.value.trim();tsQT=setTimeout(()=>tsFind(q),300)});
 // What the picks teach, on the same dials a swipe turns (flipMem: a artist, g genre, s styles, e era). A genre counts like a genre "yes" in the genre mix (+2),
