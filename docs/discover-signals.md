@@ -98,7 +98,8 @@ It works like Instagram's "Your algorithm" screen. It's the top of the Taste pro
 
 | Setting | What it does to For you |
 |---|---|
-| More of (a genre, sub-genre, style, decade or artist) | A record that matches gets +2.5 on its score (+0.5 for each extra match, up to +3.5). More of a genre also brings that genre's starter shelf into the pool. |
+| More of (a genre, sub-genre, style or decade) | A record that matches gets +2.5 on its score (+0.5 for each extra match, up to +3.5). More of a genre also brings that genre's starter shelf into the pool. |
+| More of an artist | Their records get +5. Add finds any artist on Apple Music, and up to 12 of their albums (from Apple's free catalog) join the pool. |
 | Less of | Records that match are kept out of the pool, unless nothing else is left. |
 | Remove | Back to normal. |
 
