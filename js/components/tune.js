@@ -5,9 +5,9 @@
 // What you can tune: a genre (the 27 genre crates), a sub-genre (the start screen's chips, data/start.json), a Discogs style, a decade, or an artist.
 // The chips Discover already sees come from fyTaste (swipes, records, listens), strongest first. Chips you set yourself carry a pencil.
 const TUK='going-gold.tune',TU_MORE=2.5,TU_ART_UP=5,TU_EACH=.5,TU_CAP=3.5;
-const tuGet=()=>{const t=SAFE.get(TUK)||{};return{more:t.more||[],less:t.less||[]}};
+let TU_C=null;const tuGet=()=>{if(!TU_C){const t=SAFE.get(TUK)||{};TU_C={more:t.more||[],less:t.less||[]}}return{more:[...TU_C.more],less:[...TU_C.less]}};// Read once, kept until a change.
 const tuId=x=>x.t+':'+x.v,tuCap=s=>s.replace(/(^|[\s-])\p{L}/gu,c=>c.toUpperCase());
-function tuSave(t){SAFE.set(TUK,{more:t.more,less:t.less,at:Date.now()});fyT=null;TU.dirty=1}
+function tuSave(t){SAFE.set(TUK,{more:t.more,less:t.less,at:Date.now()});TU_C=null;fyT=null;TU.dirty=1}
 // Put x in one list (or neither), never both.
 function tuPut(x,where){const t=tuGet(),id=tuId(x);t.more=t.more.filter(y=>tuId(y)!==id);t.less=t.less.filter(y=>tuId(y)!==id);if(where)t[where].push({t:x.t,v:x.v,l:x.l,...x.st?{st:x.st}:{}});tuSave(t);if(where==='more'&&x.t==='a')tuArt(x)}
 // Does a record match a tuned chip?

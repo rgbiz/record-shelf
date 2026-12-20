@@ -81,7 +81,7 @@ function fyNext(m,seen,gone){const T=fyTaste(),G=fl.G,mode=fl.from,known=mode===
   const rj=new Set(m.rj||[]),ok=a=>a&&!gotIt(a)&&!rj.has(a.id)&&!seen.has(a.id)&&!fyPassed(m,a.id)&&!fySkipped(m,a.id)&&!gone(a)&&a.cover;// No cover, no deal: Home only shows records with a picture.
   const L0=tuKeep([...fyPool(mode)].filter(ok));if(!L0.length)return null;const eras=fl.eras||(fl.eras=[]),eraNew=[...T.era.values()].reduce((x,v)=>x+Math.abs(v),0)<3&&!tsPicks().e?.length;
   // Picks from the start screen (taste-start.js): the first 10 records come only from the genres picked, when there are enough, and no surprises yet.
-  const TSG=mode==='foryou'?tsGenres():new Set(),early=TSG.size>0&&(fl.dn=(fl.dn||0)+1)<=10,inG=a=>TSG.has(G(a))||TSG.has(a.start),Le=early?L0.filter(inG):[],L=Le.length?Le:L0;
+  const TSG=mode==='foryou'?tsGenres():new Set(),early=TSG.size>0&&(fl.dn=(fl.dn||0)+1)<=10,inG=a=>TSG.has(G(a))||TSG.has(a.start)||tuLift(a)>0,Le=early?L0.filter(inG):[],L=Le.length?Le:L0;
   // New music gets its own slot (Rob, Dec 19: a good mix of new and old): about every 4th record comes from the new albums (Apple's charts and the critics' picks),
   // the one that best fits your taste. How often follows you (fyNewShare). Otherwise they compete with everything else.
   fl.dacc=(fl.dacc||0)+fyNewShare(m);const slot=fl.dacc>=1;if(slot)fl.dacc-=1;const NW=slot?L0.filter(a=>a.fresh):[],NWg=TSG.size?NW.filter(inG):[],NEW=early||NWg.length>1?NWg:NW,P=NEW.length?NEW:L;
