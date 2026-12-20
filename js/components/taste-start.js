@@ -62,15 +62,21 @@ const TS_PER=9;
 function tsArtists(gid){const S=(tsShelf()[gid]||[]).filter(a=>!a.noTile||TS?.a?.includes(a.id)),subs=(TSD?.subs[gid]||[]).map(([,st])=>st.map(x=>x.toLowerCase())),used=new Set(),out=[],has=(a,st)=>(a.sty||[]).some(x=>st.includes(String(x).toLowerCase())),take=a=>{used.add(norm(a.artist));out.push(a)};
   for(let r=0;r<3&&out.length<TS_PER;r++)for(const st of subs){if(out.length>=TS_PER)break;const a=S.find(a=>!used.has(norm(a.artist))&&has(a,st));if(a)take(a)}// One from each sub-genre in turn.
   for(const a of S){if(out.length>=TS_PER)break;if(!used.has(norm(a.artist)))take(a)}return out}
-const tsIni=n=>esc(String(n).split(/\s+/).filter(w=>/^\p{L}/u.test(w)).slice(0,2).map(w=>w[0]).join('').toUpperCase()||'♪');
-const tsTile=(a,on,k,v)=>`<button type="button" class="tsa${on?' on':''}" data-ts="${k}" data-v="${esc(v)}" aria-pressed="${on}" aria-label="${esc(a.artist)}"><span class="tsai" data-id="${esc(a.id||'')}">${a.cover||a.tileArt?`<img src="${esc(a.cover||a.tileArt)}" alt="" loading="lazy">`:`<i>${tsIni(a.artist)}</i>`}</span><span class="tsan">${esc(a.artist)}</span></button>`;
-// Covers for the artist tiles: three lookups at a time, each tile updates as its cover arrives.
-let tsCovRun=0;function tsTileCovers(){const l=[...new Set(TS.g.flatMap(tsArtists))].filter(a=>!a.cover&&!a.tileArt&&!a.tried);l.forEach(a=>a.tried=1);if(!l.length)return;const me=++tsCovRun;
-  const put=a=>{const c=a.cover||a.tileArt;if(!c)return;const el=$(`#ts .tsai[data-id="${CSS.escape(a.id)}"]`);if(el&&!el.querySelector('img'))el.innerHTML=`<img src="${esc(c)}" alt="">`};
+const tsTile=(a,on,k,v)=>`<button type="button" class="tsa${on?' on':''}" data-ts="${k}" data-v="${esc(v)}" aria-pressed="${on}" aria-label="${esc(a.artist)}"><span class="tsai" data-id="${esc(a.id||'')}">${a.cover||a.tileArt?`<img src="${esc(a.cover||a.tileArt)}" alt="" loading="lazy">`:''}</span><span class="tsan">${esc(a.artist)}</span></button>`;
+// Covers for the artist tiles (Rob, Dec 20: no tile without a picture). The lookups start the moment a genre is tapped, so the covers are
+// usually in before "Next: pick artists". Three at a time from one shared line; a tile still waiting shows a plain grey square, never letters.
+// An artist with no cover anywhere (Apple, then our own Spotify search) gives their spot to the next one, whose cover is looked up next.
+let tsCQ=[],tsCW=0,tsCRd=0;
+function tsTileCovers(){if(!TS)return;for(const a of new Set(TS.g.flatMap(tsArtists)))if(!a.cover&&!a.tileArt&&!a.tried){a.tried=1;tsCQ.push(a)}while(tsCW<3&&tsCQ.length){tsCW++;tsCWork()}}
+async function tsCWork(){
   // When Apple can't find that album, the tile takes its cover from our own album search (the record itself keeps looking for its Apple cover).
-  const art=async a=>{try{const d=await(await fetch('/api/albums?v=2&q='+encodeURIComponent(a.artist+' '+a.title))).json();const x=(d?.albums||[]).find(x=>x.cover&&norm(x.artist.split(', ')[0])===norm(a.artist));if(x)a.tileArt=x.cover}catch{}};// Our own album search (Spotify) when Apple has nothing or is busy.
-  Promise.all([0,1,2].map(async i=>{for(const a of l.filter((_,j)=>j%3===i)){if(me!==tsCovRun||TS?.step!==2)return;await fill([a]).catch(()=>{});if(!a.cover)await art(a);if(!a.cover&&!a.tileArt)a.noTile=1;put(a)}})).then(()=>{tsCovKeep();// An artist with no cover anywhere gives their spot to the next one.
-    if(me===tsCovRun&&TS?.step===2&&l.some(a=>a.noTile)){const y=$('#ts .tsin')?.scrollTop||0;tsDraw();tsSize();const i=$('#ts .tsin');if(i)i.scrollTop=y}})}
+  const art=async a=>{try{const d=await(await fetch('/api/albums?v=2&q='+encodeURIComponent(a.artist+' '+a.title))).json();const x=(d?.albums||[]).find(x=>x.cover&&norm(x.artist.split(', ')[0])===norm(a.artist));if(x)a.tileArt=x.cover}catch{}};
+  while(TS&&tsCQ.length){const a=tsCQ.shift();await fill([a]).catch(()=>{});if(!a.cover)await art(a);const c=a.cover||a.tileArt;
+    if(c){const el=$(`#ts .tsai[data-id="${CSS.escape(a.id)}"]`);if(el&&!el.querySelector('img'))el.innerHTML=`<img src="${esc(c)}" alt="">`}
+    else{a.noTile=1;tsTileCovers();if(TS?.step===2)tsCRedraw()}}
+  if(!--tsCW)tsCovKeep()}
+// One redraw for a run of artists dropped, keeping the scroll spot.
+function tsCRedraw(){clearTimeout(tsCRd);tsCRd=setTimeout(()=>{if(TS?.step!==2||room!=='flip')return;const y=$('#ts .tsin')?.scrollTop||0;tsDraw();tsSize();const i=$('#ts .tsin');if(i)i.scrollTop=y},250)}
 function tsDraw(){if(!TSD){tsData().then(()=>{if(room==='flip')fdDraw()});return body('<h2 class="sr">Home</h2><div class="ts"><p class="tsload">One moment</p></div>','fdpage')}
   TS??={step:1,g:[],s:[],a:[],add:[],e:[],more:false};const chip=(k,v,label,on,off)=>`<button type="button" class="tsc${on?' on':''}" data-ts="${k}" data-v="${esc(v)}" aria-pressed="${on}"${off?' aria-disabled="true"':''}>${esc(label)}</button>`;
   if(TS.step===2){const picked=TS.a.length+TS.add.length;
@@ -128,7 +134,7 @@ function tsR2Seen(){const p=SAFE.get(TSK);if(p&&!p.r2)SAFE.set(TSK,{...p,r2:'see
 drawer.addEventListener('click',e=>{const b=e.target.closest?.('[data-ts]');if(!b||!b.closest('#ts')||!TS)return;e.preventDefault();const k=b.dataset.ts,v=b.dataset.v,y=scrollY,box=$('#ts .tsin')?.scrollTop||0;
   if(k==='go')return TS.g.length&&tsDone();if(k==='skip')return tsDone(1);if(k==='more')TS.more=true;
   else if(k==='next'){if(!TS.g.length)return;TS.step=2;tsDraw();tsSize();scrollTo(0,0);return}else if(k==='back'){TS.step=1;tsDraw();tsSize();scrollTo(0,0);return}
-  else if(k==='g'){if(TS.g.includes(v))TS.g=TS.g.filter(x=>x!==v);else if(TS.g.length<TS_MAX)TS.g.push(v);else return}
+  else if(k==='g'){if(TS.g.includes(v))TS.g=TS.g.filter(x=>x!==v);else if(TS.g.length<TS_MAX){TS.g.push(v);tsTileCovers()}else return}
   else if(k==='a'){if(TS.a.includes(v))TS.a=TS.a.filter(x=>x!==v);else{TS.a=[...TS.a,v];const r=TS.g.flatMap(tsArtists).find(x=>x.id===v);if(r)tsSimAsk(r.artist)}}
   else if(k==='add'){const a=TSQ[+v];if(!a)return;TS.add.push(a);TSQ=[];tsSimAsk(a.artist)}else if(k==='rm')TS.add.splice(+v,1);
   else if(k==='e')TS.e=TS.e.includes(v)?TS.e.filter(x=>x!==v):[...TS.e,v];

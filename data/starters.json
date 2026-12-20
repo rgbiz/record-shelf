@@ -1,5 +1,5 @@
 {
-"about": "Starter shelf for Discover (js/components/taste-start.js, Rob Dec 20): well-known records per genre, spread across the decades, so someone new sees names they know first. sty = Discogs-style sub-genres (lower case). Covers are looked up on Apple Music in the browser, like critics' picks. Not Legends and not counted anywhere: Discover only.",
+"about": "Starter shelf for Discover (js/components/taste-start.js, Rob Dec 20): well-known records per genre, spread across the decades, so someone new sees names they know first. sty = Discogs-style sub-genres (lower case). Covers are looked up on Apple Music in the browser, like critics' picks; only artists on Apple Music or Spotify (Garth Brooks is on neither, so no cover and nothing to play). Not Legends and not counted anywhere: Discover only.",
 "genres": {
 "pop": [
 {
@@ -152,15 +152,6 @@
 }
 ],
 "country": [
-{
-"artist": "Garth Brooks",
-"title": "No Fences",
-"year": 1990,
-"sty": [
-"country",
-"contemporary country"
-]
-},
 {
 "artist": "Shania Twain",
 "title": "Come On Over",
