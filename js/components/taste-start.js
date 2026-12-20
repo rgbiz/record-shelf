@@ -1,5 +1,5 @@
-// The start screen in Discover (Rob, Dec 20): someone new taps a few genres, sub-genres and decades before their first record, so the first records fit.
-// Tap only, no typing, and Skip is always there. It shows once, to people Discover knows nothing about yet: no playlist, no Discogs records,
+// The start screen in Discover (Rob, Dec 20): someone new taps a few genres, then artists they like (decades if none), before their first record, so the first records fit.
+// Tap first (typing only to add an artist), and Skip is always there. It shows once, to people Discover knows nothing about yet: no playlist, no Discogs records,
 // under 10 records owned or wanted, and no swipes. /discover?start=1 shows it again (and Taste profile links there), so anyone can redo it.
 // The one rule (docs/discover-signals.md): every tap here and every swipe after turns the same dials: genre, sub-genre (Discogs styles) and decade.
 // What each tap adds is in tsApply. Genres and sub-genre chips come from data/start.json; the genre names are the crates in data/must-haves.json.
@@ -20,7 +20,9 @@ function tsShelf(){if(TS_SHELF||!TS_RAW||typeof fyPick!=='function')return TS_SH
   for(const[gid,l]of Object.entries(TS_RAW))TS_SHELF[gid]=l.map(x=>{const a=fyPick({artist:x.artist,title:x.title,date:String(x.year)});if(a.id.startsWith('pk-')&&!a.pick){a.sty=x.sty;a.fg=gid;a.start=gid;a.year=x.year;if(!a.cover&&/^https:\/\/[\w-]+\.mzstatic\.com\//.test(cv[a.id]||''))a.cover=cv[a.id]}return a});return TS_SHELF}
 const tsGenres=()=>new Set(SAFE.get(TSK)?.g||[]);
 // What the starter shelf adds to Discover: the genres picked; or, for someone we know nothing about who skipped, every genre.
-function tsPool(){if(!TS_RAW){tsData();return[]}const S=tsShelf(),g=tsGenres();if(g.size)return[...g].flatMap(id=>S[id]||[]);return fyKnown()?[]:Object.values(S).flat()}
+function tsPool(){if(!TS_RAW){tsData();return[]}const S=tsShelf(),g=tsGenres();if(g.size)return[...g].flatMap(id=>S[id]||[]).concat(tsAdded());return fyKnown()?[]:Object.values(S).flat()}
+// Artists added by search on the start screen: the album that came with each joins the first records (marked tsAdd, so it counts as picked).
+let TS_ADDED=null;function tsAdded(){if(TS_ADDED)return TS_ADDED;if(typeof fyPick!=='function')return[];TS_ADDED=(SAFE.get(TSK)?.add||[]).filter(x=>x?.artist&&x.title).map(x=>{const a=fyPick({artist:x.artist,title:x.title,date:String(x.year||'')});if(a.id.startsWith('pk-')&&!a.pick){a.tsAdd=1;a.year=x.year;if(!a.cover&&/^https:\/\/[\w-]+\.mzstatic\.com\//.test(x.cover||''))a.cover=x.cover}return a});return TS_ADDED}
 // When we know enough to stop asking (Rob, Dec 20, "10 feels soft"): any one of
 // 25 albums from playlists (counted in albums, not playlists), 25 records owned, wanted or picked (Discogs and Unsaved),
 // or 25 strong yeses (those records plus 10-second listens and shares, m.ny) that reach at least 3 sub-genres, so we know the shape, not one corner.
@@ -34,23 +36,53 @@ const tsKnown=()=>tsEnough()&&tsSpread()>=TS_SPREAD;
 const tsName=id=>crates.find(c=>c.id===id)?.name||id;
 // New to Discover: nothing to go on yet, and they haven't answered (or skipped) this screen.
 function tsNeed(){if(tsForce)return true;if(SAFE.get(TSK)||tsEnough())return false;const m=flipMem();return!Object.keys(m.a||{}).length&&!Object.keys(m.s||{}).length&&!(m.pile||[]).length}
+// Two steps (Rob, Dec 20): genres first (up to 5), then artists. Artists beat sub-genre labels: people know Shania and Stapleton, not "Outlaw" vs
+// "Americana", and one artist tap tells us the sub-genre and the era at once. About 9 artists per genre, spread over its sub-genres, from the
+// starter shelf, shown as album covers. "Add an artist" finds anyone else (Apple's catalog). Decades only show when no artist is picked.
+const TS_PER=9;
+function tsArtists(gid){const S=tsShelf()[gid]||[],subs=(TSD?.subs[gid]||[]).map(([,st])=>st.map(x=>x.toLowerCase())),used=new Set(),out=[],has=(a,st)=>(a.sty||[]).some(x=>st.includes(String(x).toLowerCase())),take=a=>{used.add(norm(a.artist));out.push(a)};
+  for(let r=0;r<3&&out.length<TS_PER;r++)for(const st of subs){if(out.length>=TS_PER)break;const a=S.find(a=>!used.has(norm(a.artist))&&has(a,st));if(a)take(a)}// One from each sub-genre in turn.
+  for(const a of S){if(out.length>=TS_PER)break;if(!used.has(norm(a.artist)))take(a)}return out}
+const tsIni=n=>esc(String(n).split(/\s+/).filter(w=>/^\p{L}/u.test(w)).slice(0,2).map(w=>w[0]).join('').toUpperCase()||'♪');
+const tsTile=(a,on,k,v)=>`<button type="button" class="tsa${on?' on':''}" data-ts="${k}" data-v="${esc(v)}" aria-pressed="${on}" aria-label="${esc(a.artist)}"><span class="tsai" data-id="${esc(a.id||'')}">${a.cover?`<img src="${esc(a.cover)}" alt="" loading="lazy">`:`<i>${tsIni(a.artist)}</i>`}</span><span class="tsan">${esc(a.artist)}</span></button>`;
+// Covers for the artist tiles: three lookups at a time, each tile updates as its cover arrives.
+let tsCovRun=0;function tsTileCovers(){const l=[...new Set(TS.g.flatMap(tsArtists))].filter(a=>!a.cover&&!a.noArt);if(!l.length)return;const me=++tsCovRun;
+  const put=a=>{if(!a.cover)return;const el=$(`#ts .tsai[data-id="${CSS.escape(a.id)}"]`);if(el&&!el.querySelector('img'))el.innerHTML=`<img src="${esc(a.cover)}" alt="">`};
+  Promise.all([0,1,2].map(async i=>{for(const a of l.filter((_,j)=>j%3===i)){if(me!==tsCovRun||TS?.step!==2)return;await fill([a]).catch(()=>{});put(a)}})).then(()=>tsCovKeep())}
 function tsDraw(){if(!TSD){tsData().then(()=>{if(room==='flip')fdDraw()});return body('<h2 class="sr">Home</h2><div class="ts"><p class="tsload">One moment</p></div>','fdpage')}
-  TS??={g:[],s:[],e:[],more:false};const top=TSD.top.filter(id=>crates.some(c=>c.id===id)),rest=crates.filter(c=>c.five&&!top.includes(c.id)).map(c=>c.id),
-    full=TS.g.length>=TS_MAX,chip=(k,v,label,on,off)=>`<button type="button" class="tsc${on?' on':''}" data-ts="${k}" data-v="${esc(v)}" aria-pressed="${on}"${off?' aria-disabled="true"':''}>${esc(label)}</button>`,
-    gch=id=>chip('g',id,tsName(id),TS.g.includes(id),full&&!TS.g.includes(id)),shown=[...top,...(TS.more?rest:TS.g.filter(id=>rest.includes(id)))];
+  TS??={step:1,g:[],s:[],a:[],add:[],e:[],more:false};const chip=(k,v,label,on,off)=>`<button type="button" class="tsc${on?' on':''}" data-ts="${k}" data-v="${esc(v)}" aria-pressed="${on}"${off?' aria-disabled="true"':''}>${esc(label)}</button>`;
+  if(TS.step===2){const picked=TS.a.length+TS.add.length;
+    body(`<h2 class="sr">Home</h2><div class="ts" id="ts"><div class="tsin">
+    <h3 class="tsh">Who do you like?</h3><p class="tsp">Tap any you’re into. It tells us your sound and your era.</p>
+    ${TS.g.map(id=>`<section class="tsg"><h4>${esc(tsName(id))}</h4><div class="tsas">${tsArtists(id).map(a=>tsTile(a,TS.a.includes(a.id),'a',a.id)).join('')}</div></section>`).join('')}
+    <section class="tsg"><h4>Someone else?</h4>${TS.add.length?`<div class="tsas">${TS.add.map((a,i)=>tsTile(a,true,'rm',i)).join('')}</div>`:''}
+      <div class="tsadd"><input id="tsq" type="search" placeholder="Add an artist" autocomplete="off" enterkeyhint="search" aria-label="Add an artist"><div id="tsqr" role="list"></div></div></section>
+    ${picked?'':`<section class="tsg"><h4>Decades <small>no artists you know? pick decades instead</small></h4><div class="tscs">${TS_DEC.map(([k,l])=>chip('e',k,l,TS.e.includes(k))).join('')}</div></section>`}</div>
+    <div class="tsbar"><button type="button" class="btn tsgo" data-ts="go">Start digging</button><button type="button" class="lk tsskip" data-ts="back">Back to genres</button></div></div>`,'fdpage');return tsTileCovers()}
+  const top=TSD.top.filter(id=>crates.some(c=>c.id===id)),rest=crates.filter(c=>c.five&&!top.includes(c.id)).map(c=>c.id),
+    full=TS.g.length>=TS_MAX,gch=id=>chip('g',id,tsName(id),TS.g.includes(id),full&&!TS.g.includes(id)),shown=[...top,...(TS.more?rest:TS.g.filter(id=>rest.includes(id)))];
   body(`<h2 class="sr">Home</h2><div class="ts" id="ts"><div class="tsin">
-    <h3 class="tsh">What do you spin?</h3><p class="tsp">Tap a few, and your first records will fit. Your swipes take it from there.</p>
-    <section class="tsg"><h4>Genres <small>${TS.g.length?`${TS.g.length} of ${TS_MAX}`:`pick up to ${TS_MAX}`}</small></h4><div class="tscs">${shown.map(gch).join('')}${TS.more?'':`<button type="button" class="tsc tsmore" data-ts="more">More genres</button>`}</div>
-    ${TS.g.map(id=>`<div class="tssub"><p><b>${esc(tsName(id))}</b>: any favorites?</p><div class="tscs">${(TSD.subs[id]||[]).map(([l])=>chip('s',id+'|'+l,l,TS.s.includes(id+'|'+l))).join('')}</div></div>`).join('')}</section>
-    <section class="tsg"><h4>Decades <small>pick any</small></h4><div class="tscs">${TS_DEC.map(([k,l])=>chip('e',k,l,TS.e.includes(k))).join('')}</div></section></div>
-    <div class="tsbar"><button type="button" class="btn tsgo" data-ts="go"${TS.g.length?'':' disabled'}>${TS.g.length?'Start digging':'Pick a genre to start'}</button><button type="button" class="lk tsskip" data-ts="skip">Skip, show me anything</button></div></div>`,'fdpage')}
-// What the picks teach, on the same dials a swipe turns (flipMem: g genre, s styles, e era). A genre counts like a genre "yes" in the genre mix (+2),
-// and leans a little toward all of its sub-genres (+0.4 each), so styled records in it rise too. A sub-genre chip counts like two Want its on that style (+1.2).
-// A decade counts +1.5. Swipes then add and take away as usual, so a pick is only a head start.
-function tsApply(){const m=flipMem();m.g??={};m.s??={};m.e??={};const add=(o,k,v)=>{o[k]=(o[k]||0)+v};
+    <h3 class="tsh">What do you spin?</h3><p class="tsp">Pick your genres, then a few artists, and your first records will fit. Your swipes take it from there.</p>
+    <section class="tsg"><h4>Genres <small>${TS.g.length?`${TS.g.length} of ${TS_MAX}`:`pick up to ${TS_MAX}`}</small></h4><div class="tscs">${shown.map(gch).join('')}${TS.more?'':`<button type="button" class="tsc tsmore" data-ts="more">More genres</button>`}</div></section></div>
+    <div class="tsbar"><button type="button" class="btn tsgo" data-ts="next"${TS.g.length?'':' disabled'}>${TS.g.length?'Next: pick artists':'Pick a genre to start'}</button><button type="button" class="lk tsskip" data-ts="skip">Skip, show me anything</button></div></div>`,'fdpage')}
+// Add an artist: Apple's album search, grouped by artist; each result brings one of their albums (cover, year), which joins the first records.
+let tsQT=0,tsQN=0,TSQ=[];
+async function tsFind(q){const me=++tsQN,box=$('#tsqr');if(!box)return;if(q.length<2){TSQ=[];box.innerHTML='';return}
+  let r=[];try{r=await apple('search?entity=album&limit=25&term='+encodeURIComponent(q))}catch{}if(me!==tsQN)return;const seen=new Set();
+  TSQ=r.filter(x=>x.artistName&&x.collectionName&&!/ - (Single|EP)$/.test(x.collectionName)).filter(x=>{const k=norm(x.artistName);if(seen.has(k)||TS.add.some(a=>norm(a.artist)===k))return false;seen.add(k);return true}).slice(0,5)
+    .map(x=>({artist:x.artistName,title:x.collectionName,year:+String(x.releaseDate||'').slice(0,4)||0,cover:(x.artworkUrl100||'').replace(/\/\d+x\d+bb\./,'/300x300bb.')}));
+  box.innerHTML=TSQ.length?TSQ.map((a,i)=>`<button type="button" class="tsqi" role="listitem" data-ts="add" data-v="${i}">${a.cover?`<img src="${esc(a.cover)}" alt="">`:''}<span><b>${esc(a.artist)}</b><small>${esc(a.title)}</small></span><em>Add</em></button>`).join(''):'<p class="tsqn">No artist found. Try another spelling.</p>'}
+drawer.addEventListener('input',e=>{if(e.target.id!=='tsq')return;clearTimeout(tsQT);const q=e.target.value.trim();tsQT=setTimeout(()=>tsFind(q),300)});
+// What the picks teach, on the same dials a swipe turns (flipMem: a artist, g genre, s styles, e era). A genre counts like a genre "yes" in the genre mix (+2),
+// and leans a little toward all of its sub-genres (+0.4 each), so styled records in it rise too. An artist tapped counts like a Want it on them (+2),
+// plus that record's sub-genres (+1.2 each) and its decade (+1). An artist added by search counts the same on the artist and decade.
+// A decade (shown only with no artists picked) counts +1.5. Swipes then add and take away as usual, so a pick is only a head start.
+function tsApply(){const m=flipMem();m.g??={};m.s??={};m.e??={};m.a??={};const add=(o,k,v)=>{if(k)o[k]=(o[k]||0)+v},S=tsShelf(),pk=TS.g.flatMap(tsArtists).filter(a=>TS.a.includes(a.id));
   for(const id of TS.g){add(m.g,id,2);for(const[,st]of TSD.subs[id]||[])for(const s of st)add(m.s,s,.4)}
-  for(const k of TS.s){const[id,l]=k.split('|'),x=(TSD.subs[id]||[]).find(y=>y[0]===l);if(x&&TS.g.includes(id))for(const s of x[1])add(m.s,s,1.2)}
-  for(const e of TS.e)add(m.e,e,1.5);flipKeep(m);SAFE.set(TSK,{g:TS.g,s:TS.s.filter(k=>TS.g.includes(k.split('|')[0])),e:TS.e,at:Date.now()});fyT=null}
+  for(const a of pk){add(m.a,norm(a.artist),2);for(const s of a.sty||[])add(m.s,String(s).toLowerCase(),1.2);add(m.e,fyEra(a),1)}
+  for(const a of TS.add){add(m.a,norm(a.artist),2);add(m.e,fyEra(a),1)}
+  const e=pk.length||TS.add.length?[]:TS.e;for(const x of e)add(m.e,x,1.5);flipKeep(m);
+  SAFE.set(TSK,{g:TS.g,s:[],a:pk.map(a=>a.artist),add:TS.add.slice(0,12),e,at:Date.now()});TS_ADDED=null;fyT=null}
 const tsPicks=()=>SAFE.get(TSK)||{};
 // Start digging looks up the covers of the first starter records for the genres picked (up to 3 seconds), so the first cards are ready.
 async function tsDone(skip){if(skip){SAFE.set(TSK,{skip:1,at:Date.now()});const b=$('#ts .tsskip');if(b)b.textContent='Finding records you’ll know'}else{tsApply();const b=$('#ts .tsgo');if(b){b.disabled=true;b.textContent='Finding records you’ll know'}
@@ -83,9 +115,13 @@ drawer.addEventListener('click',e=>{const b=e.target.closest?.('[data-t2]');if(!
   const L=k==='s'?TS2.s:TS2.e,x=k==='s'?+v:v;if(on)L.push(x);else L.splice(L.indexOf(x),1)});
 drawer.addEventListener('click',e=>{const b=e.target.closest?.('[data-ts]');if(!b||!b.closest('#ts')||!TS)return;e.preventDefault();const k=b.dataset.ts,v=b.dataset.v,y=scrollY,box=$('#ts .tsin')?.scrollTop||0;
   if(k==='go')return TS.g.length&&tsDone();if(k==='skip')return tsDone(1);if(k==='more')TS.more=true;
-  else if(k==='g'){if(TS.g.includes(v)){TS.g=TS.g.filter(x=>x!==v);TS.s=TS.s.filter(x=>!x.startsWith(v+'|'))}else if(TS.g.length<TS_MAX)TS.g.push(v);else return}
-  else if(k==='s')TS.s=TS.s.includes(v)?TS.s.filter(x=>x!==v):[...TS.s,v];else if(k==='e')TS.e=TS.e.includes(v)?TS.e.filter(x=>x!==v):[...TS.e,v];
-  tsDraw();tsSize();scrollTo(0,y);const i=$('#ts .tsin');if(i)i.scrollTop=box;$(`#ts [data-ts="${k}"][data-v="${CSS.escape(v||'')}"]`)?.focus({preventScroll:true})});
+  else if(k==='next'){if(!TS.g.length)return;TS.step=2;tsDraw();tsSize();scrollTo(0,0);return}else if(k==='back'){TS.step=1;tsDraw();tsSize();scrollTo(0,0);return}
+  else if(k==='g'){if(TS.g.includes(v))TS.g=TS.g.filter(x=>x!==v);else if(TS.g.length<TS_MAX)TS.g.push(v);else return}
+  else if(k==='a')TS.a=TS.a.includes(v)?TS.a.filter(x=>x!==v):[...TS.a,v];
+  else if(k==='add'){const a=TSQ[+v];if(!a)return;TS.add.push(a);TSQ=[]}else if(k==='rm')TS.add.splice(+v,1);
+  else if(k==='e')TS.e=TS.e.includes(v)?TS.e.filter(x=>x!==v):[...TS.e,v];
+  tsDraw();tsSize();scrollTo(0,y);const i=$('#ts .tsin');if(i)i.scrollTop=box;if(k==='add')$('#tsq')?.focus({preventScroll:true});else $(`#ts [data-ts="${k}"][data-v="${CSS.escape(v||'')}"]`)?.focus({preventScroll:true})});
+drawer.addEventListener('keydown',e=>{if(e.target.id==='tsq'&&e.key==='Enter'){e.preventDefault();clearTimeout(tsQT);tsFind(e.target.value.trim())}});
 // Fills the space between the top bar and the tab bar, like the feed, so Start digging sits in thumb reach.
 function tsSize(){const t=$('#ts');if(!t)return;const bot=[...document.querySelectorAll('nav[aria-label="Browse"],#mini[data-on]')].map(e=>e.getBoundingClientRect()).filter(b=>b.height&&b.top>innerHeight/2).reduce((m,b)=>Math.max(m,innerHeight-b.top),0);t.style.setProperty('--tsh',Math.max(420,innerHeight-t.getBoundingClientRect().top-bot-8)+'px');t.style.height='var(--tsh)'}
 addEventListener('resize',()=>$('#ts')&&tsSize());
