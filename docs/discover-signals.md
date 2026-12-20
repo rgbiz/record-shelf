@@ -61,7 +61,7 @@ Everything except the anonymous log stays in your own browser. Settings can wipe
 
 **Round 2, one card in the feed.** About 15 records in, once, for someone who did round 1 and still isn't known (below). Its chips come from the styles they've liked so far, filled in with the rest of their genres' sub-genres, plus the decade row. Done or Not now, and it never comes back.
 
-**When we stop asking ("known").** Any one of: 25 albums from Spotify playlists (counted in albums, not playlists); 25 records owned, wanted or picked (Discogs and Unsaved); or 20 strong yeses (those records plus 10-second listens and shares) that reach at least 3 sub-genres. Someone who isn't there by about record 14 gets round 2; someone who is gets no round 2. The numbers are `TS_ALB`, `TS_REC`, `TS_YES` and `TS_SPREAD` in taste-start.js. After round 2 nobody gets more chips.
+**When we stop asking ("known").** Any one of: 25 albums from Spotify playlists (counted in albums, not playlists); 25 records owned, wanted or picked (Discogs and Unsaved); or 25 strong yeses (those records plus 10-second listens and shares) that reach at least 3 sub-genres. Someone who isn't there by about record 14 gets round 2; someone who is gets no round 2. The numbers are `TS_ALB`, `TS_REC`, `TS_YES` and `TS_SPREAD` in taste-start.js. After round 2 nobody gets more chips.
 
 | Tap | Genre | Styles | Era |
 |---|---|---|---|

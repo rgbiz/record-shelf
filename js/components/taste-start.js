@@ -23,8 +23,8 @@ const tsGenres=()=>new Set(SAFE.get(TSK)?.g||[]);
 function tsPool(){if(!TS_RAW){tsData();return[]}const S=tsShelf(),g=tsGenres();if(g.size)return[...g].flatMap(id=>S[id]||[]);return fyKnown()?[]:Object.values(S).flat()}
 // When we know enough to stop asking (Rob, Dec 20, "10 feels soft"): any one of
 // 25 albums from playlists (counted in albums, not playlists), 25 records owned, wanted or picked (Discogs and Unsaved),
-// or 20 strong yeses (those records plus 10-second listens and shares, m.ny) that reach at least 3 sub-genres, so we know the shape, not one corner.
-const TS_ALB=25,TS_REC=25,TS_YES=20,TS_SPREAD=3,tsSpread=()=>Object.entries(flipMem().s||{}).filter(([k,v])=>v>=1&&!FY_BROAD.has(k)).length;
+// or 25 strong yeses (those records plus 10-second listens and shares, m.ny) that reach at least 3 sub-genres, so we know the shape, not one corner.
+const TS_ALB=25,TS_REC=25,TS_YES=25,TS_SPREAD=3,tsSpread=()=>Object.entries(flipMem().s||{}).filter(([k,v])=>v>=1&&!FY_BROAD.has(k)).length;
 const tsKnown=()=>dg2().length>=TS_ALB||tasteN()>=TS_REC||(tasteN()+(flipMem().ny||0)>=TS_YES&&tsSpread()>=TS_SPREAD);
 const tsName=id=>crates.find(c=>c.id===id)?.name||id;
 // New to Discover: nothing to go on yet, and they haven't answered (or skipped) this screen.
