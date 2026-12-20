@@ -14,8 +14,9 @@ function tsShelf(){if(TS_SHELF||!TS_RAW||typeof fyPick!=='function')return TS_SH
 const tsGenres=()=>new Set(SAFE.get(TSK)?.g||[]);
 // What the starter shelf adds to Discover: the genres picked; or, for someone we know nothing about who skipped, every genre.
 function tsPool(){if(!TS_RAW){tsData();return[]}const S=tsShelf(),g=tsGenres();if(g.size)return[...g].flatMap(id=>S[id]||[]);return fyKnown()?[]:Object.values(S).flat()}
-// When we know enough to stop asking (Rob, Dec 20): a playlist, Discogs records, or 10 strong yeses: records owned or wanted, plus 10-second listens and shares (m.ny).
-const tsKnown=()=>tasteOK()||tasteN()+(flipMem().ny||0)>=10;
+// When we know enough to stop asking (Rob, Dec 20): 10 albums from playlists, or 10 strong yeses: Discogs records owned or wanted,
+// Unsaved picks, 10-second listens and shares (m.ny). Counted in albums, not playlists, so a tiny playlist alone doesn't skip the start.
+const tsKnown=()=>dg2().length>=10||tasteN()+(flipMem().ny||0)>=10;
 const tsName=id=>crates.find(c=>c.id===id)?.name||id;
 // New to Discover: nothing to go on yet, and they haven't answered (or skipped) this screen.
 function tsNeed(){if(tsForce)return true;if(SAFE.get(TSK)||tsKnown())return false;const m=flipMem();return!Object.keys(m.a||{}).length&&!Object.keys(m.s||{}).length&&!(m.pile||[]).length}

@@ -61,7 +61,7 @@ Everything except the anonymous log stays in your own browser. Settings can wipe
 
 **Round 2, one card in the feed.** About 15 records in, once, for someone who did round 1 and still isn't known (below). Its chips come from the styles they've liked so far, filled in with the rest of their genres' sub-genres, plus the decade row. Done or Not now, and it never comes back.
 
-**When we stop asking ("known").** A playlist, or Discogs records, or 10 strong yeses: records owned or wanted plus 10-second listens and shares. Someone slow or picky who hasn't reached 10 by record 15 gets round 2; someone who has gets no round 2. After round 2 nobody gets more chips.
+**When we stop asking ("known").** 10 albums from Spotify playlists, or 10 strong yeses: Discogs records owned or wanted, Unsaved picks, 10-second listens and shares. Counted in albums, not playlists. Someone slow or picky who hasn't reached 10 by record 15 gets round 2; someone who has gets no round 2. After round 2 nobody gets more chips.
 
 | Tap | Genre | Styles | Era |
 |---|---|---|---|
