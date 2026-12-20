@@ -31,9 +31,9 @@ function browser({who='rob',pressings,test=''}={}){const store={},timers=[],call
     pressings:async a=>{calls.push(a.title);return pressings(a)},
     fetch:async(u,o={})=>{const r=await server(who,o.method||'GET',o.body&&JSON.parse(o.body));return{ok:r.status<300,json:async()=>r.d}}};
   ctx.SAFE={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){v?localStorage.setItem(k,JSON.stringify(v)):localStorage.removeItem(k)}};
-  vm.createContext(ctx);vm.runInContext(FLIPSRC+'\n'+read('js/components/pile-find.js')+'\n'+read('js/components/unsaved-sync.js')+';this.X={flipMem,flipKeep,pfReady,pfMissed,pfRun,usPull,usPush,usMerge,piled}',ctx);
+  vm.createContext(ctx);vm.runInContext(FLIPSRC+'\n'+read('js/components/pile-find.js')+'\n'+read('js/components/unsaved-sync.js')+';this.X={flipMem,flipKeep,pfReady,pfMissed,pfRun,usPull,usPush,usMerge,piled,US,PF}',ctx);
   const X=ctx.X;timers.length=0;
-  const settle=async()=>{for(let n=0;n<40;n++){await new Promise(r=>setImmediate(r));if(timers.length)timers.shift()();else{await new Promise(r=>setImmediate(r));if(!timers.length)break}}};
+  const settle=async()=>{for(let n=0;n<400;n++){await new Promise(r=>setTimeout(r,2));if(timers.length)timers.shift()();else if(!X.US.busy&&!X.PF.on)break}};
   const tap=(id,kind)=>{const m=X.flipMem(),had=m.pile.find(p=>p.id===id);m.pile=m.pile.filter(p=>p.id!==id);if(!had||had.kind!==kind)m.pile.push({id,kind,artist:'Artist '+id,title:'Album '+id});X.flipKeep(m);now+=1000};
   const pile=()=>X.flipMem().pile;
   return{ctx,X,store,calls,tap,pile,settle,tick:ms=>{now+=ms},ids:()=>pile().map(p=>p.id+':'+p.kind).join(' ')}}
