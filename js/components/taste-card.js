@@ -14,7 +14,7 @@ function tcDue(){if(!FD||FD.mode!=='foryou'||FD.tcR)return false;if(tcForce==='1
 // Each record you move past: any yes resets the run, anything else adds one.
 function tcPass(a){if(!FD||!a)return;const k=fl.mark?.get(a.id),yes=k==='want'||k==='got'||fyHeard.has(a.id)||fyLiked.has(a.id)||fyShared.has(a.id);FD.cold=yes?0:(FD.cold||0)+1}
 // After landing on a record: a run of 8 with no yes puts the "Not feeling these?" card next.
-function tcCheck(){if(!FD||FD.mode!=='foryou'||FD.tcC||(FD.cold||0)<TC_COLD)return;FD.tcC=1;tcPut('cold')}
+function tcCheck(){if(!FD||FD.mode!=='foryou'||FD.tcC||(FD.cold||0)<TC_COLD||FD.l.slice(Math.max(0,FD.i-5),FD.i+6).some(x=>x.tc))return;FD.tcC=1;tcPut('cold')}// Never two taste cards within 5 records of each other.
 function tcPut(kind){if(!FD?.el)return;const x={k:++fdKey,tc:kind},j=FD.i+1;FD.l.splice(j,0,x);const l=$('#fdl'),nx=FD.l[j+1],s=nx&&l?.querySelector(`[data-k="${nx.k}"]`),h=tcSlide(x);
   if(s)s.insertAdjacentHTML('beforebegin',h);else l?.insertAdjacentHTML('beforeend',h);const el=l?.querySelector(`[data-k="${x.k}"]`);if(el)FD.obs?.observe(el)}
 // Seeing a check-in counts as shown: the weekly one waits another week, and "Getting closer" never comes back.

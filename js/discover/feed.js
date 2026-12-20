@@ -37,7 +37,7 @@ const fdPath=()=>{const a=FD?.el?.isConnected&&FD.l[FD.i]?.a;return a?'/discover
 // Deal n more records onto the end. When the crate truly has nothing left, the last card says so.
 function fdMore(n){if(!FD||FD.l.some(x=>x.end))return[];const got=flipDeal(n).filter(a=>!FD.l.some(x=>x.a===a)).map(a=>({k:++fdKey,a,why:fl.why?.get(a.id)||''}));if(!got.length)got.push({k:++fdKey,end:'out'});
   // About 10 records in, once, for someone we still don't know well: the taste card as "Getting closer" (taste-card.js; it replaced the round-2 chips Dec 20).
-  else if(FD.mode==='foryou'&&(FD.l.length>=10||tsForce2)&&!FD.l.some(x=>x.tc==='r2')&&tsR2Due()&&typeof tcSlide==='function'){FD.tcR=1;got.splice(1,0,{k:++fdKey,tc:'r2'})}
+  else if(FD.mode==='foryou'&&(FD.l.length>=10||tsForce2)&&!FD.l.some(x=>x.tc==='r2')&&!FD.l.slice(-6).some(x=>x.tc)&&tsR2Due()&&typeof tcSlide==='function'){FD.tcR=1;got.splice(1,0,{k:++fdKey,tc:'r2'})}
   // Your taste as a card (taste-card.js): the weekly check-in slots in like round 2; "Not feeling these?" comes from fdLand.
   if(got[0]&&!got[0].end&&!got.some(x=>x.tc)&&typeof tcDue==='function'&&(FD.l.length>=20||tcForce)){if(tcForce==='cold'&&!FD.tcC){FD.tcC=1;got.splice(1,0,{k:++fdKey,tc:'cold'})}else if(tcDue()){FD.tcR=1;got.splice(1,0,{k:++fdKey,tc:'week'})}}
   FD.l.push(...got);return got}
