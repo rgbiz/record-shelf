@@ -28,7 +28,7 @@ function tuLift(a){const h=tuGet().more.filter(x=>tuHit(a,x));if(!h.length)retur
 const tuHits=a=>tuGet().more.filter(x=>tuHit(a,x)).length;
 // The tune slot takes your More of chips in turn (pop, then the '90s, then Brand New…), so each one you asked for shows up, not only the ones your swipes already favor.
 // Within a turn the best-scoring match wins, and a record that matches more of your chips scores higher, so pop + the '90s leans to '90s pop.
-function tuRound(L){const m=tuGet().more;if(!m.length)return[];for(let k=0;k<m.length;k++){const i=((fl.tri||0)+k)%m.length,hit=L.filter(a=>tuHit(a,m[i]));if(hit.length){fl.tri=i+1;return hit}}return[]}
+function tuRound(L){const m=tuGet().more;if(!m.length)return[];for(let k=0;k<m.length;k++){const j=((fl.tri||0)+k)%m.length,i=m.length-1-j,hit=L.filter(a=>tuHit(a,m[i]));if(hit.length){fl.tri=j+1;return hit}}return[]}// Newest chip first, so what you just added shows up on the next turn.
 // More of a genre (or one of its sub-genres) brings that genre's starter shelf into the pool, so there are records to show.
 function tuPool(){const t=tuGet(),g=new Set(t.more.map(x=>x.t==='g'?x.v:x.t==='s'?x.v.split('|')[0]:'').filter(Boolean)),S=g.size&&typeof tsShelf==='function'?tsShelf():{};
   return[...[...g].flatMap(id=>S[id]||[]),...t.more.filter(x=>x.t==='a').flatMap(x=>tuArt(x))]}
