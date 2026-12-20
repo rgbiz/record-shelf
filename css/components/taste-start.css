@@ -1,0 +1,22 @@
+/* The start screen in Discover: genre, sub-genre and decade chips, then Start digging. Dark like the feed, gold when picked. */
+.ts{position:relative;display:flex;flex-direction:column;background:#151515;color:#fff;border-radius:14px;min-height:var(--tsh,560px);overflow:hidden}
+.tsin{flex:1;overflow-y:auto;padding:26px 20px 18px;-webkit-overflow-scrolling:touch}
+.tsload{padding:40px 20px;opacity:.7}
+.tsh{font-size:30px;margin:0 0 8px}
+.tsp{margin:0 0 20px;color:#c9c9cc;font-size:16px;max-width:34em}
+.tsg{margin:0 0 20px}.tsg h4{margin:0 0 10px;font-size:15px;font-weight:700;letter-spacing:.02em;text-transform:uppercase}.tsg h4 small{margin-left:6px;font-size:13px;font-weight:500;letter-spacing:0;text-transform:none;color:#a5a5aa}
+.tscs{display:flex;flex-wrap:wrap;gap:8px}
+.tsc{min-height:42px;padding:0 16px;border-radius:999px;background:#2a2a2d;color:#fff;font-weight:700;font-size:15px;line-height:1;transition:background .15s,color .15s,transform .1s}
+.tsc:active{transform:scale(.96)}.tsc.on{background:#e6b422;color:#111}.tsc[aria-disabled="true"]{opacity:.38}
+.tsc.tsmore{background:none;box-shadow:inset 0 0 0 1.5px #5a5a5e;color:#d6d6d9}
+.tssub{margin:14px 0 0;padding:12px 12px 14px;border-radius:12px;background:#1f1f22;border-left:3px solid #e6b422}.tssub p{margin:0 0 10px;font-size:14px;color:#c9c9cc}.tssub b{color:#fff}
+.tssub .tsc{min-height:36px;font-size:14px;padding:0 14px;background:#2e2e31}.tssub .tsc.on{background:#e6b422;color:#111}
+.tsbar{display:grid;gap:6px;padding:12px 20px 14px;background:linear-gradient(#15151500,#151515 24%);border-top:1px solid #ffffff14}
+.tsgo{background:#e6b422;color:#111;border-radius:999px;width:100%;text-align:center}.tsgo:disabled{background:#3a3a3d;color:#b9b9bc;opacity:1}
+.tsskip{justify-self:center;font-size:14px;color:#a5a5aa;padding:6px 10px;text-decoration:underline;text-underline-offset:3px}
+@media (min-width:700px){.ts{max-width:760px;margin:0 auto}.tsin{padding:34px 36px 20px}.tsh{font-size:38px}.tsbar{grid-template-columns:auto auto;justify-content:start;align-items:center;gap:16px;padding:14px 36px 18px}.tsgo{width:auto;padding:0 34px}}
+/* Round 2: one dark card in the feed, about 15 records in. */
+.ts2c{background:#151515;color:#fff;max-width:420px;text-align:left;box-shadow:0 0 0 1px #ffffff1f}.ts2c h3{font-size:26px}.ts2c>p{color:#c9c9cc}
+.ts2c .tscs{margin:0 0 6px}.ts2c .tsc{min-height:38px;font-size:14px;padding:0 14px}.ts2c .tsc[aria-pressed="true"]{background:#e6b422;color:#111}
+.ts2d{font-size:14px;color:#c9c9cc;margin:12px 0 8px!important}
+.ts2c .ctl{justify-content:flex-start;align-items:center;gap:14px;margin-top:14px}.ts2c .tsgo{width:auto;padding:0 30px}

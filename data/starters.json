@@ -1,0 +1,3043 @@
+{
+"about": "Starter shelf for Discover (js/components/taste-start.js, Rob Dec 20): well-known records per genre, spread across the decades, so someone new sees names they know first. sty = Discogs-style sub-genres (lower case). Covers are looked up on Apple Music in the browser, like critics' picks. Not Legends and not counted anywhere: Discover only.",
+"genres": {
+"pop": [
+{
+"artist": "Madonna",
+"title": "Like a Prayer",
+"year": 1989,
+"sty": [
+"pop",
+"dance-pop",
+"synth-pop"
+]
+},
+{
+"artist": "Whitney Houston",
+"title": "Whitney Houston",
+"year": 1985,
+"sty": [
+"pop",
+"ballad",
+"contemporary r&b"
+]
+},
+{
+"artist": "Britney Spears",
+"title": "...Baby One More Time",
+"year": 1999,
+"sty": [
+"pop",
+"dance-pop"
+]
+},
+{
+"artist": "Adele",
+"title": "21",
+"year": 2011,
+"sty": [
+"pop",
+"soul",
+"ballad",
+"singer-songwriter"
+]
+},
+{
+"artist": "Taylor Swift",
+"title": "Fearless",
+"year": 2008,
+"sty": [
+"country pop",
+"pop",
+"singer-songwriter"
+]
+},
+{
+"artist": "Taylor Swift",
+"title": "folklore",
+"year": 2020,
+"sty": [
+"indie folk",
+"singer-songwriter",
+"pop"
+]
+},
+{
+"artist": "Lady Gaga",
+"title": "The Fame",
+"year": 2008,
+"sty": [
+"pop",
+"dance-pop",
+"electropop"
+]
+},
+{
+"artist": "Billie Eilish",
+"title": "When We All Fall Asleep, Where Do We Go?",
+"year": 2019,
+"sty": [
+"pop",
+"electropop",
+"alternative pop"
+]
+},
+{
+"artist": "Olivia Rodrigo",
+"title": "SOUR",
+"year": 2021,
+"sty": [
+"pop",
+"pop rock",
+"pop punk"
+]
+},
+{
+"artist": "Harry Styles",
+"title": "Harry's House",
+"year": 2022,
+"sty": [
+"pop",
+"pop rock",
+"synth-pop"
+]
+},
+{
+"artist": "Dua Lipa",
+"title": "Future Nostalgia",
+"year": 2020,
+"sty": [
+"pop",
+"dance-pop",
+"nu disco"
+]
+},
+{
+"artist": "Sabrina Carpenter",
+"title": "Short n' Sweet",
+"year": 2024,
+"sty": [
+"pop",
+"singer-songwriter"
+]
+},
+{
+"artist": "ABBA",
+"title": "Arrival",
+"year": 1976,
+"sty": [
+"pop",
+"pop rock",
+"disco"
+]
+},
+{
+"artist": "Elton John",
+"title": "Goodbye Yellow Brick Road",
+"year": 1973,
+"sty": [
+"pop rock",
+"soft rock",
+"singer-songwriter"
+]
+},
+{
+"artist": "BTS",
+"title": "Map of the Soul: 7",
+"year": 2020,
+"sty": [
+"k-pop",
+"pop"
+]
+}
+],
+"country": [
+{
+"artist": "Garth Brooks",
+"title": "No Fences",
+"year": 1990,
+"sty": [
+"country",
+"contemporary country"
+]
+},
+{
+"artist": "Shania Twain",
+"title": "Come On Over",
+"year": 1997,
+"sty": [
+"country pop",
+"pop"
+]
+},
+{
+"artist": "The Chicks",
+"title": "Wide Open Spaces",
+"year": 1998,
+"sty": [
+"country pop",
+"contemporary country",
+"bluegrass"
+]
+},
+{
+"artist": "Carrie Underwood",
+"title": "Some Hearts",
+"year": 2005,
+"sty": [
+"country pop",
+"contemporary country"
+]
+},
+{
+"artist": "Chris Stapleton",
+"title": "Traveller",
+"year": 2015,
+"sty": [
+"country",
+"americana",
+"outlaw country",
+"southern rock"
+]
+},
+{
+"artist": "Luke Combs",
+"title": "This One's for You",
+"year": 2017,
+"sty": [
+"country",
+"contemporary country"
+]
+},
+{
+"artist": "Morgan Wallen",
+"title": "Dangerous: The Double Album",
+"year": 2021,
+"sty": [
+"country",
+"contemporary country",
+"country pop"
+]
+},
+{
+"artist": "Zach Bryan",
+"title": "American Heartbreak",
+"year": 2022,
+"sty": [
+"country",
+"americana",
+"alternative country"
+]
+},
+{
+"artist": "Lainey Wilson",
+"title": "Bell Bottom Country",
+"year": 2022,
+"sty": [
+"country",
+"contemporary country",
+"country rock"
+]
+},
+{
+"artist": "Patsy Cline",
+"title": "Patsy Cline's Greatest Hits",
+"year": 1967,
+"sty": [
+"country",
+"traditional country"
+]
+},
+{
+"artist": "Merle Haggard",
+"title": "Mama Tried",
+"year": 1968,
+"sty": [
+"country",
+"honky tonk",
+"traditional country"
+]
+},
+{
+"artist": "Waylon Jennings",
+"title": "Dreaming My Dreams",
+"year": 1975,
+"sty": [
+"country",
+"outlaw country"
+]
+},
+{
+"artist": "Alison Krauss & Union Station",
+"title": "So Long So Wrong",
+"year": 1997,
+"sty": [
+"bluegrass",
+"country"
+]
+},
+{
+"artist": "Sturgill Simpson",
+"title": "Metamodern Sounds in Country Music",
+"year": 2014,
+"sty": [
+"country",
+"outlaw country",
+"americana"
+]
+},
+{
+"artist": "Brooks & Dunn",
+"title": "Brand New Man",
+"year": 1991,
+"sty": [
+"country",
+"contemporary country",
+"honky tonk"
+]
+}
+],
+"hip-hop": [
+{
+"artist": "Nas",
+"title": "Illmatic",
+"year": 1994,
+"sty": [
+"hip hop",
+"east coast hip hop",
+"boom bap"
+]
+},
+{
+"artist": "The Notorious B.I.G.",
+"title": "Ready to Die",
+"year": 1994,
+"sty": [
+"hip hop",
+"east coast hip hop",
+"gangsta rap"
+]
+},
+{
+"artist": "Dr. Dre",
+"title": "The Chronic",
+"year": 1992,
+"sty": [
+"hip hop",
+"west coast hip hop",
+"g-funk",
+"gangsta rap"
+]
+},
+{
+"artist": "OutKast",
+"title": "Aquemini",
+"year": 1998,
+"sty": [
+"hip hop",
+"conscious hip hop"
+]
+},
+{
+"artist": "Jay-Z",
+"title": "The Blueprint",
+"year": 2001,
+"sty": [
+"hip hop",
+"east coast hip hop"
+]
+},
+{
+"artist": "Kanye West",
+"title": "The College Dropout",
+"year": 2004,
+"sty": [
+"hip hop",
+"conscious hip hop",
+"pop rap"
+]
+},
+{
+"artist": "Eminem",
+"title": "The Marshall Mathers LP",
+"year": 2000,
+"sty": [
+"hip hop",
+"hardcore hip hop"
+]
+},
+{
+"artist": "Kendrick Lamar",
+"title": "good kid, m.A.A.d city",
+"year": 2012,
+"sty": [
+"hip hop",
+"west coast hip hop",
+"conscious hip hop"
+]
+},
+{
+"artist": "Drake",
+"title": "Take Care",
+"year": 2011,
+"sty": [
+"hip hop",
+"pop rap",
+"contemporary r&b"
+]
+},
+{
+"artist": "Travis Scott",
+"title": "ASTROWORLD",
+"year": 2018,
+"sty": [
+"hip hop",
+"trap"
+]
+},
+{
+"artist": "A Tribe Called Quest",
+"title": "The Low End Theory",
+"year": 1991,
+"sty": [
+"hip hop",
+"jazz rap",
+"conscious hip hop"
+]
+},
+{
+"artist": "Wu-Tang Clan",
+"title": "Enter the Wu-Tang (36 Chambers)",
+"year": 1993,
+"sty": [
+"hip hop",
+"east coast hip hop",
+"hardcore hip hop"
+]
+},
+{
+"artist": "MF DOOM",
+"title": "Mm..Food",
+"year": 2004,
+"sty": [
+"hip hop",
+"underground hip hop",
+"abstract hip hop"
+]
+},
+{
+"artist": "Tyler, The Creator",
+"title": "IGOR",
+"year": 2019,
+"sty": [
+"hip hop",
+"alternative hip hop",
+"neo soul"
+]
+}
+],
+"indie": [
+{
+"artist": "Radiohead",
+"title": "OK Computer",
+"year": 1997,
+"sty": [
+"alternative rock",
+"art rock"
+]
+},
+{
+"artist": "The Strokes",
+"title": "Is This It",
+"year": 2001,
+"sty": [
+"indie rock",
+"post-punk revival",
+"garage rock"
+]
+},
+{
+"artist": "Arctic Monkeys",
+"title": "AM",
+"year": 2013,
+"sty": [
+"indie rock",
+"alternative rock"
+]
+},
+{
+"artist": "The National",
+"title": "Boxer",
+"year": 2007,
+"sty": [
+"indie rock"
+]
+},
+{
+"artist": "Vampire Weekend",
+"title": "Vampire Weekend",
+"year": 2008,
+"sty": [
+"indie rock",
+"indie pop"
+]
+},
+{
+"artist": "The Killers",
+"title": "Hot Fuss",
+"year": 2004,
+"sty": [
+"indie rock",
+"post-punk revival",
+"synth-pop"
+]
+},
+{
+"artist": "Pixies",
+"title": "Doolittle",
+"year": 1989,
+"sty": [
+"alternative rock",
+"indie rock",
+"noise pop"
+]
+},
+{
+"artist": "Pearl Jam",
+"title": "Ten",
+"year": 1991,
+"sty": [
+"alternative rock",
+"grunge"
+]
+},
+{
+"artist": "The Smiths",
+"title": "The Queen Is Dead",
+"year": 1986,
+"sty": [
+"indie rock",
+"indie pop"
+]
+},
+{
+"artist": "Phoebe Bridgers",
+"title": "Punisher",
+"year": 2020,
+"sty": [
+"indie folk",
+"indie rock",
+"singer-songwriter"
+]
+},
+{
+"artist": "Fleet Foxes",
+"title": "Fleet Foxes",
+"year": 2008,
+"sty": [
+"indie folk"
+]
+},
+{
+"artist": "Beach House",
+"title": "Teen Dream",
+"year": 2010,
+"sty": [
+"dream pop",
+"indie pop"
+]
+},
+{
+"artist": "Modest Mouse",
+"title": "The Moon & Antarctica",
+"year": 2000,
+"sty": [
+"indie rock",
+"lo-fi"
+]
+},
+{
+"artist": "boygenius",
+"title": "the record",
+"year": 2023,
+"sty": [
+"indie rock",
+"indie folk"
+]
+}
+],
+"classic-rock": [
+{
+"artist": "The Beatles",
+"title": "Abbey Road",
+"year": 1969,
+"sty": [
+"pop rock",
+"rock"
+]
+},
+{
+"artist": "Bruce Springsteen",
+"title": "Born to Run",
+"year": 1975,
+"sty": [
+"heartland rock",
+"roots rock"
+]
+},
+{
+"artist": "Eagles",
+"title": "Hotel California",
+"year": 1976,
+"sty": [
+"soft rock",
+"country rock"
+]
+},
+{
+"artist": "Queen",
+"title": "A Night at the Opera",
+"year": 1975,
+"sty": [
+"hard rock",
+"art rock",
+"arena rock"
+]
+},
+{
+"artist": "AC/DC",
+"title": "Back in Black",
+"year": 1980,
+"sty": [
+"hard rock",
+"arena rock"
+]
+},
+{
+"artist": "Tom Petty",
+"title": "Full Moon Fever",
+"year": 1989,
+"sty": [
+"heartland rock",
+"roots rock"
+]
+},
+{
+"artist": "Creedence Clearwater Revival",
+"title": "Cosmo's Factory",
+"year": 1970,
+"sty": [
+"roots rock",
+"blues rock"
+]
+},
+{
+"artist": "The Who",
+"title": "Who's Next",
+"year": 1971,
+"sty": [
+"hard rock",
+"arena rock"
+]
+},
+{
+"artist": "Aerosmith",
+"title": "Toys in the Attic",
+"year": 1975,
+"sty": [
+"hard rock",
+"blues rock"
+]
+},
+{
+"artist": "Crosby, Stills, Nash & Young",
+"title": "Déjà Vu",
+"year": 1970,
+"sty": [
+"folk rock"
+]
+},
+{
+"artist": "The Allman Brothers Band",
+"title": "At Fillmore East",
+"year": 1971,
+"sty": [
+"blues rock",
+"southern rock"
+]
+},
+{
+"artist": "Van Morrison",
+"title": "Moondance",
+"year": 1970,
+"sty": [
+"folk rock",
+"blues rock"
+]
+},
+{
+"artist": "Guns N' Roses",
+"title": "Appetite for Destruction",
+"year": 1987,
+"sty": [
+"hard rock",
+"heavy metal"
+]
+},
+{
+"artist": "The Doors",
+"title": "The Doors",
+"year": 1967,
+"sty": [
+"psychedelic rock",
+"acid rock"
+]
+}
+],
+"soul": [
+{
+"artist": "Stevie Wonder",
+"title": "Songs in the Key of Life",
+"year": 1976,
+"sty": [
+"soul",
+"pop soul",
+"funk"
+]
+},
+{
+"artist": "Al Green",
+"title": "Let's Stay Together",
+"year": 1972,
+"sty": [
+"soul",
+"southern soul"
+]
+},
+{
+"artist": "The Supremes",
+"title": "Where Did Our Love Go",
+"year": 1964,
+"sty": [
+"soul",
+"pop soul",
+"motown"
+]
+},
+{
+"artist": "Sam Cooke",
+"title": "Ain't That Good News",
+"year": 1964,
+"sty": [
+"soul",
+"pop soul"
+]
+},
+{
+"artist": "D'Angelo",
+"title": "Voodoo",
+"year": 2000,
+"sty": [
+"neo soul",
+"soul"
+]
+},
+{
+"artist": "Erykah Badu",
+"title": "Baduizm",
+"year": 1997,
+"sty": [
+"neo soul",
+"soul"
+]
+},
+{
+"artist": "Amy Winehouse",
+"title": "Back to Black",
+"year": 2006,
+"sty": [
+"soul",
+"pop soul"
+]
+},
+{
+"artist": "Alicia Keys",
+"title": "Songs in A Minor",
+"year": 2001,
+"sty": [
+"contemporary r&b",
+"neo soul"
+]
+},
+{
+"artist": "Beyoncé",
+"title": "Lemonade",
+"year": 2016,
+"sty": [
+"contemporary r&b",
+"pop"
+]
+},
+{
+"artist": "Frank Ocean",
+"title": "Blonde",
+"year": 2016,
+"sty": [
+"alternative r&b"
+]
+},
+{
+"artist": "SZA",
+"title": "SOS",
+"year": 2022,
+"sty": [
+"contemporary r&b",
+"alternative r&b"
+]
+},
+{
+"artist": "Bill Withers",
+"title": "Just as I Am",
+"year": 1971,
+"sty": [
+"soul",
+"singer-songwriter"
+]
+},
+{
+"artist": "Curtis Mayfield",
+"title": "Curtis",
+"year": 1970,
+"sty": [
+"psychedelic soul",
+"progressive soul"
+]
+},
+{
+"artist": "Mahalia Jackson",
+"title": "Live at Newport 1958",
+"year": 1959,
+"sty": [
+"gospel"
+]
+}
+],
+"punk": [
+{
+"artist": "The Clash",
+"title": "London Calling",
+"year": 1979,
+"sty": [
+"punk rock",
+"post-punk"
+]
+},
+{
+"artist": "Blink-182",
+"title": "Enema of the State",
+"year": 1999,
+"sty": [
+"pop punk",
+"skate punk"
+]
+},
+{
+"artist": "The Offspring",
+"title": "Smash",
+"year": 1994,
+"sty": [
+"punk rock",
+"skate punk"
+]
+},
+{
+"artist": "Black Flag",
+"title": "Damaged",
+"year": 1981,
+"sty": [
+"hardcore punk",
+"hardcore"
+]
+},
+{
+"artist": "Minor Threat",
+"title": "Complete Discography",
+"year": 1989,
+"sty": [
+"hardcore punk",
+"hardcore"
+]
+},
+{
+"artist": "Fugazi",
+"title": "Repeater",
+"year": 1990,
+"sty": [
+"post-hardcore"
+]
+},
+{
+"artist": "At the Drive-In",
+"title": "Relationship of Command",
+"year": 2000,
+"sty": [
+"post-hardcore"
+]
+},
+{
+"artist": "Refused",
+"title": "The Shape of Punk to Come",
+"year": 1998,
+"sty": [
+"post-hardcore",
+"hardcore"
+]
+},
+{
+"artist": "My Chemical Romance",
+"title": "The Black Parade",
+"year": 2006,
+"sty": [
+"emo",
+"pop punk"
+]
+},
+{
+"artist": "Jimmy Eat World",
+"title": "Bleed American",
+"year": 2001,
+"sty": [
+"emo",
+"pop punk"
+]
+},
+{
+"artist": "Rancid",
+"title": "...And Out Come the Wolves",
+"year": 1995,
+"sty": [
+"punk rock",
+"ska"
+]
+},
+{
+"artist": "Paramore",
+"title": "Riot!",
+"year": 2007,
+"sty": [
+"pop punk",
+"emo"
+]
+},
+{
+"artist": "The Stooges",
+"title": "Fun House",
+"year": 1970,
+"sty": [
+"proto-punk",
+"punk rock"
+]
+},
+{
+"artist": "Turnstile",
+"title": "Glow On",
+"year": 2021,
+"sty": [
+"hardcore",
+"post-hardcore"
+]
+}
+],
+"metal": [
+{
+"artist": "Metallica",
+"title": "Metallica",
+"year": 1991,
+"sty": [
+"heavy metal",
+"thrash metal"
+]
+},
+{
+"artist": "Megadeth",
+"title": "Rust in Peace",
+"year": 1990,
+"sty": [
+"thrash metal",
+"speed metal"
+]
+},
+{
+"artist": "Judas Priest",
+"title": "British Steel",
+"year": 1980,
+"sty": [
+"heavy metal"
+]
+},
+{
+"artist": "Ozzy Osbourne",
+"title": "Blizzard of Ozz",
+"year": 1980,
+"sty": [
+"heavy metal"
+]
+},
+{
+"artist": "Pantera",
+"title": "Vulgar Display of Power",
+"year": 1992,
+"sty": [
+"heavy metal",
+"thrash metal"
+]
+},
+{
+"artist": "Tool",
+"title": "Lateralus",
+"year": 2001,
+"sty": [
+"alternative metal",
+"progressive rock"
+]
+},
+{
+"artist": "Deftones",
+"title": "White Pony",
+"year": 2000,
+"sty": [
+"alternative metal",
+"nu metal"
+]
+},
+{
+"artist": "Linkin Park",
+"title": "Hybrid Theory",
+"year": 2000,
+"sty": [
+"nu metal",
+"alternative metal"
+]
+},
+{
+"artist": "Korn",
+"title": "Korn",
+"year": 1994,
+"sty": [
+"nu metal"
+]
+},
+{
+"artist": "Mastodon",
+"title": "Leviathan",
+"year": 2004,
+"sty": [
+"sludge metal",
+"heavy metal"
+]
+},
+{
+"artist": "Sleep",
+"title": "Holy Mountain",
+"year": 1992,
+"sty": [
+"doom metal",
+"stoner rock"
+]
+},
+{
+"artist": "Death",
+"title": "Symbolic",
+"year": 1995,
+"sty": [
+"death metal"
+]
+},
+{
+"artist": "Gojira",
+"title": "From Mars to Sirius",
+"year": 2005,
+"sty": [
+"death metal",
+"heavy metal"
+]
+},
+{
+"artist": "Killswitch Engage",
+"title": "The End of Heartache",
+"year": 2004,
+"sty": [
+"metalcore"
+]
+}
+],
+"folk": [
+{
+"artist": "Nick Drake",
+"title": "Pink Moon",
+"year": 1972,
+"sty": [
+"folk",
+"singer-songwriter"
+]
+},
+{
+"artist": "Cat Stevens",
+"title": "Tea for the Tillerman",
+"year": 1970,
+"sty": [
+"folk rock",
+"singer-songwriter"
+]
+},
+{
+"artist": "James Taylor",
+"title": "Sweet Baby James",
+"year": 1970,
+"sty": [
+"singer-songwriter",
+"folk rock"
+]
+},
+{
+"artist": "Tracy Chapman",
+"title": "Tracy Chapman",
+"year": 1988,
+"sty": [
+"singer-songwriter",
+"contemporary folk"
+]
+},
+{
+"artist": "Sufjan Stevens",
+"title": "Carrie & Lowell",
+"year": 2015,
+"sty": [
+"indie folk",
+"singer-songwriter"
+]
+},
+{
+"artist": "Iron & Wine",
+"title": "Our Endless Numbered Days",
+"year": 2004,
+"sty": [
+"indie folk"
+]
+},
+{
+"artist": "Mumford & Sons",
+"title": "Sigh No More",
+"year": 2009,
+"sty": [
+"folk rock",
+"indie folk"
+]
+},
+{
+"artist": "The Lumineers",
+"title": "The Lumineers",
+"year": 2012,
+"sty": [
+"indie folk",
+"americana"
+]
+},
+{
+"artist": "Gillian Welch",
+"title": "Time (The Revelator)",
+"year": 2001,
+"sty": [
+"americana",
+"contemporary folk"
+]
+},
+{
+"artist": "Neil Young",
+"title": "Harvest",
+"year": 1972,
+"sty": [
+"folk rock",
+"country rock"
+]
+},
+{
+"artist": "Leonard Cohen",
+"title": "Songs of Leonard Cohen",
+"year": 1967,
+"sty": [
+"folk",
+"singer-songwriter"
+]
+},
+{
+"artist": "Fairport Convention",
+"title": "Liege & Lief",
+"year": 1969,
+"sty": [
+"folk rock",
+"psychedelic folk"
+]
+},
+{
+"artist": "Brandi Carlile",
+"title": "By the Way, I Forgive You",
+"year": 2018,
+"sty": [
+"americana",
+"singer-songwriter"
+]
+},
+{
+"artist": "Noah Kahan",
+"title": "Stick Season",
+"year": 2022,
+"sty": [
+"indie folk",
+"folk pop"
+]
+}
+],
+"jazz": [
+{
+"artist": "John Coltrane",
+"title": "Blue Train",
+"year": 1958,
+"sty": [
+"hard bop"
+]
+},
+{
+"artist": "Art Blakey & The Jazz Messengers",
+"title": "Moanin'",
+"year": 1958,
+"sty": [
+"hard bop"
+]
+},
+{
+"artist": "Charles Mingus",
+"title": "Mingus Ah Um",
+"year": 1959,
+"sty": [
+"hard bop",
+"post-bop"
+]
+},
+{
+"artist": "Thelonious Monk",
+"title": "Brilliant Corners",
+"year": 1957,
+"sty": [
+"bebop",
+"hard bop"
+]
+},
+{
+"artist": "Charlie Parker",
+"title": "Bird and Diz",
+"year": 1952,
+"sty": [
+"bebop"
+]
+},
+{
+"artist": "Chet Baker",
+"title": "Chet Baker Sings",
+"year": 1954,
+"sty": [
+"cool jazz",
+"vocal"
+]
+},
+{
+"artist": "Bill Evans Trio",
+"title": "Waltz for Debby",
+"year": 1962,
+"sty": [
+"cool jazz",
+"modal jazz"
+]
+},
+{
+"artist": "Pharoah Sanders",
+"title": "Karma",
+"year": 1969,
+"sty": [
+"spiritual jazz",
+"free jazz"
+]
+},
+{
+"artist": "Ornette Coleman",
+"title": "The Shape of Jazz to Come",
+"year": 1959,
+"sty": [
+"free jazz",
+"avant-garde jazz"
+]
+},
+{
+"artist": "Weather Report",
+"title": "Heavy Weather",
+"year": 1977,
+"sty": [
+"jazz fusion"
+]
+},
+{
+"artist": "Miles Davis",
+"title": "Bitches Brew",
+"year": 1970,
+"sty": [
+"jazz fusion"
+]
+},
+{
+"artist": "Stan Getz & João Gilberto",
+"title": "Getz/Gilberto",
+"year": 1964,
+"sty": [
+"bossa nova",
+"cool jazz"
+]
+},
+{
+"artist": "Ella Fitzgerald & Louis Armstrong",
+"title": "Ella and Louis",
+"year": 1956,
+"sty": [
+"vocal",
+"swing"
+]
+},
+{
+"artist": "Lee Morgan",
+"title": "The Sidewinder",
+"year": 1964,
+"sty": [
+"hard bop",
+"soul jazz"
+]
+}
+],
+"house": [
+{
+"artist": "Daft Punk",
+"title": "Discovery",
+"year": 2001,
+"sty": [
+"french house",
+"nu disco"
+]
+},
+{
+"artist": "Stardust",
+"title": "Music Sounds Better with You",
+"year": 1998,
+"sty": [
+"french house",
+"disco house"
+]
+},
+{
+"artist": "Fred again..",
+"title": "Actual Life (April 14 - December 17 2020)",
+"year": 2021,
+"sty": [
+"house",
+"uk garage"
+]
+},
+{
+"artist": "Kerri Chandler",
+"title": "Computer Games",
+"year": 2008,
+"sty": [
+"deep house"
+]
+},
+{
+"artist": "Larry Heard",
+"title": "Sceneries Not Songs, Volume One",
+"year": 1994,
+"sty": [
+"deep house"
+]
+},
+{
+"artist": "Frankie Knuckles",
+"title": "Beyond the Mix",
+"year": 1991,
+"sty": [
+"house",
+"garage house"
+]
+},
+{
+"artist": "Masters at Work",
+"title": "Our Time Is Coming",
+"year": 2002,
+"sty": [
+"house",
+"garage house"
+]
+},
+{
+"artist": "Phuture",
+"title": "Acid Tracks",
+"year": 1987,
+"sty": [
+"acid house"
+]
+},
+{
+"artist": "Deadmau5",
+"title": "4x4=12",
+"year": 2010,
+"sty": [
+"progressive house",
+"electro house"
+]
+},
+{
+"artist": "Kaytranada",
+"title": "99.9%",
+"year": 2016,
+"sty": [
+"house",
+"alternative r&b"
+]
+},
+{
+"artist": "Peggy Gou",
+"title": "I Hear You",
+"year": 2024,
+"sty": [
+"house",
+"deep house"
+]
+},
+{
+"artist": "Fatboy Slim",
+"title": "You've Come a Long Way, Baby",
+"year": 1998,
+"sty": [
+"big beat",
+"house"
+]
+}
+],
+"latin": [
+{
+"artist": "Santana",
+"title": "Abraxas",
+"year": 1970,
+"sty": [
+"latin rock",
+"latin"
+]
+},
+{
+"artist": "Héctor Lavoe",
+"title": "La Voz",
+"year": 1975,
+"sty": [
+"salsa"
+]
+},
+{
+"artist": "Marc Anthony",
+"title": "Contra la Corriente",
+"year": 1997,
+"sty": [
+"salsa"
+]
+},
+{
+"artist": "Bad Bunny",
+"title": "Un Verano Sin Ti",
+"year": 2022,
+"sty": [
+"reggaeton",
+"trap latino"
+]
+},
+{
+"artist": "Daddy Yankee",
+"title": "Barrio Fino",
+"year": 2004,
+"sty": [
+"reggaeton"
+]
+},
+{
+"artist": "Karol G",
+"title": "Mañana Será Bonito",
+"year": 2023,
+"sty": [
+"reggaeton"
+]
+},
+{
+"artist": "Shakira",
+"title": "Pies Descalzos",
+"year": 1995,
+"sty": [
+"latin",
+"pop rock"
+]
+},
+{
+"artist": "Selena",
+"title": "Amor Prohibido",
+"year": 1994,
+"sty": [
+"cumbia",
+"latin"
+]
+},
+{
+"artist": "Luis Miguel",
+"title": "Romance",
+"year": 1991,
+"sty": [
+"bolero"
+]
+},
+{
+"artist": "Gloria Estefan",
+"title": "Mi Tierra",
+"year": 1993,
+"sty": [
+"latin",
+"son cubano"
+]
+},
+{
+"artist": "Rosalía",
+"title": "El Mal Querer",
+"year": 2018,
+"sty": [
+"latin",
+"flamenco"
+]
+},
+{
+"artist": "Tito Puente",
+"title": "Dance Mania",
+"year": 1958,
+"sty": [
+"mambo",
+"latin jazz"
+]
+}
+],
+"techno": [
+{
+"artist": "Jeff Mills",
+"title": "Waveform Transmission Vol. 1",
+"year": 1992,
+"sty": [
+"detroit techno"
+]
+},
+{
+"artist": "Derrick May",
+"title": "Innovator",
+"year": 1996,
+"sty": [
+"detroit techno"
+]
+},
+{
+"artist": "Daft Punk",
+"title": "Alive 1997",
+"year": 2001,
+"sty": [
+"techno",
+"house"
+]
+},
+{
+"artist": "The Chemical Brothers",
+"title": "Dig Your Own Hole",
+"year": 1997,
+"sty": [
+"big beat",
+"techno"
+]
+},
+{
+"artist": "Orbital",
+"title": "Orbital 2",
+"year": 1993,
+"sty": [
+"techno",
+"ambient techno"
+]
+},
+{
+"artist": "Boards of Canada",
+"title": "Music Has the Right to Children",
+"year": 1998,
+"sty": [
+"idm",
+"ambient techno"
+]
+},
+{
+"artist": "Autechre",
+"title": "Amber",
+"year": 1994,
+"sty": [
+"idm",
+"ambient techno"
+]
+},
+{
+"artist": "Richie Hawtin",
+"title": "DE9: Closer to the Edit",
+"year": 2001,
+"sty": [
+"minimal techno"
+]
+},
+{
+"artist": "Nine Inch Nails",
+"title": "The Downward Spiral",
+"year": 1994,
+"sty": [
+"industrial",
+"industrial rock"
+]
+},
+{
+"artist": "Front 242",
+"title": "Front by Front",
+"year": 1988,
+"sty": [
+"ebm",
+"industrial"
+]
+},
+{
+"artist": "Drexciya",
+"title": "Neptune's Lair",
+"year": 1999,
+"sty": [
+"electro"
+]
+},
+{
+"artist": "Jon Hopkins",
+"title": "Immunity",
+"year": 2013,
+"sty": [
+"techno",
+"ambient"
+]
+}
+],
+"ambient": [
+{
+"artist": "Massive Attack",
+"title": "Mezzanine",
+"year": 1998,
+"sty": [
+"trip hop",
+"downtempo"
+]
+},
+{
+"artist": "Portishead",
+"title": "Dummy",
+"year": 1994,
+"sty": [
+"trip hop",
+"downtempo"
+]
+},
+{
+"artist": "Zero 7",
+"title": "Simple Things",
+"year": 2001,
+"sty": [
+"downtempo",
+"chillout"
+]
+},
+{
+"artist": "Bonobo",
+"title": "Black Sands",
+"year": 2010,
+"sty": [
+"downtempo",
+"chillout"
+]
+},
+{
+"artist": "Thievery Corporation",
+"title": "The Mirror Conspiracy",
+"year": 2000,
+"sty": [
+"downtempo",
+"chillout"
+]
+},
+{
+"artist": "Moby",
+"title": "Play",
+"year": 1999,
+"sty": [
+"downtempo",
+"electronica"
+]
+},
+{
+"artist": "Stars of the Lid",
+"title": "And Their Refinement of the Decline",
+"year": 2007,
+"sty": [
+"drone",
+"ambient"
+]
+},
+{
+"artist": "Max Richter",
+"title": "The Blue Notebooks",
+"year": 2004,
+"sty": [
+"modern classical"
+]
+},
+{
+"artist": "Nils Frahm",
+"title": "Spaces",
+"year": 2013,
+"sty": [
+"modern classical"
+]
+},
+{
+"artist": "Lustmord",
+"title": "Heresy",
+"year": 1990,
+"sty": [
+"dark ambient"
+]
+},
+{
+"artist": "Tycho",
+"title": "Dive",
+"year": 2011,
+"sty": [
+"chillout",
+"downtempo"
+]
+},
+{
+"artist": "Ólafur Arnalds",
+"title": "re:member",
+"year": 2018,
+"sty": [
+"modern classical"
+]
+}
+],
+"blues": [
+{
+"artist": "Muddy Waters",
+"title": "Folk Singer",
+"year": 1964,
+"sty": [
+"chicago blues",
+"delta blues"
+]
+},
+{
+"artist": "Muddy Waters",
+"title": "At Newport 1960",
+"year": 1960,
+"sty": [
+"chicago blues",
+"electric blues"
+]
+},
+{
+"artist": "John Lee Hooker",
+"title": "The Healer",
+"year": 1989,
+"sty": [
+"electric blues",
+"blues rock"
+]
+},
+{
+"artist": "Etta James",
+"title": "At Last!",
+"year": 1960,
+"sty": [
+"rhythm & blues",
+"soul"
+]
+},
+{
+"artist": "Albert King",
+"title": "Born Under a Bad Sign",
+"year": 1967,
+"sty": [
+"electric blues",
+"chicago blues"
+]
+},
+{
+"artist": "Buddy Guy",
+"title": "Damn Right, I've Got the Blues",
+"year": 1991,
+"sty": [
+"chicago blues",
+"electric blues"
+]
+},
+{
+"artist": "Son House",
+"title": "Father of Folk Blues",
+"year": 1965,
+"sty": [
+"delta blues"
+]
+},
+{
+"artist": "Lightnin' Hopkins",
+"title": "Lightnin' Hopkins",
+"year": 1959,
+"sty": [
+"texas blues"
+]
+},
+{
+"artist": "The Black Keys",
+"title": "Rubber Factory",
+"year": 2004,
+"sty": [
+"blues rock",
+"garage rock"
+]
+},
+{
+"artist": "Gary Clark Jr.",
+"title": "Blak and Blu",
+"year": 2012,
+"sty": [
+"blues rock",
+"electric blues"
+]
+},
+{
+"artist": "Eric Clapton",
+"title": "Unplugged",
+"year": 1992,
+"sty": [
+"blues rock",
+"electric blues"
+]
+},
+{
+"artist": "Freddie King",
+"title": "Getting Ready...",
+"year": 1971,
+"sty": [
+"texas blues",
+"electric texas blues"
+]
+}
+],
+"brazilian": [
+{
+"artist": "Antônio Carlos Jobim",
+"title": "Wave",
+"year": 1967,
+"sty": [
+"bossa nova"
+]
+},
+{
+"artist": "Astrud Gilberto",
+"title": "The Astrud Gilberto Album",
+"year": 1965,
+"sty": [
+"bossa nova"
+]
+},
+{
+"artist": "Caetano Veloso",
+"title": "Transa",
+"year": 1972,
+"sty": [
+"mpb",
+"tropicalia"
+]
+},
+{
+"artist": "Gilberto Gil",
+"title": "Expresso 2222",
+"year": 1972,
+"sty": [
+"mpb",
+"tropicalia"
+]
+},
+{
+"artist": "Jorge Ben",
+"title": "África Brasil",
+"year": 1976,
+"sty": [
+"samba",
+"mpb"
+]
+},
+{
+"artist": "Milton Nascimento & Lô Borges",
+"title": "Clube da Esquina",
+"year": 1972,
+"sty": [
+"mpb"
+]
+},
+{
+"artist": "Cartola",
+"title": "Cartola",
+"year": 1976,
+"sty": [
+"samba"
+]
+},
+{
+"artist": "Sérgio Mendes & Brasil '66",
+"title": "Herb Alpert Presents Sergio Mendes & Brasil '66",
+"year": 1966,
+"sty": [
+"bossa nova"
+]
+},
+{
+"artist": "Gal Costa",
+"title": "Gal Costa",
+"year": 1969,
+"sty": [
+"tropicalia",
+"mpb"
+]
+},
+{
+"artist": "Marisa Monte",
+"title": "Mais",
+"year": 1991,
+"sty": [
+"mpb"
+]
+}
+],
+"chanson": [
+{
+"artist": "Édith Piaf",
+"title": "La Vie en rose",
+"year": 1950,
+"sty": [
+"chanson"
+]
+},
+{
+"artist": "Charles Aznavour",
+"title": "Aznavour",
+"year": 1963,
+"sty": [
+"chanson",
+"vocal"
+]
+},
+{
+"artist": "Georges Brassens",
+"title": "Le Gorille",
+"year": 1952,
+"sty": [
+"chanson"
+]
+},
+{
+"artist": "Barbara",
+"title": "Barbara chante Barbara",
+"year": 1964,
+"sty": [
+"chanson"
+]
+},
+{
+"artist": "France Gall",
+"title": "Poupée de cire, poupée de son",
+"year": 1965,
+"sty": [
+"yé-yé"
+]
+},
+{
+"artist": "Jane Birkin & Serge Gainsbourg",
+"title": "Jane Birkin / Serge Gainsbourg",
+"year": 1969,
+"sty": [
+"chanson",
+"yé-yé"
+]
+},
+{
+"artist": "Sylvie Vartan",
+"title": "Twiste et Chante",
+"year": 1963,
+"sty": [
+"yé-yé"
+]
+},
+{
+"artist": "Christine and the Queens",
+"title": "Chaleur Humaine",
+"year": 2014,
+"sty": [
+"synth-pop",
+"chanson"
+]
+},
+{
+"artist": "Zaz",
+"title": "Zaz",
+"year": 2010,
+"sty": [
+"chanson",
+"vocal"
+]
+},
+{
+"artist": "Charlotte Gainsbourg",
+"title": "5:55",
+"year": 2006,
+"sty": [
+"chanson",
+"indie pop"
+]
+}
+],
+"classical": [
+{
+"artist": "Herbert von Karajan",
+"title": "Beethoven: 9 Symphonies",
+"year": 1963,
+"sty": [
+"romantic"
+]
+},
+{
+"artist": "Yo-Yo Ma",
+"title": "Bach: The Cello Suites",
+"year": 1983,
+"sty": [
+"baroque"
+]
+},
+{
+"artist": "Trevor Pinnock & The English Concert",
+"title": "Vivaldi: The Four Seasons",
+"year": 1982,
+"sty": [
+"baroque"
+]
+},
+{
+"artist": "Leonard Bernstein",
+"title": "Mahler: Symphony No. 5",
+"year": 1964,
+"sty": [
+"romantic"
+]
+},
+{
+"artist": "Arthur Rubinstein",
+"title": "Chopin: Nocturnes",
+"year": 1965,
+"sty": [
+"romantic"
+]
+},
+{
+"artist": "Philip Glass",
+"title": "Glassworks",
+"year": 1982,
+"sty": [
+"minimalism",
+"modern classical"
+]
+},
+{
+"artist": "Steve Reich",
+"title": "Music for 18 Musicians",
+"year": 1978,
+"sty": [
+"minimalism",
+"modern classical"
+]
+},
+{
+"artist": "Arvo Pärt",
+"title": "Tabula Rasa",
+"year": 1984,
+"sty": [
+"modern classical"
+]
+},
+{
+"artist": "Luciano Pavarotti",
+"title": "O Holy Night",
+"year": 1976,
+"sty": [
+"opera"
+]
+},
+{
+"artist": "The Three Tenors",
+"title": "Carreras Domingo Pavarotti in Concert",
+"year": 1990,
+"sty": [
+"opera"
+]
+}
+],
+"disco": [
+{
+"artist": "Earth, Wind & Fire",
+"title": "I Am",
+"year": 1979,
+"sty": [
+"disco",
+"funk"
+]
+},
+{
+"artist": "Gloria Gaynor",
+"title": "Love Tracks",
+"year": 1978,
+"sty": [
+"disco"
+]
+},
+{
+"artist": "Diana Ross",
+"title": "diana",
+"year": 1980,
+"sty": [
+"disco",
+"pop soul"
+]
+},
+{
+"artist": "Sister Sledge",
+"title": "We Are Family",
+"year": 1979,
+"sty": [
+"disco"
+]
+},
+{
+"artist": "KC and the Sunshine Band",
+"title": "KC and the Sunshine Band",
+"year": 1975,
+"sty": [
+"disco",
+"funk"
+]
+},
+{
+"artist": "Michael Jackson",
+"title": "Off the Wall",
+"year": 1979,
+"sty": [
+"disco",
+"pop soul"
+]
+},
+{
+"artist": "Giorgio Moroder",
+"title": "From Here to Eternity",
+"year": 1977,
+"sty": [
+"space disco",
+"italo-disco"
+]
+},
+{
+"artist": "Cerrone",
+"title": "Supernature",
+"year": 1977,
+"sty": [
+"space disco"
+]
+},
+{
+"artist": "Shalamar",
+"title": "Friends",
+"year": 1982,
+"sty": [
+"boogie",
+"disco"
+]
+},
+{
+"artist": "Kylie Minogue",
+"title": "DISCO",
+"year": 2020,
+"sty": [
+"nu disco",
+"dance-pop"
+]
+},
+{
+"artist": "Daft Punk",
+"title": "Random Access Memories",
+"year": 2013,
+"sty": [
+"nu disco",
+"disco"
+]
+},
+{
+"artist": "Lipps Inc.",
+"title": "Mouth to Mouth",
+"year": 1979,
+"sty": [
+"disco"
+]
+}
+],
+"drum-and-bass": [
+{
+"artist": "LTJ Bukem",
+"title": "Logical Progression",
+"year": 1996,
+"sty": [
+"atmospheric drum and bass",
+"liquid funk"
+]
+},
+{
+"artist": "Pendulum",
+"title": "Hold Your Colour",
+"year": 2005,
+"sty": [
+"drum and bass"
+]
+},
+{
+"artist": "Chase & Status",
+"title": "No More Idols",
+"year": 2011,
+"sty": [
+"drum and bass"
+]
+},
+{
+"artist": "High Contrast",
+"title": "True Colours",
+"year": 2004,
+"sty": [
+"liquid funk"
+]
+},
+{
+"artist": "Congo Natty",
+"title": "Jungle Revolution",
+"year": 2013,
+"sty": [
+"jungle"
+]
+},
+{
+"artist": "M-Beat",
+"title": "Incredible",
+"year": 1994,
+"sty": [
+"jungle"
+]
+},
+{
+"artist": "The Prodigy",
+"title": "The Fat of the Land",
+"year": 1997,
+"sty": [
+"big beat",
+"breaks"
+]
+},
+{
+"artist": "The Prodigy",
+"title": "Music for the Jilted Generation",
+"year": 1994,
+"sty": [
+"breaks",
+"jungle"
+]
+},
+{
+"artist": "Craig David",
+"title": "Born to Do It",
+"year": 2000,
+"sty": [
+"uk garage",
+"contemporary r&b"
+]
+},
+{
+"artist": "Burial",
+"title": "Untrue",
+"year": 2007,
+"sty": [
+"uk garage",
+"dubstep"
+]
+},
+{
+"artist": "Netsky",
+"title": "Netsky",
+"year": 2010,
+"sty": [
+"liquid funk"
+]
+},
+{
+"artist": "Shy FX",
+"title": "Raw Skillz",
+"year": 2019,
+"sty": [
+"jungle"
+]
+}
+],
+"funk": [
+{
+"artist": "Parliament",
+"title": "Mothership Connection",
+"year": 1975,
+"sty": [
+"p-funk",
+"funk"
+]
+},
+{
+"artist": "George Clinton",
+"title": "Computer Games",
+"year": 1982,
+"sty": [
+"p-funk",
+"synth funk"
+]
+},
+{
+"artist": "Kool & the Gang",
+"title": "Wild and Peaceful",
+"year": 1973,
+"sty": [
+"funk"
+]
+},
+{
+"artist": "The Meters",
+"title": "The Meters",
+"year": 1969,
+"sty": [
+"deep funk"
+]
+},
+{
+"artist": "Ohio Players",
+"title": "Fire",
+"year": 1974,
+"sty": [
+"funk"
+]
+},
+{
+"artist": "Prince",
+"title": "1999",
+"year": 1982,
+"sty": [
+"synth funk",
+"funk"
+]
+},
+{
+"artist": "Zapp",
+"title": "Zapp",
+"year": 1980,
+"sty": [
+"synth funk",
+"boogie"
+]
+},
+{
+"artist": "Red Hot Chili Peppers",
+"title": "Blood Sugar Sex Magik",
+"year": 1991,
+"sty": [
+"funk rock"
+]
+},
+{
+"artist": "Rick James",
+"title": "Street Songs",
+"year": 1981,
+"sty": [
+"funk",
+"boogie"
+]
+},
+{
+"artist": "Roy Ayers Ubiquity",
+"title": "Everybody Loves the Sunshine",
+"year": 1976,
+"sty": [
+"jazz-funk"
+]
+},
+{
+"artist": "Vulfpeck",
+"title": "The Beautiful Game",
+"year": 2016,
+"sty": [
+"funk"
+]
+},
+{
+"artist": "Tower of Power",
+"title": "Tower of Power",
+"year": 1973,
+"sty": [
+"funk"
+]
+}
+],
+"new-wave": [
+{
+"artist": "Blondie",
+"title": "Parallel Lines",
+"year": 1978,
+"sty": [
+"new wave",
+"power pop"
+]
+},
+{
+"artist": "The Cure",
+"title": "Disintegration",
+"year": 1989,
+"sty": [
+"gothic rock",
+"new wave"
+]
+},
+{
+"artist": "Depeche Mode",
+"title": "Violator",
+"year": 1990,
+"sty": [
+"synth-pop"
+]
+},
+{
+"artist": "New Order",
+"title": "Power, Corruption & Lies",
+"year": 1983,
+"sty": [
+"synth-pop",
+"new wave"
+]
+},
+{
+"artist": "Duran Duran",
+"title": "Rio",
+"year": 1982,
+"sty": [
+"new wave",
+"synth-pop"
+]
+},
+{
+"artist": "The Police",
+"title": "Synchronicity",
+"year": 1983,
+"sty": [
+"new wave"
+]
+},
+{
+"artist": "Tears for Fears",
+"title": "Songs from the Big Chair",
+"year": 1985,
+"sty": [
+"new wave",
+"synth-pop"
+]
+},
+{
+"artist": "Siouxsie and the Banshees",
+"title": "Juju",
+"year": 1981,
+"sty": [
+"gothic rock",
+"post-punk"
+]
+},
+{
+"artist": "Gang of Four",
+"title": "Entertainment!",
+"year": 1979,
+"sty": [
+"post-punk"
+]
+},
+{
+"artist": "Cocteau Twins",
+"title": "Heaven or Las Vegas",
+"year": 1990,
+"sty": [
+"ethereal wave",
+"dream pop"
+]
+},
+{
+"artist": "The Cars",
+"title": "The Cars",
+"year": 1978,
+"sty": [
+"new wave",
+"power pop"
+]
+},
+{
+"artist": "Echo & the Bunnymen",
+"title": "Ocean Rain",
+"year": 1984,
+"sty": [
+"post-punk",
+"new wave"
+]
+}
+],
+"psych-prog": [
+{
+"artist": "Pink Floyd",
+"title": "Wish You Were Here",
+"year": 1975,
+"sty": [
+"progressive rock",
+"psychedelic rock"
+]
+},
+{
+"artist": "Yes",
+"title": "Close to the Edge",
+"year": 1972,
+"sty": [
+"progressive rock",
+"symphonic rock"
+]
+},
+{
+"artist": "Genesis",
+"title": "Selling England by the Pound",
+"year": 1973,
+"sty": [
+"progressive rock"
+]
+},
+{
+"artist": "Rush",
+"title": "Moving Pictures",
+"year": 1981,
+"sty": [
+"progressive rock",
+"hard rock"
+]
+},
+{
+"artist": "The Beatles",
+"title": "Sgt. Pepper's Lonely Hearts Club Band",
+"year": 1967,
+"sty": [
+"psychedelic rock"
+]
+},
+{
+"artist": "Jefferson Airplane",
+"title": "Surrealistic Pillow",
+"year": 1967,
+"sty": [
+"psychedelic rock"
+]
+},
+{
+"artist": "Hawkwind",
+"title": "Space Ritual",
+"year": 1973,
+"sty": [
+"space rock"
+]
+},
+{
+"artist": "Can",
+"title": "Tago Mago",
+"year": 1971,
+"sty": [
+"krautrock"
+]
+},
+{
+"artist": "Neu!",
+"title": "Neu!",
+"year": 1972,
+"sty": [
+"krautrock"
+]
+},
+{
+"artist": "Godspeed You! Black Emperor",
+"title": "Lift Your Skinny Fists Like Antennas to Heaven",
+"year": 2000,
+"sty": [
+"post-rock"
+]
+},
+{
+"artist": "Explosions in the Sky",
+"title": "The Earth Is Not a Cold Dead Place",
+"year": 2003,
+"sty": [
+"post-rock"
+]
+},
+{
+"artist": "Porcupine Tree",
+"title": "In Absentia",
+"year": 2002,
+"sty": [
+"progressive rock"
+]
+},
+{
+"artist": "MGMT",
+"title": "Oracular Spectacular",
+"year": 2007,
+"sty": [
+"psychedelic pop",
+"neo-psychedelia"
+]
+}
+],
+"reggae": [
+{
+"artist": "Bob Marley & The Wailers",
+"title": "Legend",
+"year": 1984,
+"sty": [
+"reggae",
+"roots reggae"
+]
+},
+{
+"artist": "Bob Marley & The Wailers",
+"title": "Catch a Fire",
+"year": 1973,
+"sty": [
+"roots reggae"
+]
+},
+{
+"artist": "Peter Tosh",
+"title": "Legalize It",
+"year": 1976,
+"sty": [
+"roots reggae"
+]
+},
+{
+"artist": "Burning Spear",
+"title": "Marcus Garvey",
+"year": 1975,
+"sty": [
+"roots reggae"
+]
+},
+{
+"artist": "Steel Pulse",
+"title": "Handsworth Revolution",
+"year": 1978,
+"sty": [
+"roots reggae"
+]
+},
+{
+"artist": "King Tubby",
+"title": "Dub from the Roots",
+"year": 1974,
+"sty": [
+"dub"
+]
+},
+{
+"artist": "Lee \"Scratch\" Perry & The Upsetters",
+"title": "Super Ape",
+"year": 1976,
+"sty": [
+"dub"
+]
+},
+{
+"artist": "Shaggy",
+"title": "Hot Shot",
+"year": 2000,
+"sty": [
+"dancehall"
+]
+},
+{
+"artist": "Sean Paul",
+"title": "Dutty Rock",
+"year": 2002,
+"sty": [
+"dancehall"
+]
+},
+{
+"artist": "The Skatalites",
+"title": "Ska Authentic",
+"year": 1967,
+"sty": [
+"ska"
+]
+},
+{
+"artist": "UB40",
+"title": "Labour of Love",
+"year": 1983,
+"sty": [
+"reggae",
+"lovers rock"
+]
+},
+{
+"artist": "Damian Marley",
+"title": "Welcome to Jamrock",
+"year": 2005,
+"sty": [
+"dancehall",
+"reggae"
+]
+}
+],
+"rock-and-roll": [
+{
+"artist": "Buddy Holly",
+"title": "The \"Chirping\" Crickets",
+"year": 1957,
+"sty": [
+"rock and roll"
+]
+},
+{
+"artist": "Jerry Lee Lewis",
+"title": "Jerry Lee Lewis",
+"year": 1957,
+"sty": [
+"rock and roll",
+"rockabilly"
+]
+},
+{
+"artist": "Elvis Presley",
+"title": "Elvis' Golden Records",
+"year": 1958,
+"sty": [
+"rock and roll"
+]
+},
+{
+"artist": "Bo Diddley",
+"title": "Bo Diddley",
+"year": 1958,
+"sty": [
+"rock and roll"
+]
+},
+{
+"artist": "Carl Perkins",
+"title": "Dance Album of Carl Perkins",
+"year": 1957,
+"sty": [
+"rockabilly"
+]
+},
+{
+"artist": "Wanda Jackson",
+"title": "Rockin' with Wanda",
+"year": 1960,
+"sty": [
+"rockabilly"
+]
+},
+{
+"artist": "The Everly Brothers",
+"title": "The Everly Brothers",
+"year": 1958,
+"sty": [
+"rock and roll"
+]
+},
+{
+"artist": "The Platters",
+"title": "The Platters",
+"year": 1956,
+"sty": [
+"doo wop"
+]
+},
+{
+"artist": "The Beach Boys",
+"title": "Surfin' Safari",
+"year": 1962,
+"sty": [
+"surf rock"
+]
+},
+{
+"artist": "Dick Dale & His Del-Tones",
+"title": "Surfers' Choice",
+"year": 1962,
+"sty": [
+"surf rock"
+]
+},
+{
+"artist": "The Sonics",
+"title": "Here Are The Sonics",
+"year": 1965,
+"sty": [
+"garage rock"
+]
+},
+{
+"artist": "Stray Cats",
+"title": "Built for Speed",
+"year": 1982,
+"sty": [
+"rockabilly"
+]
+}
+],
+"stage-screen": [
+{
+"artist": "John Williams",
+"title": "Star Wars",
+"year": 1977,
+"sty": [
+"score"
+]
+},
+{
+"artist": "Hans Zimmer",
+"title": "Interstellar",
+"year": 2014,
+"sty": [
+"score"
+]
+},
+{
+"artist": "Ennio Morricone",
+"title": "The Good, the Bad and the Ugly",
+"year": 1966,
+"sty": [
+"score"
+]
+},
+{
+"artist": "Howard Shore",
+"title": "The Lord of the Rings: The Fellowship of the Ring",
+"year": 2001,
+"sty": [
+"score"
+]
+},
+{
+"artist": "Various Artists",
+"title": "Guardians of the Galaxy: Awesome Mix Vol. 1",
+"year": 2014,
+"sty": [
+"soundtrack"
+]
+},
+{
+"artist": "Lin-Manuel Miranda",
+"title": "Hamilton",
+"year": 2015,
+"sty": [
+"musical"
+]
+},
+{
+"artist": "Julie Andrews",
+"title": "The Sound of Music",
+"year": 1965,
+"sty": [
+"musical"
+]
+},
+{
+"artist": "Various Artists",
+"title": "Grease",
+"year": 1978,
+"sty": [
+"soundtrack",
+"musical"
+]
+},
+{
+"artist": "Koji Kondo",
+"title": "Super Mario Bros.",
+"year": 1985,
+"sty": [
+"video game music"
+]
+},
+{
+"artist": "C418",
+"title": "Minecraft - Volume Alpha",
+"year": 2011,
+"sty": [
+"video game music"
+]
+},
+{
+"artist": "Various Artists",
+"title": "The Greatest Showman",
+"year": 2017,
+"sty": [
+"soundtrack",
+"musical"
+]
+},
+{
+"artist": "Vangelis",
+"title": "Blade Runner",
+"year": 1994,
+"sty": [
+"score"
+]
+}
+],
+"african": [
+{
+"artist": "Fela Kuti",
+"title": "Zombie",
+"year": 1976,
+"sty": [
+"afrobeat"
+]
+},
+{
+"artist": "Tony Allen",
+"title": "Jealousy",
+"year": 1975,
+"sty": [
+"afrobeat"
+]
+},
+{
+"artist": "Ebo Taylor",
+"title": "Love and Death",
+"year": 2010,
+"sty": [
+"afrobeat",
+"highlife"
+]
+},
+{
+"artist": "E.T. Mensah & The Tempos",
+"title": "All for You",
+"year": 1986,
+"sty": [
+"highlife"
+]
+},
+{
+"artist": "Wizkid",
+"title": "Made in Lagos",
+"year": 2020,
+"sty": [
+"afrobeats"
+]
+},
+{
+"artist": "Tems",
+"title": "Born in the Wild",
+"year": 2024,
+"sty": [
+"afrobeats",
+"alternative r&b"
+]
+},
+{
+"artist": "Rema",
+"title": "Rave & Roses",
+"year": 2023,
+"sty": [
+"afrobeats"
+]
+},
+{
+"artist": "Youssou N'Dour",
+"title": "The Guide (Wommat)",
+"year": 1994,
+"sty": [
+"worldbeat"
+]
+},
+{
+"artist": "Tinariwen",
+"title": "Imidiwan: Companions",
+"year": 2009,
+"sty": [
+"desert blues"
+]
+},
+{
+"artist": "Miriam Makeba",
+"title": "Pata Pata",
+"year": 1967,
+"sty": [
+"worldbeat"
+]
+},
+{
+"artist": "Salif Keita",
+"title": "Soro",
+"year": 1987,
+"sty": [
+"worldbeat"
+]
+},
+{
+"artist": "Mulatu Astatke",
+"title": "Éthiopiques, Vol. 4: Ethio Jazz & Musique Instrumentale 1969-1974",
+"year": 1998,
+"sty": [
+"ethio-jazz"
+]
+}
+]
+}
+}

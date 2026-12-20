@@ -32,7 +32,7 @@ let fyT=null;function fyTaste(){if(fyT&&Date.now()-fyT.at<2e3)return fyT;fyForgi
 // The records a Home crate can deal from.
 // Collector's edition: every Legend and every Grail. For you, for someone new: the same plus every run (the starting point while we learn).
 // For you, once we know you: also more albums by artists you own or want, your playlist albums and what friends own that's on your playlists.
-function fyPool(mode){const p=new Set([...crates.filter(c=>c.five).flatMap(c=>c.five),...FINDS]);if(mode==='collector')return p;for(const x of RUNS)for(const a of x.albums)p.add(a);for(const a of FY_FRESH)p.add(a);
+function fyPool(mode){const p=new Set([...crates.filter(c=>c.five).flatMap(c=>c.five),...FINDS]);if(mode==='collector')return p;for(const x of RUNS)for(const a of x.albums)p.add(a);for(const a of FY_FRESH)p.add(a);if(mode==='foryou')for(const a of tsPool())p.add(a);
   if(fyKnown()){for(const id of fl.extra.keys()){const a=all.get(id);if(a)p.add(a)}for(const d of dg2())p.add(fromDigi(d));if(BT.of===me)for(const x of BT.l)p.add(x.a)}return p}
 // New and popular (Rob, Dec 19): Apple Music's most played albums from the last three years, with no genre taking over (functions/api/fresh.js).
 // Mixed in for everyone, so the feed isn't all classics, and new artists you've never heard get a look. Loaded once a visit.
@@ -78,22 +78,25 @@ function fySkip(a){if(!a?.id)return;const m=flipMem();m.sk??={};m.sk[a.id]=Date.
 // About one deal in five is a deliberate surprise from a genre you haven't seen lately, so it never gets stuck.
 function fyNext(m,seen,gone){const T=fyTaste(),G=fl.G,mode=fl.from,known=mode==='foryou'&&fyKnown(),recent=fl.recent||(fl.recent=[]),bt=new Map(BT.of===me?BT.l.map(x=>[x.a.id,x.who]):[]);
   const rj=new Set(m.rj||[]),ok=a=>a&&!gotIt(a)&&!rj.has(a.id)&&!seen.has(a.id)&&!fyPassed(m,a.id)&&!fySkipped(m,a.id)&&!gone(a)&&a.cover;// No cover, no deal: Home only shows records with a picture.
-  const L=[...fyPool(mode)].filter(ok);if(!L.length)return null;const eras=fl.eras||(fl.eras=[]),eraNew=[...T.era.values()].reduce((x,v)=>x+Math.abs(v),0)<3;
+  const L0=[...fyPool(mode)].filter(ok);if(!L0.length)return null;const eras=fl.eras||(fl.eras=[]),eraNew=[...T.era.values()].reduce((x,v)=>x+Math.abs(v),0)<3&&!tsPicks().e?.length;
+  // Picks from the start screen (taste-start.js): the first 10 records come only from the genres picked, when there are enough, and no surprises yet.
+  const TSG=mode==='foryou'?tsGenres():new Set(),early=TSG.size>0&&(fl.dn=(fl.dn||0)+1)<=10,inG=a=>TSG.has(G(a))||TSG.has(a.start),Le=early?L0.filter(inG):[],L=Le.length?Le:L0;
   // New music gets its own slot (Rob, Dec 19: a good mix of new and old): about every 4th record comes from the new albums (Apple's charts and the critics' picks),
   // the one that best fits your taste. How often follows you (fyNewShare). Otherwise they compete with everything else.
-  fl.dacc=(fl.dacc||0)+fyNewShare(m);const slot=fl.dacc>=1;if(slot)fl.dacc-=1;const NEW=slot?L.filter(a=>a.fresh):[],P=NEW.length?NEW:L;
-  if(!NEW.length&&Math.random()<.2&&recent.length>=3){const fresh=L.filter(a=>!recent.slice(-5).includes(G(a)));if(fresh.length){const a=fresh[Math.floor(Math.random()*fresh.length)],g=G(a);recent.push(g);return{a,why:gName(g)?`Something different: ${gName(g)}`:'Something different'}}}
+  fl.dacc=(fl.dacc||0)+fyNewShare(m);const slot=fl.dacc>=1;if(slot)fl.dacc-=1;const NW=slot?L0.filter(a=>a.fresh):[],NWg=TSG.size?NW.filter(inG):[],NEW=early||NWg.length>1?NWg:NW,P=NEW.length?NEW:L;
+  if(!NEW.length&&!early&&Math.random()<.2&&recent.length>=3){const fresh=L.filter(a=>!recent.slice(-5).includes(G(a)));if(fresh.length){const a=fresh[Math.floor(Math.random()*fresh.length)],g=G(a);recent.push(g);return{a,why:gName(g)?`Something different: ${gName(g)}`:'Something different'}}}
   let best=null,top=-1e9,why='';for(const a of P){const A=norm(a.artist),g=G(a),st=fyStyles(a),rs=runsOf(a),pl=T.play.has(A+'|'+norm(a.title)),fr=bt.get(a.id);
     let s=(a.category==='crown'?2.5:a.category?2:a.plat?(mode==='collector'?2.5:1.8):a.fresh?1.7:a.listed?1.2:1)+Math.random()*1.5;if(a.fresh&&!T.art.has(A))s+=.3;if(FY_NOPREV.has(a.id))s-=2.5;
     s+=1.6*Math.sign(T.art.get(A)||0)*Math.log1p(Math.abs(T.art.get(A)||0));
     let ss=0;for(const x of st){const v=T.sty.get(x)||0;ss+=.8*Math.sign(v)*Math.log1p(Math.abs(v))*fyW(x);const n=m.sp?.[x]||0;if(n>=FY_EASE)ss-=.6*(n-FY_EASE+1)*fyW(x)}s+=Math.max(-4,Math.min(4,ss));
-    if(!st.length)s+=.6*Math.log1p(Math.max(0,T.gen.get(g)||0));s+=.8*Math.log1p(Math.max(0,...rs.map(x=>T.run.get(x.id)||0),0));
+    s+=(st.length?.5:.6)*Math.log1p(Math.max(0,T.gen.get(g)||0));if(a.start&&TSG.has(a.start))s+=2;else if(a.start&&!TSG.size&&!known)s+=1.2;// Genre counts on every record (Dec 20), and the starter shelf leads for the genres picked.s+=.8*Math.log1p(Math.max(0,...rs.map(x=>T.run.get(x.id)||0),0));
     {const e=fyEra(a),v=T.era.get(e)||0,n=m.ep?.[e]||0;if(e){s+=1.2*Math.sign(v)*Math.log1p(Math.abs(v));if(n>=FY_EASE)s-=.5*(n-FY_EASE+1);
       if(eraNew){if(e===eras[eras.length-1])s-=1;else if(!eras.slice(-5).includes(e))s+=.6}}}// While we don't know your generation yet, the first records spread across them.
     if(pl)s+=2.5;if(fr)s+=pl?4:1.5;if(known&&fl.extra.has(a.id))s+=1;
-    const last=recent[recent.length-1];if(g&&g===last)s-=known?2.5:3.5;else if(g&&recent.slice(-3).includes(g))s-=known?1:1.5;
+    if((fl.ra||[]).slice(-5).includes(A))s-=4;// The same artist again within 5 records sinks well down (Dec 20).
+    const last=recent[recent.length-1],pk=TSG.has(g);if(g&&g===last)s-=pk?(early?0:.8):known?2.5:3.5;else if(g&&recent.slice(-3).includes(g))s-=pk?(early?0:.3):known?1:1.5;
     if(s>top){top=s;best=a}}
-  const a=best,A=norm(a.artist),g=G(a),st=fyStyles(a),pl=T.play.has(A+'|'+norm(a.title)),fr=bt.get(a.id),r=runsOf(a).find(x=>(T.run.get(x.id)||0)>0&&x.albums.some(y=>y.owned)),hs=st.filter(x=>(T.sty.get(x)||0)>.9&&!FY_BROAD.has(x)).sort((x,y)=>T.sty.get(y)-T.sty.get(x))[0];recent.push(g);if(recent.length>12)recent.shift();eras.push(fyEra(a));if(eras.length>12)eras.shift();const ea=fyEra(a),he=ea&&(T.era.get(ea)||0)>=2;
+  const a=best,A=norm(a.artist),g=G(a),st=fyStyles(a),pl=T.play.has(A+'|'+norm(a.title)),fr=bt.get(a.id),r=runsOf(a).find(x=>(T.run.get(x.id)||0)>0&&x.albums.some(y=>y.owned)),hs=st.filter(x=>(T.sty.get(x)||0)>.9&&!FY_BROAD.has(x)).sort((x,y)=>T.sty.get(y)-T.sty.get(x))[0];recent.push(g);if(recent.length>12)recent.shift();(fl.ra||=[]).push(A);if(fl.ra.length>12)fl.ra.shift();eras.push(fyEra(a));if(eras.length>12)eras.shift();const ea=fyEra(a),he=ea&&(T.era.get(ea)||0)>=2;
   why=fr?`${btWhy(fr)}, and on your playlists`:pl?'From your playlists':T.own.has(A)?`You have ${T.own.get(A).title}, by the same artist`:T.wnt.has(A)?`You want ${T.wnt.get(A).title}, by the same artist`:fl.extra.get(a.id)||(hs?`Because you dig ${hs}`:a.pick==='bandcamp'?'Bandcamp’s Album of the Day':a.pick==='pitchfork'?'New, and just reviewed by Pitchfork':a.fresh==='genre'&&a.genre?`New in ${a.genre} on Apple Music`:a.fresh?'New and popular on Apple Music':he&&!a.category&&!a.plat?`More from ${FY_ERA[ea]}`:r?`On ${runName(r)}, like your ${r.albums.find(y=>y.owned).title}`:a.plat?`A ${GRAIL}: ${a.plat.rare}`:a.category&&gName(g)?`${gName(g)} legend: ${CAT[a.category].replace(/^\S+ /,'')}`:a.category?'A legend':runsOf(a)[0]?`On ${runName(runsOf(a)[0])}`:'Worth a look');
   return{a,why}}
 // Swipes in a Home crate, on top of what flipMark already does for artists, genres and runs: styles, and when a pass was made.
@@ -112,12 +115,12 @@ const fyLiked=new Set();function fyLike(a,how){if(!a?.id||PARTY||fyLiked.has(a.i
 // 10 seconds of a Home preview with the sound on. It teaches taste the same as Want it, once per record per visit, but adds nothing to your picks.
 const fyHeard=new Set();function fyHear(a){if(!a?.id||PARTY||fyHeard.has(a.id))return;fyHeard.add(a.id);fyLiked.add(a.id);const m=flipMem(),A=norm(a.artist),g=fl?.G?.(a);m.s??={};m.sp??={};
   m.a[A]=(m.a[A]||0)+1.5;if(g)m.g[g]=(m.g[g]||0)+.5;for(const x of runsOf(a))m.r[x.id]=(m.r[x.id]||0)+1;for(const s of fyStyles(a)){m.s[s]=(m.s[s]||0)+.6*fyW(s);m.sp[s]=0}
-  {const e=fyEra(a);if(e){m.e??={};m.e[e]=(m.e[e]||0)+.6;m.ep??={};m.ep[e]=0}}fyNewCount(m,a,0,1);flipKeep(m);fyT=null;fyLog(a,'hear','o')}
+  {const e=fyEra(a);if(e){m.e??={};m.e[e]=(m.e[e]||0)+.6;m.ep??={};m.ep[e]=0}}fyNewCount(m,a,0,1);m.ny=(m.ny||0)+1;flipKeep(m);fyT=null;fyLog(a,'hear','o')}
 // Sharing a record is a strong yes (Rob, Dec 19: "almost as high as want and own"): it counts nearly as much as Want it, once per record,
 // it doesn't go into Unsaved, and moving on after a share isn't a skip.
 const fyShared=new Set();function fyShare(a){if(!a?.id||PARTY||fyShared.has(a.id))return;fyShared.add(a.id);const m=flipMem(),A=norm(a.artist),g=fl?.G?.(a);m.s??={};
   m.a[A]=(m.a[A]||0)+1.2;if(g)m.g[g]=(m.g[g]||0)+.4;for(const x of runsOf(a))m.r[x.id]=(m.r[x.id]||0)+.8;for(const s of fyStyles(a))m.s[s]=(m.s[s]||0)+.5*fyW(s);
-  {const e=fyEra(a);if(e){m.e??={};m.e[e]=(m.e[e]||0)+.5;m.ep??={};m.ep[e]=0}}if(!m.seen.includes(a.id))m.seen.push(a.id);fyNewCount(m,a,1,.8);flipKeep(m);fyT=null;fyLog(a,'share','o')}
+  {const e=fyEra(a);if(e){m.e??={};m.e[e]=(m.e[e]||0)+.5;m.ep??={};m.ep[e]=0}}if(!m.seen.includes(a.id))m.seen.push(a.id);fyNewCount(m,a,1,.8);m.ny=(m.ny||0)+1;flipKeep(m);fyT=null;fyLog(a,'share','o')}
 // Forgiving the old skips (Rob, Dec 20): before the 2-second rule went live (FY_CUT), every swipe on in Home counted as a pass.
 // The browser kept no timing for those, so once, every Home pass from before then is forgiven: the artist gets its point back,
 // the "passes in a row" counts start fresh, and the record moves to the free-skip list, so it can come back 30 days after that skip.
@@ -150,7 +153,7 @@ const fyChips=(on,attr='fyc')=>`<div class="crf fyc" role="group" aria-label="Wh
 // Home's crates now open as the full-screen feed (js/discover/feed.js).
 function fyStart(){return fdStart('foryou')}
 // Records with no cover yet look one up on Apple a batch at a time while you flip, so they can join later deals.
-function fyCov(mode,n=0){const l=[...fyPool(mode)].filter(a=>!a.cover&&!a.noArt);if(!l.length||n>8)return;Promise.resolve(fill(l.slice(0,24))).then(()=>setTimeout(()=>isHome()&&fyCov(mode,n+1),4e3),()=>{})}
+function fyCov(mode,n=0){const l=[...fyPool(mode)].filter(a=>!a.cover&&!a.noArt);if(!l.length||n>8)return;Promise.resolve(fill(l.slice(0,24))).then(()=>{tsCovKeep();setTimeout(()=>isHome()&&fyCov(mode,n+1),4e3)},()=>{})}
 // The Home tab's own page, under the crate: the same chips, how it learns, and Unsaved. Entering Home opens the crate right away.
 // Each visit starts on For you; a chip you tap holds for the rest of the visit.
 function fyHome(){fdDraw()}
