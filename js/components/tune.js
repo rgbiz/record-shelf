@@ -77,7 +77,7 @@ function tuMenu(id){const x=TU.list?.get(id);if(!x)return;const t=tuGet(),w=t.mo
 function tuDlg(id){let d=document.getElementById(id);if(!d){d=document.createElement('dialog');d.id=id;d.className='tudlg';document.body.append(d);d.addEventListener('click',e=>{if(e.target===d)d.close()})}return d}
 
 // Add: type anything (a style, a decade or an artist), or tap through genres and their sub-genres like the start screen. Same chip look, same data.
-function tuAddOpen(where){TU.add={where,q:'',g:'',on:new Map()};tuAddDraw();const d=tuDlg('tuadd');if(!d.open)d.showModal();setTimeout(()=>d.querySelector('.tuq')?.focus({preventScroll:true}),50)}
+function tuAddOpen(where){TU.add={where,q:'',g:'',on:new Map()};tuDlg('tuadd').innerHTML='';tuAddDraw();const d=tuDlg('tuadd');if(!d.open)d.showModal();setTimeout(()=>d.querySelector('.tuq')?.focus({preventScroll:true}),50)}
 let TU_ALL=null;// Everything you can type: sub-genres, genres, decades, Discogs styles and artists Discover can deal.
 function tuAll(){if(TU_ALL)return TU_ALL;const m=new Map(),put=x=>{const k=x.l.toLowerCase();if(!m.has(k))m.set(k,x)};
   for(const[g,l]of Object.entries(TSD.subs))for(const[lab,st]of l)put({t:'s',v:g+'|'+lab,l:lab,st});for(const c of crates.filter(c=>c.five))put({t:'g',v:c.id,l:c.name});for(const[k,l]of TS_DEC)put({t:'e',v:k,l});
@@ -90,14 +90,13 @@ function tuAddDraw(){const A=TU.add;if(!A)return;const d=tuDlg('tuadd'),q=A.q.tr
   if(q.length>=2&&A.aq!==q){A.aq=q;clearTimeout(A.at);A.at=setTimeout(()=>tuArtFind(q),250)}
   const hits=q.length>=2?[...tuAll(),...(A.art?.q===q?A.art.l:[])].filter((x,i,l)=>x.l.toLowerCase().includes(q)&&l.findIndex(y=>tuId(y)===tuId(x))===i).sort((a,b)=>(b.l.toLowerCase()===q)-(a.l.toLowerCase()===q)||(b.l.toLowerCase().startsWith(q))-(a.l.toLowerCase().startsWith(q))||(a.t==='a')-(b.t==='a')).slice(0,12):[];
   TU.pool=new Map([...hits,...G.map(gch),...(A.g?(TSD.subs[A.g]||[]).map(([l,st])=>({t:'s',v:A.g+'|'+l,l,st})):[]),...TS_DEC.map(([v,l])=>({t:'e',v,l})),...A.on.values()].map(x=>[tuId(x),x]));
-  const box=d.querySelector('.tua');const keep=box?.scrollTop||0,had=d.querySelector('.tuq')===document.activeElement;
-  d.innerHTML=`<div class="tua"><div class="tuat"><h3>${A.where==='less'?'Add to less of':'Add to more of'}</h3><button type="button" class="tux2" data-tua="x" aria-label="Close">✕</button></div>
-    <input class="tuq" type="search" placeholder="Type a style, decade or artist" value="${esc(A.q)}" autocomplete="off" enterkeyhint="search">
-    <div class="tuab">${q.length>=2?`<div class="tuhits">${hits.length?hits.map(x=>`<button type="button" class="tuhit${on(x)?' on':''}" data-tua="${esc(tuId(x))}" aria-pressed="${on(x)}"><span>${esc(x.l)}</span><small>${tuKind(x)}</small></button>`).join(''):(A.art?.q===q?'<p class="tus">Nothing by that name yet. Try a genre, style or another spelling.</p>':'<p class="tus">Looking…</p>')}</div>`:
+  // The box you type in is drawn once and never redrawn (Rob, Dec 20: search didn't work on iPhone, where redrawing a box mid-typing drops the keyboard). Only the results and the button change.
+  if(!d.querySelector('.tua')){d.innerHTML=`<div class="tua"><div class="tuat"><h3>${A.where==='less'?'Add to less of':'Add to more of'}</h3><button type="button" class="tux2" data-tua="x" aria-label="Close">✕</button></div>
+    <input class="tuq" type="search" placeholder="Type a style, decade or artist" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><div class="tuab"></div><div class="tuabar"></div></div>`;d.querySelector('.tuq').value=A.q}
+  d.querySelector('.tuab').innerHTML=q.length>=2?`<div class="tuhits">${hits.length?hits.map(x=>`<button type="button" class="tuhit${on(x)?' on':''}" data-tua="${esc(tuId(x))}" aria-pressed="${on(x)}"><span>${esc(x.l)}</span><small>${tuKind(x)}</small></button>`).join(''):(A.art?.q===q?'<p class="tus">Nothing by that name yet. Try a genre, style or another spelling.</p>':'<p class="tus">Looking…</p>')}</div>`:
     `<h4>Genres</h4><div class="tscs">${G.map(id=>chip(gch(id))).join('')}</div>${A.g?`<div class="tssub"><p><b>${esc(tsName(A.g))}</b>: any in particular?</p><div class="tscs">${(TSD.subs[A.g]||[]).map(([l,st])=>chip({t:'s',v:A.g+'|'+l,l,st})).join('')}</div></div>`:''}
-    <h4>Decades</h4><div class="tscs">${TS_DEC.map(([v,l])=>chip({t:'e',v,l})).join('')}</div>`}</div>
-    <div class="tuabar"><button type="button" class="btn tugo" data-tua="go"${A.on.size?'':' disabled'}>${A.on.size?`Add ${A.on.size}`:'Pick or type something'}</button></div></div>`;
-  const b=d.querySelector('.tua');if(b)b.scrollTop=keep;if(had){const i=d.querySelector('.tuq');i.focus({preventScroll:true});i.setSelectionRange(i.value.length,i.value.length)}}
+    <h4>Decades</h4><div class="tscs">${TS_DEC.map(([v,l])=>chip({t:'e',v,l})).join('')}</div>`;
+  d.querySelector('.tuabar').innerHTML=`<button type="button" class="btn tugo" data-tua="go"${A.on.size?'':' disabled'}>${A.on.size?`Add ${A.on.size}`:'Pick or type something'}</button>`}
 // Artists by that name on Apple Music, for the typed search. The sheet redraws when they arrive, if the words haven't changed.
 function tuArtFind(q){if(typeof apple!=='function')return;apple('search?entity=musicArtist&limit=6&term='+encodeURIComponent(q)).then(l=>{const A=TU.add;if(!A||A.q.trim().toLowerCase()!==q)return;
   A.art={q,l:(l||[]).filter(r=>r.artistName).map(r=>({t:'a',v:norm(r.artistName),l:r.artistName}))};tuAddDraw()}).catch(()=>{})}
