@@ -1,0 +1,93 @@
+/* Shopping mode (js/components/store-scan.js): the card on the Record store, how it works, and the camera screen. Pasted links in Search (js/search/paste-link.js). */
+.shopi{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#ffcf3f;color:#111}.shopi svg,.shtl svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+/* Library's Scan button, beside Unbox with AI */
+.qrow .sb.scb svg,.sb.scb svg{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round}
+/* Signed-out Library: Unbox with AI and Scan as small buttons under the sign-in */
+.hero1 .qrow.hq{margin:16px 0 0;padding-top:14px;border-top:1px solid rgba(255,255,255,.12)}
+/* How it works */
+/* The camera screen, under the album page so closing an album goes back to scanning. */
+#shop{position:fixed;inset:0;left:var(--rail,0px);z-index:56;background:#141416;color:#fff;overflow-y:auto;overscroll-behavior:contain;padding:max(14px,env(safe-area-inset-top)) 18px calc(var(--mini,0px) + 24px);display:flex;flex-direction:column;gap:12px}
+body.shopon{overflow:hidden}
+.shtop{display:flex;align-items:center;gap:8px;max-width:640px;width:100%;margin:0 auto}.shtl{display:flex;align-items:center;gap:8px;flex:1;font-size:19px}.shtl svg{color:#ffcf3f}.shtop .btn{background:#ffcf3f;color:#111;min-height:42px}
+.shcam{position:relative;width:100%;max-width:640px;margin:0 auto;aspect-ratio:4/3;max-height:52dvh;border-radius:12px;overflow:hidden;background:#000}
+.shcam video{width:100%;height:100%;object-fit:cover;display:block}
+.shbox{position:absolute;left:12%;right:12%;top:30%;bottom:30%;border:3px solid #ffcf3f;border-radius:10px;box-shadow:0 0 0 999px #0006}
+.shlaser{position:absolute;left:14%;right:14%;top:50%;height:2px;background:#ff3b3b;box-shadow:0 0 10px #ff3b3b;animation:shlz2 1.8s ease-in-out infinite}
+@keyframes shlz2{0%,100%{transform:translateY(-34px)}50%{transform:translateY(34px)}}
+#shop.nocam .shcam{aspect-ratio:auto;height:120px}#shop.nocam .shlaser,#shop.nocam .shbox{display:none}#shop.nocam .shcam::after{content:"Camera off";position:absolute;inset:0;display:grid;place-items:center;opacity:.6;font-weight:700}
+@media(prefers-reduced-motion:reduce){.shlaser{animation:none}}
+.shsay{max-width:640px;width:100%;margin:0 auto;font-weight:700;text-align:center}.shsay.warn{color:#ffcf3f}
+.shtype{display:flex;gap:8px;max-width:640px;width:100%;margin:0 auto}.shtype input{flex:1;min-height:50px;padding:0 14px;border-radius:4px;border:2px solid #ffffff55;background:#ffffff10;color:#fff;font:inherit;font-size:16px}.shtype input::placeholder{color:#ffffffa0}.shtype .btn{color:#fff}
+.shlist{max-width:640px;width:100%;margin:6px auto 0}.shlist h3{font-size:18px;margin-bottom:10px}
+.shrow{display:flex;gap:12px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}
+.shrow button{flex:none;width:118px;display:flex;flex-direction:column;gap:3px;scroll-snap-align:start}.shrow img,.shnc{width:118px;height:118px;border-radius:4px;object-fit:cover;background:#ffffff1a}
+.shrow b{font-size:14px;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.shrow small{font-size:13px;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shrow em{font-style:normal;font-size:12px;font-weight:700;align-self:flex-start;padding:2px 7px;border-radius:3px;background:#ffffff22}.shrow em.own{background:#ffcf3f;color:#111}.shrow em.want{background:#fff;color:#111}
+.shn{margin:12px 0 0;font-size:15px;opacity:.9}
+@media(max-width:860px){.shcam{flex:none;aspect-ratio:auto;height:min(62dvh,560px);max-height:none}.shbox{left:7%;right:7%;top:37%;bottom:37%}.shlaser{left:9%;right:9%}}
+/* A pasted link: one line above the results. */
+#plink{margin:0 0 16px;padding:10px 14px;border-radius:8px;background:#0000002e;font-weight:700;max-width:760px}#plink.warn{background:#ffcf3f;color:#111}
+/* The Unbox / Scan row, the same on Library, Record store and Search */
+.qrow.scr.pad{padding:0 24px}
+@media(max-width:860px){.qrow.scr.pad{padding-inline:0}}
+@media(max-width:860px){.qrow.scr.srch{padding-inline:0}.qrow.scr.srch .qbt{flex:none}.qrow.scr.srch .qbt>*{flex:none;width:auto}.qrow.scr.srch .qbt>.sb{padding:0 22px}}
+
+/* The scan page's own steps, shown until the first scan (Rob, Dec 19: no ⓘ, the page explains itself) */
+.shintro .steps{margin-top:6px}.shintro .shsmall{font-size:14px;opacity:.75;margin:12px 0 0;line-height:1.45}
+.ubpaste .lk,.ubst .lk,.shintro .lk{text-decoration:underline;text-underline-offset:2px;font-weight:700;color:inherit;background:none;border:0;padding:0;font-size:inherit;cursor:pointer}
+/* "Add records to your library" above Snap your shelf and Scan barcode */
+.qrow.scr .scrw{display:flex;flex-direction:column;gap:6px;flex:none}.qrow.scr .scrl{font-size:13px;font-weight:700;opacity:.75}
+@media(max-width:700px){.qrow.scr .scrw{flex:1 1 100%}}
+.qrow.scr.srch{margin-bottom:22px}
+/* Record store's own search bar, above the crates */
+.stq{padding:0 24px 18px;max-width:760px}.stq input{width:100%;font:inherit;font-size:17px;padding:13px 16px;border:0;border-radius:4px;background:#fff;color:#111}
+.sres{padding-top:0}
+@media(max-width:860px){.stq{padding:0 16px 16px}}
+/* First visit: how it works fills the scan screen until Start scanning */
+#shop .shfirst{display:none}#shop.first .shfirst{display:block;padding-top:8px}#shop.first .shcam,#shop.first .shsay,#shop.first .shtype,#shop.first .shlist{display:none}
+.shstart{margin-top:20px;width:100%;max-width:360px;background:#ffcf3f;border-color:#ffcf3f;color:#111;justify-content:center;text-align:center}
+.shcam{flex:none}
+/* Under the camera the steps fold into one line */
+details.shintro{border-top:1px solid #ffffff22;padding-top:10px}details.shintro summary{cursor:pointer;font-weight:700;opacity:.8;list-style:none}details.shintro summary::-webkit-details-marker{display:none}details.shintro summary::after{content:" ›"}details.shintro[open] summary::after{content:" ⌄"}
+/* ⓘ next to Done brings How it works back */
+.shqq{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;margin-left:auto;background:none;border:0;color:#fff;cursor:pointer;flex:none}.shqq svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}.shqq:hover{background:#ffffff14}
+
+#shop .shfirst{max-width:640px;width:100%;margin:0 auto}
+#shop a.shstart{display:flex;align-items:center;justify-content:center;text-decoration:none}.shskip{margin:12px 0 0;font-size:15px;opacity:.85}.shskip .lk,.shsay .lk{color:inherit;text-decoration:underline;font-weight:700;background:none;border:0;padding:0;font-size:inherit;cursor:pointer}
+.shopts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px;max-width:560px}.shopt{display:flex;flex-direction:column;gap:8px}.shopt .btn{margin:0;width:100%;max-width:none;min-height:52px;justify-content:center;text-align:center}.shopt small{font-size:13px;line-height:1.4;opacity:.8}#shop .shalt{background:transparent;color:#fff;border:2px solid #fff}@media(max-width:360px){.shopts{grid-template-columns:1fr}}
+#shop .shres{display:none}#shop.res .shres{display:flex;flex-direction:column;gap:14px;max-width:560px;width:100%;margin:0 auto}#shop.res .shcam,#shop.res .shsay,#shop.res .shtype,#shop.res .shlist{display:none}
+.shcard{display:flex;gap:14px;align-items:center}.shcard img,.shcard .shnc{width:96px;height:96px;border-radius:6px;object-fit:cover;flex:none;background:#2a2a2e}.shcard div{display:flex;flex-direction:column;gap:3px;min-width:0}.shcard b{font-size:20px;line-height:1.2}.shcard span{opacity:.85}.shcard small{font-size:13px;color:#ffcf3f}
+.shmark{display:inline-flex;align-self:flex-start;border:2px solid #fff;border-radius:999px;overflow:hidden}.shmark button{background:none;border:0;color:#fff;font:inherit;font-weight:700;padding:8px 18px;cursor:pointer}.shmark button[aria-pressed=true]{background:#fff;color:#111}
+.shnote{margin:0;font-size:14px;opacity:.85;line-height:1.45}.shacts{display:grid;grid-template-columns:1fr 1fr;gap:10px}.shacts .btn{display:flex;align-items:center;justify-content:center;gap:8px;text-align:center;min-height:48px;margin:0}.shacts .btn svg{width:18px;height:18px}.shacts .shnext{grid-column:1/-1;background:#ffcf3f;border-color:#ffcf3f;color:#111}.shacts .shrev{grid-column:1/-1}
+/* The scan page (Rob, Dec 19): one record the way Home's feed shows it (css/discover/feed.css), with Scan another pinned under it. */
+#shop{padding-bottom:var(--shb,0px)}#shop:not(.res){padding-bottom:calc(var(--shb,0px) + 16px)}
+#shop.res{overflow:hidden;gap:10px}#shop.res .shfirst{display:none}
+#shop .shres{width:100%;max-width:none;margin:0;display:none;flex-direction:column;gap:0;min-height:0}#shop.res .shres{display:flex;flex:1}
+#shop .shfd{flex:1;min-height:0;margin:0 -18px;border-radius:0}
+#shop .shfd .fds{height:100%;padding:14px 74px 14px 18px;--cw:min(100%,max(150px,calc(var(--h,600px) - 170px)))}
+#shop .shfd .fdr{bottom:28px}
+#shop .shfd .fdb.no[aria-pressed=true] svg{background:#fff;color:#111}
+#shop .shfd .fdam{display:inline-block;margin-top:6px;font-size:13px;color:#fff;opacity:.8}#shop .shfd .fdam[hidden]{display:none}
+.shtip{grid-column:1/-1;justify-self:center;margin:0;padding:7px 14px;border-radius:999px;background:#ffcf3f;color:#111;font-size:13px;font-weight:700;text-align:center}
+#shop.res .shacts{flex:none;margin:0 -18px;padding:12px 18px 14px;background:#141416;grid-template-columns:1fr 1fr}#shop.res .shacts .shnext:last-child{grid-column:1/-1}#shop.res .shacts .shnext,#shop.res .shacts .shrev{grid-column:auto}
+.fpile button.fth{border:0;padding:0;background:none;cursor:pointer}.fsct{border:0;padding:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+@media(min-width:861px){#shop .shfd{margin:0;border-radius:16px}#shop .shfd .fds{padding:20px 40px;--cw:min(520px,max(200px,calc(var(--h,700px) - 180px)))}#shop .shfd .fdr{margin-bottom:40px}#shop.res .shacts{max-width:640px;width:100%;margin:0 auto;background:none}}
+
+/* The info button on the cover's top right: tap it (or the cover) to flip to the album page (Rob, Dec 19). */
+#shop .shinfo{position:absolute;top:10px;right:10px;z-index:2;display:grid;place-items:center;width:40px;height:40px;padding:0;border:0;border-radius:50%;background:#000a;color:#fff;cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}#shop .shinfo svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+
+/* The record icon (save-dot.js) in the scan page's top bar. */
+#shop .shtop .svdot{margin-left:auto;margin-right:2px;color:#fff}#shop .shtop .svdot+.shqq{margin-left:0}
+
+/* The camera screen fits the phone without scrolling (Rob, Dec 19): the camera takes what's left after the words, the number box and a slim strip of this visit's scans. */
+@media(max-width:860px){
+  #shop:not(.res):not(.first){overflow:hidden}
+  #shop:not(.res):not(.first) .shcam{flex:1 1 auto;height:auto;min-height:150px;max-height:none}
+  #shop .shsay{font-size:15px}#shop .shtype{flex:none}#shop .shtype input{min-height:46px}
+  #shop .shlist{flex:none;margin:0}#shop .shlist h3,#shop .shlist .shn{display:none}
+  #shop .shrow{gap:8px;padding-bottom:2px}
+  #shop .shrow button{width:auto;max-width:210px;flex-direction:row;align-items:center;gap:8px;padding:4px 10px 4px 4px;border-radius:8px;background:#ffffff12;color:#fff;border:0}
+  #shop .shrow img,#shop .shrow .shnc{width:44px;height:44px;flex:none}
+  #shop .shrt{display:flex;flex-direction:column;gap:2px;min-width:0;text-align:left}#shop .shrt b{font-size:13px;-webkit-line-clamp:1}#shop .shrt small{display:none}#shop .shrt em{font-size:11px;padding:1px 6px}
+}
+.shrt{display:flex;flex-direction:column;gap:3px}

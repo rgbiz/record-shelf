@@ -32,7 +32,7 @@ function fdMore(n){if(!FD||FD.l.some(x=>x.end))return[];const got=flipDeal(n).fi
 
 // Home's page is the feed. Redraws of the Home page leave a feed that's already on screen alone, so the record and its sound keep going.
 // One feed, no crate chips (Rob, Dec 19): For you already blends in the Legends, Grails, runs and, once we know you, friends' picks.
-function fdDraw(){if(!FD)return fdStart('foryou');if(FD.el?.isConnected&&!FD.wait&&FD.el.dataset.m===FD.mode){fdTop();return}
+function fdDraw(){if(!FD)return fdStart('foryou');if(FD.el?.isConnected&&!FD.wait&&FD.el.dataset.m===FD.mode){fdTop();setTimeout(fdBack);return}
   body(`<h2 class="sr">Home</h2><div class="fd" id="fd" data-m="${FD.mode}">
     <div class="fdl" id="fdl" tabindex="-1">${FD.wait?`<section class="fds fdmsg"><div class="fdcard"><h3>Looking through your friends' crates</h3><p>For albums with songs on your playlists that you don't own or want yet.</p></div></section>`:FD.l.map(fdSlide).join('')}</div>
     ${sessionStorage.getItem(FD_HINT)?'':`<div class="fdhint" role="note"><b>Swipe up</b> for the next record<br><b>Double-tap</b> the cover to want it<br><b>Tap</b> it for the album</div>`}</div>`,'fdpage');
@@ -69,6 +69,10 @@ function fdGo(d){if(FD?.el)fdTo(FD.i+d,1)}
 // One you were sent a link to stays where it is.
 function fdSink(y){fyNoPrev(y.a);if(!FD||y.sunk||y.seed)return;const j=FD.l.indexOf(y);if(j<=FD.i+0||j<0)return;y.sunk=1;const to=Math.min(FD.l.length-1,j+4);if(to<=j)return;
   FD.l.splice(j,1);FD.l.splice(to,0,y);const el=FD.el.querySelector(`[data-k="${y.k}"]`),after=FD.el.querySelector(`[data-k="${FD.l[to-1].k}"]`);if(el&&after)after.after(el)}
+// Back in Home (Rob, Dec 19 6:46pm): an album playing on the turntable stops, and the record you're on plays its preview again.
+// Play full album on the album page is the way out of Home; coming back is the way in. Two things never play at once.
+function fdBack(){if(!fdLive()||document.body.dataset.view==='now')return;if(playing&&on)music?.x?.pause();const a=FD.l[FD.i]?.a,au=CLIP.au;if(a&&(!au||au.paused||!a.prev||au.src!==a.prev))fdPlay(a)}
+{const f=oneView;oneView=function(v){const r=f.apply(this,arguments);if(v!=='now')setTimeout(fdBack);return r}}
 const fdPrev=clipFind;
 async function fdPlay(a){const tok=FD.tok=(FD.tok||0)+1,au=fdAu();au.pause();fdPill(0);const url=await fdPrev(a);if(!FD||tok!==FD.tok||!fdLive())return;
   const s=FD.el.querySelector(`.fds[data-k="${FD.l[FD.i]?.k}"]`);s?.querySelector('.fdnone')?.toggleAttribute('hidden',!!url);const am=s?.querySelector('.fdam');if(am&&a.prevAt){am.href=a.prevAt;am.hidden=false}if(!url)return oneMini();
@@ -133,5 +137,6 @@ document.addEventListener('keydown',e=>{if(!fdLive()||e.target.closest?.('input,
 function fdShare(a,b){fyShare(a);const art=/^https:\/\/[\w-]+\.mzstatic\.com\/image\/thumb\/([\w\/.-]+)\/\d+x\d+\w*\.\w+$/.exec(COVERS.get(a.id)||a.cover||'')?.[1],c=!a.listed&&art?'?c='+art:'';
   shareOut(location.origin+'/discover/'+linkOf(a).split('/album/')[1]+c,{title:`${a.title} by ${a.artist}`,text:`Found this digging on Going Gold Vinyl: ${a.title} by ${a.artist}`,b})}
 // The mini player shows Home's record on screen (clip-player.js): play and pause run the clip, a tap on the bar opens the album page.
-clipHost({live:()=>fdLive(),rec:()=>FD?.l[FD.i]?.a,open:a=>recOpen(a),blocked:()=>!!FD?.blocked,unblock:fdUnblock,resize:()=>requestAnimationFrame(fdSize),
+// The turntable screen keeps its own bottom bar, even with Home behind it (Rob, Dec 19: previews in Home and scans, the turntable everywhere else).
+clipHost({live:()=>fdLive()&&document.body.dataset.view!=='now',rec:()=>FD?.l[FD.i]?.a,open:a=>recOpen(a),blocked:()=>!!FD?.blocked,unblock:fdUnblock,resize:()=>requestAnimationFrame(fdSize),
   play:()=>{const au=fdAu();FD.blocked=0;fdPill(0);if(fdMuted())fdMute(false);au.muted=false;au.play().catch(()=>{})}});

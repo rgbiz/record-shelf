@@ -6,6 +6,9 @@ import {call,ready} from '../../lib/discogs.js';
 const say=(d,s=200,age=0)=>new Response(JSON.stringify(d),{status:s,headers:{'content-type':'application/json','cache-control':age?`public, max-age=600, s-maxage=${age}`:'no-store','x-content-type-options':'nosniff'}});
 const yr=s=>+String(s||'').slice(0,4)||null;
 export async function onRequestGet({request:q,env,waitUntil}){const u=new URL(q.url),from=q.headers.get('sec-fetch-site');if(from&&from!=='same-origin')return say({error:'origin'},403);
+  // One album by its Spotify ID, for a pasted Spotify link. Kept a day like any search.
+  const sid=u.searchParams.get('spotify');if(sid!==null){if(!/^[A-Za-z0-9]{22}$/.test(sid))return say({error:'id'},400);if(!env.SPOTIFY_SECRET)return say({error:'nokey'},503);
+    try{const x=await ask(env,'/albums/'+sid);return say({albums:[{spotify:x.id,title:x.name,artist:(x.artists||[]).map(n=>n.name).join(', '),year:yr(x.release_date),cover:x.images?.[0]?.url||'',ep:x.album_type==='single',n:x.total_tracks}],off:[]},200,86400)}catch(e){console.error(e.message);return say({error:e.status===404||/404/.test(e.message)?'none':'busy'},503)}}
   const raw=(u.searchParams.get('q')||'').replace(/\s+/g,' ').trim().slice(0,120);if(raw.length<2)return say({error:'short'},400);
   // A copy of the site without the keys (a test link, say) answers "nokey", so the page can search Apple instead of showing nothing.
   if(!env.SPOTIFY_SECRET&&!ready(env))return say({error:'nokey'},503);
