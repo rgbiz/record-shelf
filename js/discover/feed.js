@@ -33,7 +33,7 @@ const fdPath=()=>{const a=FD?.el?.isConnected&&FD.l[FD.i]?.a;return a?'/discover
 // Deal n more records onto the end. When the crate truly has nothing left, the last card says so.
 function fdMore(n){if(!FD||FD.l.some(x=>x.end))return[];const got=flipDeal(n).filter(a=>!FD.l.some(x=>x.a===a)).map(a=>({k:++fdKey,a,why:fl.why?.get(a.id)||''}));if(!got.length)got.push({k:++fdKey,end:'out'});
   // The second, sharper round of chips (taste-start.js) slots in once, about 15 records in, for someone we still don't know well.
-  else if(FD.mode==='foryou'&&FD.l.length>=14&&!FD.l.some(x=>x.ts2)&&tsR2Due())got.splice(1,0,{k:++fdKey,ts2:1});FD.l.push(...got);return got}
+  else if(FD.mode==='foryou'&&(FD.l.length>=10||tsForce2)&&!FD.l.some(x=>x.ts2)&&tsR2Due())got.splice(1,0,{k:++fdKey,ts2:1});FD.l.push(...got);return got}
 
 // Home's page is the feed. Redraws of the Home page leave a feed that's already on screen alone, so the record and its sound keep going.
 // One feed, no crate chips (Rob, Dec 19): For you already blends in the Legends, Grails, runs and, once we know you, friends' picks.

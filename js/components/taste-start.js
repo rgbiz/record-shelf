@@ -4,7 +4,7 @@
 // The one rule (docs/discover-signals.md): every tap here and every swipe after turns the same dials: genre, sub-genre (Discogs styles) and decade.
 // What each tap adds is in tsApply. Genres and sub-genre chips come from data/start.json; the genre names are the crates in data/must-haves.json.
 const TSK='going-gold.start',TS_MAX=3,TS_DEC=[['60s',"’60s & before"],['70s','’70s'],['80s','’80s'],['90s','’90s'],['00s','2000s'],['10s','2010s'],['20s','2020s']];
-let TS=null,TSD=null,tsLoad=null,tsForce=new URLSearchParams(location.search).get('start')==='1';
+let TS=null,TSD=null,tsLoad=null,tsForce=new URLSearchParams(location.search).get('start')==='1',tsForce2=new URLSearchParams(location.search).get('round2')==='1';// ?round2=1 shows round 2 as the second card, to look at it.
 const tsData=()=>tsLoad??=Promise.all([get('start.json').then(d=>{if(d?.subs)TSD=d}),get('starters.json').then(d=>{if(d?.genres)TS_RAW=d.genres})]).catch(()=>{});
 // The starter shelf (data/starters.json): well-known records per genre, so someone new sees names they know first (Rob, Dec 20: the cold start had few artists anyone would say they like).
 // Each becomes a record the same way critics' picks do (fyPick), with its sub-genres and genre attached; Apple Music finds the cover.
@@ -43,7 +43,7 @@ async function tsDone(skip){if(skip)SAFE.set(TSK,{skip:1,at:Date.now()});else{ts
   TS=null;tsForce=false;if(/[?&]start=1/.test(location.search))history.replaceState(history.state,'',location.pathname);FD=null;fdStart('foryou')}
 // Round 2 (Rob, Dec 20): about 15 records in, one card in the feed with sharper chips, built from what they liked so far. Once, and only for someone
 // who did the start screen and hasn't reached tsKnown yet. After it, no more chips: swipes do the rest.
-const tsR2Due=()=>{const p=SAFE.get(TSK);return!!(p?.g?.length&&!p.r2&&!tsKnown()&&TSD)};
+const tsR2Due=()=>{const p=SAFE.get(TSK);return!!TSD&&(tsForce2||!!(p?.g?.length&&!p.r2&&!tsKnown()))};
 function tsR2Seen(){const p=SAFE.get(TSK);if(p&&!p.r2)SAFE.set(TSK,{...p,r2:'seen'})}
 function tsR2Opts(){const p=SAFE.get(TSK)||{},picked=new Set((p.s||[]).map(k=>k.split('|')[1].toLowerCase())),m=flipMem(),liked=Object.entries(m.s||{}).filter(([s,v])=>v>.5&&!FY_BROAD.has(s)&&!picked.has(s)).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
   const fromSubs=(p.g||[]).flatMap(id=>(TSD.subs[id]||[]).filter(([l])=>!picked.has(l.toLowerCase())).map(([l,st])=>[l,st]));
