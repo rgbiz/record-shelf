@@ -5,6 +5,7 @@
 // Swipe up (or scroll) for the next record, down to go back. Double-tap the cover for Want it, tap it to mute.
 // Moving on counts nothing, unless it's a quick flick (see fdLand). It never ends: more records are dealt long before you reach the bottom.
 // Every FD_SAVE picks, one card in the stream offers to save them; flip past it and it's gone.
+// No tips note over the first record (Rob, Dec 20: "people can figure it out"). The full tips still open from a help button if one is shown.
 const FD_MUTE='going-gold.feed-muted',FD_HINT='going-gold.feed-hint',FD_SAVE=8;
 const FD_SND={on:SV('<path d="M4 9.5v5h3.5L12 18V6L7.5 9.5z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/>'),off:SV('<path d="M4 9.5v5h3.5L12 18V6L7.5 9.5z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/>')};
 // The same record that stands for Unsaved everywhere else; in Home it sits in the save button and the top bar's copy steps aside.
@@ -48,7 +49,7 @@ function fdDraw(){if(!FD)return fdStart('foryou');if(FD.mode==='foryou'&&tsNeed(
   body(`<h2 class="sr">Home</h2><div class="fd" id="fd" data-m="${FD.mode}">
     ${FD.mode==='foryou'&&!FD.wait?`<button type="button" class="fdtune" data-tuopen aria-label="Tune what Discover shows you">${TU_ICO}<span>Tune</span></button>`:''}
     <div class="fdl" id="fdl" tabindex="-1">${FD.wait?`<section class="fds fdmsg"><div class="fdcard"><h3>Looking through your friends' crates</h3><p>For albums with songs on your playlists that you don't own or want yet.</p></div></section>`:FD.l.map(fdSlide).join('')}</div>
-    ${sessionStorage.getItem(FD_HINT)?'':`<div class="fdhint" role="note"><b>Swipe up</b> for the next record. Skipping is free.<br><b>Listening</b> tells us what you like<br><b>Double-tap</b> the cover to want it<br><b>Tap</b> it for the album</div>`}</div>`,'fdpage');
+    </div>`,'fdpage');
   FD.el=$('#fd');fdSize();fdBg(FD.el);fdTop();fdWatch();if(FD.i)fdTo(FD.i);if(!FD.wait)setTimeout(()=>fdLand(FD.i,1),60)}
 function fdSlide(x){if(x.end)return fdEndSlide(x);if(x.tc)return tcSlide(x);if(x.save)return`<section class="fds fdsave" data-k="${x.k}"><div class="fdcard"><p class="fdbig">${x.save}</p><h3>picks waiting</h3><p>Nothing goes to Discogs until you save.</p>${me?`<button class="btn" data-fdgo="pile">Save to Discogs</button>`:live?`<a class="btn" href="${esc(signin('/?flip=pile'))}">Sign in to keep them</a>`:`<button class="btn" data-fdgo="pile">See your picks</button>`}<p class="fine">Or keep swiping.</p></div></section>`;
   const a=x.a,k=fl.mark?.get(a.id);return`<section class="fds" data-k="${x.k}" data-cov="${esc(a.cover||'')}"><div class="fdbg"></div>
