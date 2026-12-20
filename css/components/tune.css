@@ -34,6 +34,7 @@
 
 /* Add is a view on the Taste profile page, not a sheet (typing in a sheet failed on iPhone). The rest of the page hides while it's open. */
 #tprof.tuadding>:not(.tuaddp){display:none}
+.tuaddp{min-height:calc(100dvh - 170px)}
 .tuaddp .tua{display:flex;flex-direction:column;gap:0}
 .tuaddp .tuat{position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 -4px 6px;padding:10px 4px;background:#151517}
 .tuaddp h2{margin:4px 0 16px}
