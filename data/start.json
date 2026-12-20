@@ -1,0 +1,33 @@
+{
+  "about": "The start screen in Discover (js/components/taste-start.js). top: genres shown first, the rest sit behind More genres. subs: a few sub-genre chips for each genre, each one a short label and the Discogs style names (lower case) it stands for.",
+  "top": ["pop", "country", "hip-hop", "indie", "classic-rock", "soul", "punk", "metal", "folk", "jazz", "house", "latin"],
+  "subs": {
+    "pop": [["Dance pop", ["dance-pop", "electropop", "synth-pop"]], ["Singer-songwriter", ["singer-songwriter", "folk pop", "ballad"]], ["Indie pop", ["indie pop", "dream pop", "chamber pop", "art pop"]], ["Pop rock", ["pop rock", "power pop", "soft rock"]], ["K-pop", ["k-pop"]]],
+    "country": [["Country pop", ["country pop", "contemporary country"]], ["Classic country", ["traditional country", "honky tonk"]], ["Outlaw", ["outlaw country", "progressive country"]], ["Americana", ["americana", "alternative country", "roots rock"]], ["Country rock", ["country rock", "southern rock", "rockabilly"]], ["Bluegrass", ["bluegrass"]]],
+    "hip-hop": [["East Coast", ["east coast hip hop", "boom bap"]], ["West Coast", ["west coast hip hop", "g-funk", "gangsta rap"]], ["Conscious", ["conscious hip hop", "political hip hop", "jazz rap"]], ["Trap", ["trap", "cloud rap"]], ["Pop rap", ["pop rap"]], ["Underground", ["underground hip hop", "abstract hip hop", "experimental hip hop"]]],
+    "indie": [["Indie rock", ["indie rock", "slacker rock"]], ["Alternative rock", ["alternative rock", "grunge"]], ["Shoegaze & dream pop", ["shoegaze", "dream pop", "noise pop"]], ["Indie folk", ["indie folk"]], ["Post-punk revival", ["post-punk revival", "garage rock"]], ["Lo-fi", ["lo-fi"]]],
+    "classic-rock": [["Hard rock", ["hard rock", "arena rock"]], ["Blues rock", ["blues rock"]], ["Folk rock", ["folk rock"]], ["Psychedelic", ["psychedelic rock", "acid rock"]], ["Soft rock", ["soft rock"]], ["Heartland", ["heartland rock", "roots rock"]]],
+    "soul": [["Classic soul", ["southern soul", "deep soul"]], ["Motown", ["pop soul", "motown"]], ["Funk-soul", ["psychedelic soul", "progressive soul"]], ["Neo soul", ["neo soul"]], ["Modern R&B", ["contemporary r&b", "alternative r&b"]], ["Gospel", ["gospel"]]],
+    "punk": [["Punk rock", ["punk rock", "proto-punk"]], ["Hardcore", ["hardcore punk", "hardcore"]], ["Post-hardcore", ["post-hardcore"]], ["Emo", ["emo"]], ["Pop punk", ["pop punk", "skate punk"]], ["Post-punk", ["post-punk"]]],
+    "metal": [["Heavy metal", ["heavy metal"]], ["Thrash", ["thrash metal", "speed metal"]], ["Death & black", ["death metal", "black metal"]], ["Doom & stoner", ["doom metal", "stoner rock", "sludge metal"]], ["Nu & alt metal", ["nu metal", "alternative metal"]], ["Metalcore", ["metalcore"]]],
+    "folk": [["Singer-songwriter", ["singer-songwriter", "contemporary folk"]], ["Folk rock", ["folk rock"]], ["Indie folk", ["indie folk"]], ["Psych folk", ["psychedelic folk"]], ["Americana", ["americana"]]],
+    "jazz": [["Bebop & hard bop", ["bebop", "hard bop"]], ["Cool & modal", ["cool jazz", "modal jazz"]], ["Spiritual & free", ["spiritual jazz", "free jazz", "avant-garde jazz"]], ["Fusion", ["jazz fusion", "jazz-funk"]], ["Soul jazz", ["soul jazz"]], ["Latin jazz", ["afro-cuban jazz", "bossa nova"]]],
+    "house": [["Deep house", ["deep house"]], ["French house", ["french house"]], ["Disco house", ["nu disco", "disco house"]], ["Acid house", ["acid house"]], ["Progressive", ["progressive house"]], ["Garage", ["uk garage", "garage house"]]],
+    "latin": [["Salsa", ["salsa"]], ["Reggaeton", ["reggaeton", "trap latino"]], ["Bossa nova", ["bossa nova"]], ["Cuban", ["son cubano", "bolero", "danzón"]], ["Cumbia", ["cumbia"]]],
+    "techno": [["Detroit", ["detroit techno"]], ["Minimal", ["minimal techno"]], ["Ambient techno", ["ambient techno", "idm"]], ["Acid", ["acid techno"]], ["Industrial", ["industrial", "ebm"]], ["Electro", ["electro"]]],
+    "ambient": [["Ambient", ["drone"]], ["Downtempo", ["downtempo", "trip hop"]], ["Chillout", ["chillout"]], ["Dark ambient", ["dark ambient"]], ["Modern classical", ["modern classical"]]],
+    "blues": [["Delta", ["delta blues"]], ["Chicago", ["chicago blues", "electric blues"]], ["Texas", ["texas blues", "electric texas blues"]], ["Blues rock", ["blues rock"]]],
+    "brazilian": [["Bossa nova", ["bossa nova"]], ["Samba", ["samba"]], ["MPB", ["mpb"]], ["Tropicália", ["tropicalia"]]],
+    "chanson": [["Chanson", ["chanson"]], ["Yé-yé", ["yé-yé"]], ["Variété", ["vocal"]]],
+    "classical": [["Baroque", ["baroque"]], ["Romantic", ["romantic"]], ["Modern", ["modern classical", "minimalism"]], ["Opera", ["opera"]]],
+    "disco": [["Classic disco", ["disco"]], ["Boogie", ["boogie"]], ["Space & Italo", ["space disco", "italo-disco"]], ["Nu disco", ["nu disco"]]],
+    "drum-and-bass": [["Jungle", ["jungle"]], ["Liquid", ["liquid funk", "atmospheric drum and bass"]], ["Breaks & big beat", ["breaks", "big beat"]], ["UK garage", ["uk garage"]]],
+    "funk": [["P-funk", ["p-funk"]], ["Deep funk", ["deep funk"]], ["Funk rock", ["funk rock"]], ["Synth funk", ["synth funk", "boogie"]], ["Jazz-funk", ["jazz-funk"]]],
+    "new-wave": [["New wave", ["new wave"]], ["Post-punk", ["post-punk"]], ["Synth-pop", ["synth-pop"]], ["Goth", ["gothic rock", "darkwave"]], ["Ethereal", ["ethereal wave"]]],
+    "psych-prog": [["Psychedelic", ["psychedelic rock"]], ["Prog", ["progressive rock", "symphonic rock"]], ["Space rock", ["space rock"]], ["Krautrock", ["krautrock"]], ["Post-rock", ["post-rock"]]],
+    "reggae": [["Roots", ["roots reggae"]], ["Dub", ["dub"]], ["Dancehall", ["dancehall"]], ["Ska & rocksteady", ["ska", "rocksteady"]], ["Lovers rock", ["lovers rock"]]],
+    "rock-and-roll": [["Rock & roll", ["rock and roll"]], ["Rockabilly", ["rockabilly"]], ["Doo-wop", ["doo wop"]], ["Surf", ["surf rock"]], ["Garage", ["garage rock"]]],
+    "stage-screen": [["Film scores", ["score", "soundtrack"]], ["Musicals", ["musical"]], ["Video games", ["video game music"]]],
+    "african": [["Afrobeat", ["afrobeat"]], ["Highlife", ["highlife"]], ["Afrobeats", ["afrobeats"]], ["Morna", ["morna", "coladeira"]]]
+  }
+}
