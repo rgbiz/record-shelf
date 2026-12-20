@@ -57,7 +57,7 @@ Everything except the anonymous log stays in your own browser. Settings can wipe
 
 **Who sees it.** Someone Discover knows nothing about: no playlist, no Discogs records, fewer than 10 records owned or wanted, and no swipes yet. It's tap only and Skip is always there. Anyone can redo it from Taste profile ("Pick your genres and decades again", which opens `/discover?start=1`).
 
-**Round 1, the start screen.** Pick 1 to 5 genres (the 27 genre crates; Rob, Dec 20: 3 was too few). Each genre picked opens its sub-genre chips (optional). Then any decades.
+**Round 1, the start screen.** Pick 1 to 5 genres (the 27 genre crates; Rob, Dec 20: 3 was too few). Each genre picked opens its sub-genre chips (optional). Then any decades. With more than one genre picked, the first records take turns between them, so a fifth genre doesn't wait until record 7.
 
 **Round 2, one card in the feed.** About 15 records in, once, for someone who did round 1 and still isn't known (below). Its chips come from the styles they've liked so far, filled in with the rest of their genres' sub-genres, plus the decade row. Done or Not now, and it never comes back.
 

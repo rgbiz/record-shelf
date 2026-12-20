@@ -91,5 +91,7 @@ const deal=(w,n,act)=>{const out=[];for(let i=0;i<n;i++){const m=w.mem(),seen=ne
   w=world({ts:['country'],shelf});w.fl.G=a=>a.crate||a.fg||'';const l=deal(w,10),g=l.map(c=>c.a.crate||c.a.fg);
   t(g.slice(0,8).every(x=>x==='country'),'with Country picked, the 8 country records there are come first, back to back',g);
   t(l.slice(0,3).some(c=>c.a.start),'a starter record is among the first three',l.map(c=>c.a.title))}
+// Several genres picked: the first records take turns between them, so none waits until record 7.
+{const pk=['country','jazz','metal'],w=world({ts:pk});w.fl.G=a=>a.crate||a.fg||'';const g=deal(w,6).map(c=>c.a.crate||c.a.fg);t(pk.every(x=>g.slice(0,3).includes(x))&&pk.every(x=>g.slice(3,6).includes(x)),'with Country, Jazz and Metal picked, each shows up in the first three and again in the next three',g)}
 // Nobody picked anything: the start screen changes nothing about the spread.
 {const w=world({ts:[]}),g=deal(w,10).map(c=>c.a.crate);t(new Set(g).size>=7,'with no picks, the first ten still spread across genres',g)}
