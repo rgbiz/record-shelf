@@ -53,7 +53,7 @@ function gDraw(){const d=gdlg(),a=G?.a;if(!a)return gClose();const p=a.plat,o=gO
 const gLearn=a=>{G={a,v:'learn'};gDraw();ownCount(a)};
 const gCheck=a=>{G={a,v:'check',sel:'basic'};gDraw();ownCount(a)};
 // The picker. Unsaved uses it for Own and Want, and Which copy uses it for "a different pressing". done(v,grail) gets the pick, or null for Basic.
-function gPick(a,mode,sel,done){G={a,v:'pick',mode,sel:sel??-1,done};gDraw();if(!Array.isArray(a.pv))gVers(a).catch(e=>{a.pv={err:e.code||'discogs'}}).then(()=>{if(G?.a!==a)return;if(a.pv?.err==='none'||a.pv?.err==='novinyl')return gLook(a);gDraw()})}
+function gPick(a,mode,sel,done){G={a,v:'pick',mode,sel:sel??-1,done};gDraw();if(a.pv?.err==='none'||a.pv?.err==='novinyl')return gLook(a);if(!Array.isArray(a.pv))gVers(a).catch(e=>{a.pv={err:e.code||'discogs'}}).then(()=>{if(G?.a!==a)return;if(a.pv?.err==='none'||a.pv?.err==='novinyl')return gLook(a);gDraw()})}
 // No match by name: search Discogs for vinyl and let the person pick their record from what comes back. They can change the words and search again.
 const gLookTest=a=>[['1998','US','Sample Records','SR-101','Vinyl, LP, Album'],['2010','Europe','Sample Records','SR-101RE','Vinyl, LP, Album, Reissue'],['2021','US','Sample Records','SR-101C','Vinyl, LP, Album, Limited Edition, Red']].map(([year,country,label,cat,format],i)=>({id:9100+i,name:mxCut(a.title)||a.title,by:a.artist,year,country,label,cat,format}));
 async function gLook(a,words){if(G?.a!==a)return;G.look={q:words??G.look?.q??(mxCut(a.title)||a.title),busy:true,l:null};G.sel=-2;gDraw();let l=null,err='';try{l=TEST?gLookTest(a):await discogsLook(a,G.look.q)}catch(e){err=e.code||'discogs'}if(G?.a!==a||!G.look)return;G.look={...G.look,busy:false,l,err};gDraw()}
