@@ -14,7 +14,8 @@ function routeOut(){rq=0;if(!ONE||PARTY||location.protocol==='file:'||!routed)re
 // Every tab is its own page (Rob, Dec 19): going to a new one starts at the top, like opening its address. An album, a crate or the turntable on top of a page isn't a new page, so the page keeps its place under it.
 // Back and forward return to the spot you left: each address keeps where you were (y) when you moved on.
 // YT: where you were when you tapped. Some buttons jump to the top themselves before the address changes, so it's taken at the tap (or once scrolling settles), not after.
-let PK='',YT=0,ytT=0;const pageKey=()=>(PROF?UB:'')+'/'+subNow()+(room==='friends'?':'+FRTAB:'');
+// Tabs that sit under one shared top (Following and Followers on Friends, and every tab on someone's profile) are one page, so switching between them keeps your spot (Rob, Dec 19).
+let PK='',YT=0,ytT=0;const pageKey=()=>PROF?UB:'/'+subNow();
 function placeBack(y,moved){if(y==null&&!moved)return;let want=y||0;const stop=()=>{want=null},go=()=>{if(want!=null&&Math.abs(scrollY-want)>2)scrollTo(0,want)};for(const e of['wheel','touchstart','keydown'])addEventListener(e,stop,{once:true,passive:true});go();setTimeout(go,250);setTimeout(()=>{go();stop()},700)}
 // The search's words ride along in the address (/search?q=...), so an artist's results can be shared and Back returns to them.
 // A share link's own bits (?r=, ?c=, ?m=) only matter to its link card, so they don't follow you around.
