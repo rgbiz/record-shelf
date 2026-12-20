@@ -57,7 +57,7 @@ Everything except the anonymous log stays in your own browser. Settings can wipe
 
 **Who sees it.** Someone Discover knows nothing about: no playlist, no Discogs records, fewer than 10 records owned or wanted, and no swipes yet. It's tap only and Skip is always there. Anyone can redo it from Taste profile ("Pick your genres and decades again", which opens `/discover?start=1`).
 
-**Round 1, the start screen.** Pick 1 to 5 genres (the 27 genre crates; Rob, Dec 20: 3 was too few). Then a second screen, **Who do you like?**: about 9 artists per genre picked, spread across its sub-genres (from the starter shelf), shown as album covers. Rob, Dec 20: people know artists, not sub-genre labels, and one artist tells us the sub-genre and the era at once. "Add an artist" (Apple's search) finds anyone else, and that album joins the first records. Decades only show when no artist is picked. With more than one genre picked, the first records take turns between them, so a fifth genre doesn't wait until record 7.
+**Round 1, the start screen.** Pick 1 to 5 genres (the 27 genre crates; Rob, Dec 20: 3 was too few). Then a second screen, **Who do you like?**: about 9 artists per genre picked, spread across its sub-genres (from the starter shelf), shown as album covers. A genre can hand-pick its tiles instead (`tile` in data/starters.json, in list order): country does, newest first, after Rob found its picks dated (Dec 20: Morgan Wallen, Zach Bryan, Luke Combs, Jelly Roll, Chris Stapleton, Lainey Wilson, Shania Twain, Carrie Underwood, Dolly Parton). No tile without a picture: covers start loading at the first genre tap, a tile still waiting is a plain grey square, and an artist with no cover anywhere (Garth Brooks isn't on Apple Music or Spotify) gives their spot to the next one. Rob, Dec 20: people know artists, not sub-genre labels, and one artist tells us the sub-genre and the era at once. "Add an artist" (Apple's search) finds anyone else, and that album joins the first records. Decades only show when no artist is picked. With more than one genre picked, the first records take turns between them, so a fifth genre doesn't wait until record 7.
 
 **Then one taste card in the feed.** About 10 records in, once, for someone who isn't known yet: "Getting closer", showing what Discover thinks they're into so far, with Looks right, Add your own and Tune it. It replaced the old round-2 chips on Dec 20, 2026 (Rob: they asked decades again, after the artists already told us, and showed styles that didn't fit the picks). See Taste card below.
 
@@ -81,7 +81,7 @@ Artists tapped or added on the start screen get a lift in the first 10 records, 
 
 **Also changed:** a record's genre now counts on every record (0.5), not only on records with no styles. Before, a genre pick barely moved styled records.
 
-Code: `js/components/taste-start.js` (`tsNeed`, `tsApply`, `tsKnown`, `tsPool`, `tsR2Due` for when the Getting closer card shows), `data/start.json` (top genres, and the sub-genres the artist tiles spread across), `js/discover/for-you.js` (`fyNext`: `TSG`, `early`), `js/discover/feed.js` (`fdMore` slots in round 2). Tests: `tests/for-you.mjs`.
+Code: `js/components/taste-start.js` (`tsNeed`, `tsApply`, `tsKnown`, `tsPool`, `tsR2Due` for when the Getting closer card shows), `data/start.json` (top genres, and the sub-genres the artist tiles spread across), `js/discover/for-you.js` (`fyNext`: `TSG`, `early`), `js/discover/feed.js` (`fdMore` slots in round 2). Tests: `tests/for-you.mjs`, `tests/taste-tiles.mjs`.
 
 ## Tune your taste (Dec 20, 2026)
 

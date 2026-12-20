@@ -17,7 +17,7 @@ async function tsReady(){await tsData();const g=[...tsGenres()],S=tsShelf(),need
     l=(g.length?g.flatMap(id=>(S[id]||[]).filter(need)):fyKnown()?[]:[0,1].flatMap(i=>Object.values(S).map(x=>x[i]).filter(a=>a&&need(a)))).slice(0,18);if(!l.length)return;
   await Promise.race([Promise.all([0,1,2].map(i=>fill(l.filter((_,j)=>j%3===i)))).catch(()=>{}),new Promise(r=>setTimeout(r,3000))]);tsCovKeep()}
 function tsShelf(){if(TS_SHELF||!TS_RAW||typeof fyPick!=='function')return TS_SHELF||{};TS_SHELF={};const cv=SAFE.get(TS_COV)||{};
-  for(const[gid,l]of Object.entries(TS_RAW))TS_SHELF[gid]=l.map(x=>{const a=fyPick({artist:x.artist,title:x.title,date:String(x.year)});if(a.id.startsWith('pk-')&&!a.pick){a.sty=x.sty;a.fg=gid;a.start=gid;a.year=x.year;if(!a.cover&&/^https:\/\/[\w-]+\.mzstatic\.com\//.test(cv[a.id]||''))a.cover=cv[a.id]}return a});return TS_SHELF}
+  for(const[gid,l]of Object.entries(TS_RAW))TS_SHELF[gid]=l.map(x=>{const a=fyPick({artist:x.artist,title:x.title,date:String(x.year)});if(a.id.startsWith('pk-')&&!a.pick){a.sty=x.sty;a.fg=gid;a.start=gid;a.year=x.year;if(x.tile)a.tile=1;if(!a.cover&&/^https:\/\/[\w-]+\.mzstatic\.com\//.test(cv[a.id]||''))a.cover=cv[a.id]}return a});return TS_SHELF}
 const tsGenres=()=>new Set(SAFE.get(TSK)?.g||[]);
 // What the starter shelf adds to Discover: the genres picked; or, for someone we know nothing about who skipped, every genre.
 function tsPool(){if(!TS_RAW){tsData();return[]}const S=tsShelf(),g=tsGenres();if(g.size)return[...g].flatMap(id=>S[id]||[]).concat(tsAdded(),tsSims(),tsOwn());return fyKnown()?[]:Object.values(S).flat()}
@@ -57,9 +57,10 @@ const tsName=id=>crates.find(c=>c.id===id)?.name||id;
 function tsNeed(){if(tsForce)return true;if(SAFE.get(TSK)||tsEnough())return false;const m=flipMem();return!Object.keys(m.a||{}).length&&!Object.keys(m.s||{}).length&&!(m.pile||[]).length}
 // Two steps (Rob, Dec 20): genres first (up to 5), then artists. Artists beat sub-genre labels: people know Shania and Stapleton, not "Outlaw" vs
 // "Americana", and one artist tap tells us the sub-genre and the era at once. About 9 artists per genre, spread over its sub-genres, from the
-// starter shelf, shown as album covers. "Add an artist" finds anyone else (Apple's catalog). Decades only show when no artist is picked.
+// starter shelf, shown as album covers. A genre can hand-pick its tiles (tile in starters.json, newest first for country); those come first. "Add an artist" finds anyone else (Apple's catalog). Decades only show when no artist is picked.
 const TS_PER=9;
 function tsArtists(gid){const S=(tsShelf()[gid]||[]).filter(a=>!a.noTile||TS?.a?.includes(a.id)),subs=(TSD?.subs[gid]||[]).map(([,st])=>st.map(x=>x.toLowerCase())),used=new Set(),out=[],has=(a,st)=>(a.sty||[]).some(x=>st.includes(String(x).toLowerCase())),take=a=>{used.add(norm(a.artist));out.push(a)};
+  for(const a of S){if(out.length>=TS_PER)break;if(a.tile&&!used.has(norm(a.artist)))take(a)}// Hand-picked tiles first, in list order (country, Rob Dec 20).
   for(let r=0;r<3&&out.length<TS_PER;r++)for(const st of subs){if(out.length>=TS_PER)break;const a=S.find(a=>!used.has(norm(a.artist))&&has(a,st));if(a)take(a)}// One from each sub-genre in turn.
   for(const a of S){if(out.length>=TS_PER)break;if(!used.has(norm(a.artist)))take(a)}return out}
 const tsTile=(a,on,k,v)=>`<button type="button" class="tsa${on?' on':''}" data-ts="${k}" data-v="${esc(v)}" aria-pressed="${on}" aria-label="${esc(a.artist)}"><span class="tsai" data-id="${esc(a.id||'')}">${a.cover||a.tileArt?`<img src="${esc(a.cover||a.tileArt)}" alt="" loading="lazy">`:''}</span><span class="tsan">${esc(a.artist)}</span></button>`;

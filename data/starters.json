@@ -1,5 +1,5 @@
 {
-"about": "Starter shelf for Discover (js/components/taste-start.js, Rob Dec 20): well-known records per genre, spread across the decades, so someone new sees names they know first. sty = Discogs-style sub-genres (lower case). Covers are looked up on Apple Music in the browser, like critics' picks; only artists on Apple Music or Spotify (Garth Brooks is on neither, so no cover and nothing to play). Not Legends and not counted anywhere: Discover only.",
+"about": "Starter shelf for Discover (js/components/taste-start.js, Rob Dec 20): well-known records per genre, spread across the decades, so someone new sees names they know first. sty = Discogs-style sub-genres (lower case). Covers are looked up on Apple Music in the browser, like critics' picks; only artists on Apple Music or Spotify (Garth Brooks is on neither, so no cover and nothing to play). Not Legends and not counted anywhere: Discover only. tile = shown as an artist tile on the start screen, in list order (Rob Dec 20: country felt dated, so its 9 are hand-picked, newest first); genres with no tile entries spread their tiles over their sub-genres.",
 "genres": {
 "pop": [
 {
@@ -153,32 +153,47 @@
 ],
 "country": [
 {
-"artist": "Shania Twain",
-"title": "Come On Over",
-"year": 1997,
+"artist": "Morgan Wallen",
+"title": "Dangerous: The Double Album",
+"year": 2021,
 "sty": [
-"country pop",
-"pop"
-]
-},
-{
-"artist": "The Chicks",
-"title": "Wide Open Spaces",
-"year": 1998,
-"sty": [
-"country pop",
+"country",
 "contemporary country",
-"bluegrass"
-]
+"country pop"
+],
+"tile": true
 },
 {
-"artist": "Carrie Underwood",
-"title": "Some Hearts",
-"year": 2005,
+"artist": "Zach Bryan",
+"title": "American Heartbreak",
+"year": 2022,
 "sty": [
-"country pop",
+"country",
+"americana",
+"alternative country"
+],
+"tile": true
+},
+{
+"artist": "Luke Combs",
+"title": "This One's for You",
+"year": 2017,
+"sty": [
+"country",
 "contemporary country"
-]
+],
+"tile": true
+},
+{
+"artist": "Jelly Roll",
+"title": "Whitsitt Chapel",
+"year": 2023,
+"sty": [
+"country",
+"contemporary country",
+"country rock"
+],
+"tile": true
 },
 {
 "artist": "Chris Stapleton",
@@ -189,36 +204,8 @@
 "americana",
 "outlaw country",
 "southern rock"
-]
-},
-{
-"artist": "Luke Combs",
-"title": "This One's for You",
-"year": 2017,
-"sty": [
-"country",
-"contemporary country"
-]
-},
-{
-"artist": "Morgan Wallen",
-"title": "Dangerous: The Double Album",
-"year": 2021,
-"sty": [
-"country",
-"contemporary country",
-"country pop"
-]
-},
-{
-"artist": "Zach Bryan",
-"title": "American Heartbreak",
-"year": 2022,
-"sty": [
-"country",
-"americana",
-"alternative country"
-]
+],
+"tile": true
 },
 {
 "artist": "Lainey Wilson",
@@ -228,6 +215,48 @@
 "country",
 "contemporary country",
 "country rock"
+],
+"tile": true
+},
+{
+"artist": "Shania Twain",
+"title": "Come On Over",
+"year": 1997,
+"sty": [
+"country pop",
+"pop"
+],
+"tile": true
+},
+{
+"artist": "Carrie Underwood",
+"title": "Some Hearts",
+"year": 2005,
+"sty": [
+"country pop",
+"contemporary country"
+],
+"tile": true
+},
+{
+"artist": "Dolly Parton",
+"title": "Jolene",
+"year": 1974,
+"sty": [
+"country",
+"country pop",
+"traditional country"
+],
+"tile": true
+},
+{
+"artist": "The Chicks",
+"title": "Wide Open Spaces",
+"year": 1998,
+"sty": [
+"country pop",
+"contemporary country",
+"bluegrass"
 ]
 },
 {
