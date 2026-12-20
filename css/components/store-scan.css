@@ -91,3 +91,8 @@ details.shintro{border-top:1px solid #ffffff22;padding-top:10px}details.shintro 
   #shop .shrt{display:flex;flex-direction:column;gap:2px;min-width:0;text-align:left}#shop .shrt b{font-size:13px;-webkit-line-clamp:1}#shop .shrt small{display:none}#shop .shrt em{font-size:11px;padding:1px 6px}
 }
 .shrt{display:flex;flex-direction:column;gap:3px}
+/* Hauls points to Record store with a plain link (Rob, Dec 20) */
+.lk.stgo{text-decoration:underline;text-underline-offset:2px;font-weight:700;color:inherit;background:none;border:0;padding:0;font-size:inherit;cursor:pointer}
+/* Record store: Crate of the day under the add row and search, above the crates (Rob, Dec 20) */
+.sres~.feat{width:calc(100% - 48px);margin:0 24px 22px}
+@media(max-width:860px){.sres~.feat{width:calc(100% - 32px);margin:0 16px 18px}}
