@@ -35,9 +35,13 @@ function tuPool(){const t=tuGet(),g=new Set(t.more.map(x=>x.t==='g'?x.v:x.t==='s
 // More of an artist (Rob, Dec 20: "searched Brand New and it didn't come up"): any artist on Apple Music can be added, and their albums join the pool.
 // Albums come from Apple's free catalog (no key), the same way the record store finds one, and are kept for this visit.
 const TU_ART=new Map(),TU_WAIT=new Map();
-function tuArt(x){if(TU_ART.has(x.v))return TU_ART.get(x.v);if(!TU_WAIT.has(x.v)&&typeof apple==='function')TU_WAIT.set(x.v,apple('search?entity=album&attribute=artistTerm&limit=40&term='+encodeURIComponent(x.l)).then(l=>{
+// Albums come from Apple first; if Apple turns the browser away (it limits busy browsers), from the site's own Spotify search.
+const tuSp=q=>typeof fetch!=='function'?Promise.resolve([]):fetch('/api/albums?v=2&q='+encodeURIComponent(q)).then(r=>r.ok?r.json():null).then(d=>d?.albums||[]).catch(()=>[]);
+function tuArt(x){if(TU_ART.has(x.v))return TU_ART.get(x.v);if(!TU_WAIT.has(x.v)){const done=out=>{TU_ART.set(x.v,out);fyT=null},
+    sp=()=>tuSp(x.l).then(l=>{const out=[],seen=new Set();for(const r of l){if(r.ep||norm(r.artist.split(', ')[0])!==x.v||(r.n&&r.n<5))continue;const a=typeof stockX==='function'&&stockX(r);if(a&&!seen.has(a.id)){seen.add(a.id);out.push(a)}if(out.length>=12)break}done(out)});
+  TU_WAIT.set(x.v,(typeof apple==='function'?apple('search?entity=album&attribute=artistTerm&limit=40&term='+encodeURIComponent(x.l)):Promise.reject()).then(l=>{
     const out=[],seen=new Set();for(const r of l||[]){if(norm(r.artistName)!==x.v||/ - (single|ep)$/i.test(r.collectionName||'')||(r.trackCount||0)<5)continue;const a=stock(r);if(a&&!seen.has(a.id)){seen.add(a.id);out.push(a)}if(out.length>=12)break}
-    TU_ART.set(x.v,out);fyT=null}).catch(()=>TU_ART.set(x.v,[])));return[]}
+    return out.length?done(out):sp()}).catch(sp))}return[]}
 const tuArtReady=()=>Promise.all([...TU_WAIT.values()])
 
 // Discogs style -> the start screen's sub-genre chip it belongs to, so "post-hardcore" shows as the Post-hardcore chip.
@@ -100,9 +104,10 @@ function tuAddDraw(){const A=TU.add,d=document.getElementById('tuaddp');if(!A||!
     `<h4>Genres</h4><div class="tscs">${G.map(id=>chip(gch(id))).join('')}</div>${A.g?`<div class="tssub"><p><b>${esc(tsName(A.g))}</b>: any in particular?</p><div class="tscs">${(TSD.subs[A.g]||[]).map(([l,st])=>chip({t:'s',v:A.g+'|'+l,l,st})).join('')}</div></div>`:''}
     <h4>Decades</h4><div class="tscs">${TS_DEC.map(([v,l])=>chip({t:'e',v,l})).join('')}</div>`;
   d.querySelector('.tuabar').innerHTML=`<button type="button" class="btn tugo" data-tua="go"${A.on.size?'':' disabled'}>${A.on.size?`Add ${A.on.size}`:'Add'}</button>`}
-// Artists by that name on Apple Music, for the typed search. The sheet redraws when they arrive, if the words haven't changed.
-function tuArtFind(q){if(typeof apple!=='function')return;apple('search?entity=musicArtist&limit=6&term='+encodeURIComponent(q)).then(l=>{const A=TU.add;if(!A||A.q.trim().toLowerCase()!==q)return;
-  A.art={q,l:(l||[]).filter(r=>r.artistName).map(r=>({t:'a',v:norm(r.artistName),l:r.artistName}))};tuAddDraw()}).catch(()=>{})}
+// Artists by that name on Apple Music (or Spotify, when Apple says no), for the typed search. Only the results redraw, if the words haven't changed.
+function tuArtFind(q){const put=l=>{const A=TU.add;if(!A||A.q.trim().toLowerCase()!==q)return;A.art={q,l};tuAddDraw()},
+    sp=()=>tuSp(q).then(l=>{const m=new Map();for(const r of l)for(const n of String(r.artist||'').split(', '))if(n&&n.toLowerCase().includes(q)&&!m.has(norm(n)))m.set(norm(n),{t:'a',v:norm(n),l:n});put([...m.values()].slice(0,6))});
+  (typeof apple==='function'?apple('search?entity=musicArtist&limit=6&term='+encodeURIComponent(q)):Promise.reject()).then(l=>{const r=(l||[]).filter(r=>r.artistName).map(r=>({t:'a',v:norm(r.artistName),l:r.artistName}));return r.length?put(r):sp()}).catch(sp)}
 function tuAddDone(){const A=TU.add;if(!A?.on.size)return;for(const x of A.on.values())tuPut(x,A.where);tuAddClose()}
 
 // Discover's Tune button opens the Taste profile page, with a way back to Discover at the top (Rob, Dec 20: one taste profile, its own page, not a sheet).
