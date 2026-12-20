@@ -27,7 +27,7 @@ for(const f of [...walk('js'),...walk('css')])if(!APP.includes(f)&&!STYLES.inclu
 if(!APP.length)say('index.html','loads no js/ files');
 for(const f of APP.filter(on)){const p=join(tmp,'app.js');writeFileSync(p,text(f));parses(f,p)}
 {const p=join(tmp,'all.js');writeFileSync(p,APP.filter(on).map(text).join('\n'));parses('js/ (all files in load order, as one script)',p)}
-for(const f of [...walk('functions'),...walk('lib'),...walk('scripts')].filter(f=>/\.m?js$/.test(f))){const p=join(tmp,'x.mjs');writeFileSync(p,text(f));parses(f,p)}
+for(const f of [...walk('functions'),...walk('lib'),...walk('scripts'),...walk('helper')].filter(f=>/\.m?js$/.test(f))){const p=join(tmp,'x.mjs');writeFileSync(p,text(f));parses(f,p)}
 rmSync(tmp,{recursive:true});
 
 for(const f of walk('data').filter(f=>f.endsWith('.json')))try{JSON.parse(text(f))}catch(e){say(f,e.message)}
