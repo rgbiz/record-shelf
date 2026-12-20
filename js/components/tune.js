@@ -31,7 +31,7 @@ function tuLite(){const m=flipMem(),sty=new Map(Object.entries(m.s||{})),era=new
 function tuNear(shown){const t=tuGet(),g=[...new Set([...shown,...t.more].map(x=>x.t==='s'?x.v.split('|')[0]:x.t==='g'?x.v:'').filter(Boolean))],seen=new Set([...shown,...t.more,...t.less].map(x=>x.l.toLowerCase())),out=[];
   for(const id of g)for(const[lab,st]of TSD?.subs?.[id]||[])if(out.length<3&&!seen.has(lab.toLowerCase())){seen.add(lab.toLowerCase());out.push({t:'s',v:id+'|'+lab,l:lab,st})}return out}
 // "Lately you've been into post-hardcore, emo and 2000s records."
-function tuLine(seen){const s=seen.filter(x=>x.t!=='e').slice(0,2).map(x=>x.l.toLowerCase()),e=seen.find(x=>x.t==='e'),l=[...s,...e?[tuDec(e.v)+' records']:[]];
+function tuLine(seen){const s=seen.filter(x=>x.t!=='e').slice(0,2).map(x=>x.l.toLowerCase().replace(/-/g,'\u2011')),e=seen.find(x=>x.t==='e'),l=[...s,...e?[tuDec(e.v)+' records']:[]];
   return l.length?`Lately you’ve been into ${l.length>1?l.slice(0,-1).join(', ')+' and '+l[l.length-1]:l[0]}`:'Swipe a few records and this fills in. Or add what you’re into.'}
 
 const TU={dirty:0,menu:null,add:null};
@@ -65,7 +65,7 @@ const tuKind=x=>x.t==='a'?'Artist':x.t==='e'?'Decade':x.t==='g'?'Genre':'Style';
 function tuAddDraw(){const A=TU.add;if(!A)return;const d=tuDlg('tuadd'),q=A.q.trim().toLowerCase(),on=x=>A.on.has(tuId(x)),
     top=TSD.top.filter(id=>crates.some(c=>c.id===id)),G=[...top,...crates.filter(c=>c.five&&!top.includes(c.id)).map(c=>c.id)],gch=id=>({t:'g',v:id,l:tsName(id)}),
     chip=x=>`<button type="button" class="tsc${on(x)?' on':''}" data-tua="${esc(tuId(x))}" aria-pressed="${on(x)}">${esc(x.l)}</button>`;
-  const hits=q.length>=2?tuAll().filter(x=>x.l.toLowerCase().includes(q)).sort((a,b)=>(b.l.toLowerCase().startsWith(q))-(a.l.toLowerCase().startsWith(q))||(a.t==='a')-(b.t==='a')).slice(0,12):[];
+  const hits=q.length>=2?tuAll().filter(x=>x.l.toLowerCase().includes(q)).sort((a,b)=>(b.l.toLowerCase()===q)-(a.l.toLowerCase()===q)||(b.l.toLowerCase().startsWith(q))-(a.l.toLowerCase().startsWith(q))||(a.t==='a')-(b.t==='a')).slice(0,12):[];
   TU.pool=new Map([...hits,...G.map(gch),...(A.g?(TSD.subs[A.g]||[]).map(([l,st])=>({t:'s',v:A.g+'|'+l,l,st})):[]),...TS_DEC.map(([v,l])=>({t:'e',v,l})),...A.on.values()].map(x=>[tuId(x),x]));
   const box=d.querySelector('.tuab');const keep=box?.scrollTop||0,had=d.querySelector('.tuq')===document.activeElement;
   d.innerHTML=`<div class="tua"><div class="tuat"><h3>${A.where==='less'?'Add to less of':'Add to more of'}</h3><button type="button" class="tux2" data-tua="x" aria-label="Close">✕</button></div>
