@@ -7,7 +7,8 @@
 const TUK='going-gold.tune',TU_MORE=2.5,TU_ART_UP=5,TU_EACH=1.5,TU_CAP=3.5;
 // Picks from the start screen (taste-start.js) show here as More of chips too (Rob, Dec 20: "the ones I picked in Discover didn't show up"), until you remove them.
 const tuStart=()=>{if(typeof tsPicks!=='function'||!TSD)return[];const p=tsPicks(),g=p.g||[];return[...g.map(id=>({t:'g',v:id,l:tsName(id)})),
-  ...(p.s||[]).map(k=>{const[id,l]=k.split('|'),x=(TSD.subs[id]||[]).find(y=>y[0]===l);return x&&{t:'s',v:k,l,st:x[1]}}).filter(Boolean),...(p.e||[]).map(e=>({t:'e',v:e,l:tuDec(e)}))]};
+  ...(p.s||[]).map(k=>{const[id,l]=k.split('|'),x=(TSD.subs[id]||[]).find(y=>y[0]===l);return x&&{t:'s',v:k,l,st:x[1]}}).filter(Boolean),...(p.e||[]).map(e=>({t:'e',v:e,l:tuDec(e)})),
+  ...[...(p.a||[]),...(p.add||[]).map(x=>x?.artist)].filter(Boolean).map(n=>({t:'a',v:norm(n),l:n}))]};// Artists tapped or added on the start screen show here too (Rob, Dec 20: that's the taste profile).
 let TU_C=null;const tuGet=()=>{const ts=typeof TSK==='string'?localStorage.getItem(TSK)||'':'';if(!TU_C||TU_C.ts!==ts||!TU_C.ok){const t=SAFE.get(TUK)||{},off=new Set(t.off||[]),have=new Set([...(t.more||[]),...(t.less||[])].map(tuId));
     TU_C={more:[...t.more||[],...tuStart().filter(x=>!have.has(tuId(x))&&!off.has(tuId(x)))],less:t.less||[],off:[...off],ts,ok:!!TSD||!ts}}return{more:[...TU_C.more],less:[...TU_C.less],off:[...TU_C.off]}};// Read once, kept until a change.
 const tuId=x=>x.t+':'+x.v,tuCap=s=>s.replace(/(^|[\s-])\p{L}/gu,c=>c.toUpperCase());
