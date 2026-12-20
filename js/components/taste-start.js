@@ -124,27 +124,7 @@ async function tsDone(skip){if(skip){SAFE.set(TSK,{skip:1,at:Date.now()});const 
 // who did the start screen and hasn't reached tsKnown yet. After it, no more chips: swipes do the rest.
 const tsR2Due=()=>{const p=SAFE.get(TSK)||{};return!!TSD&&(tsForce2||!!((p.g?.length||p.skip||tsEnough())&&!p.r2&&!tsKnown()))};// Skipped the start screen and still unknown: one offer, later.
 function tsR2Seen(){const p=SAFE.get(TSK);if(p&&!p.r2)SAFE.set(TSK,{...p,r2:'seen'})}
-function tsR2Opts(){const p=SAFE.get(TSK)||{},picked=new Set((p.s||[]).flatMap(k=>{const[id,l]=k.split('|');return[l.toLowerCase(),...((TSD.subs[id]||[]).find(y=>y[0]===l)?.[1]||[])]})),m=flipMem(),liked=Object.entries(m.s||{}).filter(([s,v])=>v>.5&&!FY_BROAD.has(s)&&!picked.has(s)).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
-  const fromSubs=(p.g||[]).flatMap(id=>(TSD.subs[id]||[]).filter(([l])=>!picked.has(l.toLowerCase())).map(([l,st])=>[l,st]));
-  // Sub-genres from what they liked lead; the rest of their genres' sub-genres fill in, up to 6. Each chip stands for its Discogs styles.
-  const out=[],seen=new Set();for(const s of liked){const hit=fromSubs.find(([,st])=>st.includes(s));const o=hit||[s.replace(/(^|[\s-])\p{L}/gu,c=>c.toUpperCase()),[s]];if(!seen.has(o[0])){seen.add(o[0]);out.push(o)}if(out.length>=6)break}
-  for(const o of fromSubs){if(out.length>=6)break;if(!seen.has(o[0])){seen.add(o[0]);out.push(o)}}
-  const eras=Object.entries(m.e||{}).sort((a,b)=>b[1]-a[1]).slice(0,2).filter(x=>x[1]>.5).map(x=>x[0]);return{subs:out,eras}}
-// Broaden: for someone who never did round 1 (plenty of records, but in one corner): genres they haven't shown, the popular ones first.
-function tsR2Wide(){const T=fyTaste(),G=[...T.gen].filter(([,v])=>v>0).sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>x[0]),order=[...TSD.top,...crates.filter(c=>c.five).map(c=>c.id)];
-  return[...new Set(order)].filter(id=>!G.includes(id)&&crates.some(c=>c.id===id)).slice(0,8).map(id=>[tsName(id),(TSD.subs[id]||[]).flatMap(x=>x[1]).map(st=>[st,.4]),id])}
-function tsR2Slide(x){const p=SAFE.get(TSK)||{},wide=!p.g?.length,sk=wide&&p.skip&&!tsEnough(),o=wide?{subs:tsR2Wide(),eras:[]}:tsR2Opts();TS2={subs:o.subs,s:[],e:[],wide};
-  return`<section class="fds fdmsg ts2" data-k="${x.k}"><div class="fdcard ts2c" id="ts2"><h3>${sk?'Want sharper picks?':wide?'Anything else you spin?':'Getting closer'}</h3><p>${sk?'Tap a few genres you’re into, and the next records follow.':wide?'Your records show one side of you. Tap any others you’re into.':'From what you’ve liked so far. Tap any that fit.'}</p>
-  <div class="tscs">${o.subs.map(([l],i)=>`<button type="button" class="tsc" data-t2="s" data-v="${i}" aria-pressed="false">${esc(l)}</button>`).join('')}</div>
-  <p class="ts2d">Decades${o.eras.length?`: mostly ${o.eras.map(e=>TS_DEC.find(d=>d[0]===e)?.[1]).join(' and ')} so far`:''}</p><div class="tscs">${TS_DEC.map(([k,l])=>`<button type="button" class="tsc" data-t2="e" data-v="${k}" aria-pressed="false">${esc(l)}</button>`).join('')}</div>
-  <div class="ctl"><button type="button" class="btn tsgo" data-t2="go">Done</button><button type="button" class="lk tsskip" data-t2="no">Not now</button></div></div></section>`}
-let TS2=null;
-// Round 2's taps count the same as the start screen's: a sub-genre +1.2 on its styles, a decade +1.5.
-function tsR2Done(go){const p=SAFE.get(TSK)||{},c=$('#ts2');if(go&&TS2){const m=flipMem();m.s??={};m.e??={};m.g??={};for(const i of TS2.s){const x=TS2.subs[i];if(!x)continue;if(TS2.wide){m.g[x[2]]=(m.g[x[2]]||0)+2;for(const[st,w]of x[1])m.s[st]=(m.s[st]||0)+w}else for(const st of x[1])m.s[st]=(m.s[st]||0)+1.2}for(const e of TS2.e)m.e[e]=(m.e[e]||0)+1.5;flipKeep(m);fyT=null}
-  SAFE.set(TSK,{...p,r2:go?'done':'no',r2s:go?(TS2?.s||[]).map(i=>TS2.subs[i]?.[0]).filter(Boolean):[],r2e:go?TS2?.e||[]:[]});if(c)c.innerHTML=`<h3>${go?'Got it':'No problem'}</h3><p>${go?'Sharper picks from here on. Swipe up.':'Your swipes will keep tuning it. Swipe up.'}</p>`}
-drawer.addEventListener('click',e=>{const b=e.target.closest?.('[data-t2]');if(!b||!b.closest('#ts2'))return;e.preventDefault();e.stopPropagation();const k=b.dataset.t2,v=b.dataset.v;
-  if(k==='go')return tsR2Done(1);if(k==='no')return tsR2Done(0);if(!TS2)return;const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);b.classList.toggle('on',on);
-  const L=k==='s'?TS2.s:TS2.e,x=k==='s'?+v:v;if(on)L.push(x);else L.splice(L.indexOf(x),1)});
+// Round 2 is now the taste card (taste-card.js, Rob Dec 20: the old chips asked decades again and showed styles that didn't fit the picks).
 drawer.addEventListener('click',e=>{const b=e.target.closest?.('[data-ts]');if(!b||!b.closest('#ts')||!TS)return;e.preventDefault();const k=b.dataset.ts,v=b.dataset.v,y=scrollY,box=$('#ts .tsin')?.scrollTop||0;
   if(k==='go')return TS.g.length&&tsDone();if(k==='skip')return tsDone(1);if(k==='more')TS.more=true;
   else if(k==='next'){if(!TS.g.length)return;TS.step=2;tsDraw();tsSize();scrollTo(0,0);return}else if(k==='back'){TS.step=1;tsDraw();tsSize();scrollTo(0,0);return}
