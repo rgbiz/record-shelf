@@ -91,3 +91,8 @@ details.shintro{border-top:1px solid #ffffff22;padding-top:10px}details.shintro 
   #shop .shrt{display:flex;flex-direction:column;gap:2px;min-width:0;text-align:left}#shop .shrt b{font-size:13px;-webkit-line-clamp:1}#shop .shrt small{display:none}#shop .shrt em{font-size:11px;padding:1px 6px}
 }
 .shrt{display:flex;flex-direction:column;gap:3px}
+/* Hauls: the same add row, right under the title (Rob, Dec 20) */
+.qrow.scr.hsr{margin:0 0 14px}
+/* Record store: Crate of the day under the add row and search, above the crates (Rob, Dec 20) */
+.sres~.feat{width:auto;margin:0 24px 22px}
+@media(max-width:860px){.sres~.feat{margin:0 16px 18px}}
