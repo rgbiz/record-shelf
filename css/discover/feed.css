@@ -1,7 +1,7 @@
 /* Home's full-screen feed (js/discover/feed.js): one record fills the screen, swipe up for the next. */
 .fd{position:relative;background:#111;color:#fff;border-radius:16px;overflow:hidden}
 .fdl{overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain;scrollbar-width:none;outline:none}.fdl::-webkit-scrollbar{display:none}
-.fds{--cw:min(100%,max(150px,calc(var(--h,700px) - 310px)));position:relative;height:100%;scroll-snap-align:start;scroll-snap-stop:always;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:62px 18px 14px 18px;box-sizing:border-box}
+.fds{--cw:min(100%,max(150px,calc(var(--h,700px) - 280px)));position:relative;height:100%;scroll-snap-align:start;scroll-snap-stop:always;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:62px 18px 14px 18px;box-sizing:border-box}
 .fdbg{position:absolute;inset:-140px;background:#2a2a2a center/cover;filter:blur(46px) brightness(.48) saturate(1.3);z-index:0}
 .fdin{position:relative;z-index:1;width:var(--cw)}
 .fdart{position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none}
@@ -27,7 +27,7 @@
 .fdmsg,.fdsave{background:#1c1c1c}.fdsave{background:#e6b422}
 .fdcard{position:relative;z-index:1;background:#fff;color:#111;border-radius:18px;padding:28px 24px;max-width:360px;text-align:center}.fdcard h3{margin:0 0 8px}.fdcard p{margin:0 0 14px}.fdcard .ctl{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 .fdbig{font-size:64px;font-weight:800;line-height:1;margin:0 0 4px!important}.fdcard .fine{margin:12px 0 0;opacity:.7}
-@media(min-width:861px){.fds{padding:70px 40px 26px;gap:28px;align-items:center}.fds{--cw:min(520px,max(200px,calc(var(--h,700px) - 330px)))}}
+@media(min-width:861px){.fds{padding:70px 40px 26px;gap:28px;align-items:center}.fds{--cw:min(520px,max(200px,calc(var(--h,700px) - 290px)))}}
 @media(max-width:600px){.fd{border-radius:0}.fds{padding-top:60px}}
 @media(prefers-reduced-motion:reduce){.fdburst.on{animation:none}.fdpl.gs b{animation:none}}
 .fd .crf button{font-family:inherit;font-weight:700;font-size:13px;text-align:center}
@@ -56,7 +56,7 @@
 @media(prefers-reduced-motion:reduce){#fdcoach,.svdot.coach{animation:none}}
 /* Phones (Rob, Dec 20 "why so tiny"): the browser's own bars, the mini player and the tab bar leave little height, so the cover gets every pixel it can.
    Less space above it, a one-line title, the Apple Music credit on the same line as the reason, and a tighter button row. */
-@media(max-width:600px){.fds{--cw:min(100%,max(150px,calc(var(--h,700px) - 196px)));padding:12px 16px 8px}
+@media(max-width:600px){.fds{--cw:min(100%,max(150px,calc(var(--h,700px) - 172px)));padding:12px 16px 8px}
   .fdmeta{margin-top:14px}.fdmeta h3{font-size:20px}.fdmeta h3 .lk{-webkit-line-clamp:1}.fdtx>p{margin-top:2px}
   .fdtx>.fdwhy{display:inline;margin:0!important}.fdtx>.fdwhy+.fdam{margin:0 0 0 8px}.fdtx .fdam{margin-top:2px}
   .fdr{margin-top:10px}.fdb{white-space:nowrap;font-size:11px}.fdb svg{width:20px;height:20px;padding:11px}}
