@@ -21,11 +21,11 @@ function dropToast(){const l=DQ.l,n=l.length,e=l[n-1];if(!n)return;
   undoToast(n>1?`${n} records removed`:e.rest?`One copy of ${e.a.title} is coming off`:`${e.a.title} is off your ${e.have?'shelf':'wish list'}`,()=>{clearTimeout(DQ.t);for(const x of DQ.l.splice(0).reverse())x.undo();dqSave()},n>1?'Undo all':'Undo',e.rest&&n===1?'1 copy removed':`${n} removed`,{gone:dropSend});
   clearTimeout(DQ.t);DQ.t=setTimeout(dropSend,DROPWAIT)}
 // The Undo clock ran out (or you're leaving the page): these go to Discogs now.
-function dropSend(force){clearTimeout(DQ.t);if(DQ.l.length){DQ.out.push(...DQ.l.splice(0));dqSave()}dqRun(force===true)}
+function dropSend(force){clearTimeout(DQ.t);if(DQ.l.length){DQ.out.push(...DQ.l.splice(0));dqSave()}dqRun()}
 // Test mode never asks Discogs: ?dropfail=net makes the first try of each fail, to show the retry; ?dropfail=login makes Discogs say no, to show the red icon.
 const dqTest=async(e,op)=>{await wait(1200);const f=new URLSearchParams(location.search).get('dropfail');if(f==='net'&&!e.tries)throw oops('net');if(f==='login')throw oops('login');return op};
-// Leaving the page (force) still tries, even though the page is already hidden by then.
-async function dqRun(force){if(DQ.busy||!DQ.out.length||!me||PARTY)return;if(!force&&typeof document!=='undefined'&&document.hidden)return;DQ.busy=true;clearTimeout(DQ.retry);const gaveUp=[];let why='discogs',later=false;
+// It tries even when the page is in the background or closing: a dropped connection while you're away doesn't count as a try.
+async function dqRun(){if(DQ.busy||!DQ.out.length||!me||PARTY)return;DQ.busy=true;clearTimeout(DQ.retry);const gaveUp=[];let why='discogs',later=false;
   try{for(const e of[...DQ.out]){if(e.who!==me)continue;try{
       if(e.have)while(e.go.length){const c=e.go[0];await(TEST?dqTest(e):ds('unhave',{id:c.id,instance:c.instance,folder:c.folder}).catch(x=>{if(x.code!=='none')throw x}));e.go.shift();dqSave();if(!TEST)await wait(1100)}
       else while(e.wids.length){const id=e.wids[0];await(TEST?dqTest(e):ds('unwant',{id}).catch(x=>{if(x.code!=='none')throw x}));e.wids.shift();dqSave();if(!TEST)await wait(1100)}
