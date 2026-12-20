@@ -21,15 +21,16 @@ function dropToast(){const l=DQ.l,n=l.length,e=l[n-1];if(!n)return;
   undoToast(n>1?`${n} records removed`:e.rest?`One copy of ${e.a.title} is coming off`:`${e.a.title} is off your ${e.have?'shelf':'wish list'}`,()=>{clearTimeout(DQ.t);for(const x of DQ.l.splice(0).reverse())x.undo();dqSave()},n>1?'Undo all':'Undo',e.rest&&n===1?'1 copy removed':`${n} removed`,{gone:dropSend});
   clearTimeout(DQ.t);DQ.t=setTimeout(dropSend,DROPWAIT)}
 // The Undo clock ran out (or you're leaving the page): these go to Discogs now.
-function dropSend(){clearTimeout(DQ.t);if(DQ.l.length){DQ.out.push(...DQ.l.splice(0));dqSave()}dqRun()}
+function dropSend(force){clearTimeout(DQ.t);if(DQ.l.length){DQ.out.push(...DQ.l.splice(0));dqSave()}dqRun(force===true)}
 // Test mode never asks Discogs: ?dropfail=net makes the first try of each fail, to show the retry; ?dropfail=login makes Discogs say no, to show the red icon.
 const dqTest=async(e,op)=>{await wait(1200);const f=new URLSearchParams(location.search).get('dropfail');if(f==='net'&&!e.tries)throw oops('net');if(f==='login')throw oops('login');return op};
-async function dqRun(){if(DQ.busy||!DQ.out.length||!me||PARTY)return;if(typeof document!=='undefined'&&document.hidden)return;DQ.busy=true;clearTimeout(DQ.retry);const gaveUp=[];let why='discogs',later=false;
+// Leaving the page (force) still tries, even though the page is already hidden by then.
+async function dqRun(force){if(DQ.busy||!DQ.out.length||!me||PARTY)return;if(!force&&typeof document!=='undefined'&&document.hidden)return;DQ.busy=true;clearTimeout(DQ.retry);const gaveUp=[];let why='discogs',later=false;
   try{for(const e of[...DQ.out]){if(e.who!==me)continue;try{
       if(e.have)while(e.go.length){const c=e.go[0];await(TEST?dqTest(e):ds('unhave',{id:c.id,instance:c.instance,folder:c.folder}).catch(x=>{if(x.code!=='none')throw x}));e.go.shift();dqSave();if(!TEST)await wait(1100)}
       else while(e.wids.length){const id=e.wids[0];await(TEST?dqTest(e):ds('unwant',{id}).catch(x=>{if(x.code!=='none')throw x}));e.wids.shift();dqSave();if(!TEST)await wait(1100)}
       DQ.out=DQ.out.filter(x=>x!==e);dqSave()}
-    catch(x){const c=x.code||'discogs';e.tries=(e.tries||0)+1;dqSave();
+    catch(x){const c=x.code||'discogs',away=c==='net'&&typeof document!=='undefined'&&document.hidden;if(!away)e.tries=(e.tries||0)+1;dqSave();
       // Not Discogs saying no: the connection dropped, the page went to the background, or Discogs asked for a breather.
       if((c==='net'||c==='busy'||c==='discogs')&&e.tries<6){later=true;if(c==='busy')break;continue}
       why=c;gaveUp.push(e);DQ.out=DQ.out.filter(y=>y!==e);dqSave()}}}
@@ -46,5 +47,5 @@ function dropLoad(){if(!me||PARTY)return;const l=(SAFE.get(DROPK)||[]).filter(x=
   for(const x of l){const e={...x,go:Array.isArray(x.go)?x.go:[],wids:Array.isArray(x.wids)?x.wids:[]};if(DQ.out.some(y=>y.k===e.k))continue;DQ.out.push(e);dqHide(idx.get(e.key),e.have,e.rest)}
   setTimeout(dqRun,2500)}
 // Leaving the page sends what's waiting rather than dropping it; if the page closes first, the next visit finishes it.
-addEventListener('pagehide',()=>{if(DQ.l.length)dropSend()});
+addEventListener('pagehide',()=>{if(DQ.l.length||DQ.out.length)dropSend(true)});
 if(typeof document!=='undefined')document.addEventListener('visibilitychange',()=>{if(!document.hidden&&DQ.out.length)setTimeout(dqRun,800)});
