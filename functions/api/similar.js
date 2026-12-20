@@ -17,11 +17,11 @@ async function alike(id){const r=await fetch(`https://labs.api.listenbrainz.org/
   return d.filter(x=>x?.name&&x.artist_mbid!==id).sort((a,b)=>(b.score||0)-(a.score||0)).map(x=>x.name)}
 // Up to 3 albums by that artist, in Spotify's order (its best-known first), one copy of each title.
 async function albums(env,name){const N=plain(name),l=(await ask(env,'/search?type=album&limit=10&q='+encodeURIComponent(`artist:"${name}"`))).albums?.items||[],seen=new Set(),out=[];
-  for(const x of l){if(!x||!(x.album_type==='album'||x.total_tracks>=6)||!x.artists?.some(n=>plain(n.name)===N))continue;const t=plain(x.name);if(seen.has(t)||/\b(live|tour|concert|unplugged|sessions?|greatest hits|best of|hits|collection|karaoke|remix(es)?|instrumental)\b/i.test(x.name))continue;seen.add(t);
+  for(const x of l){if(!x||!(x.album_type==='album'||x.total_tracks>=6)||!x.artists?.some(n=>plain(n.name)===N))continue;const t=plain(x.name);if(seen.has(t)||/\b(live|tour|concert|unplugged|sessions?|greatest hits|best of|hits|collection|karaoke|christmas|holiday|remix(es)?|instrumental)\b/i.test(x.name))continue;seen.add(t);
     out.push({spotify:x.id,title:x.name,artist:x.artists.map(n=>n.name).join(', '),year:yr(x.release_date),cover:x.images?.[0]?.url||''});if(out.length>=3)break}return out}
 export async function onRequestGet({request:q,env,waitUntil}){const u=new URL(q.url),from=q.headers.get('sec-fetch-site');if(from&&from!=='same-origin')return say({error:'origin'},403);
   const name=(u.searchParams.get('a')||'').replace(/\s+/g,' ').trim().slice(0,80);if(name.length<2)return say({error:'short'},400);if(!env.SPOTIFY_SECRET)return say({error:'nokey'},503);
-  const key=new Request('https://cache.local/similar2?a='+encodeURIComponent(plain(name))),box=caches.default;try{const hit=await box.match(key);if(hit)return hit}catch{}
+  const key=new Request('https://cache.local/similar3?a='+encodeURIComponent(plain(name))),box=caches.default;try{const hit=await box.match(key);if(hit)return hit}catch{}
   let names=[];try{const id=await mbid(name);if(!id)return say({artist:name,similar:[]},200,86400*7);names=(await alike(id)).slice(0,12)}catch(e){console.error(e.message);return say({error:'busy'},503)}
   const similar=[];for(let i=0;i<names.length;i+=4){const part=await Promise.all(names.slice(i,i+4).map(n=>albums(env,n).then(a=>({name:n,albums:a})).catch(()=>({name:n,albums:[]}))));similar.push(...part.filter(x=>x.albums.length))}
   const res=say({artist:name,similar},200,similar.length?86400*30:0);if(similar.length)try{waitUntil(box.put(key,res.clone()))}catch{}return res}
