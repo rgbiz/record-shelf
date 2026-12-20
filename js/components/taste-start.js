@@ -44,7 +44,7 @@ function tsArtists(gid){const S=(tsShelf()[gid]||[]).filter(a=>!a.noTile||TS?.a?
   for(let r=0;r<3&&out.length<TS_PER;r++)for(const st of subs){if(out.length>=TS_PER)break;const a=S.find(a=>!used.has(norm(a.artist))&&has(a,st));if(a)take(a)}// One from each sub-genre in turn.
   for(const a of S){if(out.length>=TS_PER)break;if(!used.has(norm(a.artist)))take(a)}return out}
 const tsIni=n=>esc(String(n).split(/\s+/).filter(w=>/^\p{L}/u.test(w)).slice(0,2).map(w=>w[0]).join('').toUpperCase()||'♪');
-const tsTile=(a,on,k,v)=>`<button type="button" class="tsa${on?' on':''}" data-ts="${k}" data-v="${esc(v)}" aria-pressed="${on}" aria-label="${esc(a.artist)}"><span class="tsai" data-id="${esc(a.id||'')}">${a.cover?`<img src="${esc(a.cover)}" alt="" loading="lazy">`:`<i>${tsIni(a.artist)}</i>`}</span><span class="tsan">${esc(a.artist)}</span></button>`;
+const tsTile=(a,on,k,v)=>`<button type="button" class="tsa${on?' on':''}" data-ts="${k}" data-v="${esc(v)}" aria-pressed="${on}" aria-label="${esc(a.artist)}"><span class="tsai" data-id="${esc(a.id||'')}">${a.cover||a.tileArt?`<img src="${esc(a.cover||a.tileArt)}" alt="" loading="lazy">`:`<i>${tsIni(a.artist)}</i>`}</span><span class="tsan">${esc(a.artist)}</span></button>`;
 // Covers for the artist tiles: three lookups at a time, each tile updates as its cover arrives.
 let tsCovRun=0;function tsTileCovers(){const l=[...new Set(TS.g.flatMap(tsArtists))].filter(a=>!a.cover&&!a.tileArt&&!a.tried);l.forEach(a=>a.tried=1);if(!l.length)return;const me=++tsCovRun;
   const put=a=>{const c=a.cover||a.tileArt;if(!c)return;const el=$(`#ts .tsai[data-id="${CSS.escape(a.id)}"]`);if(el&&!el.querySelector('img'))el.innerHTML=`<img src="${esc(c)}" alt="">`};
