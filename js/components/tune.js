@@ -40,7 +40,7 @@ const tuChip=(x,k,cls='')=>`<button type="button" class="tuc ${cls}" data-tu="${
 // The panel, the same on the Taste profile and in Discover's sheet.
 function tuPanel(){if(!TSD){tsData().then(tuDraw);return'<div class="tu" data-tupanel><p class="tus">One moment</p></div>'}const t=tuGet(),off=new Set([...t.more,...t.less].map(x=>x.l.toLowerCase())),
     seen=tuSeen(),shown=seen.filter(x=>!off.has(x.l.toLowerCase())),near=tuNear(seen);TU.list=new Map([...seen,...t.more,...t.less,...near].map(x=>[tuId(x),x]));
-  return`<div class="tu" data-tupanel><p class="tuh">${esc(tuLine(seen))}</p>
+  return`<div class="tu" data-tupanel><p class="tuh">${esc(tuLine(seen.filter(x=>!t.less.some(y=>y.l.toLowerCase()===x.l.toLowerCase()))))}</p>
     <section class="tug"><h4>What you want more of</h4><p class="tus">From your swipes, records and listens. Tap one to change it.</p>
     <div class="tucs">${shown.map(x=>tuChip(x,'pick')).join('')}${t.more.map(x=>tuChip(x,'pick','mine')).join('')}${near.map(x=>tuChip(x,'near','sug')).join('')}<button type="button" class="tuc sug" data-tu="add" data-v="more">${TU_PLUS}<span>Add</span></button></div></section>
     <section class="tug"><h4>What you want less of</h4>${t.less.length?'':'<p class="tus">Nothing yet. Add a style, decade or artist you’d rather skip.</p>'}

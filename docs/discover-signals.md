@@ -83,6 +83,29 @@ Everything except the anonymous log stays in your own browser. Settings can wipe
 
 Code: `js/components/taste-start.js` (`tsNeed`, `tsApply`, `tsKnown`, `tsPool`, round 2 `tsR2*`), `data/start.json` (top genres and sub-genre chips), `js/discover/for-you.js` (`fyNext`: `TSG`, `early`), `js/discover/feed.js` (`fdMore` slots in round 2). Tests: `tests/for-you.mjs`.
 
+## Tune your taste (Dec 20, 2026)
+
+**The rule: "More of" shows it a lot more, "Less of" mostly stops it, and either holds until you change it.** Your swipes keep learning on top, and nothing gets wiped.
+
+It works like Instagram's "Your algorithm" screen. It's the top of the Taste profile, and the **Tune** button on top of Discover's cards opens the same panel in a sheet, so you can change it while you swipe (with a link to the full Taste profile).
+
+- **The line on top:** "Lately you've been into post-hardcore, emo and 2000s records", from your two strongest sub-genres and your strongest decade.
+- **What you want more of:** the sub-genres (or Discogs styles) and decade Discover already sees in you, strongest first; then the ones you set yourself, with a pencil; then up to 3 "+" suggestions, nearby sub-genres from the genres you lean to; then **Add**.
+- **What you want less of:** the ones you set, with a pencil, then **Add**.
+- **Tap a chip:** More of this, Less of this, or Remove (back to whatever your swipes say). A chip sits in one list only.
+- **Add:** type anything (a style, a decade or an artist Discover can deal), or tap a genre, then its sub-genres, then decades, like the start screen.
+- **Start over** is still there, as a small link under the panel.
+
+| Setting | What it does to For you |
+|---|---|
+| More of (a genre, sub-genre, style, decade or artist) | A record that matches gets +2.5 on its score (+0.5 for each extra match, up to +3.5). More of a genre also brings that genre's starter shelf into the pool. |
+| Less of | Records that match are kept out of the pool, unless nothing else is left. |
+| Remove | Back to normal. |
+
+Closing the Tune sheet after a change re-deals the records still ahead, so the next swipe already follows it.
+
+Kept in this browser under `going-gold.tune`, like the rest of your taste. Code: `js/components/tune.js` (`tuPanel`, `tuKeep`, `tuLift`, `tuPool`, `TU_MORE`), `js/discover/for-you.js` (`fyPool`, `fyNext`), the Tune button in `js/discover/feed.js`, the Taste profile in `js/core/rooms.js`. Tests: `tests/tune.mjs`.
+
 ## Moves logged before these rules (backfilled Dec 20, 2026)
 
 Before the 2-second rule went live (Dec 20, 2026, 01:52 UTC), every swipe on in Discover was logged as `pass`. Those 78 rows in the anonymous `taste` table were re-sorted with the same rule, using the time since that browser's previous logged move as the time on screen:
