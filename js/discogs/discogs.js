@@ -5,11 +5,13 @@ const post=async(u,body)=>{let r;try{r=await fetch(u,body?{method:'POST',headers
 // The site's server signs a request and this browser sends it. Discogs limits requests by address, so everyone gets their own allowance.
 // Signed out, a public collection or wish list is read the way Discogs shows it to anyone: no sign-in, a smaller allowance, and sometimes no covers.
 const pubDs=(op,m)=>/^(records|wants)$/.test(op)&&/^[\w.-]{1,40}$/.test(m.user||'')&&{method:'GET',url:`https://api.discogs.com/users/${m.user}/`+(op==='records'?'collection/folders/0/releases?sort=added&sort_order=desc&':'wants?')+`per_page=100&page=${Math.max(1,+m.page||1)}`};
-// While a save is running, requests leave at most about one a second (Discogs allows a signed-in person 60 a minute), and when Discogs says
-// only a few are left this minute, the next one waits. That keeps a long save from running into "slow down" answers in the first place.
-let dsAt=0,dsQ=Promise.resolve();const dsPace=()=>{if(!(typeof SUB==='object'&&SUB.run||typeof PF==='object'&&PF.on))return;const go=dsQ.then(()=>wait(Math.max(0,dsAt-Date.now()))).then(()=>{dsAt=Math.max(dsAt,Date.now())+1100});dsQ=go;return go};
+// Discogs allows a signed-in person 60 requests a minute and says with each answer how many are left. While you save, requests go
+// as fast as that allows: quickly while plenty are left, about one a second when few are, and a pause when only a handful remain.
+// Finding records ahead of time (pile-find.js) goes gently, one every second and a half, and stops while fewer than 30 are left,
+// so a Submit right after a run of swipes still has room to go at full speed.
+let dsAt=0,dsQ=Promise.resolve(),dsLeft=null;const dsSaving=()=>typeof SUB==='object'&&!!SUB.run;const dsPace=()=>{const finding=typeof PF==='object'&&PF.on;if(!dsSaving()&&!finding)return;const go=dsQ.then(()=>wait(Math.max(0,dsAt-Date.now()))).then(async()=>{while(!dsSaving()&&dsLeft!==null&&dsLeft<30){await wait(5000);dsLeft=Math.min(60,dsLeft+5)}const gap=dsSaving()?(dsLeft===null?700:dsLeft>12?150:1100):1500;dsAt=Math.max(dsAt,Date.now())+gap});dsQ=go;return go};
 async function ds(op,more={},again){const s=!me&&pubDs(op,more)||await dg('sign',{op,...more});await dsPace();let r;try{r=await fetch(s.url,{method:s.method,headers:s.auth?{Authorization:s.auth}:{}})}catch{dsLast=op+': no answer';throw oops('net')}
-  {const left=r.headers.get('x-discogs-ratelimit-remaining');if(left!==null&&left!==''&&+left<4)dsAt=Math.max(dsAt,Date.now()+15000)}
+  {const left=r.headers.get('x-discogs-ratelimit-remaining');if(left!==null&&left!==''&&isFinite(+left)){dsLeft=+left;if(+left<4)dsAt=Math.max(dsAt,Date.now()+15000)}}
   if(!r.ok)dsLast=op+': '+r.status;if(r.status===429){if(again)throw oops('busy');await wait(4000);return ds(op,more,true)}if(r.status===401||r.status===403&&me&&more.user===me)throw oops(me?'login':'private');if(r.status===403)throw oops('private');if(r.status===404)throw oops('none');if(!r.ok)throw oops('discogs');const t=await r.text();try{return t?JSON.parse(t):{}}catch{return{}}}
 // Signing in: ask Discogs for a ticket, go there to say yes, come back and trade it for a login the server locks in a cookie.
 const said1=async s=>{const r=await fetch(s.url,{method:s.method}).catch(()=>null);if(!r)throw oops('net');if(r.status===429)throw oops('busy');if(!r.ok)throw oops('failed');return r.text()},pair=t=>{const d=new URLSearchParams(t);return{t:d.get('oauth_token'),s:d.get('oauth_token_secret')}};
