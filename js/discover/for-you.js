@@ -32,7 +32,7 @@ let fyT=null;function fyTaste(){if(fyT&&Date.now()-fyT.at<2e3)return fyT;fyForgi
 // The records a Home crate can deal from.
 // Collector's edition: every Legend and every Grail. For you, for someone new: the same plus every run (the starting point while we learn).
 // For you, once we know you: also more albums by artists you own or want, your playlist albums and what friends own that's on your playlists.
-function fyPool(mode){const p=new Set([...crates.filter(c=>c.five).flatMap(c=>c.five),...FINDS]);if(mode==='collector')return p;for(const x of RUNS)for(const a of x.albums)p.add(a);for(const a of FY_FRESH)p.add(a);if(mode==='foryou')for(const a of tsPool())p.add(a);
+function fyPool(mode){const p=new Set([...crates.filter(c=>c.five).flatMap(c=>c.five),...FINDS]);if(mode==='collector')return p;for(const x of RUNS)for(const a of x.albums)p.add(a);for(const a of FY_FRESH)p.add(a);if(mode==='foryou'){for(const a of tsPool())p.add(a);for(const a of tuPool())p.add(a)}
   if(fyKnown()){for(const id of fl.extra.keys()){const a=all.get(id);if(a)p.add(a)}for(const d of dg2())p.add(fromDigi(d));if(BT.of===me)for(const x of BT.l)p.add(x.a)}return p}
 // New and popular (Rob, Dec 19): Apple Music's most played albums from the last three years, with no genre taking over (functions/api/fresh.js).
 // Mixed in for everyone, so the feed isn't all classics, and new artists you've never heard get a look. Loaded once a visit.
@@ -76,9 +76,10 @@ const FY_SKIP=30*864e5,fySkipped=(m,id)=>{const t=m.sk?.[id];return!!t&&Date.now
 function fySkip(a){if(!a?.id)return;const m=flipMem();m.sk??={};m.sk[a.id]=Date.now();const ids=Object.keys(m.sk);if(ids.length>2000)for(const id of ids.sort((x,y)=>m.sk[x]-m.sk[y]).slice(0,ids.length-2000))delete m.sk[id];flipKeep(m);fyLog(a,'skip','d')}
 // The next record for a Home crate: whatever's queued (more by an artist you just marked), else the best score, with a little luck.
 // About one deal in five is a deliberate surprise from a genre you haven't seen lately, so it never gets stuck.
+// Tune (js/components/tune.js): Less of keeps matching records out of the pool (tuKeep), More of lifts matching records (tuLift).
 function fyNext(m,seen,gone){const T=fyTaste(),G=fl.G,mode=fl.from,known=mode==='foryou'&&fyKnown(),recent=fl.recent||(fl.recent=[]),bt=new Map(BT.of===me?BT.l.map(x=>[x.a.id,x.who]):[]);
   const rj=new Set(m.rj||[]),ok=a=>a&&!gotIt(a)&&!rj.has(a.id)&&!seen.has(a.id)&&!fyPassed(m,a.id)&&!fySkipped(m,a.id)&&!gone(a)&&a.cover;// No cover, no deal: Home only shows records with a picture.
-  const L0=[...fyPool(mode)].filter(ok);if(!L0.length)return null;const eras=fl.eras||(fl.eras=[]),eraNew=[...T.era.values()].reduce((x,v)=>x+Math.abs(v),0)<3&&!tsPicks().e?.length;
+  const L0=tuKeep([...fyPool(mode)].filter(ok));if(!L0.length)return null;const eras=fl.eras||(fl.eras=[]),eraNew=[...T.era.values()].reduce((x,v)=>x+Math.abs(v),0)<3&&!tsPicks().e?.length;
   // Picks from the start screen (taste-start.js): the first 10 records come only from the genres picked, when there are enough, and no surprises yet.
   const TSG=mode==='foryou'?tsGenres():new Set(),early=TSG.size>0&&(fl.dn=(fl.dn||0)+1)<=10,inG=a=>TSG.has(G(a))||TSG.has(a.start),Le=early?L0.filter(inG):[],L=Le.length?Le:L0;
   // New music gets its own slot (Rob, Dec 19: a good mix of new and old): about every 4th record comes from the new albums (Apple's charts and the critics' picks),
@@ -92,7 +93,7 @@ function fyNext(m,seen,gone){const T=fyTaste(),G=fl.G,mode=fl.from,known=mode===
     s+=(st.length?.5:.6)*Math.log1p(Math.max(0,T.gen.get(g)||0));if(a.start&&TSG.has(a.start))s+=2;else if(a.start&&!TSG.size&&!known)s+=1.2;// Genre counts on every record (Dec 20), and the starter shelf leads for the genres picked.s+=.8*Math.log1p(Math.max(0,...rs.map(x=>T.run.get(x.id)||0),0));
     {const e=fyEra(a),v=T.era.get(e)||0,n=m.ep?.[e]||0;if(e){s+=1.2*Math.sign(v)*Math.log1p(Math.abs(v));if(n>=FY_EASE)s-=.5*(n-FY_EASE+1);
       if(eraNew){if(e===eras[eras.length-1])s-=1;else if(!eras.slice(-5).includes(e))s+=.6}}}// While we don't know your generation yet, the first records spread across them.
-    if(pl)s+=2.5;if(fr)s+=pl?4:1.5;if(known&&fl.extra.has(a.id))s+=1;
+    s+=tuLift(a);if(pl)s+=2.5;if(fr)s+=pl?4:1.5;if(known&&fl.extra.has(a.id))s+=1;
     if((fl.ra||[]).slice(-5).includes(A))s-=4;// The same artist again within 5 records sinks well down (Dec 20).
     const last=recent[recent.length-1],pk=TSG.has(g);if(g&&g===last)s-=pk?(early?0:.8):known?2.5:3.5;else if(g&&recent.slice(-3).includes(g))s-=pk?(early?0:.3):known?1:1.5;
     if(s>top){top=s;best=a}}
