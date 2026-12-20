@@ -15,6 +15,10 @@
 .tsgo{background:#e6b422;color:#111;border-radius:999px;width:100%;text-align:center}.tsgo:disabled{background:#3a3a3d;color:#b9b9bc;opacity:1}
 .tsskip{justify-self:center;font-size:14px;color:#a5a5aa;padding:6px 10px;text-decoration:underline;text-underline-offset:3px}
 @media (min-width:700px){.ts{max-width:760px;margin:0 auto}.tsin{padding:34px 36px 20px}.tsh{font-size:38px}.tsbar{grid-template-columns:auto auto;justify-content:start;align-items:center;gap:16px;padding:14px 36px 18px}.tsgo{width:auto;padding:0 34px}}
+/* The decade row above each genre's artists (Rob, Dec 20): one line of chips that scrolls sideways, Mix on by default. */
+.tsdr{display:flex;gap:8px;overflow-x:auto;margin:0 -20px 12px;padding:2px 20px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.tsdr::-webkit-scrollbar{display:none}
+.tsdr .tsc{flex:none;min-height:36px;padding:0 14px;font-size:14px}
+@media (min-width:700px){.tsdr{margin:0 -36px 12px;padding:2px 36px}}
 /* Step 2, artists: album-cover tiles, three across on a phone, gold ring and a check when picked. */
 .tsas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 10px}
 .tsa{display:grid;gap:6px;padding:0;background:none;color:#fff;text-align:center;font:inherit;transition:transform .1s}.tsa:active{transform:scale(.96)}
