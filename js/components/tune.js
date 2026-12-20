@@ -22,9 +22,11 @@ function tuPool(){const g=new Set(tuGet().more.map(x=>x.t==='g'?x.v:x.t==='s'?x.
 let TU_IDX=null;function tuIdx(){if(TU_IDX||!TSD)return TU_IDX||new Map();TU_IDX=new Map();for(const[g,l]of Object.entries(TSD.subs))for(const[lab,st]of l)for(const s of st)if(!TU_IDX.has(s))TU_IDX.set(s,{t:'s',v:g+'|'+lab,l:lab,st});return TU_IDX}
 const tuDec=k=>TS_DEC.find(d=>d[0]===k)?.[1]||k;
 // What Discover already sees in you, strongest first: up to 6 sub-genres or styles, then your strongest decade.
-function tuSeen(){let T;try{fyT=null;T=fyTaste()}catch{return[]}const I=tuIdx(),out=[],have=new Set();
+function tuSeen(){let T;try{fyT=null;T=fyTaste()}catch{T=tuLite()}const I=tuIdx(),out=[],have=new Set();
   for(const[k]of[...T.sty].filter(([k,v])=>v>=1&&!FY_BROAD.has(k)).sort((a,b)=>b[1]-a[1])){const x=I.get(k)||{t:'y',v:k,l:tuCap(k),st:[k]};if(!have.has(x.l.toLowerCase())){have.add(x.l.toLowerCase());out.push(x)}if(out.length>=6)break}
   const e=[...T.era].filter(([k,v])=>v>=2&&TS_DEC.some(d=>d[0]===k)).sort((a,b)=>b[1]-a[1])[0];if(e)out.push({t:'e',v:e[0],l:tuDec(e[0])});return out}
+// Before Home has opened this visit (fyTaste needs it), the same dials straight from what's kept in this browser: swipes plus records you own.
+function tuLite(){const m=flipMem(),sty=new Map(Object.entries(m.s||{})),era=new Map(Object.entries(m.e||{}));for(const a of mine||[]){for(const s of fyStyles(a))sty.set(s,(sty.get(s)||0)+fyW(s));const e=fyEra(a);if(e)era.set(e,(era.get(e)||0)+.5)}return{sty,era}}
 // Nearby sub-genres you haven't shown yet, from the genres you lean to: the "+" chips. Up to 3.
 function tuNear(shown){const t=tuGet(),g=[...new Set([...shown,...t.more].map(x=>x.t==='s'?x.v.split('|')[0]:x.t==='g'?x.v:'').filter(Boolean))],seen=new Set([...shown,...t.more,...t.less].map(x=>x.l.toLowerCase())),out=[];
   for(const id of g)for(const[lab,st]of TSD?.subs?.[id]||[])if(out.length<3&&!seen.has(lab.toLowerCase())){seen.add(lab.toLowerCase());out.push({t:'s',v:id+'|'+lab,l:lab,st})}return out}
