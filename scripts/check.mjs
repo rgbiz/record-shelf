@@ -3,6 +3,7 @@
 import {readFileSync as read,readdirSync,statSync,writeFileSync,mkdtempSync,rmSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {tmpdir} from 'node:os';
+import {createHash} from 'node:crypto';
 import {join} from 'node:path';
 const ROOT=new URL('..',import.meta.url).pathname,bad=[],say=(f,m)=>bad.push(`${f}: ${m}`),text=f=>read(join(ROOT,f),'utf8');
 const walk=d=>readdirSync(join(ROOT,d)).flatMap(n=>{const f=d+'/'+n;return n==='node_modules'?[]:statSync(join(ROOT,f)).isDirectory()?walk(f):[f]});
@@ -38,6 +39,12 @@ for(const f of walk('.github/workflows')){const y=text(f);if(/pull_request_targe
 // Static files get their security headers from _headers, pages built by functions from lib/headers.js. The two lists must match.
 {const want=Object.fromEntries([...text('lib/headers.js').matchAll(/^\s*'([a-z-]+)':(?:"([^"]*)"|'([^']*)')/gm)].map(m=>[m[1],m[2]??m[3]])),got=Object.fromEntries(text('_headers').split('\n').filter(l=>/^\s+[\w-]+:/.test(l)).map(l=>{const i=l.indexOf(':');return[l.slice(0,i).trim().toLowerCase(),l.slice(i+1).trim()]}));
   if(!Object.keys(want).length)say('lib/headers.js','no security headers found');for(const k of new Set([...Object.keys(want),...Object.keys(got)]))if(want[k]!==got[k])say('_headers',`${k} differs from lib/headers.js`)}
+
+// Outside code lives in vendor/, copied in once (see vendor/README.md). Each file must match the copy that was checked when it came in,
+// so it can never change quietly. Adding or replacing one means a new folder and a new line here, in the same change.
+{const VENDOR={'vendor/quagga2-1.14.1/quagga.min.js':'f5d57c9486c06a84545cd7f367afd5c196038b23eb078fe9a67a687a06679dd0'},files=walk('vendor').filter(f=>!/(README\.md|LICENSE)$/.test(f));
+  for(const f of files){const h=createHash('sha256').update(read(join(ROOT,f))).digest('hex');if(!VENDOR[f])say(f,'is outside code not listed in scripts/check.mjs');else if(VENDOR[f]!==h)say(f,'changed since it was copied in')}
+  for(const f of Object.keys(VENDOR)){if(!on(f))say(f,'is listed but missing');else if(!on(f.replace(/[^/]+$/,'LICENSE')))say(f,'needs its LICENSE next to it')}}
 
 const KEYS=/gh[pousr]_\w{30,}|github_pat_\w{30,}|(?<![\w+/])AIza[\w-]{35}(?![\w+/])|AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY/;
 for(const f of execFileSync('git',['ls-files'],{cwd:ROOT,encoding:'utf8'}).trim().split('\n'))if(!/\.(png|ico)$/.test(f)&&f!=='scripts/check.mjs'){if(KEYS.test(text(f)))say(f,'looks like it holds a secret key');if(/(^|\/)\.(env|dev\.vars)/.test(f))say(f,'must not be committed')}

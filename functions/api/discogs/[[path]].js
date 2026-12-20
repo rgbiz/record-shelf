@@ -8,6 +8,8 @@ function plan(b,me){const u=me&&encodeURIComponent(me.u),id=num(b.id),pg=Math.ma
     case'wants':return NAME.test(b.user)&&['GET',`/users/${b.user}/wants?`+q({per_page:'100',page:pg})];
     case'find':return txt(b.artist)&&txt(b.title)&&['GET','/database/search?'+q({type:b.release?'release':'master',...b.release&&{format:'Vinyl'},...b.wide?{q:txt(b.artist)+' '+txt(b.title)}:{artist:txt(b.artist),release_title:txt(b.title)},per_page:b.release?'20':'10'})];
     case'catno':return txt(b.catno)&&['GET','/database/search?'+q({type:'release',catno:txt(b.catno).slice(0,40),...txt(b.artist)?{artist:txt(b.artist)}:{},per_page:'10'})];
+    // A barcode, as a shop's scanner reads it: digits only. A record's UPC can come back with an extra 0 in front (EAN-13); the page tries both.
+    case'barcode':{const c=String(b.code||'').replace(/\D/g,'');return/^\d{8,14}$/.test(c)&&['GET','/database/search?'+q({type:'release',barcode:c,per_page:'15'})]}
     case'user':return NAME.test(b.user)&&['GET','/users/'+b.user];
     case'master':return id&&['GET','/masters/'+id];
     case'versions':return id&&['GET',`/masters/${id}/versions?`+q({format:'Vinyl',per_page:'100',sort:'released',sort_order:'asc'})];

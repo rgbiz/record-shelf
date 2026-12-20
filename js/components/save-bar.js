@@ -38,6 +38,8 @@ async function svOne(id,p,a){const kind=p.kind==='want'?'want':'have',there=()=>
   let busy=0,net=0;for(;;){
     // It was sent before the page closed or the connection dropped, so Discogs may already have it. Check before sending it again.
     if(p.s==='go'&&p.rel&&kind==='have'){try{const d=await ds('copies',{id:p.rel});if(d.releases?.length){a.owned=true;a.dg={kind,rel:{id:p.rel},instance:d.releases[0].instance_id};a.rids=[...new Set([...(a.rids||[]),p.rel])];platIn(a,p.grail);svSettle(a);return{s:'ok'}}}catch(e){const c=e.code;if(c==='login'||c==='private')return{stop:'login'};if(c==='busy'&&busy++<4){await svPause(id,60);continue}if(c==='net'&&net++<3){await wait(4000*net);continue}if(c!=='none')return{s:'bad',why:c}}}
+    // Scanned while signed out: the free lookup only knew the album, so the barcode finds the exact Discogs pressing now.
+    if(!a.urel&&a.ubc&&!a.vers){try{const l=(await ds('barcode',{code:a.ubc})).results||[],r=typeof bcPick==='function'?bcPick(l):l[0];if(r?.id){a.urel=r.id;a.upick=true;if(r.master_id)a.umaster??=r.master_id}}catch(e){if(e.code==='login'||e.code==='private')return{stop:'login'}}a.ubc=undefined}
     let rel;try{a.vers??=a.urel&&(a.upick||!a.umaster)?[{id:a.urel,year:'',country:'',label:'',cat:a.ucat||'',format:'Vinyl'}]:a.umaster?await byMaster(a):a.ucat?await byCat(a):await pressings(a);rel=a.vers.find(v=>/vinyl|\blp\b/i.test(v.format))||a.vers[0]}catch(e){a.dg={err:e.code}}
     if(rel){p.s='go';p.rel=rel.id;svMark(id,p.id,{s:'go',rel:rel.id});a.dg=null;await add(a,kind,rel);if(there()){if(kind==='have')platIn(a,p.grail);return{s:'ok'}}}
     const c=a.dg?.err||'discogs';if(c==='login'||c==='private')return{stop:'login'};
