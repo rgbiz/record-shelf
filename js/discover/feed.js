@@ -14,7 +14,9 @@ const fdMuted=()=>!!SAFE.get(FD_MUTE);
 // Pausing the mini player holds, like mute (Rob, Dec 19): the next records stay paused until you press play again. Kept for this visit.
 // The clip itself, the pause that holds and the mini player live in js/components/clip-player.js, shared with any page that plays one record's preview.
 const fdHeld=clipHeld,fdHold=clipHold;
-const fdLive=()=>!!(FD?.el?.isConnected&&room==='flip'&&!document.hidden);
+// Home's feed is only "on" while you can see it. On the turntable (Play full album) it's off, so the page scrolls, the arrow keys scroll,
+// and nothing in the feed plays or counts a listen behind the album (Rob, Dec 20: "Play full album should exit discover mode").
+const fdLive=()=>!!(FD?.el?.isConnected&&room==='flip'&&!document.hidden&&document.body.dataset.view!=='now');
 const fdAu=()=>FD.au=clipAudio();
 function fdHush(){if(FD?.au){FD.au.pause();FD.tok=(FD.tok||0)+1}}
 
@@ -40,6 +42,7 @@ function fdMore(n){if(!FD||FD.l.some(x=>x.end))return[];const got=flipDeal(n).fi
 // One feed, no crate chips (Rob, Dec 19): For you already blends in the Legends, Grails, runs and, once we know you, friends' picks.
 function fdDraw(){if(!FD)return fdStart('foryou');if(FD.mode==='foryou'&&tsNeed()){fdHush();FD.el=null;tsDraw();return tsSize()}if(FD.el?.isConnected&&!FD.wait&&FD.el.dataset.m===FD.mode){fdTop();setTimeout(fdBack);return}
   body(`<h2 class="sr">Home</h2><div class="fd" id="fd" data-m="${FD.mode}">
+    ${FD.mode==='foryou'&&!FD.wait?`<button type="button" class="fdtune" data-tuopen aria-label="Tune what Discover shows you">${TU_ICO}<span>Tune</span></button>`:''}
     <div class="fdl" id="fdl" tabindex="-1">${FD.wait?`<section class="fds fdmsg"><div class="fdcard"><h3>Looking through your friends' crates</h3><p>For albums with songs on your playlists that you don't own or want yet.</p></div></section>`:FD.l.map(fdSlide).join('')}</div>
     ${sessionStorage.getItem(FD_HINT)?'':`<div class="fdhint" role="note"><b>Swipe up</b> for the next record. Skipping is free.<br><b>Listening</b> tells us what you like<br><b>Double-tap</b> the cover to want it<br><b>Tap</b> it for the album</div>`}</div>`,'fdpage');
   FD.el=$('#fd');fdSize();fdBg(FD.el);fdTop();fdWatch();if(FD.i)fdTo(FD.i);if(!FD.wait)setTimeout(()=>fdLand(FD.i,1),60)}
@@ -80,7 +83,7 @@ function fdSink(y){fyNoPrev(y.a);if(!FD||y.sunk||y.seed)return;const j=FD.l.inde
   FD.l.splice(j,1);FD.l.splice(to,0,y);const el=FD.el.querySelector(`[data-k="${y.k}"]`),after=FD.el.querySelector(`[data-k="${FD.l[to-1].k}"]`);if(el&&after)after.after(el)}
 // Back in Home (Rob, Dec 19 6:46pm): an album playing on the turntable stops, and the record you're on plays its preview again.
 // Play full album on the album page is the way out of Home; coming back is the way in. Two things never play at once.
-function fdBack(){if(!fdLive()||document.body.dataset.view==='now')return;if(playing&&on)music?.x?.pause();const a=FD.l[FD.i]?.a,au=CLIP.au;if(a&&(!au||au.paused||!a.prev||au.src!==a.prev))fdPlay(a)}
+function fdBack(){if(!fdLive())return;fdSize();if(playing&&on)music?.x?.pause();const a=FD.l[FD.i]?.a,au=CLIP.au;if(a&&(!au||au.paused||!a.prev||au.src!==a.prev))fdPlay(a)}
 {const f=oneView;oneView=function(v){const r=f.apply(this,arguments);if(v!=='now')setTimeout(fdBack);return r}}
 const fdPrev=clipFind;
 async function fdPlay(a){const tok=FD.tok=(FD.tok||0)+1,au=fdAu();au.pause();fdPill(0);const url=await fdPrev(a);if(!FD||tok!==FD.tok||!fdLive())return;

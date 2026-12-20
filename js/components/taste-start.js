@@ -20,13 +20,16 @@ function tsShelf(){if(TS_SHELF||!TS_RAW||typeof fyPick!=='function')return TS_SH
   for(const[gid,l]of Object.entries(TS_RAW))TS_SHELF[gid]=l.map(x=>{const a=fyPick({artist:x.artist,title:x.title,date:String(x.year)});if(a.id.startsWith('pk-')&&!a.pick){a.sty=x.sty;a.fg=gid;a.start=gid;a.year=x.year;if(!a.cover&&/^https:\/\/[\w-]+\.mzstatic\.com\//.test(cv[a.id]||''))a.cover=cv[a.id]}return a});return TS_SHELF}
 const tsGenres=()=>new Set(SAFE.get(TSK)?.g||[]);
 // What the starter shelf adds to Discover: the genres picked; or, for someone we know nothing about who skipped, every genre.
-function tsPool(){if(!TS_RAW){tsData();return[]}const S=tsShelf(),g=tsGenres();if(g.size)return[...g].flatMap(id=>S[id]||[]).concat(tsAdded(),tsSims());return fyKnown()?[]:Object.values(S).flat()}
+function tsPool(){if(!TS_RAW){tsData();return[]}const S=tsShelf(),g=tsGenres();if(g.size)return[...g].flatMap(id=>S[id]||[]).concat(tsAdded(),tsSims(),tsOwn());return fyKnown()?[]:Object.values(S).flat()}
 // Artists added by search on the start screen: the album that came with each joins the first records (marked tsAdd, so it counts as picked).
 let TS_ADDED=null;function tsAdded(){if(TS_ADDED)return TS_ADDED;if(typeof fyPick!=='function')return[];TS_ADDED=(SAFE.get(TSK)?.add||[]).filter(x=>x?.artist&&x.title).map(x=>{const a=fyPick({artist:x.artist,title:x.title,date:String(x.year||'')});if(a.id.startsWith('pk-')&&!a.pick){a.tsAdd=1;a.year=x.year;if(!a.cover&&/^https:\/\/[\w-]+\.mzstatic\.com\//.test(x.cover||''))a.cover=x.cover}return a});return TS_ADDED}
 // Similar artists (functions/api/similar.js, Rob Dec 20: the starter shelf alone is far too thin). Each artist tapped or added is looked up the moment
 // it's tapped: the artists people who play them also play (ListenBrainz), with up to 3 albums each (Spotify). Those albums join the first records.
 const TS_SIMK='going-gold.start-sim',TS_SIMQ=new Map(),tsNap=ms=>new Promise(ok=>setTimeout(ok,ms));let TS_SIMS=null;
-function tsSimAsk(name){const k=norm(name||'');if(!k)return Promise.resolve([]);if(TS_SIMQ.has(k))return TS_SIMQ.get(k);
+// The tapped artists' own albums come from Tune's lookup (tuArt in tune.js), so there's one way to fetch an artist's albums.
+const tsOwnOf=n=>typeof tuArt==='function'&&n?tuArt({v:norm(n),l:n}):[];
+function tsOwn(){const p=SAFE.get(TSK)||{};return[...(p.a||[]),...(p.add||[]).map(x=>x?.artist)].flatMap(tsOwnOf)}
+function tsSimAsk(name){const k=norm(name||'');if(!k)return Promise.resolve([]);tsOwnOf(name);if(TS_SIMQ.has(k))return TS_SIMQ.get(k);
   const p=fetch('/api/similar?a='+encodeURIComponent(name)).then(r=>r.ok?r.json():null).then(d=>(d?.similar||[]).flatMap(x=>(x.albums||[]).filter(a=>a?.spotify&&a.title&&a.artist).map(a=>({spotify:a.spotify,title:a.title,artist:a.artist,year:a.year,cover:/^https:\/\/i\.scdn\.co\//.test(a.cover||'')?a.cover:''})))).catch(()=>[]);
   TS_SIMQ.set(k,p);p.then(l=>{if(!l.length)TS_SIMQ.delete(k)});return p}
 function tsSimKeep(l){if(!l?.length)return;const o=SAFE.get(TS_SIMK)||[],have=new Set(o.map(x=>x.spotify));for(const x of l)if(!have.has(x.spotify)){have.add(x.spotify);o.push(x)}SAFE.set(TS_SIMK,o.slice(-240));TS_SIMS=null}
@@ -100,7 +103,7 @@ const tsPicks=()=>SAFE.get(TSK)||{};
 // Start digging looks up the covers of the first starter records for the genres picked (up to 3 seconds), so the first cards are ready.
 async function tsDone(skip){if(skip){SAFE.set(TSK,{skip:1,at:Date.now()});const b=$('#ts .tsskip');if(b)b.textContent='Finding records you’ll know'}else{tsApply();const b=$('#ts .tsgo');if(b){b.disabled=true;b.textContent='Finding records you’ll know'}
     // Similar artists' albums: up to 3.5 seconds (the lookups started when each artist was tapped); any that come later still join the deck.
-    const p=tsPicks(),nm=[...(p.a||[]),...(p.add||[]).map(x=>x.artist)];await Promise.all([tsReady(),Promise.race([Promise.all(nm.map(n=>tsSimAsk(n).then(tsSimKeep))),tsNap(3500)])])}
+    const p=tsPicks(),nm=[...(p.a||[]),...(p.add||[]).map(x=>x.artist)];await Promise.all([tsReady(),Promise.race([Promise.all([...nm.map(n=>tsSimAsk(n).then(tsSimKeep)),typeof tuArtReady==='function'?tuArtReady():0]),tsNap(3500)])])}
   if(skip)await tsReady();TS=null;tsForce=false;if(/[?&]start=1/.test(location.search))history.replaceState(history.state,'',location.pathname);FD=null;fdStart('foryou')}
 // Round 2 (Rob, Dec 20): about 15 records in, one card in the feed with sharper chips, built from what they liked so far. Once, and only for someone
 // who did the start screen and hasn't reached tsKnown yet. After it, no more chips: swipes do the rest.

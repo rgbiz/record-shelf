@@ -2,6 +2,8 @@
 .shopi{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#ffcf3f;color:#111}.shopi svg,.shtl svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
 /* Library's Scan button, beside Unbox with AI */
 .qrow .sb.scb svg,.sb.scb svg{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round}
+/* Wish list: Scan is the only button in its row, so it's the gold one */
+.qbt>.scb:only-child{background:#e6b422;border-color:#e6b422;color:#111}.qbt>.scb:only-child:hover{background:#f0c23a}
 /* Signed-out Library: Unbox with AI and Scan as small buttons under the sign-in */
 .hero1 .qrow.hq{margin:16px 0 0;padding-top:14px;border-top:1px solid rgba(255,255,255,.12)}
 /* How it works */
