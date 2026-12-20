@@ -87,7 +87,7 @@ document.addEventListener('click',e=>{const b=e.target.closest?.('[data-tu],[dat
   if(b.hasAttribute('data-tuopen')){e.preventDefault();e.stopPropagation();return tuOpen()}
   if(b.dataset.tum!==undefined){const x=TU.menu,d=tuDlg('tumenu');if(x){tuPut(x,b.dataset.tum);tuDraw()}return d.close()}
   if(b.dataset.tua!==undefined){e.preventDefault();const A=TU.add,k=b.dataset.tua;if(!A)return;if(k==='x'){TU.add=null;return tuDlg('tuadd').close()}if(k==='go')return tuAddDone();
-    const x=TU.pool?.get(k);if(!x)return;if(A.on.has(k))A.on.delete(k);else A.on.set(k,x);if(x.t==='g')A.g=A.on.has(k)?x.v:A.g===x.v?'':A.g;return tuAddDraw()}
+    const x=TU.pool?.get(k);if(!x)return;if(A.on.has(k))A.on.delete(k);else A.on.set(k,x);if(x.t==='g')A.g=A.on.has(k)?x.v:A.g===x.v?'':A.g;tuAddDraw();if(x.t==='g'&&A.on.has(k))document.querySelector('#tuadd .tssub')?.scrollIntoView({block:'nearest',behavior:'smooth'});return}
   const k=b.dataset.tu;e.preventDefault();if(k==='close')return tuDlg('tune').close();if(k==='add')return tuAddOpen(b.dataset.v);
   if(k==='near'){const x=TU.list?.get(b.dataset.id);if(x){tuPut(x,'more');tuDraw()}return}if(k==='pick')return tuMenu(b.dataset.id)});
 document.addEventListener('input',e=>{if(!e.target.matches?.('#tuadd .tuq')||!TU.add)return;TU.add.q=e.target.value;tuAddDraw()});
