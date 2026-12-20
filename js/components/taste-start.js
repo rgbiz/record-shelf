@@ -17,10 +17,10 @@ async function tsReady(){await tsData();const g=[...tsGenres()],S=tsShelf(),need
     l=(g.length?g.flatMap(id=>(S[id]||[]).filter(need)):fyKnown()?[]:[0,1].flatMap(i=>Object.values(S).map(x=>x[i]).filter(a=>a&&need(a)))).slice(0,18);if(!l.length)return;
   await Promise.race([Promise.all([0,1,2].map(i=>fill(l.filter((_,j)=>j%3===i)))).catch(()=>{}),new Promise(r=>setTimeout(r,3000))]);tsCovKeep()}
 function tsShelf(){if(TS_SHELF||!TS_RAW||typeof fyPick!=='function')return TS_SHELF||{};TS_SHELF={};const cv=SAFE.get(TS_COV)||{};
-  for(const[gid,l]of Object.entries(TS_RAW))TS_SHELF[gid]=l.map(x=>{const a=fyPick({artist:x.artist,title:x.title,date:String(x.year)});if(a.id.startsWith('pk-')&&!a.pick){a.sty=x.sty;a.fg=gid;a.start=gid;a.year=x.year;if(!a.cover&&/^https:\/\/[\w-]+\.mzstatic\.com\//.test(cv[a.id]||''))a.cover=cv[a.id]}return a});return TS_SHELF}
+  for(const[gid,l]of Object.entries(TS_RAW))TS_SHELF[gid]=l.map(x=>{const a=fyPick({artist:x.artist,title:x.title,date:String(x.year)});if(a.id.startsWith('pk-')&&!a.pick){a.sty=x.sty;a.fg=gid;a.start=gid;a.year=x.year;if(x.tile)a.tile=1;if(x.dec)a.dec=1;if(!a.cover&&/^https:\/\/[\w-]+\.mzstatic\.com\//.test(cv[a.id]||''))a.cover=cv[a.id]}return a});return TS_SHELF}
 const tsGenres=()=>new Set(SAFE.get(TSK)?.g||[]);
 // What the starter shelf adds to Discover: the genres picked; or, for someone we know nothing about who skipped, every genre.
-function tsPool(){if(!TS_RAW){tsData();return[]}const S=tsShelf(),g=tsGenres();if(g.size)return[...g].flatMap(id=>S[id]||[]).concat(tsAdded(),tsSims(),tsOwn());return fyKnown()?[]:Object.values(S).flat()}
+function tsPool(){if(!TS_RAW){tsData();return[]}const S=tsShelf(),g=tsGenres();if(g.size){const p=SAFE.get(TSK)||{},d=p.d||{},on=new Set(p.a||[]);return[...g].flatMap(id=>(S[id]||[]).filter(a=>!a.dec||d[id]===fyEra(a)||on.has(a.artist))).concat(tsAdded(),tsSims(),tsOwn())}return fyKnown()?[]:Object.values(S).flat().filter(a=>!a.dec)}
 // Artists added by search on the start screen: the album that came with each joins the first records (marked tsAdd, so it counts as picked).
 let TS_ADDED=null;function tsAdded(){if(TS_ADDED)return TS_ADDED;if(typeof fyPick!=='function')return[];TS_ADDED=(SAFE.get(TSK)?.add||[]).filter(x=>x?.artist&&x.title).map(x=>{const a=fyPick({artist:x.artist,title:x.title,date:String(x.year||'')});if(a.id.startsWith('pk-')&&!a.pick){a.tsAdd=1;a.year=x.year;if(!a.cover&&/^https:\/\/[\w-]+\.mzstatic\.com\//.test(x.cover||''))a.cover=x.cover}return a});return TS_ADDED}
 // Similar artists (functions/api/similar.js, Rob Dec 20: the starter shelf alone is far too thin). Each artist tapped or added is looked up the moment
@@ -57,29 +57,49 @@ const tsName=id=>crates.find(c=>c.id===id)?.name||id;
 function tsNeed(){if(tsForce)return true;if(SAFE.get(TSK)||tsEnough())return false;const m=flipMem();return!Object.keys(m.a||{}).length&&!Object.keys(m.s||{}).length&&!(m.pile||[]).length}
 // Two steps (Rob, Dec 20): genres first (up to 5), then artists. Artists beat sub-genre labels: people know Shania and Stapleton, not "Outlaw" vs
 // "Americana", and one artist tap tells us the sub-genre and the era at once. About 9 artists per genre, spread over its sub-genres, from the
-// starter shelf, shown as album covers. "Add an artist" finds anyone else (Apple's catalog). Decades only show when no artist is picked.
+// starter shelf, shown as album covers. A genre can hand-pick its tiles (tile in starters.json, newest first for country); those come first. "Add an artist" finds anyone else (Apple's catalog).
 const TS_PER=9;
-function tsArtists(gid){const S=(tsShelf()[gid]||[]).filter(a=>!a.noTile||TS?.a?.includes(a.id)),subs=(TSD?.subs[gid]||[]).map(([,st])=>st.map(x=>x.toLowerCase())),used=new Set(),out=[],has=(a,st)=>(a.sty||[]).some(x=>st.includes(String(x).toLowerCase())),take=a=>{used.add(norm(a.artist));out.push(a)};
-  for(let r=0;r<3&&out.length<TS_PER;r++)for(const st of subs){if(out.length>=TS_PER)break;const a=S.find(a=>!used.has(norm(a.artist))&&has(a,st));if(a)take(a)}// One from each sub-genre in turn.
-  for(const a of S){if(out.length>=TS_PER)break;if(!used.has(norm(a.artist)))take(a)}return out}
-const tsIni=n=>esc(String(n).split(/\s+/).filter(w=>/^\p{L}/u.test(w)).slice(0,2).map(w=>w[0]).join('').toUpperCase()||'♪');
-const tsTile=(a,on,k,v)=>`<button type="button" class="tsa${on?' on':''}" data-ts="${k}" data-v="${esc(v)}" aria-pressed="${on}" aria-label="${esc(a.artist)}"><span class="tsai" data-id="${esc(a.id||'')}">${a.cover||a.tileArt?`<img src="${esc(a.cover||a.tileArt)}" alt="" loading="lazy">`:`<i>${tsIni(a.artist)}</i>`}</span><span class="tsan">${esc(a.artist)}</span></button>`;
-// Covers for the artist tiles: three lookups at a time, each tile updates as its cover arrives.
-let tsCovRun=0;function tsTileCovers(){const l=[...new Set(TS.g.flatMap(tsArtists))].filter(a=>!a.cover&&!a.tileArt&&!a.tried);l.forEach(a=>a.tried=1);if(!l.length)return;const me=++tsCovRun;
-  const put=a=>{const c=a.cover||a.tileArt;if(!c)return;const el=$(`#ts .tsai[data-id="${CSS.escape(a.id)}"]`);if(el&&!el.querySelector('img'))el.innerHTML=`<img src="${esc(c)}" alt="">`};
+// The decade row (Rob, Dec 20): each genre's artists have a row of decades above them, like a filter. Mix (the default) is the tiles above;
+// a decade swaps the artists not picked for that decade's (the starter shelf by year, with the decade-only records, dec in starters.json),
+// and the picked ones stay in their spots. A decade chip shows when the genre has 6+ artists from then, and the row only with 2+ decades.
+function tsMix(gid,S){const subs=(TSD?.subs[gid]||[]).map(([,st])=>st.map(x=>x.toLowerCase())),used=new Set(),out=[],has=(a,st)=>(a.sty||[]).some(x=>st.includes(String(x).toLowerCase())),take=a=>{used.add(norm(a.artist));out.push(a)},M=S.filter(a=>!a.dec);
+  for(const a of M){if(out.length>=TS_PER)break;if(a.tile&&!used.has(norm(a.artist)))take(a)}// Hand-picked tiles first, in list order (country, Rob Dec 20).
+  for(let r=0;r<3&&out.length<TS_PER;r++)for(const st of subs){if(out.length>=TS_PER)break;const a=M.find(a=>!used.has(norm(a.artist))&&has(a,st));if(a)take(a)}// One from each sub-genre in turn.
+  for(const a of M){if(!used.has(norm(a.artist)))take(a)}return out}
+function tsDecs(gid){const by={};for(const a of tsShelf()[gid]||[]){const e=fyEra(a);if(e)(by[e]??=new Set).add(norm(a.artist))}const l=TS_DEC.filter(([k])=>by[k]?.size>=6);return l.length>=2?l:[]}
+function tsArtists(gid){const S=(tsShelf()[gid]||[]).filter(a=>!a.noTile||TS?.a?.includes(a.id)),d=TS?.d?.[gid],
+    C=d?[...S.filter(a=>a.dec&&fyEra(a)===d),...S.filter(a=>!a.dec&&fyEra(a)===d)]:tsMix(gid,S),prev=(TS?.show?.[gid]||[]).map(id=>S.find(a=>a.id===id)),out=[],used=new Set();
+  // Picked artists keep their slots; every other slot takes the next artist for this view.
+  for(let i=0;i<TS_PER;i++){const p=prev[i];if(p&&TS.a.includes(p.id)){out[i]=p;used.add(norm(p.artist))}}
+  let j=0;for(let i=0;i<TS_PER;i++){if(out[i])continue;while(j<C.length&&used.has(norm(C[j].artist)))j++;if(j<C.length){out[i]=C[j];used.add(norm(C[j].artist))}}
+  const l=out.filter(Boolean);if(TS){TS.show??={};TS.show[gid]=l.map(a=>a.id)}return l}
+const tsTile=(a,on,k,v)=>`<button type="button" class="tsa${on?' on':''}" data-ts="${k}" data-v="${esc(v)}" aria-pressed="${on}" aria-label="${esc(a.artist)}"><span class="tsai" data-id="${esc(a.id||'')}">${a.cover||a.tileArt?`<img src="${esc(a.cover||a.tileArt)}" alt="" loading="lazy">`:''}</span><span class="tsan">${esc(a.artist)}</span></button>`;
+// Covers for the artist tiles (Rob, Dec 20: no tile without a picture). The lookups start the moment a genre is tapped, so the covers are
+// usually in before "Next: pick artists". Three at a time from one shared line; a tile still waiting shows a plain grey square, never letters.
+// An artist with no cover anywhere (Apple, then our own Spotify search) gives their spot to the next one, whose cover is looked up next.
+let tsCQ=[],tsCW=0,tsCRd=0;
+function tsTileCovers(){if(!TS)return;for(const a of new Set(TS.g.flatMap(tsArtists)))if(!a.cover&&!a.tileArt&&!a.tried){a.tried=1;tsCQ.push(a)}while(tsCW<3&&tsCQ.length){tsCW++;tsCWork()}}
+async function tsCWork(){
   // When Apple can't find that album, the tile takes its cover from our own album search (the record itself keeps looking for its Apple cover).
-  const art=async a=>{try{const d=await(await fetch('/api/albums?v=2&q='+encodeURIComponent(a.artist+' '+a.title))).json();const x=(d?.albums||[]).find(x=>x.cover&&norm(x.artist.split(', ')[0])===norm(a.artist));if(x)a.tileArt=x.cover}catch{}};// Our own album search (Spotify) when Apple has nothing or is busy.
-  Promise.all([0,1,2].map(async i=>{for(const a of l.filter((_,j)=>j%3===i)){if(me!==tsCovRun||TS?.step!==2)return;await fill([a]).catch(()=>{});if(!a.cover)await art(a);if(!a.cover&&!a.tileArt)a.noTile=1;put(a)}})).then(()=>{tsCovKeep();// An artist with no cover anywhere gives their spot to the next one.
-    if(me===tsCovRun&&TS?.step===2&&l.some(a=>a.noTile)){const y=$('#ts .tsin')?.scrollTop||0;tsDraw();tsSize();const i=$('#ts .tsin');if(i)i.scrollTop=y}})}
+  // It answers true when the search worked, found or not; false when it couldn't search (busy, or a copy of the site without the keys).
+  const art=async a=>{try{const r=await fetch('/api/albums?v=2&q='+encodeURIComponent(a.artist+' '+a.title));if(!r.ok)return false;const d=await r.json(),x=(d?.albums||[]).find(x=>x.cover&&norm(x.artist.split(', ')[0])===norm(a.artist));if(x)a.tileArt=x.cover;return true}catch{return false}};
+  while(TS&&tsCQ.length){const a=tsCQ.shift();await fill([a]).catch(()=>{});const ok=a.cover||await art(a)||a.noArt;const c=a.cover||a.tileArt;
+    if(c){const el=$(`#ts .tsai[data-id="${CSS.escape(a.id)}"]`);if(el&&!el.querySelector('img'))el.innerHTML=`<img src="${esc(c)}" alt="">`}
+    // Neither could search just now (Apple busy, our search busy): the grey square waits and tries again in 15 seconds, up to 3 times.
+    else if(!ok&&(a.tries=(a.tries||0)+1)<3)setTimeout(()=>{if(!TS)return;tsCQ.push(a);while(tsCW<3&&tsCQ.length){tsCW++;tsCWork()}},15000);
+    else{a.noTile=1;tsTileCovers();if(TS?.step===2)tsCRedraw()}}
+  if(!--tsCW)tsCovKeep()}
+// One redraw for a run of artists dropped, keeping the scroll spot.
+function tsCRedraw(){clearTimeout(tsCRd);tsCRd=setTimeout(()=>{if(TS?.step!==2||room!=='flip')return;const y=$('#ts .tsin')?.scrollTop||0;tsDraw();tsSize();const i=$('#ts .tsin');if(i)i.scrollTop=y},250)}
 function tsDraw(){if(!TSD){tsData().then(()=>{if(room==='flip')fdDraw()});return body('<h2 class="sr">Home</h2><div class="ts"><p class="tsload">One moment</p></div>','fdpage')}
-  TS??={step:1,g:[],s:[],a:[],add:[],e:[],more:false};const chip=(k,v,label,on,off)=>`<button type="button" class="tsc${on?' on':''}" data-ts="${k}" data-v="${esc(v)}" aria-pressed="${on}"${off?' aria-disabled="true"':''}>${esc(label)}</button>`;
-  if(TS.step===2){const picked=TS.a.length+TS.add.length;
+  TS??={step:1,g:[],s:[],a:[],add:[],e:[],d:{},more:false};TS.d??={};const chip=(k,v,label,on,off)=>`<button type="button" class="tsc${on?' on':''}" data-ts="${k}" data-v="${esc(v)}" aria-pressed="${on}"${off?' aria-disabled="true"':''}>${esc(label)}</button>`;
+  if(TS.step===2){
     body(`<h2 class="sr">Home</h2><div class="ts" id="ts"><div class="tsin">
     <h3 class="tsh">Who do you like?</h3><p class="tsp">Tap any you’re into. It tells us your sound and your era.</p>
-    ${TS.g.map(id=>`<section class="tsg"><h4>${esc(tsName(id))}</h4><div class="tsas">${tsArtists(id).map(a=>tsTile(a,TS.a.includes(a.id),'a',a.id)).join('')}</div></section>`).join('')}
+    ${TS.g.map(id=>{const D=tsDecs(id),on=TS.d[id];return`<section class="tsg"><h4>${esc(tsName(id))}</h4>${D.length?`<div class="tsdr" role="group" aria-label="${esc(tsName(id))} by decade">${[['mix','Mix'],...D].map(([k,l])=>chip('d',id+'|'+k,l,k==='mix'?!on:on===k)).join('')}</div>`:''}<div class="tsas">${tsArtists(id).map(a=>tsTile(a,TS.a.includes(a.id),'a',a.id)).join('')}</div></section>`}).join('')}
     <section class="tsg"><h4>Someone else?</h4>${TS.add.length?`<div class="tsas">${TS.add.map((a,i)=>tsTile(a,true,'rm',i)).join('')}</div>`:''}
       <div class="tsadd"><input id="tsq" type="search" placeholder="Add an artist" autocomplete="off" enterkeyhint="search" aria-label="Add an artist"><div id="tsqr" role="list"></div></div></section>
-    ${picked?'':`<section class="tsg"><h4>Decades <small>no artists you know? pick decades instead</small></h4><div class="tscs">${TS_DEC.map(([k,l])=>chip('e',k,l,TS.e.includes(k))).join('')}</div></section>`}</div>
+    </div>
     <div class="tsbar"><button type="button" class="btn tsgo" data-ts="go">Start digging</button><button type="button" class="lk tsskip" data-ts="back">Back to genres</button></div></div>`,'fdpage');return tsTileCovers()}
   const top=TSD.top.filter(id=>crates.some(c=>c.id===id)),rest=crates.filter(c=>c.five&&!top.includes(c.id)).map(c=>c.id),
     full=TS.g.length>=TS_MAX,gch=id=>chip('g',id,tsName(id),TS.g.includes(id),full&&!TS.g.includes(id)),shown=[...top,...(TS.more?rest:TS.g.filter(id=>rest.includes(id)))];
@@ -107,13 +127,14 @@ drawer.addEventListener('input',e=>{if(e.target.id!=='tsq')return;clearTimeout(t
 // and leans a little toward all of its sub-genres (+0.4 each), so styled records in it rise too. An artist tapped counts like a Want it on them (+2),
 // plus that record's sub-genres (+1.2 each) and its decade (+2: Rob, Dec 20, two taps on '90s and 2000s artists should clearly mean those years).
 // An artist added by search counts the same on the artist and decade.
-// A decade (shown only with no artists picked) counts +1.5. Swipes then add and take away as usual, so a pick is only a head start.
-function tsApply(){const m=flipMem();m.g??={};m.s??={};m.e??={};m.a??={};const add=(o,k,v)=>{if(k)o[k]=(o[k]||0)+v},S=tsShelf(),pk=TS.g.flatMap(tsArtists).filter(a=>TS.a.includes(a.id));
+// A decade tapped in a genre's decade row counts +1.5. Swipes then add and take away as usual, so a pick is only a head start.
+function tsApply(){const m=flipMem();m.g??={};m.s??={};m.e??={};m.a??={};const add=(o,k,v)=>{if(k)o[k]=(o[k]||0)+v},S=tsShelf(),pk=TS.g.flatMap(g=>S[g]||[]).filter(a=>TS.a.includes(a.id));
   for(const id of TS.g){add(m.g,id,2);for(const[,st]of TSD.subs[id]||[])for(const s of st)add(m.s,s,.4)}
   for(const a of pk){add(m.a,norm(a.artist),2);for(const s of a.sty||[])add(m.s,String(s).toLowerCase(),1.2);add(m.e,fyEra(a),2)}
   for(const a of TS.add){add(m.a,norm(a.artist),2);add(m.e,fyEra(a),2)}
-  const e=pk.length||TS.add.length?[]:TS.e;for(const x of e)add(m.e,x,1.5);flipKeep(m);
-  SAFE.set(TSK,{g:TS.g,s:[],a:pk.map(a=>a.artist),add:TS.add.slice(0,12),e,ae:[...new Set([...pk,...TS.add].map(fyEra).filter(Boolean))],at:Date.now()});SAFE.set(TS_SIMK,[]);TS_ADDED=TS_SIMS=null;fyT=null}
+  // A decade tapped in a genre's row counts like a decade pick (+1.5): it tells us the era even with no artist picked.
+  const d={};for(const g of TS.g)if(TS.d?.[g])d[g]=TS.d[g];const e=[...new Set(Object.values(d))];for(const x of e)add(m.e,x,1.5);flipKeep(m);
+  SAFE.set(TSK,{g:TS.g,s:[],a:pk.map(a=>a.artist),add:TS.add.slice(0,12),e,d,ae:[...new Set([...pk,...TS.add].map(fyEra).filter(Boolean))],at:Date.now()});SAFE.set(TS_SIMK,[]);TS_ADDED=TS_SIMS=null;fyT=null}
 const tsPicks=()=>SAFE.get(TSK)||{};
 // Start digging looks up the covers of the first starter records for the genres picked (up to 3 seconds), so the first cards are ready.
 async function tsDone(skip){if(skip){SAFE.set(TSK,{skip:1,at:Date.now()});const b=$('#ts .tsskip');if(b)b.textContent='Finding records you’ll know'}else{tsApply();const b=$('#ts .tsgo');if(b){b.disabled=true;b.textContent='Finding records you’ll know'}
@@ -128,9 +149,10 @@ function tsR2Seen(){const p=SAFE.get(TSK);if(p&&!p.r2)SAFE.set(TSK,{...p,r2:'see
 drawer.addEventListener('click',e=>{const b=e.target.closest?.('[data-ts]');if(!b||!b.closest('#ts')||!TS)return;e.preventDefault();const k=b.dataset.ts,v=b.dataset.v,y=scrollY,box=$('#ts .tsin')?.scrollTop||0;
   if(k==='go')return TS.g.length&&tsDone();if(k==='skip')return tsDone(1);if(k==='more')TS.more=true;
   else if(k==='next'){if(!TS.g.length)return;TS.step=2;tsDraw();tsSize();scrollTo(0,0);return}else if(k==='back'){TS.step=1;tsDraw();tsSize();scrollTo(0,0);return}
-  else if(k==='g'){if(TS.g.includes(v))TS.g=TS.g.filter(x=>x!==v);else if(TS.g.length<TS_MAX)TS.g.push(v);else return}
+  else if(k==='g'){if(TS.g.includes(v))TS.g=TS.g.filter(x=>x!==v);else if(TS.g.length<TS_MAX){TS.g.push(v);tsTileCovers()}else return}
   else if(k==='a'){if(TS.a.includes(v))TS.a=TS.a.filter(x=>x!==v);else{TS.a=[...TS.a,v];const r=TS.g.flatMap(tsArtists).find(x=>x.id===v);if(r)tsSimAsk(r.artist)}}
   else if(k==='add'){const a=TSQ[+v];if(!a)return;TS.add.push(a);TSQ=[];tsSimAsk(a.artist)}else if(k==='rm')TS.add.splice(+v,1);
+  else if(k==='d'){const[g,e]=v.split('|');TS.d[g]=e==='mix'||TS.d[g]===e?null:e;tsTileCovers()}
   else if(k==='e')TS.e=TS.e.includes(v)?TS.e.filter(x=>x!==v):[...TS.e,v];
   tsDraw();tsSize();scrollTo(0,y);const i=$('#ts .tsin');if(i)i.scrollTop=box;if(k==='add')$('#tsq')?.focus({preventScroll:true});else $(`#ts [data-ts="${k}"][data-v="${CSS.escape(v||'')}"]`)?.focus({preventScroll:true})});
 drawer.addEventListener('keydown',e=>{if(e.target.id==='tsq'&&e.key==='Enter'){e.preventDefault();clearTimeout(tsQT);tsFind(e.target.value.trim())}});
