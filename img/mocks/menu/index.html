@@ -131,6 +131,7 @@ h5{font-size:16px;font-weight:700;margin:4px 0 10px}
 .newrail{width:250px;background:#c92f17;color:#fff;border-radius:12px;padding:14px 10px}
 .newrail .it{display:flex;align-items:center;gap:11px;padding:9px 10px;font-weight:700;font-size:16px}.newrail .it svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .newrail .ch{display:flex;flex-wrap:wrap;gap:5px;padding:0 6px 8px 42px}.newrail .ch span{background:rgba(255,255,255,.2);border-radius:999px;padding:3px 9px;font-size:13px;font-weight:700}
+.pg{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:8px;font-size:14px}.pg b{width:74px}.pg span{background:#2a2a2e;color:#fff;border-radius:999px;padding:4px 10px;font-weight:700;font-size:13px}.pg i{color:#777}
 .oldtop{display:flex;gap:8px;align-items:center;background:#e8391f;border-radius:12px;padding:12px;margin-top:16px}.oldtop span{box-shadow:inset 0 0 0 2px #fff;color:#fff;border-radius:6px;padding:6px 9px;font-weight:700;font-size:13px}.oldtop span.dup{background:#ffcf3f;color:#111;box-shadow:none}
 </style></head><body>
 <div id="out"></div>
@@ -164,7 +165,7 @@ const addSlim=()=>`<div class="add slim"><div class="sbox">${SB}Add a record</di
 const unsaved=()=>`<div class="unsv"><span class="stk"><img src="${C('punk',2)}" style="left:0;top:4px"><img src="${C('indie',3)}" style="left:6px;top:2px"><img src="${C('soul',0)}" style="left:12px;top:0"></span><div><b>6 records waiting to save</b><small>Not on Discogs yet</small></div><span class="go">Review</span></div>`;
 const LIBCH0=[['Own'],['Want'],['Digital']],LIBCH=[['Own','214'],['Want','38'],['Digital','120']];
 const COLCH=[['My wall'],['Hunting'],['Legends'],['Runs'],['Grail']];
-const TOGCH=[['Activity'],['Friends'],['Needle Drop']];
+const TOGCH=[['Following'],['You'],['Needle Drop']];
 
 /* ---------- Library ---------- */
 const libOut=()=>phone('out','library',`<div class="ttl">Library</div>${chips(LIBCH0,'Own')}
@@ -201,15 +202,13 @@ const colFull=()=>phone('in','collect',`<div class="ttl">Collect</div>${chips(CO
 
 /* ---------- Together ---------- */
 const post=(who,ini,col,when,txt,covs,more,tags='')=>`<div class="post"><div class="who"><span class="av" style="background:${col}">${ini}</span><b>${who}</b><span class="tm">${when}</span></div><p>${txt}</p>${tags}<div class="covs">${covs.map(c=>`<img src="${c}">`).join('')}${more?`<span class="more">+${more}</span>`:''}</div></div>`;
-const togOut=()=>phone('out','together',`<div class="ttl">Together</div>${chips(TOGCH,'Activity')}
+const togOut=()=>phone('out','together',`<div class="ttl">Together</div>${chips(TOGCH,'Following')}
 <div class="card gold"><h3>See what friends are collecting</h3><p>Sign in with Discogs to follow friends, see their hauls, and show off yours.</p><span class="btng">Connect Discogs</span></div>
 <div class="fade">${post('Sarah','S','#7bd0ff','2h','Added 4 records',[C('soul',0),C('soul',1),C('funk',2),C('jazz',1)])}${post('Mike','M','#b7f08a','5h','Certified Reggae gold',[C('reggae',0),C('reggae',1),C('reggae',2)])}</div>`);
-const togEmpty=()=>phone('in','together',`<div class="ttl">Together</div>${chips(TOGCH,'Activity')}
-<div class="seg"><span class="on">Following</span><span>You</span></div>
+const togEmpty=()=>phone('in','together',`<div class="ttl">Together</div>${chips(TOGCH,'Following')}
 <div class="card"><h3>You're not following anyone yet</h3><p>Follow a friend and their hauls, gold plaques and Grail finds show up here.</p><span class="btnw">Find friends</span></div>
-<div class="card"><h3>Your own activity</h3><p>Every record you add shows up under <b>You</b>, with the day you added it.</p></div>`);
-const togFull=()=>phone('in','together',`<div class="ttl">Together</div>${chips(TOGCH,'Activity')}
-<div class="seg"><span>Following</span><span class="on">You</span></div>
+<div class="card"><h3>Your own adds</h3><p>Tap <b>You</b> to see every record you've added, by day.</p></div>`);
+const togFull=()=>phone('in','together',`<div class="ttl">Together</div>${chips(TOGCH,'You')}
 <div class="day">Today</div>
 ${post('You','H','#ffcf3f','9:52 AM','Saved 6 records to Discogs',[C('punk',2),C('indie',3),C('soul',0),C('new-wave',1)],2,'<span class="tag">Unlocked Punk gold</span>')}
 <div class="day">Dec 18</div>
@@ -238,7 +237,7 @@ const desk=(on,body,b)=>`<div class="dk">${RAIL(on,b)}<div class="main"><div cla
 const dLib=()=>desk('library',`<div class="ttl">Library</div>${chips(LIBCH,'Own')}${unsaved()}
 <div class="add"><h4>Add records</h4><div class="sbox">${SB}Search any album, or paste a link</div><div class="abtn"><span class="g">${svg('camera')}Snap your shelf</span><span>${svg('scan')}Scan barcode</span></div></div>
 <div class="crates">${['indie','punk','jazz','hip-hop','soul','psych-prog','new-wave','classic-rock','funk','reggae','folk','metal','brazilian','house','techno','country','disco','ambient'].map((id,i)=>gcrate(id,[48,36,31,27,22,19,14,12,9,8,6,5,5,4,4,3,2,2][i]+' records')).join('')}</div>`,{library:6});
-const dTog=()=>desk('together',`<div class="ttl">Together</div>${chips(TOGCH,'Activity')}<div class="seg"><span>Following</span><span class="on">You</span></div>
+const dTog=()=>desk('together',`<div class="ttl">Together</div>${chips(TOGCH,'You')}
 <div class="feedw"><div><div class="day">Today</div>${post('You','H','#ffcf3f','9:52 AM','Saved 6 records to Discogs',[C('punk',2),C('indie',3),C('soul',0),C('new-wave',1),C('new-wave',2)],1,'<span class="tag">Unlocked Punk gold</span>')}<div class="day">Dec 18</div>${post('You','H','#ffcf3f','9:52 AM','Snapped your shelf: 7 records on your shelf',[C('hip-hop',0),C('hip-hop',3),C('funk',3),C('soul',3),C('funk',1)],2)}<div class="day">Dec 17</div>${post('You','H','#ffcf3f','9:52 AM','4 records on your wish list',[C('brazilian',0),C('jazz',2),C('latin',2),C('folk',0)])}</div>
 <div><div class="prof"><div class="top1"><span class="av">H</span><div><b>hellobiz</b><span>Your profile, as friends see it</span></div></div><div class="stats"><div><b>214</b><span>records</span></div><div class="gd"><b>3</b><span>gold</span></div><div><b>9</b><span>Legends</span></div><div><b>12</b><span>followers</span></div><div><b>18</b><span>following</span></div></div><div class="pbtn"><span>Open profile</span><span>Share</span></div></div></div></div>`,{together:2});
 
@@ -246,15 +245,15 @@ const dTog=()=>desk('together',`<div class="ttl">Together</div>${chips(TOGCH,'Ac
 const before=()=>{const it=(k,n)=>`<div class="it">${svg(k)}${n}</div>`,sb=(n,d)=>`<div class="sb">${d?`<span class="dup">${n}</span>`:n}</div>`;
 return `<div class="ba"><div class="box"><h3>Today: 13 tabs + 6 top buttons</h3><div class="oldrail">${it('home','Home')}${it('library','My crates')}${sb('Library')}${sb('Hauls',1)}${sb('Digital')}${sb('Wish list')}${it('grid','Collect')}${sb('Legends')}${sb('Grail')}${sb('Runs')}${sb('Record store',1)}${it('collect','My wall')}${sb('Certified')}${sb('Hunting')}${it('together','Together')}${sb('Friends')}${sb('Activity')}${sb('Needle Drop')}</div>
 <div class="oldtop"><span class="dup">Search</span><span>Unsaved</span><span class="dup">Hauls</span><span class="dup">Snap your shelf</span><span class="dup">Scan</span><span>☰</span></div><p class="legend"><i></i>Same thing, reachable from two spots</p></div>
-<div class="box"><h3>New: 5 places, chips inside</h3><div class="newrail"><div class="it">${svg('home')}Home</div><div class="it">${svg('search')}Search</div><div class="ch"><span>Crate of the day</span><span>Scan</span></div><div class="it">${svg('library')}Library</div><div class="ch"><span>Own</span><span>Want</span><span>Digital</span></div><div class="it">${svg('collect')}Collect</div><div class="ch"><span>My wall</span><span>Hunting</span><span>Legends</span><span>Runs</span><span>Grail</span></div><div class="it">${svg('together')}Together</div><div class="ch"><span>Activity</span><span>Friends</span><span>Needle Drop</span></div></div>
-<div class="oldtop"><span>Your picture: profile, taste, settings</span></div><p class="legend">Hauls live in Activity → You. Unsaved sits on top of Library.</p></div></div>`};
+<div class="box"><h3>New: 5 tabs, nothing nested</h3><div class="newrail"><div class="it">${svg('home')}Home</div><div class="it">${svg('search')}Search</div><div class="it">${svg('library')}Library</div><div class="it">${svg('collect')}Collect</div><div class="it">${svg('together')}Together</div></div><h4 style="margin:18px 0 8px;font-size:16px">Inside each page: one row of chips, never a second row</h4><div class="pg"><b>Library</b><span>Own</span><span>Want</span><span>Digital</span></div><div class="pg"><b>Collect</b><span>My wall</span><span>Hunting</span><span>Legends</span><span>Runs</span><span>Grail</span></div><div class="pg"><b>Together</b><span>Following</span><span>You</span><span>Needle Drop</span></div><div class="pg"><b>Search</b><i>no chips: search box, Scan, crates</i></div>
+<div class="oldtop"><span>Your picture: profile, taste, settings</span></div><p class="legend">Hauls = Together → You. Friends list = your profile's counts. Unsaved sits on top of Library.</p></div></div>`};
 
 const SHEETS={
  menu:['The menu, before and after','Every repeat on the left gets one home on the right.',()=>before()],
  library:['Library','One page, three chips. Counts sit in the chips, records start right under.',()=>`<div class="row">${[['Signed out','Connect Discogs, or add a few without it',libOut],['Signed in, no records yet','Add strip on top, one short card',libEmpty],['Signed in with records','Unsaved on top, slim add row, then crates',libFull]].map(([l,c,f])=>`<div class="col"><div class="lab">${l}</div><div class="cap">${c}</div>${f()}</div>`).join('')}</div>`],
  collect:['Collect','My wall moves in as the first chip. Signed in, Collect opens on My wall. Signed out, on Legends.',()=>`<div class="row">${[['Signed out','Opens on Legends to browse',colOut],['Signed in, no records yet','Empty wall points at the easiest crates',colEmpty],['Signed in with records','Gold plaques, Grail, and the closest hunt',colFull]].map(([l,c,f])=>`<div class="col"><div class="lab">${l}</div><div class="cap">${c}</div>${f()}</div>`).join('')}</div>`],
- together:['Together','Hauls move into Activity. Tap You to see what you added and when.',()=>`<div class="row">${[['Signed out','A peek at the feed, and Connect Discogs',togOut],['Signed in, no records yet','Following is empty, You explains itself',togEmpty],['Signed in with records','You: every haul by day (this was Hauls)',togFull]].map(([l,c,f])=>`<div class="col"><div class="lab">${l}</div><div class="cap">${c}</div>${f()}</div>`).join('')}</div>`],
- more:['Search, profile and the menu','Search is the same for everyone. Full stats live on your profile.',()=>`<div class="row">${[['Search (everyone)','This was Record store',()=>searchP('in')],['Your profile','Instagram-style stats, records right under',profMe],['Tap your picture','What was in the top bar and ☰',menuOpen]].map(([l,c,f])=>`<div class="col"><div class="lab">${l}</div><div class="cap">${c}</div>${f()}</div>`).join('')}</div>`],
+ together:['Together','One row of chips: Following is friends\' activity, You is what you added (this was Hauls). Your friends list opens from the counts on your profile.',()=>`<div class="row">${[['Signed out','A peek at the feed, and Connect Discogs',togOut],['Signed in, no records yet','Following is empty, with Find friends',togEmpty],['Signed in with records','You: everything you added, by day',togFull]].map(([l,c,f])=>`<div class="col"><div class="lab">${l}</div><div class="cap">${c}</div>${f()}</div>`).join('')}</div>`],
+ more:['Search, profile and the menu','Search is the same for everyone. Full stats live on your profile.',()=>`<div class="row">${[['Search (everyone)','This was Record store',()=>searchP('in')],['Your profile','Stats on top; tap followers or following for your friends list',profMe],['Tap your picture','What was in the top bar and ☰',menuOpen]].map(([l,c,f])=>`<div class="col"><div class="lab">${l}</div><div class="cap">${c}</div>${f()}</div>`).join('')}</div>`],
  dlib:['','',()=>dLib()],dtog:['','',()=>dTog()],libwant:['','',()=>`<div class="row"><div class="col">${libWant()}</div></div>`]};
 const k=new URLSearchParams(location.search).get('s')||'menu',[t,sub,f]=SHEETS[k];
 document.getElementById('out').innerHTML=`<div class="sheet" id="sheet">${t?`<h1>${t}</h1><p class="sub">${sub}</p>`:''}${f()}</div>`;
