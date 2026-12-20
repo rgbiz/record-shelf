@@ -5,7 +5,7 @@ const rooms={
   flip(){tone();set=[];bin=null;flipRoom()},
   // Taste profile: everything Going Gold knows about what you like, in one place. None of it goes to Discogs.
   taste(){tone();set=[];bin=null;const G=crates.filter(c=>c.five),on=new Set(gens()),pl=dgl(),ar=taste(),sh=G.map(c=>({c,n:c.five.filter(a=>a.owned).length+mine.filter(a=>a.crate===c.id&&!c.five.includes(a)).length})).filter(x=>x.n).sort((a,b)=>b.n-a.n).slice(0,6);
-    body(`<div class="hits" id="tprof"><h2>Taste profile</h2><p class="plede">What shapes Discover for you. It stays in this browser and never goes to Discogs.</p>
+    body(`<div class="hits" id="tprof">${typeof TU!=='undefined'&&TU.from==='discover'?'<button type="button" class="lk tuback" data-tu="back">‹ Back to Discover</button>':''}<h2>Taste profile</h2><p class="plede">What shapes Discover for you. It stays in this browser and never goes to Discogs.</p>
     <section class="tusec">${tuPanel()}<p class="tufine">Your swipes are also saved under a random ID made in this browser, never your Discogs name, so Going Gold can learn which records go together.</p><p class="tulinks"><button type="button" class="lk" data-fyreset>Start over</button><a class="lk" href="/discover?start=1">Redo the start screen</a></p></section>
     <section><h3>Your Spotify playlists</h3><p>For you leans toward these and deals their albums, minus anything you own or want. Add as many as you like.</p>${plBlock('h4')}</section>
     ${ar.length?`<section><h3>Artists from your playlists</h3><p>Discover leans toward these. Tap one to drop it.</p><div class="gchips">${ar.map(n=>`<button type="button" data-tar="${esc(n)}" aria-pressed="true">${esc(n)}</button>`).join('')}</div></section>`:''}

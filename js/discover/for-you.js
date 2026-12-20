@@ -33,7 +33,7 @@ let fyT=null;function fyTaste(){if(fyT&&Date.now()-fyT.at<2e3)return fyT;fyForgi
 // Collector's edition: every Legend and every Grail. For you, for someone new: the same plus every run (the starting point while we learn).
 // For you, once we know you: also more albums by artists you own or want, your playlist albums and what friends own that's on your playlists.
 function fyPool(mode){const p=new Set([...crates.filter(c=>c.five).flatMap(c=>c.five),...FINDS]);if(mode==='collector')return p;for(const x of RUNS)for(const a of x.albums)p.add(a);for(const a of FY_FRESH)p.add(a);if(mode==='foryou'){for(const a of tsPool())p.add(a);for(const a of tuPool())p.add(a)}
-  if(fyKnown()){for(const id of fl.extra.keys()){const a=all.get(id);if(a)p.add(a)}for(const d of dg2())p.add(fromDigi(d));if(BT.of===me)for(const x of BT.l)p.add(x.a)}return p}
+  if(fyKnown()&&fl){for(const id of fl.extra.keys()){const a=all.get(id);if(a)p.add(a)}for(const d of dg2())p.add(fromDigi(d));if(BT.of===me)for(const x of BT.l)p.add(x.a)}return p}
 // New and popular (Rob, Dec 19): Apple Music's most played albums from the last three years, with no genre taking over (functions/api/fresh.js).
 // Mixed in for everyone, so the feed isn't all classics, and new artists you've never heard get a look. Loaded once a visit.
 let FY_FRESH=[],fyFreshAt=0;

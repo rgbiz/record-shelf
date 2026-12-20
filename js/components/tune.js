@@ -13,7 +13,7 @@ let TU_C=null;const tuGet=()=>{const ts=typeof TSK==='string'?localStorage.getIt
 const tuId=x=>x.t+':'+x.v,tuCap=s=>s.replace(/(^|[\s-])\p{L}/gu,c=>c.toUpperCase());
 function tuSave(t){SAFE.set(TUK,{more:t.more,less:t.less,off:t.off||[],at:Date.now()});TU_C=null;fyT=null;TU.dirty=1;
   // Changed on the Taste profile (Rob, Dec 20: "tuning doesn't take hold"): the records Discover had lined up are dropped, so Home deals fresh ones when you go back.
-  if(typeof FD!=='undefined'&&FD?.l&&!FD.el?.isConnected){for(const x of FD.l.splice(FD.i+1))if(x.a)fl?.done?.delete(x.a.id);TU.dirty=0}}
+  if(typeof FD!=='undefined'&&FD?.l){clearTimeout(TU.ft);TU.ft=setTimeout(tuFeed,400)}}
 // About 1 record in 3 comes from what you asked for more of, when there are any (the same idea as the new-music slot), so a change shows right away.
 const TU_SHARE=.34;function tuSlot(){if(!tuGet().more.length)return false;fl.tacc=(fl.tacc||0)+TU_SHARE;if(fl.tacc>=1){fl.tacc-=1;return true}return false}
 // Put x in one list (or neither), never both.
@@ -59,7 +59,7 @@ function tuLine(seen){const s=seen.filter(x=>x.t!=='e').slice(0,2).map(x=>x.l.to
 const TU={dirty:0,menu:null,add:null};
 const TU_PEN=SV('<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>'),TU_PLUS=SV('<path d="M12 5v14M5 12h14"/>'),TU_ICO=SV('<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>');
 const tuChip=(x,k,cls='')=>`<button type="button" class="tuc ${cls}" data-tu="${k}" data-id="${esc(tuId(x))}">${cls.includes('mine')?TU_PEN:cls.includes('sug')?TU_PLUS:''}<span>${esc(x.l)}</span></button>`;
-// The panel, the same on the Taste profile and in Discover's sheet.
+// The panel on the Taste profile page (Discover's Tune button opens that page).
 function tuPanel(){if(!TSD){tsData().then(tuDraw);return'<div class="tu" data-tupanel><p class="tus">One moment</p></div>'}const t=tuGet(),off=new Set([...t.more,...t.less].map(x=>x.l.toLowerCase())),
     seen=tuSeen(),shown=seen.filter(x=>!off.has(x.l.toLowerCase())),near=tuNear(seen);TU.list=new Map([...seen,...t.more,...t.less,...near].map(x=>[tuId(x),x]));
   return`<div class="tu" data-tupanel><p class="tuh">${esc(tuLine(seen.filter(x=>!t.less.some(y=>y.l.toLowerCase()===x.l.toLowerCase()))))}</p>
@@ -67,7 +67,7 @@ function tuPanel(){if(!TSD){tsData().then(tuDraw);return'<div class="tu" data-tu
     <div class="tucs">${shown.map(x=>tuChip(x,'pick')).join('')}${t.more.map(x=>tuChip(x,'pick','mine')).join('')}${near.map(x=>tuChip(x,'near','sug')).join('')}<button type="button" class="tuc sug" data-tu="add" data-v="more">${TU_PLUS}<span>Add</span></button></div></section>
     <section class="tug"><h4>What you want less of</h4>${t.less.length?'':'<p class="tus">Nothing yet. Add a style, decade or artist you’d rather skip.</p>'}
     <div class="tucs">${t.less.map(x=>tuChip(x,'pick','mine')).join('')}<button type="button" class="tuc sug" data-tu="add" data-v="less">${TU_PLUS}<span>Add</span></button></div></section></div>`}
-function tuDraw(){const sh=document.querySelector('#tune .tusht'),y=sh?.scrollTop||0,py=scrollY;document.querySelectorAll('[data-tupanel]').forEach(p=>p.outerHTML=tuPanel());if(sh)sh.scrollTop=y;if(scrollY!==py)scrollTo(0,py)}
+function tuDraw(){const py=scrollY;document.querySelectorAll('[data-tupanel]').forEach(p=>p.outerHTML=tuPanel());if(scrollY!==py)scrollTo(0,py)}
 
 // One small sheet for a chip: More of this, Less of this, or Remove (back to what your swipes say).
 function tuMenu(id){const x=TU.list?.get(id);if(!x)return;const t=tuGet(),w=t.more.some(y=>tuId(y)===id)?'more':t.less.some(y=>tuId(y)===id)?'less':'';TU.menu=x;
@@ -77,44 +77,47 @@ function tuMenu(id){const x=TU.list?.get(id);if(!x)return;const t=tuGet(),w=t.mo
 function tuDlg(id){let d=document.getElementById(id);if(!d){d=document.createElement('dialog');d.id=id;d.className='tudlg';document.body.append(d);d.addEventListener('click',e=>{if(e.target===d)d.close()})}return d}
 
 // Add: type anything (a style, a decade or an artist), or tap through genres and their sub-genres like the start screen. Same chip look, same data.
-function tuAddOpen(where){TU.add={where,q:'',g:'',on:new Map()};tuDlg('tuadd').innerHTML='';tuAddDraw();const d=tuDlg('tuadd');if(!d.open)d.showModal();setTimeout(()=>d.querySelector('.tuq')?.focus({preventScroll:true}),50)}
+// It's a view on the Taste profile page itself, not a sheet over it (Rob, Dec 20: on iPhone the keyboard and an overlay fought, so typing did nothing). Back returns to the profile where you were.
+function tuAddOpen(where){const pg=document.getElementById('tprof');if(!pg)return;TU.add={where,q:'',g:'',on:new Map(),y:scrollY};document.getElementById('tuaddp')?.remove();
+  pg.insertAdjacentHTML('afterbegin','<div id="tuaddp" class="tuaddp"></div>');pg.classList.add('tuadding');tuAddDraw();scrollTo(0,0)}
+function tuAddClose(){const y=TU.add?.y||0;TU.add=null;document.getElementById('tuaddp')?.remove();document.getElementById('tprof')?.classList.remove('tuadding');tuDraw();scrollTo(0,y)}
 let TU_ALL=null;// Everything you can type: sub-genres, genres, decades, Discogs styles and artists Discover can deal.
 function tuAll(){if(TU_ALL)return TU_ALL;const m=new Map(),put=x=>{const k=x.l.toLowerCase();if(!m.has(k))m.set(k,x)};
   for(const[g,l]of Object.entries(TSD.subs))for(const[lab,st]of l)put({t:'s',v:g+'|'+lab,l:lab,st});for(const c of crates.filter(c=>c.five))put({t:'g',v:c.id,l:c.name});for(const[k,l]of TS_DEC)put({t:'e',v:k,l});
   const P=typeof fyPool==='function'?[...fyPool('foryou')]:[];for(const a of P)for(const s of fyStyles(a))if(!FY_BROAD.has(s))put({t:'y',v:s,l:tuCap(s),st:[s]});
   for(const a of P)if(a.artist)put({t:'a',v:norm(a.artist),l:a.artist,k:'artist'});return TU_ALL=[...m.values()]}
 const tuKind=x=>x.t==='a'?'Artist':x.t==='e'?'Decade':x.t==='g'?'Genre':'Style';
-function tuAddDraw(){const A=TU.add;if(!A)return;const d=tuDlg('tuadd'),q=A.q.trim().toLowerCase(),on=x=>A.on.has(tuId(x)),
+function tuAddDraw(){const A=TU.add,d=document.getElementById('tuaddp');if(!A||!d)return;const q=A.q.trim().toLowerCase(),on=x=>A.on.has(tuId(x)),
     top=TSD.top.filter(id=>crates.some(c=>c.id===id)),G=[...top,...crates.filter(c=>c.five&&!top.includes(c.id)).map(c=>c.id)],gch=id=>({t:'g',v:id,l:tsName(id)}),
     chip=x=>`<button type="button" class="tsc${on(x)?' on':''}" data-tua="${esc(tuId(x))}" aria-pressed="${on(x)}">${esc(x.l)}</button>`;
   if(q.length>=2&&A.aq!==q){A.aq=q;clearTimeout(A.at);A.at=setTimeout(()=>tuArtFind(q),250)}
   const hits=q.length>=2?[...tuAll(),...(A.art?.q===q?A.art.l:[])].filter((x,i,l)=>x.l.toLowerCase().includes(q)&&l.findIndex(y=>tuId(y)===tuId(x))===i).sort((a,b)=>(b.l.toLowerCase()===q)-(a.l.toLowerCase()===q)||(b.l.toLowerCase().startsWith(q))-(a.l.toLowerCase().startsWith(q))||(a.t==='a')-(b.t==='a')).slice(0,12):[];
   TU.pool=new Map([...hits,...G.map(gch),...(A.g?(TSD.subs[A.g]||[]).map(([l,st])=>({t:'s',v:A.g+'|'+l,l,st})):[]),...TS_DEC.map(([v,l])=>({t:'e',v,l})),...A.on.values()].map(x=>[tuId(x),x]));
   // The box you type in is drawn once and never redrawn (Rob, Dec 20: search didn't work on iPhone, where redrawing a box mid-typing drops the keyboard). Only the results and the button change.
-  if(!d.querySelector('.tua')){d.innerHTML=`<div class="tua"><div class="tuat"><h3>${A.where==='less'?'Add to less of':'Add to more of'}</h3><button type="button" class="tux2" data-tua="x" aria-label="Close">✕</button></div>
-    <input class="tuq" type="search" placeholder="Type a style, decade or artist" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><div class="tuab"></div><div class="tuabar"></div></div>`;d.querySelector('.tuq').value=A.q}
+  if(!d.querySelector('.tua')){d.innerHTML=`<div class="tua"><div class="tuat"><button type="button" class="lk tuback" data-tua="x">‹ Taste profile</button><span class="tuabar"></span></div><h2>${A.where==='less'?'Add to what you want less of':'Add to what you want more of'}</h2>
+    <input class="tuq" type="search" placeholder="Type a style, decade or artist" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><div class="tuab"></div></div>`;d.querySelector('.tuq').value=A.q}
   d.querySelector('.tuab').innerHTML=q.length>=2?`<div class="tuhits">${hits.length?hits.map(x=>`<button type="button" class="tuhit${on(x)?' on':''}" data-tua="${esc(tuId(x))}" aria-pressed="${on(x)}"><span>${esc(x.l)}</span><small>${tuKind(x)}</small></button>`).join(''):(A.art?.q===q?'<p class="tus">Nothing by that name yet. Try a genre, style or another spelling.</p>':'<p class="tus">Looking…</p>')}</div>`:
     `<h4>Genres</h4><div class="tscs">${G.map(id=>chip(gch(id))).join('')}</div>${A.g?`<div class="tssub"><p><b>${esc(tsName(A.g))}</b>: any in particular?</p><div class="tscs">${(TSD.subs[A.g]||[]).map(([l,st])=>chip({t:'s',v:A.g+'|'+l,l,st})).join('')}</div></div>`:''}
     <h4>Decades</h4><div class="tscs">${TS_DEC.map(([v,l])=>chip({t:'e',v,l})).join('')}</div>`;
-  d.querySelector('.tuabar').innerHTML=`<button type="button" class="btn tugo" data-tua="go"${A.on.size?'':' disabled'}>${A.on.size?`Add ${A.on.size}`:'Pick or type something'}</button>`}
+  d.querySelector('.tuabar').innerHTML=`<button type="button" class="btn tugo" data-tua="go"${A.on.size?'':' disabled'}>${A.on.size?`Add ${A.on.size}`:'Add'}</button>`}
 // Artists by that name on Apple Music, for the typed search. The sheet redraws when they arrive, if the words haven't changed.
 function tuArtFind(q){if(typeof apple!=='function')return;apple('search?entity=musicArtist&limit=6&term='+encodeURIComponent(q)).then(l=>{const A=TU.add;if(!A||A.q.trim().toLowerCase()!==q)return;
   A.art={q,l:(l||[]).filter(r=>r.artistName).map(r=>({t:'a',v:norm(r.artistName),l:r.artistName}))};tuAddDraw()}).catch(()=>{})}
-function tuAddDone(){const A=TU.add;if(!A?.on.size)return;for(const x of A.on.values())tuPut(x,A.where);TU.add=null;tuDlg('tuadd').close();tuDraw()}
+function tuAddDone(){const A=TU.add;if(!A?.on.size)return;for(const x of A.on.values())tuPut(x,A.where);tuAddClose()}
 
-// The Tune sheet over Discover: the same panel, then Done. Closing it re-deals the records still ahead, so the change shows on the next swipe.
-function tuOpen(){TU.dirty=0;const d=tuDlg('tune');d.classList.add('tusheet');d.innerHTML=`<div class="tusht"><div class="tuat"><h3>Your taste profile</h3><button type="button" class="tux2" data-tu="close" aria-label="Close">✕</button></div>${tuPanel()}
-  <div class="tuabar"><button type="button" class="btn tugo" data-tu="close">Done</button><a class="lk tumore" href="/taste" data-tu="full">Playlists and more</a></div></div>`;if(!d.open)d.showModal();
-  if(!d._tu){d._tu=1;d.addEventListener('close',()=>{if(TU.dirty)tuFeed()})}}
-async function tuFeed(){TU.dirty=0;tuPool();await Promise.race([tuArtReady(),new Promise(r=>setTimeout(r,3000))]).catch(()=>{});if(!FD?.el?.isConnected||!FD.l)return;fyT=null;const drop=FD.l.splice(FD.i+1);for(const x of drop){if(x.a)fl.done?.delete(x.a.id);FD.el.querySelector(`[data-k="${x.k}"]`)?.remove()}fdAdd(fdMore(6))}
+// Discover's Tune button opens the Taste profile page, with a way back to Discover at the top (Rob, Dec 20: one taste profile, its own page, not a sheet).
+function tuOpen(){TU.from='discover';enter('taste');scrollTo(0,0)}
+function tuBack(){TU.from='';if(TU.add)tuAddClose();if(TU.at&&history.length===TU.at+1){TU.at=0;return history.back()}TU.at=0;location.href='/discover'}
+// Records Discover had lined up are dropped and dealt again with the new taste, whether Discover is on screen or not.
+async function tuFeed(){TU.dirty=0;tuPool();await Promise.race([tuArtReady(),new Promise(r=>setTimeout(r,3000))]).catch(()=>{});if(!FD?.l)return;if(!FD.el?.isConnected){fyT=null;for(const x of FD.l.splice(FD.i+1))if(x.a)fl?.done?.delete(x.a.id);return}fyT=null;const drop=FD.l.splice(FD.i+1);for(const x of drop){if(x.a)fl.done?.delete(x.a.id);FD.el.querySelector(`[data-k="${x.k}"]`)?.remove()}fdAdd(fdMore(6))}
 
 document.addEventListener('click',e=>{const b=e.target.closest?.('[data-tu],[data-tum],[data-tua],[data-tuopen]');if(!b)return;
-  if(b.hasAttribute('data-tuopen')){e.preventDefault();e.stopPropagation();return tuOpen()}
+  if(b.hasAttribute('data-tuopen')){e.preventDefault();e.stopPropagation();TU.at=history.length;return tuOpen()}
   if(b.dataset.tum!==undefined){const x=TU.menu,d=tuDlg('tumenu');if(x){tuPut(x,b.dataset.tum);tuDraw()}return d.close()}
-  if(b.dataset.tua!==undefined){e.preventDefault();const A=TU.add,k=b.dataset.tua;if(!A)return;if(k==='x'){TU.add=null;return tuDlg('tuadd').close()}if(k==='go')return tuAddDone();
-    const x=TU.pool?.get(k);if(!x)return;if(A.on.has(k))A.on.delete(k);else A.on.set(k,x);if(x.t==='g')A.g=A.on.has(k)?x.v:A.g===x.v?'':A.g;tuAddDraw();if(x.t==='g'&&A.on.has(k))document.querySelector('#tuadd .tssub')?.scrollIntoView({block:'nearest',behavior:'smooth'});return}
-  const k=b.dataset.tu;if(k==='full')return tuDlg('tune').close();e.preventDefault();if(k==='close')return tuDlg('tune').close();if(k==='add')return tuAddOpen(b.dataset.v);
+  if(b.dataset.tua!==undefined){e.preventDefault();const A=TU.add,k=b.dataset.tua;if(!A)return;if(k==='x')return tuAddClose();if(k==='go')return tuAddDone();
+    const x=TU.pool?.get(k);if(!x)return;if(A.on.has(k))A.on.delete(k);else A.on.set(k,x);if(x.t==='g')A.g=A.on.has(k)?x.v:A.g===x.v?'':A.g;tuAddDraw();if(x.t==='g'&&A.on.has(k))document.querySelector('#tuaddp .tssub')?.scrollIntoView({block:'nearest',behavior:'smooth'});return}
+  const k=b.dataset.tu;e.preventDefault();if(k==='back')return tuBack();if(k==='add')return tuAddOpen(b.dataset.v);
   if(k==='near'){const x=TU.list?.get(b.dataset.id);if(x){tuPut(x,'more');tuDraw()}return}if(k==='pick')return tuMenu(b.dataset.id)});
-document.addEventListener('input',e=>{if(!e.target.matches?.('#tuadd .tuq')||!TU.add)return;TU.add.q=e.target.value;tuAddDraw()});
+document.addEventListener('input',e=>{if(!e.target.matches?.('#tuaddp .tuq')||!TU.add)return;TU.add.q=e.target.value;tuAddDraw()});
 // Artists you asked for more of: their albums are looked up soon after the page opens, so Discover's first cards can include them.
 setTimeout(()=>{try{tuPool()}catch{}},1500);
