@@ -8,9 +8,14 @@ let TS=null,TSD=null,tsLoad=null,tsForce=new URLSearchParams(location.search).ge
 const tsData=()=>tsLoad??=Promise.all([get('start.json').then(d=>{if(d?.subs)TSD=d}),get('starters.json').then(d=>{if(d?.genres)TS_RAW=d.genres})]).catch(()=>{});
 // The starter shelf (data/starters.json): well-known records per genre, so someone new sees names they know first (Rob, Dec 20: the cold start had few artists anyone would say they like).
 // Each becomes a record the same way critics' picks do (fyPick), with its sub-genres and genre attached; Apple Music finds the cover.
-let TS_RAW=null,TS_SHELF=null;
-function tsShelf(){if(TS_SHELF||!TS_RAW||typeof fyPick!=='function')return TS_SHELF||{};TS_SHELF={};
-  for(const[gid,l]of Object.entries(TS_RAW))TS_SHELF[gid]=l.map(x=>{const a=fyPick({artist:x.artist,title:x.title,date:String(x.year)});if(a.id.startsWith('pk-')&&!a.pick){a.sty=x.sty;a.fg=gid;a.start=gid;a.year=x.year}return a});return TS_SHELF}
+let TS_RAW=null,TS_SHELF=null;const TS_COV='going-gold.start-covers';
+// Covers Apple found for starter records are kept in this browser, so the next visit deals them straight away.
+function tsCovKeep(){const S=TS_SHELF;if(!S)return;const o=SAFE.get(TS_COV)||{};let n=0;for(const l of Object.values(S))for(const a of l)if(a.start&&a.cover&&o[a.id]!==a.cover){o[a.id]=a.cover;n++}if(n)SAFE.set(TS_COV,o)}
+// Before the first deal with picks: the starter records for those genres need covers (no cover, no deal). Up to 3 seconds, only when some are missing.
+async function tsReady(){await tsData();const g=[...tsGenres()],S=tsShelf(),l=g.flatMap(id=>(S[id]||[]).filter(a=>!a.cover&&!a.noArt)).slice(0,18);if(!l.length)return;
+  await Promise.race([Promise.all([0,1,2].map(i=>fill(l.filter((_,j)=>j%3===i)))).catch(()=>{}),new Promise(r=>setTimeout(r,3000))]);tsCovKeep()}
+function tsShelf(){if(TS_SHELF||!TS_RAW||typeof fyPick!=='function')return TS_SHELF||{};TS_SHELF={};const cv=SAFE.get(TS_COV)||{};
+  for(const[gid,l]of Object.entries(TS_RAW))TS_SHELF[gid]=l.map(x=>{const a=fyPick({artist:x.artist,title:x.title,date:String(x.year)});if(a.id.startsWith('pk-')&&!a.pick){a.sty=x.sty;a.fg=gid;a.start=gid;a.year=x.year;if(!a.cover&&/^https:\/\/[\w-]+\.mzstatic\.com\//.test(cv[a.id]||''))a.cover=cv[a.id]}return a});return TS_SHELF}
 const tsGenres=()=>new Set(SAFE.get(TSK)?.g||[]);
 // What the starter shelf adds to Discover: the genres picked; or, for someone we know nothing about who skipped, every genre.
 function tsPool(){if(!TS_RAW){tsData();return[]}const S=tsShelf(),g=tsGenres();if(g.size)return[...g].flatMap(id=>S[id]||[]);return fyKnown()?[]:Object.values(S).flat()}
@@ -40,7 +45,7 @@ function tsApply(){const m=flipMem();m.g??={};m.s??={};m.e??={};const add=(o,k,v
 const tsPicks=()=>SAFE.get(TSK)||{};
 // Start digging looks up the covers of the first starter records for the genres picked (up to 3 seconds), so the first cards are ready.
 async function tsDone(skip){if(skip)SAFE.set(TSK,{skip:1,at:Date.now()});else{tsApply();const b=$('#ts .tsgo');if(b){b.disabled=true;b.textContent='Finding records you’ll know'}
-    const g=TS.g,S=tsShelf(),l=g.flatMap(id=>(S[id]||[]).filter(a=>!a.cover)).slice(0,18);if(l.length)await Promise.race([Promise.all([0,1,2].map(i=>fill(l.filter((_,j)=>j%3===i)))).catch(()=>{}),new Promise(r=>setTimeout(r,3000))])}
+    await tsReady()}
   TS=null;tsForce=false;if(/[?&]start=1/.test(location.search))history.replaceState(history.state,'',location.pathname);FD=null;fdStart('foryou')}
 // Round 2 (Rob, Dec 20): about 15 records in, one card in the feed with sharper chips, built from what they liked so far. Once, and only for someone
 // who did the start screen and hasn't reached tsKnown yet. After it, no more chips: swipes do the rest.

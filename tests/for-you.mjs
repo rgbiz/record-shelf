@@ -13,7 +13,7 @@ function world({owned=[],wants=[],plays=[],ts=[],shelf=[]}={}){
     BT:{of:'x',l:[]},norm,dg2:()=>plays,taste:()=>[],tasteOK:()=>mine.length+wants.length>=10||plays.length>0,plOK:()=>plays.length>0,
     flipMem:()=>mem,flipKeep:m=>{mem=m},runsOf:()=>[],runName:x=>x.name,gName:g=>crates.find(c=>c.id===g)?.name||'',btWhy:w=>'In '+w[0]+"'s crate",
     fromDigi:d=>{let a=all.get(d.id);if(!a){a={...d,cover:'x'};all.set(d.id,a)}return a},gotIt:a=>!!(a.owned||a.want||mem.pile.some(p=>p.id===a.id)),
-    isFlip:()=>true,tsGenres:()=>new Set(ts),tsPicks:()=>({g:ts}),tsPool:()=>shelf,get:()=>Promise.resolve({}),SAFE:{get:()=>null,set:noop},box:{addEventListener:noop},drawer:{addEventListener:noop},rooms:{flip:noop},addEventListener:noop,document:{}};
+    isFlip:()=>true,tsGenres:()=>new Set(ts),tsPicks:()=>({g:ts}),tsPool:()=>shelf,tsCovKeep:()=>{},get:()=>Promise.resolve({}),SAFE:{get:()=>null,set:noop},box:{addEventListener:noop},drawer:{addEventListener:noop},rooms:{flip:noop},addEventListener:noop,document:{}};
   vm.createContext(ctx);vm.runInContext(src+'\n;this.fyNext=fyNext;this.fyMark=fyMark;this.fyStyles=fyStyles;this.fyNo=fyNo;this.fyEra=fyEra;this.fyNewShare=fyNewShare;this.fyShare=fyShare;this.fyHear=fyHear;this.fySkip=fySkip;this.fySkipped=fySkipped;this.fyForgive=fyForgive;this.fyForgiveStep=fyForgiveStep;',ctx);
   ctx.fl={from:'foryou',extra:new Map(),G:a=>a.crate||'',recent:[]};ctx.mem=()=>mem;return ctx}
 const deal=(w,n,act)=>{const out=[];for(let i=0;i<n;i++){const m=w.mem(),seen=new Set(m.seen),c=w.fyNext(m,seen,a=>(m.no[norm(a.artist)]||0)>=2);if(!c)break;out.push(c);m.seen.push(c.a.id);if(act)act(c.a,w)}return out};

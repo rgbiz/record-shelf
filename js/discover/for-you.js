@@ -93,9 +93,10 @@ function fyNext(m,seen,gone){const T=fyTaste(),G=fl.G,mode=fl.from,known=mode===
     {const e=fyEra(a),v=T.era.get(e)||0,n=m.ep?.[e]||0;if(e){s+=1.2*Math.sign(v)*Math.log1p(Math.abs(v));if(n>=FY_EASE)s-=.5*(n-FY_EASE+1);
       if(eraNew){if(e===eras[eras.length-1])s-=1;else if(!eras.slice(-5).includes(e))s+=.6}}}// While we don't know your generation yet, the first records spread across them.
     if(pl)s+=2.5;if(fr)s+=pl?4:1.5;if(known&&fl.extra.has(a.id))s+=1;
+    if((fl.ra||[]).slice(-5).includes(A))s-=4;// The same artist again within 5 records sinks well down (Dec 20).
     const last=recent[recent.length-1],pk=TSG.has(g);if(g&&g===last)s-=pk?(early?0:.8):known?2.5:3.5;else if(g&&recent.slice(-3).includes(g))s-=pk?(early?0:.3):known?1:1.5;
     if(s>top){top=s;best=a}}
-  const a=best,A=norm(a.artist),g=G(a),st=fyStyles(a),pl=T.play.has(A+'|'+norm(a.title)),fr=bt.get(a.id),r=runsOf(a).find(x=>(T.run.get(x.id)||0)>0&&x.albums.some(y=>y.owned)),hs=st.filter(x=>(T.sty.get(x)||0)>.9&&!FY_BROAD.has(x)).sort((x,y)=>T.sty.get(y)-T.sty.get(x))[0];recent.push(g);if(recent.length>12)recent.shift();eras.push(fyEra(a));if(eras.length>12)eras.shift();const ea=fyEra(a),he=ea&&(T.era.get(ea)||0)>=2;
+  const a=best,A=norm(a.artist),g=G(a),st=fyStyles(a),pl=T.play.has(A+'|'+norm(a.title)),fr=bt.get(a.id),r=runsOf(a).find(x=>(T.run.get(x.id)||0)>0&&x.albums.some(y=>y.owned)),hs=st.filter(x=>(T.sty.get(x)||0)>.9&&!FY_BROAD.has(x)).sort((x,y)=>T.sty.get(y)-T.sty.get(x))[0];recent.push(g);if(recent.length>12)recent.shift();(fl.ra||=[]).push(A);if(fl.ra.length>12)fl.ra.shift();eras.push(fyEra(a));if(eras.length>12)eras.shift();const ea=fyEra(a),he=ea&&(T.era.get(ea)||0)>=2;
   why=fr?`${btWhy(fr)}, and on your playlists`:pl?'From your playlists':T.own.has(A)?`You have ${T.own.get(A).title}, by the same artist`:T.wnt.has(A)?`You want ${T.wnt.get(A).title}, by the same artist`:fl.extra.get(a.id)||(hs?`Because you dig ${hs}`:a.pick==='bandcamp'?'Bandcamp’s Album of the Day':a.pick==='pitchfork'?'New, and just reviewed by Pitchfork':a.fresh==='genre'&&a.genre?`New in ${a.genre} on Apple Music`:a.fresh?'New and popular on Apple Music':he&&!a.category&&!a.plat?`More from ${FY_ERA[ea]}`:r?`On ${runName(r)}, like your ${r.albums.find(y=>y.owned).title}`:a.plat?`A ${GRAIL}: ${a.plat.rare}`:a.category&&gName(g)?`${gName(g)} legend: ${CAT[a.category].replace(/^\S+ /,'')}`:a.category?'A legend':runsOf(a)[0]?`On ${runName(runsOf(a)[0])}`:'Worth a look');
   return{a,why}}
 // Swipes in a Home crate, on top of what flipMark already does for artists, genres and runs: styles, and when a pass was made.
@@ -152,7 +153,7 @@ const fyChips=(on,attr='fyc')=>`<div class="crf fyc" role="group" aria-label="Wh
 // Home's crates now open as the full-screen feed (js/discover/feed.js).
 function fyStart(){return fdStart('foryou')}
 // Records with no cover yet look one up on Apple a batch at a time while you flip, so they can join later deals.
-function fyCov(mode,n=0){const l=[...fyPool(mode)].filter(a=>!a.cover&&!a.noArt);if(!l.length||n>8)return;Promise.resolve(fill(l.slice(0,24))).then(()=>setTimeout(()=>isHome()&&fyCov(mode,n+1),4e3),()=>{})}
+function fyCov(mode,n=0){const l=[...fyPool(mode)].filter(a=>!a.cover&&!a.noArt);if(!l.length||n>8)return;Promise.resolve(fill(l.slice(0,24))).then(()=>{tsCovKeep();setTimeout(()=>isHome()&&fyCov(mode,n+1),4e3)},()=>{})}
 // The Home tab's own page, under the crate: the same chips, how it learns, and Unsaved. Entering Home opens the crate right away.
 // Each visit starts on For you; a chip you tap holds for the rest of the visit.
 function fyHome(){fdDraw()}

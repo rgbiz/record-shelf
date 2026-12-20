@@ -21,10 +21,11 @@ function fdHush(){if(FD?.au){FD.au.pause();FD.tok=(FD.tok||0)+1}}
 // Start a feed for one of Home's crates. For you and Collector's edition deal from the picker; Borrowed Tastes looks through friends' crates first.
 async function fdStart(mode){if(!fl)flipRoom();fyStyGet();fyFreshGet();tsData();fdHush();const m=flipMem();if(mode!=='friends'){m.mode=mode;flipKeep(m)}
   const au=FD?.au,picks=FD?.picks||0;FD={mode,l:[],i:0,picks,au,el:null};fl.last=mode;
-  Object.assign(fl,{dn:0,pick:'',view:'',from:mode==='friends'?'':mode,src:'you',q:[],card:null,deck:null,recent:[],cap:1e9});fl.why??=new Map();
+  Object.assign(fl,{dn:0,ra:[],pick:'',view:'',from:mode==='friends'?'':mode,src:'you',q:[],card:null,deck:null,recent:[],cap:1e9});fl.why??=new Map();
   if(mode==='friends'){FD.wait=1;fdDraw();await btLoad();if(FD?.mode!=='friends')return;FD.wait=0;if(BT.st==='ok')fl.from='friends';else FD.l.push({k:++fdKey,end:BT.st})}
   else{if((mine.length||taste().length)&&!fl.warm){fl.warm=1;warmAlley()}if(!fl.cov?.[mode]){(fl.cov||={})[mode]=1;setTimeout(()=>fyCov(mode),1500)}
     if(mode==='foryou'&&me&&plOK()&&SOON.friends&&!fl.btw){fl.btw=1;setTimeout(()=>btLoad()?.catch?.(()=>{}),8e3)}}
+  if(mode==='foryou'&&tsGenres().size&&!tsNeed()){await tsReady();if(FD?.mode!==mode)return}
   if(FD_SEED){FD.l.push({k:++fdKey,a:FD_SEED,why:'Shared with you',seed:1});FD_SEED=null}if(FD.l.length<6)fdMore(6);fdDraw()}
 // A /discover/<album> link puts that record first. If the feed is already open, it slots in where you are.
 function fdSeed(a){if(!a)return;if(!FD?.el?.isConnected){FD_SEED=a;return}if(FD.l[FD.i]?.a===a)return;const j=FD.l.findIndex(x=>x.a===a);if(j>=0&&j!==FD.i){FD.l.splice(j,1);if(j<FD.i)FD.i--}if(FD.l[FD.i]?.a!==a)FD.l.splice(FD.i,0,{k:++fdKey,a,why:'Shared with you',seed:1});FD.el=null;fdDraw()}
