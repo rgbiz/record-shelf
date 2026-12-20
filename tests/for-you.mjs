@@ -14,7 +14,7 @@ function world({owned=[],wants=[],plays=[]}={}){
     flipMem:()=>mem,flipKeep:m=>{mem=m},runsOf:()=>[],runName:x=>x.name,gName:g=>crates.find(c=>c.id===g)?.name||'',btWhy:w=>'In '+w[0]+"'s crate",
     fromDigi:d=>{let a=all.get(d.id);if(!a){a={...d,cover:'x'};all.set(d.id,a)}return a},gotIt:a=>!!(a.owned||a.want||mem.pile.some(p=>p.id===a.id)),
     isFlip:()=>true,get:()=>Promise.resolve({}),SAFE:{get:()=>null,set:noop},box:{addEventListener:noop},drawer:{addEventListener:noop},rooms:{flip:noop},addEventListener:noop,document:{}};
-  vm.createContext(ctx);vm.runInContext(src+'\n;this.fyNext=fyNext;this.fyMark=fyMark;this.fyStyles=fyStyles;this.fyNo=fyNo;this.fyEra=fyEra;this.fyNewShare=fyNewShare;this.fyShare=fyShare;this.fyHear=fyHear;this.fySkip=fySkip;this.fySkipped=fySkipped;',ctx);
+  vm.createContext(ctx);vm.runInContext(src+'\n;this.fyNext=fyNext;this.fyMark=fyMark;this.fyStyles=fyStyles;this.fyNo=fyNo;this.fyEra=fyEra;this.fyNewShare=fyNewShare;this.fyShare=fyShare;this.fyHear=fyHear;this.fySkip=fySkip;this.fySkipped=fySkipped;this.fyForgive=fyForgive;this.fyForgiveStep=fyForgiveStep;',ctx);
   ctx.fl={from:'foryou',extra:new Map(),G:a=>a.crate||'',recent:[]};ctx.mem=()=>mem;return ctx}
 const deal=(w,n,act)=>{const out=[];for(let i=0;i<n;i++){const m=w.mem(),seen=new Set(m.seen),c=w.fyNext(m,seen,a=>(m.no[norm(a.artist)]||0)>=2);if(!c)break;out.push(c);m.seen.push(c.a.id);if(act)act(c.a,w)}return out};
 
@@ -75,3 +75,13 @@ const deal=(w,n,act)=>{const out=[];for(let i=0;i<n;i++){const m=w.mem(),seen=ne
   t(JSON.stringify(w.mem().a)===before,'a plain skip changes nothing about your taste',w.mem().a);
   const again=deal(w,40);t(!again.some(c=>first.some(f=>f.a.id===c.a.id)),'a skipped record stays out for a while',again.map(c=>c.a.id));
   const m2=w.mem();for(const id in m2.sk)m2.sk[id]-=31*864e5;t(!w.fySkipped(m2,first[0].a.id),'and can come back after 30 days',m2.sk)}
+
+// Old skips are forgiven once (Rob, Dec 20): Home passes from before the 2-second rule give the artist its point back and become free skips.
+{const w=world(),m=w.mem(),a=G[0].albums[0],b=G[1].albums[0],A=norm(a.artist),B=norm(b.artist),old=1797731518000-5e3,nw=1797731518000+5e3;
+  m.a[A]=-1;m.no[A]=1;m.a[B]=-1;m.no[B]=1;m.pt={[a.id]:old,[b.id]:nw,'apple-123':old};m.sp={rock:3};m.seen=[a.id,b.id];
+  w.fyForgive();const v=w.mem();
+  t(v.a[A]===0&&v.no[A]===0&&!v.pt[a.id]&&v.sk[a.id]===old&&!v.seen.includes(a.id),'an old skip gives the artist its point back and becomes a free skip',v);
+  t(v.a[B]===-1&&v.pt[b.id]===nw,'a skip made after the new rule is left alone',v);
+  t(v.fvq.length===1&&v.fvq[0]==='apple-123'&&!Object.keys(v.sp).length,'an artist not known yet waits, and the passes-in-a-row counts start fresh',v);
+  w.all.set('apple-123',{id:'apple-123',artist:'New Band'});v.a['new band']=-1;w.fyForgiveStep();t(w.mem().a['new band']===0&&!w.mem().fvq.length,'and is refunded once its artist is known',w.mem());
+  const before=JSON.stringify(w.mem());w.fyForgive();t(JSON.stringify(w.mem())===before,'it only ever runs once',w.mem())}

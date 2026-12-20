@@ -58,3 +58,7 @@ Before the 2-second rule went live (Dec 20, 2026, 01:52 UTC), every swipe on in 
 - Everything else, including the first move a browser ever logged: changed to `skip` (counts nothing). 46 rows.
 
 The original 78 rows are kept in the table `taste_pass_backup_20261220` (with each row's `rowid`), so this can be undone.
+
+### On each phone (Dec 20, 2026)
+
+Each browser also keeps its own taste scores, and those had counted every old swipe-on as a pass. Browsers kept no timing for those, so on the next visit every Home pass from before the 2-second rule is forgiven, once: the artist gets its point back, the "passes in a row" counts start fresh, and the record moves to the free-skip list (it can come back 30 days after that skip). Not for me, Want it and Own it are left as they were. Code: `fyForgive` and `FY_CUT` in `js/discover/for-you.js`.
