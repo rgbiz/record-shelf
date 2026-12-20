@@ -22,7 +22,7 @@ let FYAUTO=0;const isHome=()=>FY_MODES.includes(fl?.from)&&isFlip();
 // Who we know enough about to go beyond the Legends, runs and Grails: TASTE_MIN records owned or wanted, or a playlist.
 const fyKnown=()=>tasteOK();
 // Your taste, rebuilt at most every couple of seconds while a crate deals: what you own, want, have in Unsaved, play from your playlists, and how you've swiped.
-let fyT=null;function fyTaste(){if(fyT&&Date.now()-fyT.at<2e3)return fyT;const m=flipMem(),G=fl.G,art=new Map(),sty=new Map(),gen=new Map(),run=new Map(),era=new Map(),add=(mp,k,v)=>{if(k)mp.set(k,(mp.get(k)||0)+v)};
+let fyT=null;function fyTaste(){if(fyT&&Date.now()-fyT.at<2e3)return fyT;fyForgive();fyForgiveStep();const m=flipMem(),G=fl.G,art=new Map(),sty=new Map(),gen=new Map(),run=new Map(),era=new Map(),add=(mp,k,v)=>{if(k)mp.set(k,(mp.get(k)||0)+v)};
   const take=(a,w)=>{add(art,norm(a.artist),w);for(const s of fyStyles(a))add(sty,s,w*fyW(s));add(gen,G(a),w*.5);add(era,fyEra(a),w*.5);for(const x of runsOf(a))add(run,x.id,w)};
   for(const a of mine)take(a,1);for(const a of all.values())if(a.want&&!a.owned)take(a,.7);for(const p of m.pile){const a=all.get(p.id);if(a&&!a.owned)take(a,p.kind==='have'?1:.7)}
   for(const d of dg2().slice(0,600)){add(art,norm(d.artist),.5);add(era,fyEra(d),.15)}
@@ -118,6 +118,18 @@ const fyHeard=new Set();function fyHear(a){if(!a?.id||PARTY||fyHeard.has(a.id))r
 const fyShared=new Set();function fyShare(a){if(!a?.id||PARTY||fyShared.has(a.id))return;fyShared.add(a.id);const m=flipMem(),A=norm(a.artist),g=fl?.G?.(a);m.s??={};
   m.a[A]=(m.a[A]||0)+1.2;if(g)m.g[g]=(m.g[g]||0)+.4;for(const x of runsOf(a))m.r[x.id]=(m.r[x.id]||0)+.8;for(const s of fyStyles(a))m.s[s]=(m.s[s]||0)+.5*fyW(s);
   {const e=fyEra(a);if(e){m.e??={};m.e[e]=(m.e[e]||0)+.5;m.ep??={};m.ep[e]=0}}if(!m.seen.includes(a.id))m.seen.push(a.id);fyNewCount(m,a,1,.8);flipKeep(m);fyT=null;fyLog(a,'share','o')}
+// Forgiving the old skips (Rob, Dec 20): before the 2-second rule went live (FY_CUT), every swipe on in Home counted as a pass.
+// The browser kept no timing for those, so once, every Home pass from before then is forgiven: the artist gets its point back,
+// the "passes in a row" counts start fresh, and the record moves to the free-skip list, so it can come back 30 days after that skip.
+// A record's artist isn't always known yet when this runs (new-music cards load later), so those wait in m.fvq and are refunded once seen, for up to 14 days.
+const FY_CUT=1797731518000;
+function fyForgive(){const m=flipMem();if(!m||m.fvd)return;m.fvd=Date.now();m.fvq=[];m.sk??={};
+  for(const[id,t]of Object.entries(m.pt||{}))if(t<FY_CUT){m.fvq.push(id);delete m.pt[id];m.sk[id]=t;m.seen=(m.seen||[]).filter(x=>x!==id)}
+  m.sp={};m.ep={};flipKeep(m);fyT=null;fyForgiveStep()}
+function fyForgiveStep(){const m=flipMem();if(!m?.fvq?.length)return;if(Date.now()-m.fvd>14*864e5){m.fvq=[];return flipKeep(m)}
+  const left=[];for(const id of m.fvq){const a=all.get(id),A=a?norm(a.artist):id.startsWith('pk-')?id.slice(3).split('|')[0]:'';
+    if(!A){left.push(id);continue}m.a[A]=(m.a[A]||0)+1;if(m.no?.[A]>0)m.no[A]=Math.max(0,m.no[A]-1)}
+  if(left.length!==m.fvq.length){m.fvq=left;flipKeep(m);fyT=null}}
 // Old passes drop out of the seen list once they may come back, and the score lists stay small.
 function fyPrune(m){const now=Date.now();for(const[id,t]of Object.entries(m.pt||{}))if(now-t>FY_BACK){delete m.pt[id];m.seen=m.seen.filter(x=>x!==id)}const ids=Object.keys(m.pt||{});if(ids.length>3000)for(const id of ids.sort((x,y)=>m.pt[x]-m.pt[y]).slice(0,ids.length-3000))delete m.pt[id]}
 // ---------- Swipes saved under an anonymous ID (Rob, Dec 19) ----------
