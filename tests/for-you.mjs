@@ -100,7 +100,7 @@ const deal=(w,n,act)=>{const out=[];for(let i=0;i<n;i++){const m=w.mem(),seen=ne
 // no artist twice within 5 records, and one album never twice even when two sources spell it differently.
 {const bs=['...Baby One More Time','...Baby One More Time (Digital Deluxe Version)','Oops!... I Did It Again','Circus','Femme Fatale','Blackout','In the Zone'].map((title,i)=>({id:'pk-b'+i,artist:'Britney Spears',title,year:2000+i,cover:'x',fg:'pop',start:'pop',sty:['pop']})),
   others=Array.from({length:12},(_,i)=>({id:'pk-o'+i,artist:'Pop Act '+i,title:'Album '+i,year:2001+i%8,cover:'x',fg:'pop',start:'pop',sty:['pop']}));
-  let ok=1,dup=0;for(let r=0;r<10;r++){const w=world({ts:['pop'],shelf:[...bs,...others].map(x=>({...x}))});w.fl.G=a=>a.crate||a.fg||'';w.tsPicks=()=>({g:['pop'],a:['Britney Spears'],ae:['90s','00s']});w.mem().a[norm('Britney Spears')]=2;w.tuLift=a=>a.artist==='Britney Spears'?4:0;
+  let ok=1,dup=0;for(let r=0;r<10;r++){const w=world({ts:['pop'],shelf:[...bs,...others].map(x=>({...x}))});w.fl.G=a=>a.crate||a.fg||'';w.tsPicks=()=>({g:['pop'],a:['Britney Spears'],ae:['90s','00s']});w.mem().a[norm('Britney Spears')]=2;w.tuLift=a=>a.artist==='Britney Spears'?4:0;if(r%2){w.tuSlot=()=>true;w.tuRound=L=>L.filter(a=>a.artist==='Britney Spears')}
     const l=deal(w,10).map(c=>c.a);for(let i=0;i<l.length;i++)if(l.slice(Math.max(0,i-5),i).some(x=>x.artist===l[i].artist))ok=0;if(l.filter(x=>/baby one more time/i.test(x.title)).length>1)dup++}
   t(ok,'a tapped artist never shows twice within 5 records');t(!dup,'the same album never deals twice, even spelled two ways',dup)}
 // Someone who skipped the start screen (enough records): similar artists for their shelf's top artists join the deck (Dec 20).
