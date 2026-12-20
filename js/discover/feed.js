@@ -25,7 +25,7 @@ async function fdStart(mode){if(!fl)flipRoom();fyStyGet();fyFreshGet();tsData();
   if(mode==='friends'){FD.wait=1;fdDraw();await btLoad();if(FD?.mode!=='friends')return;FD.wait=0;if(BT.st==='ok')fl.from='friends';else FD.l.push({k:++fdKey,end:BT.st})}
   else{if((mine.length||taste().length)&&!fl.warm){fl.warm=1;warmAlley()}if(!fl.cov?.[mode]){(fl.cov||={})[mode]=1;setTimeout(()=>fyCov(mode),1500)}
     if(mode==='foryou'&&me&&plOK()&&SOON.friends&&!fl.btw){fl.btw=1;setTimeout(()=>btLoad()?.catch?.(()=>{}),8e3)}}
-  if(mode==='foryou'&&tsGenres().size&&!tsNeed()){await tsReady();if(FD?.mode!==mode)return}
+  if(mode==='foryou'&&!tsNeed()&&(tsGenres().size||!fyKnown())){await tsReady();if(FD?.mode!==mode)return}
   if(FD_SEED){FD.l.push({k:++fdKey,a:FD_SEED,why:'Shared with you',seed:1});FD_SEED=null}if(FD.l.length<6)fdMore(6);fdDraw()}
 // A /discover/<album> link puts that record first. If the feed is already open, it slots in where you are.
 function fdSeed(a){if(!a)return;if(!FD?.el?.isConnected){FD_SEED=a;return}if(FD.l[FD.i]?.a===a)return;const j=FD.l.findIndex(x=>x.a===a);if(j>=0&&j!==FD.i){FD.l.splice(j,1);if(j<FD.i)FD.i--}if(FD.l[FD.i]?.a!==a)FD.l.splice(FD.i,0,{k:++fdKey,a,why:'Shared with you',seed:1});FD.el=null;fdDraw()}

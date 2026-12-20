@@ -89,7 +89,7 @@ function fyNext(m,seen,gone){const T=fyTaste(),G=fl.G,mode=fl.from,known=mode===
     let s=(a.category==='crown'?2.5:a.category?2:a.plat?(mode==='collector'?2.5:1.8):a.fresh?1.7:a.listed?1.2:1)+Math.random()*1.5;if(a.fresh&&!T.art.has(A))s+=.3;if(FY_NOPREV.has(a.id))s-=2.5;
     s+=1.6*Math.sign(T.art.get(A)||0)*Math.log1p(Math.abs(T.art.get(A)||0));
     let ss=0;for(const x of st){const v=T.sty.get(x)||0;ss+=.8*Math.sign(v)*Math.log1p(Math.abs(v))*fyW(x);const n=m.sp?.[x]||0;if(n>=FY_EASE)ss-=.6*(n-FY_EASE+1)*fyW(x)}s+=Math.max(-4,Math.min(4,ss));
-    s+=(st.length?.5:.6)*Math.log1p(Math.max(0,T.gen.get(g)||0));if(a.start&&TSG.has(a.start))s+=2;// Genre counts on every record (Dec 20), and the starter shelf leads for the genres picked.s+=.8*Math.log1p(Math.max(0,...rs.map(x=>T.run.get(x.id)||0),0));
+    s+=(st.length?.5:.6)*Math.log1p(Math.max(0,T.gen.get(g)||0));if(a.start&&TSG.has(a.start))s+=2;else if(a.start&&!TSG.size&&!known)s+=1.2;// Genre counts on every record (Dec 20), and the starter shelf leads for the genres picked.s+=.8*Math.log1p(Math.max(0,...rs.map(x=>T.run.get(x.id)||0),0));
     {const e=fyEra(a),v=T.era.get(e)||0,n=m.ep?.[e]||0;if(e){s+=1.2*Math.sign(v)*Math.log1p(Math.abs(v));if(n>=FY_EASE)s-=.5*(n-FY_EASE+1);
       if(eraNew){if(e===eras[eras.length-1])s-=1;else if(!eras.slice(-5).includes(e))s+=.6}}}// While we don't know your generation yet, the first records spread across them.
     if(pl)s+=2.5;if(fr)s+=pl?4:1.5;if(known&&fl.extra.has(a.id))s+=1;

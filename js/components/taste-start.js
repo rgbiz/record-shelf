@@ -12,7 +12,9 @@ let TS_RAW=null,TS_SHELF=null;const TS_COV='going-gold.start-covers';
 // Covers Apple found for starter records are kept in this browser, so the next visit deals them straight away.
 function tsCovKeep(){const S=TS_SHELF;if(!S)return;const o=SAFE.get(TS_COV)||{};let n=0;for(const l of Object.values(S))for(const a of l)if(a.start&&a.cover&&o[a.id]!==a.cover){o[a.id]=a.cover;n++}if(n)SAFE.set(TS_COV,o)}
 // Before the first deal with picks: the starter records for those genres need covers (no cover, no deal). Up to 3 seconds, only when some are missing.
-async function tsReady(){await tsData();const g=[...tsGenres()],S=tsShelf(),l=g.flatMap(id=>(S[id]||[]).filter(a=>!a.cover&&!a.noArt)).slice(0,18);if(!l.length)return;
+async function tsReady(){await tsData();const g=[...tsGenres()],S=tsShelf(),need=a=>!a.cover&&!a.noArt,
+    // Picks: those genres' starters. Skipped and still unknown: the first two of every genre, so the first cards are names anyone knows.
+    l=(g.length?g.flatMap(id=>(S[id]||[]).filter(need)):fyKnown()?[]:[0,1].flatMap(i=>Object.values(S).map(x=>x[i]).filter(a=>a&&need(a)))).slice(0,18);if(!l.length)return;
   await Promise.race([Promise.all([0,1,2].map(i=>fill(l.filter((_,j)=>j%3===i)))).catch(()=>{}),new Promise(r=>setTimeout(r,3000))]);tsCovKeep()}
 function tsShelf(){if(TS_SHELF||!TS_RAW||typeof fyPick!=='function')return TS_SHELF||{};TS_SHELF={};const cv=SAFE.get(TS_COV)||{};
   for(const[gid,l]of Object.entries(TS_RAW))TS_SHELF[gid]=l.map(x=>{const a=fyPick({artist:x.artist,title:x.title,date:String(x.year)});if(a.id.startsWith('pk-')&&!a.pick){a.sty=x.sty;a.fg=gid;a.start=gid;a.year=x.year;if(!a.cover&&/^https:\/\/[\w-]+\.mzstatic\.com\//.test(cv[a.id]||''))a.cover=cv[a.id]}return a});return TS_SHELF}
@@ -44,14 +46,14 @@ function tsApply(){const m=flipMem();m.g??={};m.s??={};m.e??={};const add=(o,k,v
   for(const e of TS.e)add(m.e,e,1.5);flipKeep(m);SAFE.set(TSK,{g:TS.g,s:TS.s.filter(k=>TS.g.includes(k.split('|')[0])),e:TS.e,at:Date.now()});fyT=null}
 const tsPicks=()=>SAFE.get(TSK)||{};
 // Start digging looks up the covers of the first starter records for the genres picked (up to 3 seconds), so the first cards are ready.
-async function tsDone(skip){if(skip)SAFE.set(TSK,{skip:1,at:Date.now()});else{tsApply();const b=$('#ts .tsgo');if(b){b.disabled=true;b.textContent='Finding records you’ll know'}
+async function tsDone(skip){if(skip){SAFE.set(TSK,{skip:1,at:Date.now()});const b=$('#ts .tsskip');if(b)b.textContent='Finding records you’ll know'}else{tsApply();const b=$('#ts .tsgo');if(b){b.disabled=true;b.textContent='Finding records you’ll know'}
     await tsReady()}
-  TS=null;tsForce=false;if(/[?&]start=1/.test(location.search))history.replaceState(history.state,'',location.pathname);FD=null;fdStart('foryou')}
+  if(skip)await tsReady();TS=null;tsForce=false;if(/[?&]start=1/.test(location.search))history.replaceState(history.state,'',location.pathname);FD=null;fdStart('foryou')}
 // Round 2 (Rob, Dec 20): about 15 records in, one card in the feed with sharper chips, built from what they liked so far. Once, and only for someone
 // who did the start screen and hasn't reached tsKnown yet. After it, no more chips: swipes do the rest.
 const tsR2Due=()=>{const p=SAFE.get(TSK);return!!TSD&&(tsForce2||!!(p?.g?.length&&!p.r2&&!tsKnown()))};
 function tsR2Seen(){const p=SAFE.get(TSK);if(p&&!p.r2)SAFE.set(TSK,{...p,r2:'seen'})}
-function tsR2Opts(){const p=SAFE.get(TSK)||{},picked=new Set((p.s||[]).map(k=>k.split('|')[1].toLowerCase())),m=flipMem(),liked=Object.entries(m.s||{}).filter(([s,v])=>v>.5&&!FY_BROAD.has(s)&&!picked.has(s)).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
+function tsR2Opts(){const p=SAFE.get(TSK)||{},picked=new Set((p.s||[]).flatMap(k=>{const[id,l]=k.split('|');return[l.toLowerCase(),...((TSD.subs[id]||[]).find(y=>y[0]===l)?.[1]||[])]})),m=flipMem(),liked=Object.entries(m.s||{}).filter(([s,v])=>v>.5&&!FY_BROAD.has(s)&&!picked.has(s)).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
   const fromSubs=(p.g||[]).flatMap(id=>(TSD.subs[id]||[]).filter(([l])=>!picked.has(l.toLowerCase())).map(([l,st])=>[l,st]));
   // Sub-genres from what they liked lead; the rest of their genres' sub-genres fill in, up to 6. Each chip stands for its Discogs styles.
   const out=[],seen=new Set();for(const s of liked){const hit=fromSubs.find(([,st])=>st.includes(s));const o=hit||[s.replace(/(^|[\s-])\p{L}/gu,c=>c.toUpperCase()),[s]];if(!seen.has(o[0])){seen.add(o[0]);out.push(o)}if(out.length>=6)break}
