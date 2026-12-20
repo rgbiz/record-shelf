@@ -43,8 +43,9 @@ async function dqRun(){if(DQ.busy||!DQ.out.length||!me||PARTY)return;DQ.busy=tru
 // Discogs said no: the record comes back where it was (or, after a reload, back on the page as it is on Discogs).
 function dqBack(e){if(e.back)return e.back();const a=idx.get(e.key);if(!a||e.rest)return;if(e.have)a.owned=true;else a.want=true;try{settle(a);dropRe(a)}catch{}}
 // After a reload: removals still waiting stay off the page and go out again. Call before the shelf is filed into crates.
-function dropLoad(){if(!me||PARTY)return;const l=(SAFE.get(DROPK)||[]).filter(x=>x?.who===me&&x.key);if(!l.length)return;
-  for(const x of l){const e={...x,go:Array.isArray(x.go)?x.go:[],wids:Array.isArray(x.wids)?x.wids:[]};if(DQ.out.some(y=>y.k===e.k))continue;DQ.out.push(e);dqHide(idx.get(e.key),e.have,e.rest)}
+// The sign-in may land a moment after the shelf, so it looks again for a little while; a record hidden late is redrawn.
+function dropLoad(late=0){if(PARTY)return;if(!me){if(late<20&&(SAFE.get(DROPK)||[]).length)setTimeout(()=>dropLoad(late+1),500);return}const l=(SAFE.get(DROPK)||[]).filter(x=>x?.who===me&&x.key);if(!l.length)return;
+  for(const x of l){const e={...x,go:Array.isArray(x.go)?x.go:[],wids:Array.isArray(x.wids)?x.wids:[]};if(DQ.out.some(y=>y.k===e.k))continue;DQ.out.push(e);const a=idx.get(e.key);dqHide(a,e.have,e.rest);if(late&&a)try{settle(a)}catch{}}
   setTimeout(dqRun,2500)}
 // Leaving the page sends what's waiting rather than dropping it; if the page closes first, the next visit finishes it.
 addEventListener('pagehide',()=>{if(DQ.l.length||DQ.out.length)dropSend(true)});
