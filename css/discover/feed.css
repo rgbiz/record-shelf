@@ -1,7 +1,7 @@
 /* Home's full-screen feed (js/discover/feed.js): one record fills the screen, swipe up for the next. */
 .fd{position:relative;background:#111;color:#fff;border-radius:16px;overflow:hidden}
 .fdl{overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain;scrollbar-width:none;outline:none}.fdl::-webkit-scrollbar{display:none}
-.fds{--cw:min(100%,max(150px,calc(var(--h,700px) - 280px)));position:relative;height:100%;scroll-snap-align:start;scroll-snap-stop:always;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:62px 18px 14px 18px;box-sizing:border-box}
+.fds{--cw:min(100%,max(150px,calc(var(--h,700px) - 340px)));position:relative;height:100%;scroll-snap-align:start;scroll-snap-stop:always;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:62px 18px 14px 18px;box-sizing:border-box}
 .fdbg{position:absolute;inset:-140px;background:#2a2a2a center/cover;filter:blur(46px) brightness(.48) saturate(1.3);z-index:0}
 .fdin{position:relative;z-index:1;width:var(--cw)}
 .fdart{position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none}
@@ -27,7 +27,7 @@
 .fdmsg,.fdsave{background:#1c1c1c}.fdsave{background:#e6b422}
 .fdcard{position:relative;z-index:1;background:#fff;color:#111;border-radius:18px;padding:28px 24px;max-width:360px;text-align:center}.fdcard h3{margin:0 0 8px}.fdcard p{margin:0 0 14px}.fdcard .ctl{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 .fdbig{font-size:64px;font-weight:800;line-height:1;margin:0 0 4px!important}.fdcard .fine{margin:12px 0 0;opacity:.7}
-@media(min-width:861px){.fds{padding:70px 40px 26px;gap:28px;align-items:center}.fds{--cw:min(520px,max(200px,calc(var(--h,700px) - 290px)))}}
+@media(min-width:861px){.fds{padding:70px 40px 26px;gap:28px;align-items:center}.fds{--cw:min(520px,max(200px,calc(var(--h,700px) - 350px)))}}
 @media(max-width:600px){.fd{border-radius:0}.fds{padding-top:60px}}
 @media(prefers-reduced-motion:reduce){.fdburst.on{animation:none}.fdpl.gs b{animation:none}}
 .fd .crf button{font-family:inherit;font-weight:700;font-size:13px;text-align:center}
@@ -61,4 +61,7 @@
   .fdtx>.fdwhy{display:inline;margin:0!important}.fdtx>.fdwhy+.fdam{margin:0 0 0 8px}.fdtx .fdam{margin-top:2px}
   .fdr{margin-top:10px}.fdb{white-space:nowrap;font-size:11px}.fdb svg{width:20px;height:20px;padding:11px}}
 /* Marks in place of the title (Rob, Dec 20): the icons sit where the title was, the Apple Music credit under them. */
-.fdrw{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-height:34px}.fdrw .dcp{margin:0;justify-content:flex-start}.fdyr{font-weight:800;font-size:18px}.fdrw+.fdam{margin-top:8px!important}
+.fdrw{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-height:34px}.fdrw .dcp{margin:0;justify-content:flex-start}.fdrw+.fdam{margin-top:8px!important}
+/* Title and artist: shown on tablets and desktop, read out but not shown on phones (the mini player right below shows them). */
+.fdtt+.fdta+.fdrw{margin-top:8px}.fdrw:has(.dcp:empty),.fdrw:empty{display:none}
+@media(max-width:600px){.fdtt,.fdta{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}.fdrw:empty+.fdam{margin-top:0}}
