@@ -135,5 +135,5 @@ drawer.addEventListener('click',e=>{const b=e.target.closest?.('[data-ts]');if(!
   tsDraw();tsSize();scrollTo(0,y);const i=$('#ts .tsin');if(i)i.scrollTop=box;if(k==='add')$('#tsq')?.focus({preventScroll:true});else $(`#ts [data-ts="${k}"][data-v="${CSS.escape(v||'')}"]`)?.focus({preventScroll:true})});
 drawer.addEventListener('keydown',e=>{if(e.target.id==='tsq'&&e.key==='Enter'){e.preventDefault();clearTimeout(tsQT);tsFind(e.target.value.trim())}});
 // Fills the space between the top bar and the tab bar, like the feed, so Start digging sits in thumb reach.
-function tsSize(){const t=$('#ts');if(!t)return;const bot=[...document.querySelectorAll('nav[aria-label="Browse"],#mini[data-on]')].map(e=>e.getBoundingClientRect()).filter(b=>b.height&&b.top>innerHeight/2).reduce((m,b)=>Math.max(m,innerHeight-b.top),0);t.style.setProperty('--tsh',Math.max(420,innerHeight-t.getBoundingClientRect().top-bot-8)+'px');t.style.height='var(--tsh)'}
+function tsSize(){const t=$('#ts');if(!t)return;t.style.setProperty('--tsh',Math.max(420,roomBelow(t)-8)+'px');t.style.height='var(--tsh)'}
 addEventListener('resize',()=>$('#ts')&&tsSize());
