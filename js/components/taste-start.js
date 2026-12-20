@@ -30,10 +30,18 @@ const TS_SIMK='going-gold.start-sim',TS_SIMQ=new Map(),tsNap=ms=>new Promise(ok=
 const tsOwnOf=n=>typeof tuArt==='function'&&n?tuArt({v:norm(n),l:n}):[];
 function tsOwn(){const p=SAFE.get(TSK)||{};return[...(p.a||[]),...(p.add||[]).map(x=>x?.artist)].flatMap(tsOwnOf)}
 function tsSimAsk(name){const k=norm(name||'');if(!k)return Promise.resolve([]);tsOwnOf(name);if(TS_SIMQ.has(k))return TS_SIMQ.get(k);
-  const p=fetch('/api/similar?a='+encodeURIComponent(name)).then(r=>r.ok?r.json():null).then(d=>(d?.similar||[]).flatMap(x=>(x.albums||[]).filter(a=>a?.spotify&&a.title&&a.artist).map(a=>({spotify:a.spotify,title:a.title,artist:a.artist,year:a.year,cover:/^https:\/\/i\.scdn\.co\//.test(a.cover||'')?a.cover:''})))).catch(()=>[]);
+  const p=fetch('/api/similar?a='+encodeURIComponent(name)).then(r=>r.ok?r.json():null).then(d=>(d?.similar||[]).flatMap(x=>(x.albums||[]).filter(a=>a?.spotify&&a.title&&a.artist).map(a=>({spotify:a.spotify,title:a.title,artist:a.artist,year:a.year,of:name,cover:/^https:\/\/i\.scdn\.co\//.test(a.cover||'')?a.cover:''})))).catch(()=>[]);
   TS_SIMQ.set(k,p);p.then(l=>{if(!l.length)TS_SIMQ.delete(k)});return p}
 function tsSimKeep(l){if(!l?.length)return;const o=SAFE.get(TS_SIMK)||[],have=new Set(o.map(x=>x.spotify));for(const x of l)if(!have.has(x.spotify)){have.add(x.spotify);o.push(x)}SAFE.set(TS_SIMK,o.slice(-240));TS_SIMS=null}
-function tsSims(){if(TS_SIMS)return TS_SIMS;if(typeof stockX!=='function')return[];TS_SIMS=(SAFE.get(TS_SIMK)||[]).filter(x=>x?.spotify&&x.artist&&x.title).map(x=>{const a=stockX(x);a.tsSim=1;return a});return TS_SIMS}
+// People who skip the start screen because they brought enough records or playlist albums (Rob, Dec 20: "will it factor in your Discogs and playlists?"):
+// their top 5 artists, from records owned and wanted and playlist albums, get the same similar-artist lookup, once a day. Artists you said Not for me to are left out.
+const TS_SEEDK='going-gold.sim-seed';
+function tsSeedKnown(){const p=SAFE.get(TS_SEEDK)||{};if(Date.now()-(p.at||0)<864e5)return;const w=new Map(),put=(n,v)=>{const k=norm(n||'');if(!k)return;const o=w.get(k)||{n,v:0};o.v+=v;w.set(k,o)};
+  for(const a of mine||[])put(String(a.artist).split(', ')[0],1);for(const a of all.values())if(a.want&&!a.owned)put(String(a.artist).split(', ')[0],.7);
+  for(const d of(typeof dg2==='function'?dg2():[]).slice(0,600))put(d.artist,.5);for(const[k,v]of Object.entries(flipMem().a||{}))if(v<0)w.delete(k);
+  const top=[...w.values()].sort((a,b)=>b.v-a.v).slice(0,5).map(x=>x.n);if(!top.length)return;SAFE.set(TS_SEEDK,{at:Date.now(),a:top});
+  top.forEach((n,i)=>setTimeout(()=>tsSimAsk(n).then(l=>{tsSimKeep(l);fyT=null}),i*1500))}
+function tsSims(){if(TS_SIMS)return TS_SIMS;if(typeof stockX!=='function')return[];TS_SIMS=(SAFE.get(TS_SIMK)||[]).filter(x=>x?.spotify&&x.artist&&x.title).map(x=>{const a=stockX(x);a.tsSim=1;if(x.of)a.simOf=x.of;return a});return TS_SIMS}
 // When we know enough to stop asking (Rob, Dec 20, "10 feels soft"): any one of
 // 25 albums from playlists (counted in albums, not playlists), 25 records owned, wanted or picked (Discogs and Unsaved),
 // or 25 strong yeses (those records plus 10-second listens and shares, m.ny) that reach at least 3 sub-genres, so we know the shape, not one corner.

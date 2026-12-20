@@ -112,6 +112,27 @@ Any change re-deals the records still ahead, so the next swipe already follows i
 
 Kept in this browser under `going-gold.tune`, like the rest of your taste. Code: `js/components/tune.js` (`tuPanel`, `tuKeep`, `tuLift`, `tuPool`, `TU_MORE`), `js/discover/for-you.js` (`fyPool`, `fyNext`), the Tune button in `js/discover/feed.js`, the Taste profile in `js/core/rooms.js`. Tests: `tests/tune.mjs`.
 
+## No repeats (Dec 20, 2026)
+
+- The same artist never comes up twice within 5 records, unless nothing else is left. (Before, a tapped artist's boosts beat the old rule, so Britney came up 4 times in 6.)
+- The same album never comes up twice in one visit, even when two sources spell it differently ("...Baby One More Time" and its Deluxe Version count as one).
+- New music skips tour and live albums ("The Faith Tour", "Live at…", "Unplugged").
+
+## Similar artists for people who skip the start screen (Dec 20, 2026)
+
+People who bring enough records or playlist albums never see the start screen. For them, once a day, their top 5 artists (records owned 1, wanted 0.7, playlist albums 0.5 each; artists they said Not for me to are left out) get the same similar-artist lookup as a tapped artist. Those albums join the pool with +3.5, plus a little more the more you play the artist they came from, but at most about 2 in every 8 records. The card says "People who play X play this too". Code: `tsSeedKnown` in `js/components/taste-start.js`.
+
+## Taste card (Dec 20, 2026)
+
+Discover shows your taste profile as a card in the feed, with the same line and chips as the Taste profile page, and a Tune button that opens it.
+
+| When | Card |
+|---|---|
+| 25 strong yeses, then again only when your top 3 change, at most once a week | "Your taste so far": the line, your top chips, Looks right / Tune it |
+| 8 records in a row go by with no yes (no 10-second listen, Want it, Own it or Share), once a visit | "Not feeling these?": what we think you're into, Tune it / Redo my picks / Keep swiping |
+
+Seeing the weekly card counts as shown, even if you swipe past. Kept under `going-gold.taste-card`. `?tastecard=1` or `?tastecard=cold` shows one as the second card. Code: `js/components/taste-card.js`, hooks in `js/discover/feed.js` (`fdMore`, `fdLand`, `fdSlide`).
+
 ## Moves logged before these rules (backfilled Dec 20, 2026)
 
 Before the 2-second rule went live (Dec 20, 2026, 01:52 UTC), every swipe on in Discover was logged as `pass`. Those 78 rows in the anonymous `taste` table were re-sorted with the same rule, using the time since that browser's previous logged move as the time on screen:

@@ -103,6 +103,9 @@ const deal=(w,n,act)=>{const out=[];for(let i=0;i<n;i++){const m=w.mem(),seen=ne
   let ok=1,dup=0;for(let r=0;r<10;r++){const w=world({ts:['pop'],shelf:[...bs,...others].map(x=>({...x}))});w.fl.G=a=>a.crate||a.fg||'';w.tsPicks=()=>({g:['pop'],a:['Britney Spears'],ae:['90s','00s']});w.mem().a[norm('Britney Spears')]=2;w.tuLift=a=>a.artist==='Britney Spears'?4:0;
     const l=deal(w,10).map(c=>c.a);for(let i=0;i<l.length;i++)if(l.slice(Math.max(0,i-5),i).some(x=>x.artist===l[i].artist))ok=0;if(l.filter(x=>/baby one more time/i.test(x.title)).length>1)dup++}
   t(ok,'a tapped artist never shows twice within 5 records');t(!dup,'the same album never deals twice, even spelled two ways',dup)}
+// Someone who skipped the start screen (enough records): similar artists for their shelf's top artists join the deck (Dec 20).
+{let hit=0,flood=0;for(let r=0;r<10;r++){const own=G.flatMap(g=>g.albums.slice(0,1)).slice(0,12).map(a=>[a.id,['rock']]),w=world({owned:own}),sims=Array.from({length:6},(_,i)=>({id:'sp-s'+i,artist:'Sim Act '+i,title:'Sim '+i,year:2010,cover:'x',tsSim:1}));
+  w.tsSims=()=>sims;const l=deal(w,20),n=l.filter(c=>c.a.tsSim).length;if(n)hit++;if(n>6)flood++}t(hit>=8,'for someone with plenty of records, similar artists to their shelf show up in the first 20',hit);t(!flood,'and they never take over: at most about 2 in every 8',flood)}
 // Artists tapped from the '90s and 2000s: the first records stay in those decades.
 {const yrs=[1975,1985,1999,2004,2008,2016,2022,1972,1996,2006],shelf=yrs.map((y,i)=>({id:'pk-e'+i,artist:'Pop Act '+i,title:'Album '+i,year:y,cover:'x',fg:'pop',start:'pop',sty:['pop']})),w=world({ts:['pop'],shelf});w.fl.G=a=>a.crate||a.fg||'';w.tsPicks=()=>({g:['pop'],a:[],ae:['90s','00s']});
   const l=deal(w,5).map(c=>c.a.year).filter(y=>y>=1990&&y<2010);t(l.length>=4,"with '90s and 2000s artists tapped, at least 4 of the first 5 records are from those years",l)}
