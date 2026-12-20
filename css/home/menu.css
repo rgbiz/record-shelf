@@ -9,8 +9,8 @@
 .one #tabs button[aria-pressed=true]{background:#fff;color:#111}
 .one #tabs .cn{font-style:normal;font-weight:500;opacity:.65;margin-left:6px}
 @media(max-width:860px){
-  .one #gtl{margin:0 16px}
-  .one #tabs:not([hidden]){margin:0 16px 4px;max-width:calc(100% - 32px)}
+  .one #gtl{margin:0}
+  .one #tabs:not([hidden]){margin:0 0 4px;max-width:100%}
   .one #tabs button{padding:0 14px;font-size:14.5px}
 }
 @media(min-width:861px){.one:not(.guest) .top .rooms .unbxb.unbxb,.one .top .rooms .unbxb.unbxb{display:none!important}}
