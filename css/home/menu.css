@@ -1,0 +1,18 @@
+/* The menu (js/home/menu.js): five tabs in the bar or the rail, nothing under them, and one row of chips inside the page.
+   The page title (#gtl) sits above the chips. Snap your shelf and Scan barcode leave the top bar on a computer; on a phone they stay in the ☰ menu. */
+.one #onav .os{display:none!important}
+.one #gtl{font:400 clamp(28px,3vw,40px)/1.05 "Dela Gothic One","Arial Black",sans-serif;margin:0}
+.one #gtl[hidden]{display:none}
+.one #tabs:not([hidden]){display:flex!important;gap:8px;box-shadow:none;border-radius:0;margin:0;justify-self:stretch;overflow-x:auto;scrollbar-width:none;max-width:100%;justify-content:flex-start!important}
+.one #tabs::-webkit-scrollbar{display:none}
+.one #tabs button{flex:none;min-width:0;min-height:38px;padding:0 16px;border-radius:999px;background:#ffffff24;color:inherit;font-weight:700;font-size:15px;white-space:nowrap;text-align:center}
+.one #tabs button[aria-pressed=true]{background:#fff;color:#111}
+.one #tabs .cn{font-style:normal;font-weight:500;opacity:.65;margin-left:6px}
+@media(max-width:860px){
+  .one #gtl{margin:0}
+  .one #tabs:not([hidden]){margin:0 0 4px;max-width:100%}
+  .one #tabs button{padding:0 14px;font-size:14.5px}
+  .one .frs{margin-inline:0;padding-inline:16px}
+  .one .frs .frtab{margin-inline:0}
+}
+@media(min-width:861px){.one:not(.guest) .top .rooms .unbxb.unbxb,.one .top .rooms .unbxb.unbxb{display:none!important}}

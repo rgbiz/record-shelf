@@ -31,7 +31,7 @@ Any other host that runs a standard fetch handler works too: point IDENTITY_URL 
 ## The daily Discogs check
 
 The same helper also runs once a day (10:00 UTC, set in `vercel.json`): for each Going Gold member with a public profile it reads their
-public Discogs collection (newest 100 adds) and wish list, signed out like any visitor, and sends them to the site, which saves them as
+public Discogs collection (newest 100 adds) and wish list, using only what anyone can see, and sends them to the site, which saves them as
 their past Discogs days. So a friend's Discogs adds show in followers' Activity within a day, even if they never open Going Gold.
 
 - Discogs no longer answers signed-out reads from Vercel, so it has its own Discogs app (separate from the site's sign-in app):
@@ -42,5 +42,6 @@ their past Discogs days. So a friend's Discogs adds show in followers' Activity 
 - The site starts at most one run every 20 hours, so opening `/api/daily` again does nothing.
 - On a preview copy only, `/api/daily?dry=name` shows what Discogs gives for that member, without saving anything.
 - To switch it off, remove the `crons` line from `helper/vercel.json`.
-- `vercel.json` also stops Claude's working branches (`claude/...`) from starting a Vercel deployment on every push. Those builds were
-  skipped anyway, but each still counted toward Vercel's free limit of 100 deployments a day.
+
+`vercel.json` stops Claude's working branches (`claude/...`) from starting a Vercel deployment on every push. Those builds were skipped
+anyway, but each one still counted toward Vercel's free limit of 100 deployments a day. Deployments from `main` work as before.

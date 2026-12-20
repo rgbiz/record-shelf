@@ -1,0 +1,6 @@
+/* Taste card in Discover (js/components/taste-card.js): same dark card as round 2, chips are labels, not buttons. */
+.tcc .tcl{color:#d6d6d9;font-size:16px;line-height:1.4;margin:6px 0 12px}
+.tcc .tscs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}
+.tcc span.tsc{display:inline-flex;align-items:center;min-height:34px;font-size:14px;padding:0 14px;cursor:default;background:#2e2e31}
+.tcc .ctl{display:flex;flex-wrap:wrap;justify-content:flex-start;align-items:center;gap:16px;margin-top:16px}
+.tcc .ctl .lk{color:#e6b422;font-weight:700;background:none;text-decoration:underline;text-underline-offset:3px}

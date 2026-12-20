@@ -19,6 +19,10 @@ CREATE TABLE IF NOT EXISTS spinning(name TEXT PRIMARY KEY,share INTEGER NOT NULL
 -- Each public profile's link card: a 1200 by 630 JPEG (base64) that the owner's browser drew, with the picture and design it was drawn from.
 -- The friends API also creates it if it's missing. Deleted when the profile goes private or is deleted.
 CREATE TABLE IF NOT EXISTS cards(name TEXT PRIMARY KEY,img TEXT NOT NULL,avatar TEXT NOT NULL DEFAULT '',v INTEGER NOT NULL,at INTEGER NOT NULL);
+-- Swipes from Home's crates under an anonymous ID made in the visitor's browser (never a Discogs name), for learning which records go together.
+-- Taste profile > Start over deletes every row for that ID. The taste API also creates it if it's missing.
+CREATE TABLE IF NOT EXISTS taste(who TEXT NOT NULL,album TEXT NOT NULL,k TEXT NOT NULL,w TEXT NOT NULL,at INTEGER NOT NULL);
+CREATE INDEX IF NOT EXISTS taste_who ON taste(who);
 -- Each profile's past Discogs days for Activity (functions/api/friends), and when the daily Discogs check last ran (functions/api/daily).
 CREATE TABLE IF NOT EXISTS pastdays(name TEXT PRIMARY KEY,days TEXT NOT NULL,at INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS jobs(k TEXT PRIMARY KEY,at INTEGER NOT NULL);

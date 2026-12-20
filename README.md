@@ -31,7 +31,7 @@ It's open source, so the community can shape it too. Code, ideas and bug reports
 
 ## How it works
 
-The front end is plain HTML, CSS and JavaScript, with no framework and no npm dependencies. The server parts are Cloudflare Pages Functions with a small D1 database. Nothing to build.
+The front end is plain HTML, CSS and JavaScript, with no framework and no npm dependencies. The one piece of outside code, a barcode reader for shopping mode on iPhone, is copied into `vendor/` once with its license and checked so it can't change (see `vendor/README.md`). The server parts are Cloudflare Pages Functions with a small D1 database. Nothing to build.
 
 ### Where things live
 
@@ -78,6 +78,7 @@ The scripts are plain `<script>` files, not modules. They share one global scope
   - Nobody's crates are kept outside a party. They come straight from Discogs each time.
 - `scripts/check.mjs`: the check that runs on every pull request
 - `tests/`: fuller tests, run by hand with `node tests/run.mjs`. They need Playwright on your machine and use made-up shelves and stand-in players
+- `docs/discover-signals.md`: how Discover learns your taste, in one rule and one table
 - `docs/roadmap/`: what's planned. Start with `next.md`
 - `.github/deploy/`: the locked tool that sends the site to Cloudflare
 

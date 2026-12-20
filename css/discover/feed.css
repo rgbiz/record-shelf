@@ -1,0 +1,67 @@
+/* Home's full-screen feed (js/discover/feed.js): one record fills the screen, swipe up for the next. */
+.fd{position:relative;background:#111;color:#fff;border-radius:16px;overflow:hidden}
+.fdl{overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain;scrollbar-width:none;outline:none}.fdl::-webkit-scrollbar{display:none}
+.fds{--cw:min(100%,max(150px,calc(var(--h,700px) - 340px)));position:relative;height:100%;scroll-snap-align:start;scroll-snap-stop:always;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:62px 18px 14px 18px;box-sizing:border-box}
+.fdbg{position:absolute;inset:-140px;background:#2a2a2a center/cover;filter:blur(46px) brightness(.48) saturate(1.3);z-index:0}
+.fdin{position:relative;z-index:1;width:var(--cw)}
+.fdart{position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none}
+.fdart .cov{display:block;width:100%!important;aspect-ratio:1;border-radius:6px;overflow:hidden;margin:0!important;max-width:none!important;scale:1!important;translate:none!important;box-shadow:0 18px 50px #0008}.fdart .cov .tx{display:flex}
+/* The records behind it in the crate, just peeking out. */
+.fdart::before,.fdart::after{content:'';position:absolute;left:3%;right:3%;bottom:-7px;height:7px;border-radius:0 0 4px 4px;background:#ffffff38}.fdart::after{left:7%;right:7%;bottom:-13px;height:6px;background:#ffffff1c}
+.fdburst{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;opacity:0}.fdburst svg{width:38%;height:38%;fill:#e6b422;stroke:#111;stroke-width:1;filter:drop-shadow(0 6px 18px #0009)}
+.fdburst.on{animation:fdburst .8s ease-out}@keyframes fdburst{0%{opacity:0;transform:scale(.4)}25%{opacity:1;transform:scale(1.15)}60%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.05)}}
+.fdnone{position:absolute;left:50%;bottom:10px;translate:-50% 0;font-size:12px;font-weight:700;background:#000b;padding:5px 10px;border-radius:99px;white-space:nowrap}
+.fdmeta{margin-top:20px;min-width:0;display:flex;align-items:flex-start;gap:12px}.fdtx{flex:1;min-width:0}.fdmeta h3{margin:0;font-size:clamp(18px,2.6vh,24px);line-height:1.15;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.fdmeta h3 .lk{color:inherit;font:inherit;text-decoration:none;text-align:left;padding:0}.fdtx>p{margin:4px 0 0;font-weight:600;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fdmeta>.dcp{margin:2px 0 0;flex:none;max-width:92px;justify-content:flex-end}.fdwhy{font-size:13px;opacity:.75;margin-top:6px!important;font-weight:500!important}
+.fdr{position:relative;z-index:2;display:flex;justify-content:space-between;margin:14px -6px 0;gap:4px}.fdb{flex:1;min-width:0}
+.fdb{display:flex;flex-direction:column;align-items:center;gap:5px;color:#fff;background:none;font-family:inherit;font-weight:700;font-size:11px;line-height:1;cursor:pointer;padding:0}
+.fdb svg{width:26px;height:26px;padding:12px;box-sizing:content-box;border-radius:50%;background:#0007;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:background .15s,transform .15s}.fdb svg .f{fill:currentColor;stroke:none}
+.fdb:active svg{transform:scale(.9)}.fdb.wt[aria-pressed=true] svg{background:#e6b422;color:#111;fill:currentColor}.fdb.own[aria-pressed=true] svg{background:#22a861}
+.fdtop{position:absolute;top:0;left:0;right:0;z-index:3;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;padding:12px;pointer-events:none}.fdtop>*{pointer-events:auto}
+.fd .fdtop .crf{background:#0006;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.fdtb{position:absolute;right:12px;top:12px;display:flex;align-items:center;gap:8px}
+.fdpl,.fdtap{font-family:inherit;font-weight:700;font-size:14px;line-height:1;padding:10px 14px;border-radius:99px;background:#0006;color:#fff;cursor:pointer;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}.fdpl.gs{background:#e6b422;color:#111}.fdpl b{margin-left:6px;display:inline-block}.fdpl.gs b{animation:fypop .45s ease-out}
+.fdtap{background:#fff;color:#111}
+.fdi{width:38px;height:38px;display:grid;place-items:center;border-radius:50%;background:#0006;color:#fff;cursor:pointer;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}.fdi svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fdhint{position:absolute;left:50%;top:64px;translate:-50% 0;z-index:4;background:#000c;color:#fff;padding:14px 18px;border-radius:14px;text-align:center;line-height:1.6;font-size:14px;cursor:pointer;width:max-content;max-width:86%}
+.fdmsg,.fdsave{background:#1c1c1c}.fdsave{background:#e6b422}
+.fdcard{position:relative;z-index:1;background:#fff;color:#111;border-radius:18px;padding:28px 24px;max-width:360px;text-align:center}.fdcard h3{margin:0 0 8px}.fdcard p{margin:0 0 14px}.fdcard .ctl{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.fdbig{font-size:64px;font-weight:800;line-height:1;margin:0 0 4px!important}.fdcard .fine{margin:12px 0 0;opacity:.7}
+@media(min-width:861px){.fds{padding:70px 40px 26px;gap:28px;align-items:center}.fds{--cw:min(520px,max(200px,calc(var(--h,700px) - 350px)))}}
+@media(max-width:600px){.fd{border-radius:0}.fds{padding-top:60px}}
+@media(prefers-reduced-motion:reduce){.fdburst.on{animation:none}.fdpl.gs b{animation:none}}
+.fd .crf button{font-family:inherit;font-weight:700;font-size:13px;text-align:center}
+@media(max-width:600px){#in.fdpage{padding:0!important;margin:0!important}}
+@media(min-width:861px){.fdtop{justify-content:flex-start;padding:14px 16px}}
+/* The feed starts right under the top bar: no empty drawer header above it. */
+.one #drawer:has(#in.fdpage) .dh{display:none}.one #drawer:has(#in.fdpage){background:transparent}
+/* The sound prompt: big and in the middle, over the record, until the first tap. */
+.fd .fdtap{position:absolute;left:50%;top:42%;translate:-50% -50%;z-index:5;display:flex;flex-direction:column;align-items:center;gap:10px;padding:22px 26px;border-radius:20px;background:#000b;color:#fff;font-size:16px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);animation:fdtap 1.6s ease-in-out infinite}
+.fd .fdtap svg{width:44px;height:44px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@keyframes fdtap{50%{scale:1.05}}@media(prefers-reduced-motion:reduce){.fd .fdtap{animation:none}}
+.fdb.no[aria-pressed=true] svg{background:#d6452c}
+.fdam{display:inline-block;margin-top:6px;font-size:12px;font-weight:700;color:#fff;opacity:.7;text-decoration:none}.fdam:hover{opacity:1;text-decoration:underline}
+@media(max-width:600px){.fdb svg{width:22px;height:22px;padding:11px}}
+.fdmeta h3 .lk{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;width:100%}
+.fdpl{display:inline-flex;align-items:center;gap:7px}.fdpl svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8}
+
+/* First pick: where your picks go (fdCoach) */
+#fdcoach{position:fixed;z-index:60;max-width:min(280px,calc(100vw - 20px));padding:12px 14px;border-radius:14px;background:#fff;color:#111;font-size:14px;line-height:1.35;box-shadow:0 10px 30px #0006;animation:fdcin .25s ease-out}
+#fdcoach::before{content:"";position:absolute;top:-6px;left:calc(var(--tip,24px) - 6px);width:12px;height:12px;background:#fff;transform:rotate(45deg)}
+#fdcoach b{display:block;margin-bottom:2px}#fdcoach .lk{display:block;margin-top:8px;padding:0;border:0;background:none;color:#111;font:inherit;font-weight:700;text-decoration:underline;cursor:pointer}
+#fdcoach.out{opacity:0;transition:opacity .25s}
+.svdot.coach{animation:fdcpulse 1.1s ease-in-out 4}
+@keyframes fdcin{from{opacity:0;transform:translateY(-6px)}}
+@keyframes fdcpulse{50%{transform:scale(1.18);filter:drop-shadow(0 0 8px #ffd23f)}}
+@media(prefers-reduced-motion:reduce){#fdcoach,.svdot.coach{animation:none}}
+/* Phones (Rob, Dec 20 "why so tiny"): the browser's own bars, the mini player and the tab bar leave little height, so the cover gets every pixel it can.
+   Less space above it, a one-line title, the Apple Music credit on the same line as the reason, and a tighter button row. */
+@media(max-width:600px){.fds{--cw:min(100%,max(150px,calc(var(--h,700px) - 172px)));padding:12px 16px 8px}
+  .fdmeta{margin-top:14px}.fdmeta h3{font-size:20px}.fdmeta h3 .lk{-webkit-line-clamp:1}.fdtx>p{margin-top:2px}
+  .fdtx>.fdwhy{display:inline;margin:0!important}.fdtx>.fdwhy+.fdam{margin:0 0 0 8px}.fdtx .fdam{margin-top:2px}
+  .fdr{margin-top:10px}.fdb{white-space:nowrap;font-size:11px}.fdb svg{width:20px;height:20px;padding:11px}}
+/* Marks in place of the title (Rob, Dec 20): the icons sit where the title was, the Apple Music credit under them. */
+.fdrw{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-height:34px}.fdrw .dcp{margin:0;justify-content:flex-start}.fdrw+.fdam{margin-top:8px!important}
+/* Title and artist: shown on tablets and desktop, read out but not shown on phones (the mini player right below shows them). */
+.fdtt+.fdta+.fdrw{margin-top:8px}.fdrw:has(.dcp:empty),.fdrw:empty{display:none}
+@media(max-width:600px){.fdtt,.fdta{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}.fdrw:empty+.fdam{margin-top:0}}

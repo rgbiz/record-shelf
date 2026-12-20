@@ -16,7 +16,7 @@ function swWhat(a,k){const p=inPile(a),w=youWant(a);
 const swWid=a=>youWant(a)?+((elsewhere()?YA.want.find(r=>keys(r).some(k=>keys(a).includes(k)))?.id:a.wid||(a.dg?.kind==='want'&&a.dg.rel?.id))||0):0;
 const swUnw=(a,wid)=>{if(!wid)return;const m=flipMem(),e=m.pile.find(p=>p.id===a.id&&p.kind==='have');if(e){e.unw=wid;a.unw=wid;flipKeep(m)}};
 // Puts a record in Unsaved as owned or wanted. It never takes one out (the buttons' pileTog does that).
-function swPut(a,k){const kind=k==='got'?'have':'want',wid=kind==='have'?swWid(a):0,m=flipMem();m.pile=m.pile.filter(p=>p.id!==a.id);m.pile.push(keep1(a,kind));flipKeep(m);swUnw(a,wid)}
+function swPut(a,k){const kind=k==='got'?'have':'want',wid=kind==='have'?swWid(a):0,m=flipMem();m.pile=m.pile.filter(p=>p.id!==a.id);m.pile.push(keep1(a,kind));flipKeep(m);swUnw(a,wid);if(!isFlip())fyLog(a,k,'o')}
 // A short note under the crate, gone after a moment.
 function swSay(t){if(!t)return;let n=box.querySelector('#swnote');if(!n){n=document.createElement('p');n.id='swnote';n.setAttribute('role','status');box.append(n)}n.textContent=t;n.classList.remove('bye');n.classList.add('on');clearTimeout(swSay.t);swSay.t=setTimeout(()=>n.classList.add('bye'),2400)}
 // Left or right in any crate but Discover: mark it, then flip on to the next record.
@@ -28,7 +28,9 @@ function swDive(k){const a=all.get(cur);if(!a)return;if(k==='undo')return dkUndo
 // Called from settle() (discogs.js) after Discogs has the record in your collection. One at a time, at the pace Discogs asks for.
 let swQ=Promise.resolve();
 function swWishOff(a){const wid=a?.unw;if(!wid||!a.owned)return;a.unw=0;const done=()=>{if(!elsewhere()){a.want=false;a.wid=0}const i=YA.want.findIndex(r=>+r.id===+wid);if(i>=0)YA.want.splice(i,1)};
-  if(TEST)return done();swQ=swQ.then(()=>wait(1200)).then(()=>ds('unwant',{id:wid})).then(done).catch(()=>{})}
+  // Every copy of it on the want list comes off, not just the first (Rob, Dec 20: Blue was on his want list twice). Already off counts as done.
+  const ids=[...new Set([wid,...(a.wids||[])].map(Number).filter(Boolean))];
+  if(TEST)return done();swQ=swQ.then(async()=>{for(const id of ids){await wait(1200);await ds('unwant',{id}).catch(x=>{if(x.code!=='none')throw x})}}).then(done).catch(()=>{})}
 // Discover flips like any crate (Rob, Dec 19: "like the normal flipping"). Once a flip settles:
 // every record you flipped past forward, and hadn't swiped, counts as a pass; every record you flipped back to comes back out of Unsaved, the same as Undo.
 // Pulling down on the last record passes it too, and ends the deal.
