@@ -48,8 +48,8 @@ const tsTile=(a,on,k,v)=>`<button type="button" class="tsa${on?' on':''}" data-t
 // Covers for the artist tiles: three lookups at a time, each tile updates as its cover arrives.
 let tsCovRun=0;function tsTileCovers(){const l=[...new Set(TS.g.flatMap(tsArtists))].filter(a=>!a.cover&&!a.tileArt&&!a.tried);l.forEach(a=>a.tried=1);if(!l.length)return;const me=++tsCovRun;
   const put=a=>{const c=a.cover||a.tileArt;if(!c)return;const el=$(`#ts .tsai[data-id="${CSS.escape(a.id)}"]`);if(el&&!el.querySelector('img'))el.innerHTML=`<img src="${esc(c)}" alt="">`};
-  // When Apple can't find that exact album, the tile shows another of the artist's albums (the record itself keeps looking for its own cover).
-  const art=async a=>{try{const r=(await apple('search?entity=album&limit=10&term='+encodeURIComponent(a.artist))).find(x=>norm(x.artistName||'')===norm(a.artist)&&x.artworkUrl100);if(r)a.tileArt=r.artworkUrl100.replace(/\/\d+x\d+bb\./,'/300x300bb.')}catch{}};
+  // When Apple can't find that album, the tile takes its cover from our own album search (the record itself keeps looking for its Apple cover).
+  const art=async a=>{try{const d=await(await fetch('/api/albums?v=2&q='+encodeURIComponent(a.artist+' '+a.title))).json();const x=(d?.albums||[]).find(x=>x.cover&&norm(x.artist.split(', ')[0])===norm(a.artist));if(x)a.tileArt=x.cover}catch{}};// Our own album search (Spotify) when Apple has nothing or is busy.
   Promise.all([0,1,2].map(async i=>{for(const a of l.filter((_,j)=>j%3===i)){if(me!==tsCovRun||TS?.step!==2)return;await fill([a]).catch(()=>{});if(!a.cover)await art(a);put(a)}})).then(()=>tsCovKeep())}
 function tsDraw(){if(!TSD){tsData().then(()=>{if(room==='flip')fdDraw()});return body('<h2 class="sr">Home</h2><div class="ts"><p class="tsload">One moment</p></div>','fdpage')}
   TS??={step:1,g:[],s:[],a:[],add:[],e:[],more:false};const chip=(k,v,label,on,off)=>`<button type="button" class="tsc${on?' on':''}" data-ts="${k}" data-v="${esc(v)}" aria-pressed="${on}"${off?' aria-disabled="true"':''}>${esc(label)}</button>`;
