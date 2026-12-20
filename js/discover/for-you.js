@@ -39,7 +39,7 @@ function fyPool(mode){const p=new Set([...crates.filter(c=>c.five).flatMap(c=>c.
 let FY_FRESH=[],fyFreshAt=0;
 // Apple's genre charts (punk, metal, alternative and more) are read by the page itself, because Apple turns away our server for these.
 // Same rules as the server: last three years, one album per artist, no holiday, kids' or sleep albums.
-const FY_GCH=[20,21,1006,1153,1004,7,15,11,2,24,6,14,18,12],FY_JUNK=/\b(sleep|rain sounds|white noise|lullab\w*|christmas|xmas|merry|holiday|karaoke|relaxing|meditation)\b/i,
+const FY_GCH=[20,21,1006,1153,1004,7,15,11,2,24,6,14,18,12],FY_JUNK=/\b(sleep|rain sounds|white noise|lullab\w*|christmas|xmas|merry|holiday|karaoke|relaxing|meditation|tour|in concert|unplugged|live (at|from|in|on))\b/i,
   FY_NOPE=/^(holiday|christmas|children's music|fitness & workout|spoken word|comedy|karaoke|instrumental)$/i;
 // Apple's genre names, matched to the site's genres, so a new punk record counts with the punk you own and want.
 const FY_AG={punk:'punk',metal:'metal','hard rock':'metal',alternative:'indie','indie rock':'indie',rock:'classic-rock',electronic:'techno',dance:'house',house:'house','r&b/soul':'soul',soul:'soul','hip-hop/rap':'hip-hop','hip-hop':'hip-hop',rap:'hip-hop',jazz:'jazz',blues:'blues',reggae:'reggae',country:'country',pop:'pop','k-pop':'pop',latin:'latin','singer/songwriter':'folk',folk:'folk',soundtrack:'stage-screen',afrobeats:'african','african':'african',ambient:'ambient',classical:'classical'};
@@ -77,6 +77,8 @@ function fySkip(a){if(!a?.id)return;const m=flipMem();m.sk??={};m.sk[a.id]=Date.
 // The next record for a Home crate: whatever's queued (more by an artist you just marked), else the best score, with a little luck.
 // About one deal in five is a deliberate surprise from a genre you haven't seen lately, so it never gets stuck.
 // Tune (js/components/tune.js): Less of keeps matching records out of the pool (tuKeep), More of lifts matching records (tuLift).
+// One album, however a source spells its title: the artist plus the title without anything in brackets.
+const fyKey=a=>norm(String(a.artist).split(', ')[0])+'|'+norm(String(a.title).replace(/\s*[([][^)\]]*[)\]]/g,'').replace(/ - (single|ep)$/i,''));
 function fyNext(m,seen,gone){const T=fyTaste(),G=fl.G,mode=fl.from,known=mode==='foryou'&&fyKnown(),recent=fl.recent||(fl.recent=[]),bt=new Map(BT.of===me?BT.l.map(x=>[x.a.id,x.who]):[]);
   const rj=new Set(m.rj||[]),ok=a=>a&&!gotIt(a)&&!rj.has(a.id)&&!seen.has(a.id)&&!fyPassed(m,a.id)&&!fySkipped(m,a.id)&&!gone(a)&&a.cover;// No cover, no deal: Home only shows records with a picture.
   const L0=tuKeep([...fyPool(mode)].filter(ok));if(!L0.length)return null;const eras=fl.eras||(fl.eras=[]),eraNew=[...T.era.values()].reduce((x,v)=>x+Math.abs(v),0)<3&&!(tsPicks().e?.length||tsPicks().a?.length||tsPicks().add?.length);
@@ -96,11 +98,12 @@ function fyNext(m,seen,gone){const T=fyTaste(),G=fl.G,mode=fl.from,known=mode===
     s+=tuLift(a);if(pl)s+=2.5;if(fr)s+=pl?4:1.5;if(known&&fl.extra.has(a.id))s+=1;
     if(TSA.has(A))s+=2.5;else if(early&&a.tsSim)s+=1.5;if(TSE.size&&!TSA.has(A)){const e=fyEra(a);if(e&&!TSE.has(e))s-=2}// The decades of the artists tapped lead the first records (Rob, Dec 20: Britney and Gaga should mean '90s and 2000s pop).
     // Artists tapped or added on the start screen show up in the first 10, and so do artists like them (Dec 20).
-    if((fl.ra||[]).slice(-5).includes(A))s-=4;// The same artist again within 5 records sinks well down (Dec 20).
+    if((fl.ra||[]).slice(-5).includes(A))s-=20;// The same artist again within 5 records only if nothing else fits (Dec 20; -4 lost to a tapped artist's boosts, Rob saw Britney 4 times in 6).
+    if(fl.rt?.has(fyKey(a)))s-=50;// The same album never twice in one visit, even when two sources spell it differently ("...Baby One More Time" and its Deluxe Version).
     if(early&&TSG.size>1&&(fl.rp||[]).slice(1-TSG.size).includes(TSG.has(a.start)?a.start:g))s-=2.5;// With several genres picked, the first records take turns between them (Dec 20).
     const last=recent[recent.length-1],pk=TSG.has(g);if(g&&g===last)s-=pk?(early?0:.8):known?2.5:3.5;else if(g&&recent.slice(-3).includes(g))s-=pk?(early?0:.3):known?1:1.5;
     if(s>top){top=s;best=a}}
-  const a=best,A=norm(a.artist),g=G(a),st=fyStyles(a),pl=T.play.has(A+'|'+norm(a.title)),fr=bt.get(a.id),r=runsOf(a).find(x=>(T.run.get(x.id)||0)>0&&x.albums.some(y=>y.owned)),hs=st.filter(x=>(T.sty.get(x)||0)>.9&&!FY_BROAD.has(x)).sort((x,y)=>T.sty.get(y)-T.sty.get(x))[0];recent.push(g);if(recent.length>12)recent.shift();(fl.ra||=[]).push(A);if(fl.ra.length>12)fl.ra.shift();(fl.rp||=[]).push(TSG.has(a.start)?a.start:g);if(fl.rp.length>12)fl.rp.shift();eras.push(fyEra(a));if(eras.length>12)eras.shift();const ea=fyEra(a),he=ea&&(T.era.get(ea)||0)>=2;
+  const a=best,A=norm(a.artist),g=G(a),st=fyStyles(a),pl=T.play.has(A+'|'+norm(a.title)),fr=bt.get(a.id),r=runsOf(a).find(x=>(T.run.get(x.id)||0)>0&&x.albums.some(y=>y.owned)),hs=st.filter(x=>(T.sty.get(x)||0)>.9&&!FY_BROAD.has(x)).sort((x,y)=>T.sty.get(y)-T.sty.get(x))[0];recent.push(g);if(recent.length>12)recent.shift();(fl.ra||=[]).push(A);(fl.rt||=new Set()).add(fyKey(a));if(fl.ra.length>12)fl.ra.shift();(fl.rp||=[]).push(TSG.has(a.start)?a.start:g);if(fl.rp.length>12)fl.rp.shift();eras.push(fyEra(a));if(eras.length>12)eras.shift();const ea=fyEra(a),he=ea&&(T.era.get(ea)||0)>=2;
   why=fr?`${btWhy(fr)}, and on your playlists`:pl?'From your playlists':T.own.has(A)?`You have ${T.own.get(A).title}, by the same artist`:T.wnt.has(A)?`You want ${T.wnt.get(A).title}, by the same artist`:fl.extra.get(a.id)||(hs?`Because you dig ${hs}`:a.pick==='bandcamp'?'Bandcamp’s Album of the Day':a.pick==='pitchfork'?'New, and just reviewed by Pitchfork':a.fresh==='genre'&&a.genre?`New in ${a.genre} on Apple Music`:a.fresh?'New and popular on Apple Music':he&&!a.category&&!a.plat?`More from ${FY_ERA[ea]}`:r?`On ${runName(r)}, like your ${r.albums.find(y=>y.owned).title}`:a.plat?`A ${GRAIL}: ${a.plat.rare}`:a.category&&gName(g)?`${gName(g)} legend: ${CAT[a.category].replace(/^\S+ /,'')}`:a.category?'A legend':runsOf(a)[0]?`On ${runName(runsOf(a)[0])}`:'Worth a look');
   return{a,why}}
 // Swipes in a Home crate, on top of what flipMark already does for artists, genres and runs: styles, and when a pass was made.
