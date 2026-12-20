@@ -44,3 +44,5 @@ body:not(.one) .pileb,.guest .pileb{display:none!important}.pileb{position:relat
 .ubst .aibin{border:0;padding:10px 0 2px;margin:0}.ubst .aibin .aibb{margin-left:0}.ubst li>span{min-width:0}.ubpaste{margin:14px 0 0}
 
 .ubpbox{display:grid;gap:10px;margin-top:10px}.ubpbox textarea{width:100%;font:14px/1.4 ui-monospace,monospace;padding:10px;border-radius:10px;border:1px solid #ffffff33;background:#ffffff0d;color:inherit;resize:vertical}.ubpbox .btn{justify-self:start;background:#ffcf3f;color:#111}.ubpbox .ubsay{margin:0;font-size:14px;color:#ffcf3f}.ubpbox .ubsay:empty{display:none}
+/* A haul's whole crate: Activity's sideways row, on top. Records still saving fade, and each says why. */
+.hwh{margin:0 0 6px;display:block}.hwh .rec.wait{opacity:.6}.hwh .rec .uw{display:block;font:700 11px/1.3 inherit;font-style:normal;text-transform:uppercase;letter-spacing:.06em;color:#ffcf3f;margin-top:4px}.hwh .hgo{margin-top:4px}
