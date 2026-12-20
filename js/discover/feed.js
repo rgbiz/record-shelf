@@ -42,6 +42,7 @@ function fdMore(n){if(!FD||FD.l.some(x=>x.end))return[];const got=flipDeal(n).fi
 // One feed, no crate chips (Rob, Dec 19): For you already blends in the Legends, Grails, runs and, once we know you, friends' picks.
 function fdDraw(){if(!FD)return fdStart('foryou');if(FD.mode==='foryou'&&tsNeed()){fdHush();FD.el=null;tsDraw();return tsSize()}if(FD.el?.isConnected&&!FD.wait&&FD.el.dataset.m===FD.mode){fdTop();setTimeout(fdBack);return}
   body(`<h2 class="sr">Home</h2><div class="fd" id="fd" data-m="${FD.mode}">
+    ${FD.mode==='foryou'&&!FD.wait?`<button type="button" class="fdtune" data-tuopen aria-label="Tune what Discover shows you">${TU_ICO}<span>Tune</span></button>`:''}
     <div class="fdl" id="fdl" tabindex="-1">${FD.wait?`<section class="fds fdmsg"><div class="fdcard"><h3>Looking through your friends' crates</h3><p>For albums with songs on your playlists that you don't own or want yet.</p></div></section>`:FD.l.map(fdSlide).join('')}</div>
     ${sessionStorage.getItem(FD_HINT)?'':`<div class="fdhint" role="note"><b>Swipe up</b> for the next record. Skipping is free.<br><b>Listening</b> tells us what you like<br><b>Double-tap</b> the cover to want it<br><b>Tap</b> it for the album</div>`}</div>`,'fdpage');
   FD.el=$('#fd');fdSize();fdBg(FD.el);fdTop();fdWatch();if(FD.i)fdTo(FD.i);if(!FD.wait)setTimeout(()=>fdLand(FD.i,1),60)}
