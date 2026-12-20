@@ -69,7 +69,7 @@ function tuDraw(){const sh=document.querySelector('#tune .tusht'),y=sh?.scrollTo
 
 // One small sheet for a chip: More of this, Less of this, or Remove (back to what your swipes say).
 function tuMenu(id){const x=TU.list?.get(id);if(!x)return;const t=tuGet(),w=t.more.some(y=>tuId(y)===id)?'more':t.less.some(y=>tuId(y)===id)?'less':'';TU.menu=x;
-  const d=tuDlg('tumenu');d.innerHTML=`<form method="dialog" class="tum"><h3>${esc(x.l)}</h3><p>${w==='more'?'You asked for more of this. Records with it show up a lot more.':w==='less'?'You asked for less of this. Records with it mostly stop showing.':'Discover picked this up from your swipes, records and listens.'}</p>
+  const d=tuDlg('tumenu');d.innerHTML=`<form method="dialog" class="tum"><h3>${esc(x.l)}</h3><p>${w==='more'?`You asked for more of this. Records with it show up a lot more.${x.t==='a'?` ${TU_ART.has(x.v)?TU_ART.get(x.v).length+' of their albums are in Discover.':'Looking up their albums.'}`:''}`:w==='less'?'You asked for less of this. Records with it mostly stop showing.':'Discover picked this up from your swipes, records and listens.'}</p>
     <div class="tumb">${w!=='more'?'<button type="button" class="btn tugo" data-tum="more">More of this</button>':''}${w!=='less'?'<button type="button" class="btn tuo" data-tum="less">Less of this</button>':''}${w?'<button type="button" class="btn tuo" data-tum="">Remove</button>':''}<button type="submit" class="lk tux">Close</button></div></form>`;
   if(!d.open)d.showModal()}
 function tuDlg(id){let d=document.getElementById(id);if(!d){d=document.createElement('dialog');d.id=id;d.className='tudlg';document.body.append(d);d.addEventListener('click',e=>{if(e.target===d)d.close()})}return d}
