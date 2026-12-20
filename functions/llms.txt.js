@@ -14,6 +14,7 @@ Going Gold Vinyl is built on Discogs: a person's collection and wantlist stay on
 
 ## Main pages
 
+- [About](${HOME}/about): what Going Gold Vinyl is, how it works, and how to help build it (it's open source).
 - [Home](${HOME}/): your record collection (your Library), shown as crates you can flip through and play on a turntable.
 - [Own the Legends](${HOME}/legends): ${legends} records every collection needs, five for each of ${G.length} genres. Own all five in a genre and the crate goes gold.
 - [Chase the grails](${HOME}/grail): ${PT.length} rare pressings worth hunting, with how many were made and who on the site owns one.
