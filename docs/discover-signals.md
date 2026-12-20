@@ -114,7 +114,7 @@ Kept in this browser under `going-gold.tune`, like the rest of your taste. Code:
 ## No repeats (Dec 20, 2026)
 
 - The same artist never comes up twice within 5 records, unless nothing else is left. (Before, a tapped artist's boosts beat the old rule, so Britney came up 4 times in 6.)
-- The same album never comes up twice in one visit, even when two sources spell it differently ("...Baby One More Time" and its Deluxe Version count as one).
+- An album that was dealt doesn't come up again for 30 days, even after you leave Discover, reload, or when two sources spell it differently ("...Baby One More Time" and its Deluxe Version count as one). Kept in this browser with the rest of your taste (`dk`), so Start over clears it.
 - New music skips tour and live albums ("The Faith Tour", "Live at…", "Unplugged").
 
 ## Similar artists for people who skip the start screen (Dec 20, 2026)
