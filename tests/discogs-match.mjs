@@ -5,7 +5,7 @@ import fs from 'node:fs';
 const read=f=>fs.readFileSync(new URL('../'+f,import.meta.url),'utf8');
 const t=(ok,m)=>console.log(`${ok?'ok':'FAIL'} ${m}`);
 const line=(f,re)=>read(f).split('\n').find(l=>re.test(l));
-const helpers=line('js/core/records.js',/^const norm=/)+'\n'+line('js/player/catalog.js',/^const bare=/)+'\n';
+const helpers=line('js/core/records.js',/^const norm=/)+'\n'+line('js/player/catalog.js',/^const bare=/)+'\n'+read('js/core/records.js').match(/^const HUE=[\s\S]*?return BLACK\}$/m)[0]+'\n'+"const BLACK={name:'Standard black',type:'solid',colors:['#141414']};\n";
 const byM=read('js/hauls/unbox.js').match(/async function byMaster[\s\S]*?\n(?=async function byCat)/)[0],byC=read('js/hauls/unbox.js').match(/async function byCat[\s\S]*?\}\]\}\n/)[0];
 const src=helpers+read('js/discogs/match.js')+'\n'+byM+byC;
 const words=s=>String(s).toLowerCase().normalize('NFKD').replace(/[^\p{L}\p{N}]+/gu,' ').trim().split(' ').filter(Boolean);
@@ -13,7 +13,7 @@ const has=(hay,needle)=>{const h=new Set(words(hay));return words(needle).every(
 // A tiny Discogs: masters with their vinyl versions, and releases. Search needs every word, like the real one.
 function world({masters=[],releases=[]}){const calls=[];
   const ds=async(op,m)=>{calls.push({op,...m});
-    if(op==='find'){if(/[()[\]:]/.test(m.title+m.artist))return{results:[]};if(m.release){const l=releases.filter(r=>r.vinyl!==false&&(m.wide?has(r.artist+' '+r.title,m.artist+' '+m.title):has(r.artist,m.artist)&&has(r.title,m.title)));return{results:l.map(r=>({id:r.id,title:r.artist+' - '+r.title,year:r.year,country:'US',label:[r.label||'Label'],catno:'X1',format:['Vinyl','LP']}))}}
+    if(op==='find'){if(/[()[\]:]/.test(m.title+m.artist))return{results:[]};if(m.release){const l=releases.filter(r=>r.vinyl!==false&&(m.wide?has(r.artist+' '+r.title,m.artist+' '+m.title):has(r.artist,m.artist)&&has(r.title,m.title)));return{results:l.map(r=>({id:r.id,title:r.artist+' - '+r.title,year:r.year,country:'US',label:[r.label||'Label'],catno:'X1',format:r.format||['Vinyl','LP'],formats:r.formats||[],community:{have:r.have||0}}))}}
       const l=masters.filter(x=>m.wide?has(x.artist+' '+x.title,m.artist+' '+m.title):has(x.artist,m.artist)&&has(x.title,m.title));return{results:l.map(x=>({id:x.id,title:x.artist+' - '+x.title}))}}
     if(op==='versions'){const x=masters.find(x=>x.id===m.id);if(!x)throw oops('none');return{versions:(x.vinyl||[]).map(v=>({id:v.id,released:v.year,format:'LP, Album',label:'L',country:'US',catno:'C'}))}}
     if(op==='master'){const x=masters.find(x=>x.id===m.id);if(!x)throw oops('none');return{id:x.id,title:x.title,artists:[{name:x.artist}],main_release:x.main}}
@@ -80,3 +80,13 @@ const cases=[
   ['not on Discogs',{masters:[]},'Nobody','Nothing (Deluxe)',null]];
 for(const[m,wd,artist,title,want]of cases){const b=await world(wd).api.masterOf({artist,title}),sv=await server(wd,artist,title);t(b===want&&sv===want,`album page, ${m}: the browser and our server both pick ${want??'nothing'}`)}
 {const w=world({masters:[one(1,'Siamese Dream','The Smashing Pumpkins')]});await w.api.masterOf({artist:'The Smashing Pumpkins',title:'Siamese Dream (2011 Remaster)'});t(!w.calls.some(c=>c.op==='find'&&/[()[\]]/.test(c.title)),'the album page sends no brackets to Discogs either');}
+
+// Dec 20 (Rob: the Norma Jean search found the album but still asked). When every vinyl release Discogs finds for the artist is one album whose name
+// only differs by edition words, it's found, with no question. The standard black copy goes first, ahead of colored and numbered ones.
+{const w=world({releases:[{id:801,artist:'Norma Jean',title:'Bless The Martyr And Kiss The Child Remastered',year:'2022',format:['Vinyl','LP','Album','Limited Edition','Numbered'],formats:[{name:'Vinyl',qty:'1',text:'Clear w/ Black Splatter'}],have:212},
+    {id:802,artist:'Norma Jean',title:'Bless The Martyr And Kiss The Child Remastered',year:'2022',format:['Vinyl','LP','Album','Reissue'],have:1180},{id:803,artist:'Norma Jean',title:'Bless The Martyr And Kiss The Child Remastered',year:'2022',format:['Vinyl','LP','Album','Reissue'],formats:[{name:'Vinyl',qty:'1',text:'Gold'}],have:340}]});
+  const l=await w.api.pressings({artist:'Norma Jean',title:'Bless The Martyr And Kiss The Child'});
+  t(l.length===3&&l[0].id===802,'one album with edition words on Discogs is found, and the standard black copy comes first');
+  t(l.find(v=>v.id===801)?.note==='Clear w/ Black Splatter'&&l.find(v=>v.id===802)?.own===1180,'each pressing keeps its color note and owner count for the picker');}
+{const w=world({releases:[{id:811,artist:'Band',title:'Album Live',year:'2001'}]});t(await code(w.api.pressings({artist:'Band',title:'Album'}))==='none','a live album still never stands in for the studio album');}
+{const w=world({releases:[{id:821,artist:'Band',title:'Album Remastered',year:'2001'},{id:822,artist:'Band',title:'Album Something Else',year:'2003'}]});t(await code(w.api.pressings({artist:'Band',title:'Album'}))==='none','two different albums in the results still ask');}

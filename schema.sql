@@ -23,3 +23,6 @@ CREATE TABLE IF NOT EXISTS cards(name TEXT PRIMARY KEY,img TEXT NOT NULL,avatar 
 -- Taste profile > Start over deletes every row for that ID. The taste API also creates it if it's missing.
 CREATE TABLE IF NOT EXISTS taste(who TEXT NOT NULL,album TEXT NOT NULL,k TEXT NOT NULL,w TEXT NOT NULL,at INTEGER NOT NULL);
 CREATE INDEX IF NOT EXISTS taste_who ON taste(who);
+-- Each profile's past Discogs days for Activity (functions/api/friends), and when the daily Discogs check last ran (functions/api/daily).
+CREATE TABLE IF NOT EXISTS pastdays(name TEXT PRIMARY KEY,days TEXT NOT NULL,at INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS jobs(k TEXT PRIMARY KEY,at INTEGER NOT NULL);
