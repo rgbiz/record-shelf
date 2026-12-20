@@ -12,6 +12,8 @@ const svHaul=id=>hauls().find(h=>h.id===id),svOpen=()=>hauls().find(h=>h?.st==='
 const svOtherTab=h=>!!h&&SUB.run!==h.id&&SVQ.mine!==h.id&&Date.now()-(h.beat||0)<SVSTALE;
 // Writes one record's progress into the stored haul without touching anything else on it (its "still in the box" list can change meanwhile).
 function svMark(id,pid,ch){const L=hauls(),h=L.find(x=>x.id===id);if(!h)return;const p=h.ps.find(x=>x.id===pid);if(p)Object.assign(p,ch);h.beat=Date.now();SAFE.set(HAULK,L.slice(0,30))}
+// Clear the beat when this tab stops saving (or the page goes away), so a reload doesn't think another tab still has it.
+const svBeat0=id=>{const L=hauls(),h=L.find(x=>x.id===id);if(h?.beat){h.beat=0;SAFE.set(HAULK,L)}};addEventListener('pagehide',()=>{if(SUB.run)svBeat0(SUB.run)});
 const svBeat=id=>{const L=hauls(),h=L.find(x=>x.id===id);if(h){h.beat=Date.now();SAFE.set(HAULK,L.slice(0,30))}};
 // Redrawing the shelf after a save must never stop the save itself.
 const svSettle=a=>{try{settle(a)}catch(e){console.warn(e)}},there0=(p,a)=>p.kind==='want'?!!a.want:!!a.owned;
@@ -28,7 +30,7 @@ async function svLoop(id){let h=svHaul(id);if(!h||h.st!=='send')return;if(!me||h
   const t=setInterval(()=>svBeat(id),SVBEAT);let stop='';
   try{for(const p0 of h.ps){h=svHaul(id)||h;const p=h.ps.find(x=>x.id===p0.id);if(!p||p.s==='ok'||p.s==='bad')continue;const a=piled(p);SUB.say=`Saving ${a.title}`;svDraw(id);
       let r;try{r=await svOne(id,p,a)}catch(e){console.error('save',e);r=there0(p,a)?{s:'ok'}:{s:'bad',why:'discogs'}}if(r.stop){stop=r.stop;break}svMark(id,p.id,r.s==='ok'?{s:'ok'}:{s:'bad',why:r.why})}}
-  finally{clearInterval(t)}
+  finally{clearInterval(t);svBeat0(id)}
   SUB.run=false;SUB.say='';if(stop){SVQ.stop=stop;svStop(id,stop);svDraw(id);return}svEnd(id)}
 // Keep why a save stopped with the haul, so a reload still tells the truth (not "the page closed").
 function svStop(id,v){const L=hauls(),x=L.find(y=>y.id===id);if(!x||(x.stop||'')===v)return;if(v)x.stop=v;else delete x.stop;SAFE.set(HAULK,L)}
