@@ -78,6 +78,7 @@
 #svpanel .btn{background:#ffd23f;color:#111;border-color:#ffd23f;white-space:nowrap;padding:9px 16px}
 #svpanel .lk{color:#fff;font-weight:700;text-decoration:underline;background:none;border:0;padding:6px 0;cursor:pointer;font-size:14px}
 #svpanel>.svpb>.btn{justify-self:start}
+#svpanel a.btn{text-decoration:none;display:inline-flex;align-items:center;border-radius:999px;font-weight:800}
 /* The same save card on the Unsaved page, so a save that's going, stuck or waiting on a sign-in is said right where you submitted it. */
 .svcard{display:grid;gap:14px;background:#1c1c20;border:1px solid #ffffff1a;border-left:4px solid #ffd23f;border-radius:14px;padding:16px 18px;margin:14px 0 18px;color:#fff}
 .svcard[role=alert]{border-left-color:#ff8a3d}
