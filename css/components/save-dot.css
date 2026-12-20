@@ -50,6 +50,16 @@
 }
 /* Phone crate view hides the top bar, so the icon moves to the end of the Back row. */
 @media(max-width:860px){.one[data-view=crate] #space .svdot.sp:not([hidden]){display:inline-flex!important;margin-left:auto}}
+/* Rob, Dec 20: done = gold with a green check for ~5s; anything that failed or stopped = red until you open it. */
+.svdot[data-k=done]:not(.bad) .svbdg{top:auto;bottom:-2px;right:-4px;background:#3cbe6e;color:#111}
+.svdot:is(.bad,[data-k=stalled],[data-k=login],[data-k=dqbad]) .svdisc{fill:#d7261e;stroke:#fff8}
+.svdot:is(.bad,[data-k=stalled],[data-k=login],[data-k=dqbad]) .svgr{stroke:#ffffff44}
+.svdot:is(.bad,[data-k=stalled],[data-k=login],[data-k=dqbad]) .svlab{fill:#fff}
+.svdot:is(.bad,[data-k=stalled],[data-k=login],[data-k=dqbad]) .svhole{fill:#d7261e}
+.svdot:is(.bad,[data-k=stalled],[data-k=login],[data-k=dqbad]) .svr1{opacity:0}
+.svdot:is(.bad,[data-k=stalled],[data-k=login],[data-k=dqbad]) .svbdg{background:#fff;color:#d7261e}
+.svdot:is(.bad,[data-k=stalled],[data-k=login],[data-k=dqbad])::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 2.5px #fff;animation:none}
+.svdot[data-k=done].bad .svdisc{fill:#d7261e}
 /* The panel. */
 #svpanel{position:fixed;z-index:90;width:min(360px,calc(100vw - 20px));padding:16px 16px 16px;border-radius:16px;background:#141416;color:#fff;box-shadow:0 14px 40px #0008,0 0 0 1px #ffffff1a;font-size:14px}
 #svpanel[hidden]{display:none}
@@ -68,6 +78,7 @@
 #svpanel .btn{background:#ffd23f;color:#111;border-color:#ffd23f;white-space:nowrap;padding:9px 16px}
 #svpanel .lk{color:#fff;font-weight:700;text-decoration:underline;background:none;border:0;padding:6px 0;cursor:pointer;font-size:14px}
 #svpanel>.svpb>.btn{justify-self:start}
+#svpanel a.btn{text-decoration:none;display:inline-flex;align-items:center;border-radius:999px;font-weight:800}
 /* The same save card on the Unsaved page, so a save that's going, stuck or waiting on a sign-in is said right where you submitted it. */
 .svcard{display:grid;gap:14px;background:#1c1c20;border:1px solid #ffffff1a;border-left:4px solid #ffd23f;border-radius:14px;padding:16px 18px;margin:14px 0 18px;color:#fff}
 .svcard[role=alert]{border-left-color:#ff8a3d}

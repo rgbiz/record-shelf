@@ -94,7 +94,7 @@ function tabBadges(){if(!ONE)return;try{const n=pileN(),H=hauls(),nw=H.filter(h=
   const nb=document.querySelector('#onav [data-t=browse]');if(nb){nb.querySelector('.pbn')?.remove();if(n)nb.insertAdjacentHTML('beforeend',`<b class="pbn tb nv">${n>99?'99+':n}</b>`)}const cb=document.querySelector('#onav [data-t=crates]');if(cb){cb.querySelector('.pbn')?.remove();if(hot)cb.insertAdjacentHTML('beforeend',nw?`<b class="pbn tb nv">${nw}</b>`:'<b class="pbn tb nv dot"></b>')}}catch{}}
 function pileUI(){tabBadges();const b=$('.top .pileb'),hb=$('.top .haulb');if(!b)return pbarUI();const m=flipMem(),n=m.pile.length,crate=b.dataset.crate??=b.innerHTML;
   b.innerHTML=crate+(n?`<b class="pbn">${n>99?'99+':n}</b>`:'');b.setAttribute('aria-label',n?`Unsaved, ${n} not submitted yet`:'Unsaved');
-  if(!hb)return;const H=hauls(),nu=H.filter(h=>!h.seen&&h.st==='in').length,box2=hb.dataset.crate??=hb.innerHTML;hb.classList.toggle('sending',!!SUB.run);hb.classList.toggle('bell',!!nu&&!SUB.run);
+  if(!hb)return pbarUI();const H=hauls(),nu=H.filter(h=>!h.seen&&h.st==='in').length,box2=hb.dataset.crate??=hb.innerHTML;hb.classList.toggle('sending',!!SUB.run);hb.classList.toggle('bell',!!nu&&!SUB.run);
   hb.innerHTML=box2+(SUB.run||nu?'<b class="pbn"></b>':'');hb.setAttribute('aria-label',SUB.run?'Your hauls, one is sending to Discogs':nu?'Your hauls, a new one is in':'Your hauls');pbarUI()}
 // Picks you haven't submitted follow you around: a bar above the player until you submit or clear the pile.
 // A save to Discogs doesn't use this bar any more: it shows as the small icon in the top bar (save-dot.js).

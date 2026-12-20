@@ -27,3 +27,6 @@ What it can and can't do:
 To switch it off, delete `IDENTITY_URL` in Cloudflare and publish again.
 
 Any other host that runs a standard fetch handler works too: point IDENTITY_URL at wherever `/identity` lives.
+
+`vercel.json` stops Claude's working branches (`claude/...`) from starting a Vercel deployment on every push. Those builds were skipped
+anyway, but each one still counted toward Vercel's free limit of 100 deployments a day. Deployments from `main` work as before.

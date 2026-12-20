@@ -28,7 +28,9 @@ function swDive(k){const a=all.get(cur);if(!a)return;if(k==='undo')return dkUndo
 // Called from settle() (discogs.js) after Discogs has the record in your collection. One at a time, at the pace Discogs asks for.
 let swQ=Promise.resolve();
 function swWishOff(a){const wid=a?.unw;if(!wid||!a.owned)return;a.unw=0;const done=()=>{if(!elsewhere()){a.want=false;a.wid=0}const i=YA.want.findIndex(r=>+r.id===+wid);if(i>=0)YA.want.splice(i,1)};
-  if(TEST)return done();swQ=swQ.then(()=>wait(1200)).then(()=>ds('unwant',{id:wid})).then(done).catch(()=>{})}
+  // Every copy of it on the want list comes off, not just the first (Rob, Dec 20: Blue was on his want list twice). Already off counts as done.
+  const ids=[...new Set([wid,...(a.wids||[])].map(Number).filter(Boolean))];
+  if(TEST)return done();swQ=swQ.then(async()=>{for(const id of ids){await wait(1200);await ds('unwant',{id}).catch(x=>{if(x.code!=='none')throw x})}}).then(done).catch(()=>{})}
 // Discover flips like any crate (Rob, Dec 19: "like the normal flipping"). Once a flip settles:
 // every record you flipped past forward, and hadn't swiped, counts as a pass; every record you flipped back to comes back out of Unsaved, the same as Undo.
 // Pulling down on the last record passes it too, and ends the deal.
