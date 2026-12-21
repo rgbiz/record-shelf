@@ -152,7 +152,7 @@ document.addEventListener('keydown',e=>{if(!fdLive()||e.target.closest?.('input,
 
 // Share a record from the feed: the link opens Home on that record, and its card shows the cover, title and artist.
 function fdShare(a,b){fyShare(a);const art=/^https:\/\/[\w-]+\.mzstatic\.com\/image\/thumb\/([\w\/.-]+)\/\d+x\d+\w*\.\w+$/.exec(COVERS.get(a.id)||a.cover||'')?.[1],c=!a.listed&&art?'?c='+art:'';
-  shareOut(location.origin+'/discover/'+linkOf(a).split('/album/')[1]+c,{title:`${a.title} by ${a.artist}`,text:`Found this digging on Going Gold Vinyl: ${a.title} by ${a.artist}`,b})}
+  shareOut(location.origin+'/discover/'+linkOf(a).split('/album/')[1]+c,{title:`${a.title} by ${a.artist}`,text:`Found this digging on Going Gold Vinyl: ${a.title} by ${a.artist}`,say:'Send this record to a friend.',b})}
 // The mini player shows Home's record on screen (clip-player.js): play and pause run the clip, a tap on the bar opens the album page.
 // The turntable screen keeps its own bottom bar, even with Home behind it (Rob, Dec 19: previews in Home and scans, the turntable everywhere else).
 clipHost({live:()=>fdLive()&&document.body.dataset.view!=='now',rec:()=>FD?.l[FD.i]?.a,open:a=>recOpen(a),blocked:()=>!!FD?.blocked,unblock:fdUnblock,resize:()=>requestAnimationFrame(fdSize),

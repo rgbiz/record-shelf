@@ -4,11 +4,17 @@
 const LINKS=new Map(),COVERS=new Map(),tail=a=>a.id.startsWith('apple-')?'-a'+a.id.slice(6):LINKS.get(a.id)||(a.appleId?'-a'+a.appleId:a.rid?'-d'+a.rid:/^[A-Za-z0-9]{22}$/.test(a.spotify||'')?'-s'+a.spotify:''),linkOf=a=>location.origin+'/album/'+encodeURIComponent(a.listed?a.id:slug(a.artist+' '+a.title).slice(0,120)+tail(a));
 function sign2(a){if(PARTY||hosting){if(location.hash)history.replaceState(null,'',location.pathname+location.search);return}if(location.protocol==='file:')return;const put=()=>{const u=a?API?linkOf(a).slice(location.origin.length)+location.search:'/'+location.search+'#'+a.id:'/'+location.search;if(!ONE&&u!==location.pathname+location.search+location.hash)history.replaceState(null,'',u);if(ONE){try{routeSoon()}catch{}return}document.title=a?`${a.title} by ${a.artist} | Going Gold Vinyl`:HOMET};put();
   if(a&&!a.listed&&!/^-a/.test(tail(a)))apple('search?entity=album&limit=15&term='+encodeURIComponent(a.artist+' '+a.title.replace(/\(.*?\)/g,''))).then(l=>{const r=l.find(r=>by(a,r.artistName)&&bare(r.collectionName)===bare(a.title));if(r){LINKS.set(a.id,'-a'+r.collectionId);COVERS.set(a.id,r.artworkUrl100);if((cur?all.get(cur):on)===a)put()}}).catch(()=>{})}
-// The record that's spinning, shared by its spinner, goes out as a spin of theirs (/u/name/spin/<album>): its card says who's spinning it,
-// on the turntable or on Spotify. A private profile, or anyone signed out, shares the plain album link.
+// The turntable's own Share sends the Now Playing link (/now-playing/<album>): its card shows a turntable, and it opens on the player
+// with that record on. Every other share button sends the plain album link.
 document.addEventListener('click',async e=>{const b=e.target.closest?.('[data-share]');if(!b)return;const a=b.dataset.share==='cur'?all.get(cur):b.dataset.share==='rv'?$('#recv')?._a:(on||rack);if(!a)return;const art=/^https:\/\/[\w-]+\.mzstatic\.com\/image\/thumb\/([\w\/.-]+)\/\d+x\d+\w*\.\w+$/.exec(COVERS.get(a.id)||a.cover||'')?.[1],c=!a.listed&&art?'c='+art:'',url=linkOf(a);
-  if(b.dataset.share==='on'&&a===on&&me&&!PARTY&&ONE&&FR.me&&!FR.me.private){const v=spinM()==='vinyl',q=[v&&'m=vinyl',c].filter(Boolean).join('&');return shareOut(`${location.origin}/u/${encodeURIComponent(me)}/spin/${url.split('/album/')[1]}${q?'?'+q:''}`,{title:`Spinning ${a.title} by ${a.artist}`,text:`${v?'On my turntable':'Spinning'}: ${a.title} by ${a.artist}`,b})}
-  shareOut(url+(c?'?'+c:''),{title:`${a.title} by ${a.artist}`,b})});
+  if(b.dataset.share==='on'&&ONE&&!PARTY)return shareOut(npPath(url)+(c?'?'+c:''),{title:`Now playing: ${a.title} · ${a.artist}`,say:"Send what you're playing to a friend.",b});
+  shareOut(url+(c?'?'+c:''),{title:`${a.title} by ${a.artist}`,say:'Send this record to a friend.',b})});
+// An album's address as its Now Playing one.
+const npPath=u=>u.replace('/album/','/now-playing/');
+// Opened from a Now Playing link: the record goes on the platter and the player opens, but nothing plays until it's tapped.
+// If something is already playing, that stays on, so there are never two.
+function npOpen(a){if(box.open)box.close();if(on||!a)return oneView('now');rack=a;keepOn(a);aura(a);$('#rec').innerHTML=disc(a.pressing,lab(a),a.id,'',inked(a));$('#rec').classList.add('in');face(a);$('#ready').hidden=true;
+  $('#npgo')?.remove();$('#rig').insertAdjacentHTML('beforeend','<button type="button" id="npgo">▶ Tap to play</button>');$('#npgo').onclick=()=>{$('#npgo').remove();load(a)};oneView('now');oneInfo();oneMini()}
 async function load(a,as){if(inParty())return;if(a&&navigator.userActivation?.isActive)fyLike(a,'spin');just=as||null;if(said&&said===partyBye){said='';partyBye='';spUI()}
   // Once a session, before the first record: which player is it going to be?
   if(asking()){pend=a;box.open&&box.close();drawer.open&&drawer.close();if(on)await away();pend=a;
@@ -27,7 +33,7 @@ async function load(a,as){if(inParty())return;if(a&&navigator.userActivation?.is
   // Some browsers, iPhones above all, won't let a page start the music. Then it has to be plain that the play button is theirs to press.
   for(let t=0,up=0;t<60&&me===run&&!playing&&!spun;t++){await wait(500);if(me!==run||playing||spun)return;if(none){if(t<9)continue;stop();$('#k').textContent='On the turntable';return}if(player&&++up>=(ios?2:7))return cue()}}
 // Points at the player from just above it, never on top of it.
-let oneAuto=0;function uncue(){$('#cue')?.remove()}
+let oneAuto=0;function uncue(){$('#cue')?.remove();$('#npgo')?.remove()}
 function cue(){uncue();if(ONE&&document.body.dataset.view!=='now'&&!document.body.classList.contains('rvon')&&matchMedia('(max-width:860px)').matches){oneView('now');oneAuto=1}const at=$('#tube')?$('.face'):$('#dock'),c=document.createElement('p');c.id='cue';c.setAttribute('role','status');c.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.500v15l12.500-7.500z"/></svg><span>${matchMedia('(pointer:coarse)').matches?'Tap':'Press'} play below to start the music</span><i aria-hidden="true">↓</i>`;at.before(c);$('#k').textContent='Ready to play';if(!box.open&&!drawer.open){const b=c.getBoundingClientRect();if(b.bottom+200>innerHeight||b.top<0)c.scrollIntoView({block:'center',behavior:still?'auto':'smooth'})}}
 async function away(){if(PARTY)return;if(on&&spSent.now)spinPost('off',on,spinM());spSent={};just=null;uncue();if(!box.open)sign2(null);const me=++run,was=playing;playing=false;ducked=false;music?.kill();music=null;on=null;keepOn(null);rack=null;$('#ready').hidden=true;sourceUI();if(was||deck.classList.contains('down')){stop();$('#k').textContent='Putting it away';await wait(1900);if(me!==run)return}document.body.classList.remove('has');deck.classList.remove('on','down');spin(0,300);arm(REST);$('#rec').classList.remove('in');aura();short();$('#dock').textContent='';$('#ctl').hidden=true;$('#ny').hidden=true;$('#cv').textContent='';$('#t').innerHTML='<span>Own the legends.</span> <span>Go gold.</span>';$('#w').textContent='';paint('#e8391f','#ffffff');label()}
 $('#off').onclick=away;

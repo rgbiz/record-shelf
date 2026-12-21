@@ -1,0 +1,30 @@
+/* The turntable view: a side strip (collapse, Share, collection marks) and the record's details beside the player.
+   On a wide screen they sit left of the player, so the spinning record stays in view. Narrower, they sit above it. */
+#nhd{display:none}
+.one[data-view=now] #nhd{display:flex;align-items:flex-start;gap:14px;margin:0 0 16px;min-width:0}
+.one[data-view=now] #nhd:empty{display:none}
+.one[data-view=now]:not(.spin) #space:has(#nhd:not(:empty)) #nowx{display:none}
+.nside{display:flex;flex-direction:column;align-items:center;gap:10px;flex:none;width:44px}
+.nside .nback,.nside .shr{width:44px;height:44px;margin:0;padding:0;border:0;border-radius:50%;display:grid;place-items:center;cursor:pointer}
+.nback{background:#ffffff22;color:inherit}.nback svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.spin .nback{display:none!important}
+.nside .dcp{flex-direction:column;align-items:center;gap:10px;margin:0;min-height:0}
+.nside .dbg{width:40px;height:40px}.nside .dbg svg{width:22px;height:22px}
+.ninfo{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start}
+#nhd .nlc,#nhd .nlt{color:inherit;text-decoration:none}
+#nhd .nlc{display:block;width:min(210px,100%);margin-bottom:12px}#nhd .nlc .cov{width:100%}
+#nhd .nlt:hover b{text-decoration:underline}
+#nhd b{display:block;font-size:26px;line-height:1.15;overflow-wrap:anywhere}
+#nhd .nlm span{display:block;margin-top:3px;font-size:18px}#nhd small{display:block;opacity:.75;margin-top:5px}#nhd .io{opacity:1;font-weight:700}
+#nhd .nhw{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}#nhd .nhw .cab{flex:0 0 auto;font-size:13px;padding:8px 12px}#nhd .nhw .cab svg{width:16px;height:16px}
+@media(min-width:1000px){
+.one[data-view=now]:not(.spin) .room:not(:has(>#recap)):has(>#nhd:not(:empty)){display:grid;grid-template-columns:clamp(270px,27vw,350px) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:40px;row-gap:0;align-items:start;max-width:1180px}
+.one[data-view=now]:not(.spin) .room:not(:has(>#recap))>#nhd:not(:empty){grid-column:1;grid-row:1/span 2;margin:0}
+.one[data-view=now]:not(.spin) .room:not(:has(>#recap)):has(>#nhd:not(:empty))>#rig{grid-column:2;grid-row:1;width:100%}
+.one[data-view=now]:not(.spin) .room:not(:has(>#recap)):has(>#nhd:not(:empty))>#now{grid-column:2;grid-row:2;min-width:0}
+.one[data-view=now]:not(.spin) .room:not(:has(>#recap)):has(>#nhd:not(:empty))>#rig #deck{max-width:calc((100dvh - 190px)*1.389);margin:0 auto}
+.one[data-view=now]:not(.spin) .room>#nhd .nlc{width:min(260px,100%)}
+}
+/* A Now Playing link opens with the record on the platter, waiting for one tap (a page can't start music by itself). */
+.one #rig{position:relative}
+#npgo{position:absolute;left:50%;top:50%;translate:-50% -50%;z-index:6;border:0;border-radius:99px;padding:16px 28px;background:#ffcf3f;color:#241600;font:700 19px/1 "Familjen Grotesk",system-ui,sans-serif;white-space:nowrap;cursor:pointer;box-shadow:0 8px 30px #0007}
