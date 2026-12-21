@@ -17,7 +17,7 @@ const pfNext=()=>flipMem().pile.find(p=>!p.fs&&!(p.upick&&p.urel)&&!SUB.ids.has(
 async function pfRun(){if(PF.on||!me&&!TEST||PARTY||!live&&!TEST)return;PF.on=true;let n=0;
   try{for(;;){if(SUB.run||document.hidden)break;const p=pfNext();if(!p)break;const a=piled(p);let ch;
       try{const v=TEST?await pfTest(p,n):await pfLookup(a);ch={fs:'ok',fv:pfKeep(v)};a.pv=ch.fv;a.vers=null}
-      catch(e){const c=e.code;if(c==='none'||c==='novinyl'){ch={fs:c};if(!Array.isArray(a.pv))a.pv={err:c}}else if(c==='login'||c==='private')break;else{await wait(c==='busy'?3e4:5e3);continue}}
+      catch(e){const c=e.code;if(c==='none'||c==='novinyl'){ch={fs:c};if(!Array.isArray(a.pv))a.pv={err:c}}else if(c==='login'||c==='private'||c==='refused')break;else{await wait(c==='busy'?3e4:5e3);continue}}
       // The record may have been switched, picked or taken off meanwhile: only the finding is written, onto the record as it is now.
       const m=flipMem(),q=m.pile.find(x=>x.id===p.id);if(q&&!q.fs){Object.assign(q,ch);flipKeep(m);if(room==='flip'&&fl?.view==='pile')try{flipDraw()}catch(e){console.warn(e)}}
       n++;await wait(TEST?100:1200)}}
