@@ -25,6 +25,8 @@
 .one[data-view=now]:not(.spin) .room:not(:has(>#recap)):has(>#nhd:not(:empty))>#rig #deck{max-width:calc((100dvh - 190px)*1.389);margin:0 auto}
 .one[data-view=now]:not(.spin) .room>#nhd .nlc{width:min(260px,100%)}
 }
+/* With a record on the player there's no "New here?" card: someone sent a link sees what anyone else would. */
+.one[data-view=now] .room:has(>#nhd:not(:empty)) #hello{display:none!important}
 /* A Now Playing link opens with the record on the platter, waiting for one tap (a page can't start music by itself). */
 .one #rig{position:relative}
 #npgo{position:absolute;left:50%;top:50%;translate:-50% -50%;z-index:6;border:0;border-radius:99px;padding:16px 28px;background:#ffcf3f;color:#241600;font:700 19px/1 "Familjen Grotesk",system-ui,sans-serif;white-space:nowrap;cursor:pointer;box-shadow:0 8px 30px #0007}
