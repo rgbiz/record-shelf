@@ -3,7 +3,7 @@
 import {call} from '../../lib/discogs.js';
 import {SECURITY} from '../../lib/headers.js';
 import {ask,album,plain} from '../../lib/spotify.js';
-import {framed} from '../og/cover.js';
+import {framed,playing} from '../og/cover.js';
 import {withLd,albumLd} from '../../lib/seo.js';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`),LISTS=['must-haves','platinum','runs'],HOME='https://goinggoldvinyl.com';
 // The same names for records as the page uses (norm and slug in js/core/records.js).
@@ -37,7 +37,7 @@ export async function albumPage({params,request,env},via){const u=new URL(reques
   const page=await(await env.ASSETS.fetch(new URL('/',u))).text(),now=via==='now',t=now?`Now playing: ${a.title?`${a.title} · ${a.artist}`:a.name}`:a.title?`${a.title} by ${a.artist}`:a.name,d=now?`${a.title?`${a.title} by ${a.artist}`:a.name} is on the turntable at Going Gold Vinyl. Tap to play.`:[a.rare&&`Grail: ${a.rare.replace(/\.$/,'')}.`,a.why,via==='discover'?`Found digging on Going Gold Vinyl${a.year?`. Released ${a.year}`:''}.`:`Put it on the turntable${a.year?`. Released ${a.year}`:''}.`].filter(Boolean).join(' '),at=`${HOME}/album/${encodeURIComponent(key)}`;// Older /a/ links point search engines at the /album/ address, so one record is one page to them.
   const tag=(h,p,v)=>h.replace(new RegExp(`(<meta (?:property|name)="${p}" content=")[^"]*`),(_,x)=>x+esc(v));let h=page.replace(/<title>[^<]*<\/title>/,()=>`<title>${esc(t)} | Going Gold Vinyl</title>`).replace(/(<link rel="canonical" href=")[^"]*/,(_,x)=>x+esc(at));
   const og=now?`${HOME}/now-playing/${encodeURIComponent(key)}`:via==='discover'?`${HOME}/discover/${encodeURIComponent(key)}`:at;for(const[p,v]of[['description',d],['og:type','music.album'],['og:title',t],['og:description',d],['og:url',og]])h=tag(h,p,v);
-  if(now){for(const[p,v]of[['og:image',u.origin+'/img/now-playing.png?v=1'],['og:image:alt','A turntable with a record on']])h=tag(h,p,v)}
+  if(now){for(const[p,v]of[['og:image',a.cover?playing(u,a.cover):u.origin+'/img/now-playing.png?v=1'],['og:image:alt',a.cover?`${a.title||a.name} on a turntable`:'A turntable with a record on']])h=tag(h,p,v)}
   else if(a.cover){for(const[p,v]of[['og:image',framed(u,a.cover)],['og:image:alt',`Cover of ${t}`],['twitter:card','summary_large_image']])h=tag(h,p,v);h=h.replace(/<meta property="og:image:(width|height)"[^>]*>/g,'')}
   h=withLd(h,albumLd(a,at,a.why||''));
   h=h.replace('</head>',()=>`<script type="application/json" id="shared">${JSON.stringify(a).replace(/</g,'\\u003c')}</script></head>`);

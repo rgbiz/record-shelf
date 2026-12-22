@@ -1,13 +1,13 @@
-/* The turntable view. On a computer the cover, its buttons and the icons (collapse, Share, collection marks) sit beside the player, and
+/* The turntable view. Share and the collection marks sit on top. On a computer the cover and its buttons sit beside the player, and
    Spotify and the rest run full width below. On a phone or an upright tablet they stack under the player. */
 #nhd{display:none}
 .one[data-view=now] #nhd{display:grid;grid-template-columns:44px minmax(0,1fr);align-content:start;column-gap:14px;margin:0 0 16px;min-width:0}
 .one[data-view=now] #nhd:empty{display:none}
 .one[data-view=now]:not(.spin) #space:has(#nhd:not(:empty)) #nowx{display:none}
+/* Share and the collection marks have their own row at the top, on the left. */
+#ntop{display:none}
 .nside{display:flex;flex-direction:column;align-items:center;gap:10px;flex:none;width:44px}
-.nside .nback,.nside .shr{width:44px;height:44px;margin:0;padding:0;border:0;border-radius:50%;display:grid;place-items:center;cursor:pointer}
-.nback{background:#ffffff22;color:inherit}.nback svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
-.spin .nback{display:none!important}
+.nside .shr{width:44px;height:44px;margin:0;padding:0;border:0;border-radius:50%;display:grid;place-items:center;cursor:pointer}
 .nside .dcp{flex-direction:column;align-items:center;gap:10px;margin:0;min-height:0}
 .nside .dbg{width:40px;height:40px}.nside .dbg svg{width:22px;height:22px}
 .ninfo{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start}
@@ -20,21 +20,22 @@
 #nhd .nhw{flex-wrap:nowrap}#nhd .nhw .cab{flex:1 1 auto;min-width:0;justify-content:center;white-space:nowrap;font-size:12px;padding:9px 6px;gap:4px}#nhd .nhw .cab svg{width:14px;height:14px}
 .one[data-view=now] #nhd:not(:empty){display:flex;flex-direction:column;gap:10px;margin:0;min-width:0;container-type:inline-size}
 #nhd .ninfo{flex:none;align-items:stretch}#nhd .nlc{width:100%;margin:0 auto}#nhd .nlc+.nlt{margin-top:10px}#nhd .nhw{margin:0}
-#nhd .nside{flex-direction:row;width:auto;align-self:flex-start}#nhd .nside .dcp{flex-direction:row}#nhd .nside .dbg{width:44px;height:44px}
+.one[data-view=now]:not(.spin) #ntop:not(:empty){display:flex;flex-direction:row;width:auto;align-self:flex-start;justify-self:start;margin:0}#ntop .dcp{flex-direction:row}#ntop .dbg{width:44px;height:44px}
 @container (max-width:229px){#nhd .nhw .cab svg{display:none}}
 /* Spotify's own bar says what the record is, so the title isn't written out again above it. */
 .one[data-view=now] .room:has(#dock iframe) #nhd :is(.nlt,.nlm>span,.nlm>small:not(.io)){display:none}
 .mcard{background:#00000024;border-radius:14px;padding:16px 20px;margin:0 0 8px}.mcard h3{margin:0 0 8px}.mcard small{display:block;opacity:.75;margin:0 0 8px}.mcard p{margin:0 0 8px}.mcard p:last-child{margin:0}
+.msongs .itl{max-width:none}.msongs li{padding:9px 0}.msplit h4{margin:10px 0 0;font-size:16px}.msplit li::before{content:attr(data-p);min-width:24px}
+@media(min-width:861px){.msplit{display:grid;grid-template-columns:1fr 1fr;gap:0 36px;align-items:start}.msongs>.itl{columns:2;column-gap:36px}.msongs>.itl li{break-inside:avoid}}
 @media(min-width:861px){
-/* The player takes two thirds, and the cover, buttons and icons beside it end level with it. Spotify runs full width under both. */
-.one[data-view=now]:not(.spin) .room:not(:has(>#recap)):has(>#nhd:not(:empty)){display:grid;width:100%;box-sizing:border-box;grid-template-columns:minmax(0,1fr) minmax(0,2fr);grid-template-rows:auto auto;column-gap:22px;row-gap:16px;align-items:stretch;max-width:calc((100dvh - 200px)*2.1)}
-.one[data-view=now]:not(.spin) .room:not(:has(>#recap))>#nhd:not(:empty){grid-column:1;grid-row:1;padding:3px 0;box-sizing:border-box}
-.one[data-view=now]:not(.spin) .room:not(:has(>#recap)):has(>#nhd:not(:empty))>#rig{grid-column:2;grid-row:1;width:100%;margin:0;align-self:start}
-.one[data-view=now]:not(.spin) .room:not(:has(>#recap)):has(>#nhd:not(:empty))>#now{grid-column:1/-1;grid-row:2;min-width:0}
+/* Share and the marks on top, then the cover and buttons beside the player, ending level with it. Songs and the rest run full width below. */
+.one[data-view=now]:not(.spin) .room:not(:has(>#recap)):has(>#nhd:not(:empty)){display:grid;width:100%;box-sizing:border-box;grid-template-columns:calc(41.86% - 44px) minmax(0,1fr);grid-template-rows:auto auto auto;column-gap:22px;row-gap:14px;align-items:stretch;max-width:calc((100dvh - 200px)*2.1)}
+.one[data-view=now]:not(.spin) .room:not(:has(>#recap)):has(>#nhd:not(:empty))>#ntop{grid-column:1/-1;grid-row:1}
+.one[data-view=now]:not(.spin) .room:not(:has(>#recap))>#nhd:not(:empty){grid-column:1;grid-row:2;box-sizing:border-box}
+.one[data-view=now]:not(.spin) .room:not(:has(>#recap)):has(>#nhd:not(:empty))>#rig{grid-column:2;grid-row:2;width:100%;margin:0;align-self:start}
+.one[data-view=now]:not(.spin) .room:not(:has(>#recap)):has(>#nhd:not(:empty))>#now{grid-column:1/-1;grid-row:3;min-width:0}
 .one[data-view=now]:not(.spin) .room:not(:has(>#recap)):has(>#nhd:not(:empty))>#rig #deck{max-width:none;margin:0}
-/* a narrow window shrinks the cover so the column still ends level with the player */
-.one[data-view=now]:not(.spin) #nhd .nlc{width:min(100%,calc(141.6cqw - 106px))}
-.one[data-view=now]:not(.spin) #nhd .nside{margin-top:auto}
+.one[data-view=now]:not(.spin) .room:not(:has(>#recap)) #nhd .nhw{margin-top:auto}
 }
 /* Phones and upright tablets stack: the player, then the cover, buttons and icons, then Spotify. */
 @media(max-width:860px){
@@ -43,7 +44,9 @@
 .one[data-view=now]:not(.spin) .room>#nhd{order:2}
 .one[data-view=now]:not(.spin) .room>#now{order:3}
 /* a smaller cover, so the buttons and Spotify are on the first screen */
-.one[data-view=now]:not(.spin) #nhd .nlc{width:min(44vw,300px)}.one[data-view=now]:not(.spin) #nhd .nside{align-self:center}
+.one[data-view=now]:not(.spin) #nhd .nlc{width:min(44vw,300px)}
+/* Spotify's bar already shows the cover, so a phone doesn't show it twice. Turntable mode has no bar and keeps it. */
+.one[data-view=now]:not(.spin) .room:has(#dock iframe) #nhd .nlc{display:none}
 }
 /* With a record on the player there's no "New here?" card: someone sent a link sees what anyone else would. */
 .one[data-view=now] .room:has(>#nhd:not(:empty)) #hello{display:none!important}
@@ -51,7 +54,7 @@
 .one[data-view=now]:not(.spin) .room>#now>#dock{margin-top:0}
 /* Home with nothing on: the Start here crate beside an empty player, as tall as the player. */
 #bare{display:none}#pickrec{position:absolute;left:40%;top:50%;translate:-50% -50%;z-index:6;border:0;font:inherit;font-weight:700;background:#ffcf3f;color:#241600;padding:12px 18px;border-radius:999px;box-shadow:0 8px 30px #0006;white-space:nowrap;cursor:pointer}
-.one.idle[data-view=now] .room>:is(#now,#nhd,#hello){display:none!important}
+.one.idle[data-view=now] .room>:is(#now,#ntop,#nhd,#hello){display:none!important}
 .one.idle[data-view=now] #space #nowx{display:none}
 .one.idle[data-view=now] #bare{display:contents}
 #bare h2{margin:0;font-size:22px;padding-bottom:14px;border-bottom:1px solid #ffffff3d}
