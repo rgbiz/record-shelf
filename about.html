@@ -3,8 +3,9 @@
 <link rel="canonical" href="https://goinggoldvinyl.com/">
 <script>/* Old addresses and plain http carry on at the new one. */
 {const h=location.hostname,o='goinggoldvinyl.com';if(h==='rgbiz.github.io'||h==='goinggoldrecords.pages.dev'||h==='www.'+o||h===o&&location.protocol==='http:')location.replace('https://'+o+location.pathname+location.hash)}
-/* At the plain domain, people who've used the app on this browser before go straight to it; /about always shows this page. */
-if(location.pathname==='/'){let b=false;try{b=Object.keys(localStorage).some(k=>k.startsWith('going-gold.'))}catch{}const x=location.hash.slice(1);if(b||x&&!/^(idea|ways|how|all|promises|build|faq)$/.test(x))location.replace('/discover'+location.hash)}</script>
+/* At the plain domain, people who've used the app on this browser before go straight to an empty player; old links with a record after
+   the # still open it. /about always shows this page. */
+if(location.pathname==='/'){let b=false;try{b=Object.keys(localStorage).some(k=>k.startsWith('going-gold.'))}catch{}const x=location.hash.slice(1),deep=x&&!/^(idea|ways|how|all|promises|build|faq)$/.test(x);if(b||deep)location.replace(deep?'/discover'+location.hash:'/home?new')}</script>
 <meta name="description" content="Going Gold Vinyl turns your record collection into crates you flip through, a shelf you show off, and friends to dig with. Built on Discogs. Free, no ads, open source.">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#e8391f">
 <link rel="icon" href="/img/icon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/img/icon-180.png">
