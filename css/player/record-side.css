@@ -73,9 +73,3 @@
 .one.idle[data-view=now] .room{row-gap:16px}
 .one.idle[data-view=now] #bare h2{order:-2}.one.idle[data-view=now] .room>#rig{order:-1;width:min(100%,80vh);justify-self:center}.one.idle[data-view=now] #bare .bsearch{order:-1}
 }
-
-/* THROWAWAY MOCK: album and artist as plain text above smaller icons. */
-.one[data-view=now]:not(.spin) #ntop:not(:empty){flex-direction:column;align-items:flex-start;align-self:stretch;justify-self:stretch;gap:8px;min-width:0;max-width:100%}
-#ntop .nname{min-width:0;max-width:100%;line-height:1.3}#ntop .nname a{color:inherit;text-decoration:none}#ntop .nname b{display:block;font-size:20px;overflow-wrap:anywhere}#ntop .nname span{display:block;font-size:15px;opacity:.85}
-#ntop .nbtns{display:flex;gap:8px;align-items:center}#ntop .nbtns .shr{width:34px;height:34px}#ntop .nbtns .shr svg{width:17px;height:17px}#ntop .nbtns .dcp{gap:8px}#ntop .nbtns .dbg{width:34px;height:34px}#ntop .nbtns .dbg svg{width:17px;height:17px}
-.one[data-view=now] .room #nhd :is(.nlt,.nlm>span){display:none}
