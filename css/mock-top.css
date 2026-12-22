@@ -3,7 +3,7 @@
 #mrow .dcp{flex-direction:row}#mrow .dbg{width:44px;height:44px}
 body:not([data-view=now]) #mrow{display:none}
 @media(min-width:861px){
-body.one[data-view=now]:not(.spin) .room:has(>#mrow):has(>#nhd:not(:empty)){grid-template-columns:calc(41.86% - 37px) minmax(0,1fr);grid-template-rows:auto auto auto;row-gap:14px}
+body.one[data-view=now]:not(.spin) .room:has(>#mrow):has(>#nhd:not(:empty)){grid-template-columns:calc(41.86% - 44px) minmax(0,1fr);grid-template-rows:auto auto auto;row-gap:14px}
 body.one[data-view=now]:not(.spin) .room:has(>#mrow)>#mrow{grid-column:1/-1;grid-row:1}
 body.one[data-view=now]:not(.spin) .room:has(>#mrow)>#nhd:not(:empty){grid-column:1;grid-row:2}
 body.one[data-view=now]:not(.spin) .room:has(>#mrow):has(>#nhd:not(:empty))>#rig{grid-column:2;grid-row:2}
