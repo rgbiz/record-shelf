@@ -36,11 +36,11 @@
 }
 /* With a record on the player there's no "New here?" card: someone sent a link sees what anyone else would. */
 .one[data-view=now] .room:has(>#nhd:not(:empty)) #hello{display:none!important}
-/* A Now Playing link opens with the record on the platter and a play button over the whole turntable
-   (a page can't start music by itself). */
+/* A Now Playing link looks the same as a record that's playing, plus one play button on the turntable
+   (a page can't start music by itself). The whole turntable takes the tap. */
 /* Spotify opens the second section, so it doesn't need its own gap above. */
 .one[data-view=now]:not(.spin) .room>#now>#dock{margin-top:0}
-#npgo{position:absolute;inset:0;z-index:6;display:grid;place-items:center;border:0;padding:0;border-radius:2.6% / 3.6%;background:#0006;cursor:pointer}
+#npgo{position:absolute;inset:0;z-index:6;display:grid;place-items:center;border:0;padding:0;background:transparent;cursor:pointer}
 #npgo span{display:grid;place-items:center;width:clamp(76px,22%,128px);aspect-ratio:1;border-radius:50%;background:#ffcf3f;color:#241600;box-shadow:0 8px 30px #0008;transition:scale .15s}
 #npgo svg{width:50%;height:50%;margin-left:6%;fill:currentColor}
 #npgo:hover span,#npgo:focus-visible span{scale:1.07}#npgo:focus-visible{outline:3px solid #ffcf3f;outline-offset:2px}
