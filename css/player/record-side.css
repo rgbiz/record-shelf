@@ -1,7 +1,7 @@
 /* The turntable view: a side strip (collapse, Share, collection marks) and the record's details beside the player.
-   On a computer they sit left of the player, so the spinning record stays in view. On a phone or an upright tablet they sit above it. */
+   On a computer they and the player are the top section, and Spotify and the rest run full width below. On a phone or an upright tablet they sit above it. */
 #nhd{display:none}
-.one[data-view=now] #nhd{display:flex;align-items:flex-start;gap:14px;margin:0 0 16px;min-width:0}
+.one[data-view=now] #nhd{display:grid;grid-template-columns:44px minmax(0,1fr);align-content:start;column-gap:14px;margin:0 0 16px;min-width:0}
 .one[data-view=now] #nhd:empty{display:none}
 .one[data-view=now]:not(.spin) #space:has(#nhd:not(:empty)) #nowx{display:none}
 .nside{display:flex;flex-direction:column;align-items:center;gap:10px;flex:none;width:44px}
@@ -12,23 +12,25 @@
 .nside .dbg{width:40px;height:40px}.nside .dbg svg{width:22px;height:22px}
 .ninfo{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start}
 #nhd .nlc,#nhd .nlt{color:inherit;text-decoration:none}
-#nhd .nlc{display:block;width:min(210px,100%);margin-bottom:12px}#nhd .nlc .cov{width:100%}
+#nhd .nlc{display:block;width:min(210px,100%);margin-bottom:10px}#nhd .nlc .cov{width:100%}
 #nhd .nlt:hover b{text-decoration:underline}
 #nhd b{display:block;font-size:26px;line-height:1.15;overflow-wrap:anywhere}
 #nhd .nlm span{display:block;margin-top:3px;font-size:18px}#nhd small{display:block;opacity:.75;margin-top:5px}#nhd .io{opacity:1;font-weight:700}
-#nhd .nhw{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}#nhd .nhw .cab{flex:0 0 auto;font-size:13px;padding:8px 12px}#nhd .nhw .cab svg{width:16px;height:16px}
+#nhd .nhw{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}#nhd .nhw .cab{flex:0 0 auto;font-size:13px;padding:8px 10px}#nhd .nhw .cab svg{width:16px;height:16px}
 @media(min-width:861px){
-.one[data-view=now]:not(.spin) .room:not(:has(>#recap)):has(>#nhd:not(:empty)){display:grid;grid-template-columns:clamp(230px,27vw,350px) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:clamp(20px,3vw,40px);row-gap:0;align-items:start;max-width:1180px}
-.one[data-view=now]:not(.spin) .room:not(:has(>#recap))>#nhd:not(:empty){grid-column:1;grid-row:1/span 2;margin:0}
-.one[data-view=now]:not(.spin) .room:not(:has(>#recap)):has(>#nhd:not(:empty))>#rig{grid-column:2;grid-row:1;width:100%}
-.one[data-view=now]:not(.spin) .room:not(:has(>#recap)):has(>#nhd:not(:empty))>#now{grid-column:2;grid-row:2;min-width:0}
+.one[data-view=now]:not(.spin) .room:not(:has(>#recap)):has(>#nhd:not(:empty)){display:grid;grid-template-columns:clamp(290px,30vw,350px) minmax(0,1fr);grid-template-rows:auto auto;column-gap:clamp(20px,3vw,40px);row-gap:28px;align-items:start;max-width:1180px}
+.one[data-view=now]:not(.spin) .room:not(:has(>#recap))>#nhd:not(:empty){grid-column:1;grid-row:1;margin:0}
+.one[data-view=now]:not(.spin) .room:not(:has(>#recap)):has(>#nhd:not(:empty))>#rig{grid-column:2;grid-row:1;width:100%;align-self:center}
+.one[data-view=now]:not(.spin) .room:not(:has(>#recap)):has(>#nhd:not(:empty))>#now{grid-column:1/-1;grid-row:2;min-width:0}
 .one[data-view=now]:not(.spin) .room:not(:has(>#recap)):has(>#nhd:not(:empty))>#rig #deck{max-width:calc((100dvh - 190px)*1.389);margin:0 auto}
-.one[data-view=now]:not(.spin) .room>#nhd .nlc{width:min(260px,100%)}
+.one[data-view=now]:not(.spin) .room>#nhd .nlc{width:min(clamp(150px,19vw,260px),100%)}
 }
 /* With a record on the player there's no "New here?" card: someone sent a link sees what anyone else would. */
 .one[data-view=now] .room:has(>#nhd:not(:empty)) #hello{display:none!important}
 /* A Now Playing link opens with the record on the platter and a play button over the whole turntable
    (a page can't start music by itself). */
+/* Spotify opens the second section, so it doesn't need its own gap above. */
+.one[data-view=now]:not(.spin) .room>#now>#dock{margin-top:0}
 #npgo{position:absolute;inset:0;z-index:6;display:grid;place-items:center;border:0;padding:0;border-radius:2.6% / 3.6%;background:#0006;cursor:pointer}
 #npgo span{display:grid;place-items:center;width:clamp(76px,22%,128px);aspect-ratio:1;border-radius:50%;background:#ffcf3f;color:#241600;box-shadow:0 8px 30px #0008;transition:scale .15s}
 #npgo svg{width:50%;height:50%;margin-left:6%;fill:currentColor}
