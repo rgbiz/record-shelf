@@ -14,3 +14,8 @@ body.one[data-view=now]:not(.spin) .room:has(>#mrow) #nhd .nhw{margin-top:auto}
 @media(max-width:860px){
 body.one[data-view=now] .room:has(#dock iframe) #nhd .ninfo{display:none}
 }
+#info #msongs .itl{max-width:none}
+#info .msplit h4{margin:10px 0 0;font-size:16px}
+#info .msplit li::before{content:attr(data-p);min-width:24px}
+#info #msongs li{padding:9px 0}
+@media(min-width:861px){#info .msplit{display:grid;grid-template-columns:1fr 1fr;gap:0 36px;align-items:start}#info #msongs>.itl{columns:2;column-gap:36px}#info #msongs>.itl li{break-inside:avoid}}
