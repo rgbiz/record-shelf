@@ -32,7 +32,7 @@ artist|album|year|label|catalog_number|discogs_master_id|discogs_release_id|pres
 Then reply with exactly these three parts:
 1. A markdown link with the text "Open my records in Going Gold Vinyl" that goes to ${location.origin}/unbox#h= followed by the record lines (no header) joined with newlines and percent-encoded exactly like JavaScript's encodeURIComponent: space is %20, newline is %0A, | is %7C, & is %26. If you can run code, build the link with code. It is one link, however long.
 2. The same lines in ONE code block, with the header line above first.
-3. Only this line: "Tap the link and your records open in Going Gold Vinyl, ready to check and submit. If it doesn't, copy the code block and paste it in: on Snap your shelf, tap Paste the list instead."
+3. Only this line: "Tap the link and your records open in Going Gold Vinyl, ready to check and submit. If it doesn't, copy the code block and paste it in: on the Unbox page, tap Paste the list instead."
 
 Only include records I own from these photos. Don't invent IDs.`;
 // Unbox page (/unbox): its own linkable page, so anyone can log records with their AI. Two screens (Rob, Dec 21): first the walkthrough, then what good photos look like with your AI under them.
