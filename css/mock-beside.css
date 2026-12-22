@@ -7,19 +7,19 @@ body.mbeside[data-view=now] #nhd{display:none!important}
 #mbtn .cab{flex:0 0 auto;font-size:13px;padding:9px 11px;margin:0}#mbtn .cab svg{width:16px;height:16px}
 #mright{display:flex;flex-direction:column;justify-content:space-between;gap:12px;min-width:0}
 #mart{min-width:0}#mart iframe{display:block;border-radius:12px}#mart .cov{width:100%}
-#mbar{min-width:0}#mbar iframe{display:block;border-radius:12px}
+#mslim{min-width:0}#mslim iframe{display:block;border-radius:12px}
 body.mbeside[data-view=now] .room>#mright>#rig{width:100%!important;margin:0!important}
 body.mbeside[data-view=now] #mright #deck{margin:0!important;max-width:none!important;width:100%}
 @media(min-width:861px){
 body.mbeside[data-view=now] .room{display:grid!important;grid-template-columns:minmax(280px,2fr) minmax(0,3fr)!important;grid-template-rows:auto auto auto!important;column-gap:22px!important;row-gap:18px!important;align-items:stretch!important;max-width:none!important}
 body.mbeside[data-view=now] .room>#mart{grid-column:1;grid-row:1}
 body.mbeside[data-view=now] .room>#mright{grid-column:2;grid-row:1}
-body.mbeside[data-view=now] .room>#mbar{grid-column:1/-1;grid-row:2}
+body.mbeside[data-view=now] .room>#mslim{grid-column:1/-1;grid-row:2}
 body.mbeside[data-view=now] .room>#now{grid-column:1/-1!important;grid-row:3!important}
 }
 @media(max-width:860px){
 body.mbeside[data-view=now] .room>#mright{order:1}
 body.mbeside[data-view=now] .room>#mart{order:2;margin-top:14px}
-body.mbeside[data-view=now] .room>#mbar{order:3;margin-top:14px}
+body.mbeside[data-view=now] .room>#mslim{order:3;margin-top:14px}
 body.mbeside[data-view=now] .room>#now{order:4}
 }
