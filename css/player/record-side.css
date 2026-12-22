@@ -42,6 +42,8 @@
 .one[data-view=now]:not(.spin) .room>#rig{order:1;width:min(100%,80vh);margin-inline:auto;justify-self:center}
 .one[data-view=now]:not(.spin) .room>#nhd{order:2}
 .one[data-view=now]:not(.spin) .room>#now{order:3}
+/* a smaller cover, so the buttons and Spotify are on the first screen */
+.one[data-view=now]:not(.spin) #nhd .nlc{width:min(54vw,320px)}.one[data-view=now]:not(.spin) #nhd .nside{align-self:center}
 }
 /* With a record on the player there's no "New here?" card: someone sent a link sees what anyone else would. */
 .one[data-view=now] .room:has(>#nhd:not(:empty)) #hello{display:none!important}
