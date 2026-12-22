@@ -12,9 +12,7 @@ function lift(){if(!sndOn)return;try{ac??=new AudioContext();ac.resume();const t
   for(let n=14;n--;){const at=Math.random()*sr*.45|0,v=.15+Math.random()*.5;for(let j=0;j<40;j++)d[at+j]+=v*Math.exp(-j/8)*(j%2?-1:1)}
   const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();f.type='lowpass';f.frequency.setValueAtTime(5200,t);f.frequency.exponentialRampToValueAtTime(1400,t+.55);g.gain.value=.6;s.buffer=b;s.connect(f).connect(g).connect(ac.destination);s.start(t);
   const o=ac.createOscillator(),og=ac.createGain();o.frequency.setValueAtTime(72,t+.5);o.frequency.exponentialRampToValueAtTime(150,t+.58);og.gain.setValueAtTime(.0001,t+.49);og.gain.linearRampToValueAtTime(.4,t+.51);og.gain.exponentialRampToValueAtTime(.001,t+.64);o.connect(og).connect(ac.destination);o.start(t+.49);o.stop(t+.66)}catch(e){console.warn('No needle sound',e)}}
-const rot=$('.rot').animate([{rotate:'0deg'},{rotate:'360deg'}],{duration:1800,iterations:Infinity}),test=PREVIEW&&/[?&]still=1\b/.test(location.search),still=test||matchMedia('(prefers-reduced-motion:reduce)').matches;rot.pause();
-// Cast test, previews only (?still=1): nothing on the page keeps moving, to tell the redraw apart from the spinning itself.
-if(test)document.head.insertAdjacentHTML('beforeend','<style>*,::before,::after{animation:none!important}</style>');let ramp=0;
+const rot=$('.rot').animate([{rotate:'0deg'},{rotate:'360deg'}],{duration:1800,iterations:Infinity}),still=matchMedia('(prefers-reduced-motion:reduce)').matches;rot.pause();let ramp=0;
 function spin(to,ms){const me=++ramp,from=rot.playState==='paused'?0:rot.playbackRate,t0=performance.now();if(still)return;if(to)rot.play();const f=now=>{if(me!==ramp)return;const k=Math.min(1,Math.max(0,(now-t0)/ms)),v=from+(to-from)*k;if(v<.01&&k===1)return rot.pause();rot.playbackRate=Math.max(.001,v);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
 // Where the needle sits: how far into the whole album the music is, or time played when that isn't known.
 let along=null,hop=0,at0=REST;const groove=()=>OUT+(IN-OUT)*Math.min(1,Math.max(0,along??spun/24e5));
