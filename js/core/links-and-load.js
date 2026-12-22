@@ -14,7 +14,7 @@ const npPath=u=>u.replace('/album/','/now-playing/');
 // Opened from a Now Playing link: the record goes on the platter and the player opens, but nothing plays until it's tapped.
 // If something is already playing, that stays on, so there are never two.
 function npOpen(a){if(box.open)box.close();if(on||!a)return oneView('now');rack=a;keepOn(a);aura(a);$('#rec').innerHTML=disc(a.pressing,lab(a),a.id,'',inked(a));$('#rec').classList.add('in');face(a);$('#ready').hidden=true;
-  $('#npgo')?.remove();$('#rig').insertAdjacentHTML('beforeend','<button type="button" id="npgo">▶ Tap to play</button>');$('#npgo').onclick=()=>load(a);oneView('now');oneInfo();oneMini()}
+  $('#npgo')?.remove();$('#deck').insertAdjacentHTML('beforeend','<button type="button" id="npgo" aria-label="Play this record"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></button>');$('#npgo').onclick=e=>{e.stopPropagation();load(a)};oneView('now');oneInfo();oneMini()}
 async function load(a,as){if(inParty())return;if(a&&navigator.userActivation?.isActive)fyLike(a,'spin');just=as||null;if(said&&said===partyBye){said='';partyBye='';spUI()}
   // Once a session, before the first record: which player is it going to be?
   if(asking()){pend=a;box.open&&box.close();drawer.open&&drawer.close();if(on)await away();pend=a;
