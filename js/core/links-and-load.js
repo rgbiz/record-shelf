@@ -14,12 +14,23 @@ const npPath=u=>u.replace('/album/','/now-playing/');
 // Opened from a Now Playing link: the record goes on the platter and the player opens, but nothing plays until it's tapped.
 // If something is already playing, that stays on, so there are never two.
 function npOpen(a){if(box.open)box.close();if(on||!a)return oneView('now');rack=a;keepOn(a);aura(a);paint(a.bg,a.ink);$('#rec').innerHTML=disc(a.pressing,lab(a),a.id,'',inked(a));$('#rec').classList.add('in');face(a);$('#ready').hidden=true;
-  $('#npgo')?.remove();$('#deck').insertAdjacentHTML('beforeend','<button type="button" id="npgo" aria-label="Play this record"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></button>');$('#npgo').onclick=e=>{e.stopPropagation();load(a)};oneView('now');oneInfo();oneMini()}
+  oneView('now');oneInfo();preCue(a);oneMini()}
+// A record that's on the platter but not playing already has Spotify's slim player under it. Pressing play there plays that record.
+let PRE=null;
+function unpre(){const p=PRE;if(!p)return;PRE=null;p.dead=true;p.m?.kill()}
+function preCue(a){if(PRE?.a===a)return;unpre();if(on||!ONE||inParty()||!API||spinM()==='vinyl')return;const p=PRE={a};
+  p.m=onEmbed(a,x=>{p.x=x},d=>{if(p.dead)return;if(!p.run){if(d.isPaused||!(d.position>0))return;adopt(p)}if(p.run===run)heard(d)},()=>{})}
+// Playing started in the player that was already there: the record is now on, without swapping players.
+function adopt(p){const a=p.a,me=p.run=++run;PRE=null;spinSet('spotify');modeUI();uncue();short();quiet();fyLike(a,'spin');ducked=false;music={x:p.x,kill(){p.dead=true;p.m.kill()}};
+  on=a;rack=null;keepOn(a);sign2(a);spun=0;last=0;along=null;hop=0;at0=OUT;paint(a.bg,a.ink);$('#ny').hidden=youOwn(a);aura(a);face(a);oneInfo();$('#ctl').hidden=false;document.body.classList.add('has');appUI();
+  if(!playing){deck.classList.add('on');spin(1,900);setTimeout(()=>{if(me===run&&playing)deck.classList.add('down')},600)}}
 async function load(a,as){if(inParty())return;if(a&&navigator.userActivation?.isActive)fyLike(a,'spin');just=as||null;if(said&&said===partyBye){said='';partyBye='';spUI()}
   // Once a session, before the first record: which player is it going to be?
   if(asking()){pend=a;box.open&&box.close();drawer.open&&drawer.close();if(on)await away();pend=a;
     // The record you picked goes on the platter while the question is up, so a restored one never looks stuck there.
     if(ONE){rack=a;keepOn(a);aura(a);$('#rec').innerHTML=disc(a.pressing,lab(a),a.id,'',inked(a));$('#rec').classList.add('in');face(a);$('#ready').hidden=true;oneInfo();oneMini()}welcome();return lsnSheet(1)}
+  // The player that's already there can simply start.
+  if(PRE?.a===a&&PRE.x&&spinM()==='spotify'){const p=PRE;p.x.togglePlay();setTimeout(()=>{if(PRE===p&&!on)cue()},6000);return}
   const me=++run;uncue();short();$('#k').hidden=false;ducked=false;quiet();platter.src=HUSH;platter.play().catch(()=>{});music?.kill();music=null;box.open&&box.close();drawer.open&&drawer.close();scrollTo({top:0,behavior:'smooth'});
   const was0=on||rack,had=was0!==a&&was0;rack=null;if(playing){playing=false;lift()}deck.classList.remove('on','down');arm(REST);if(had)spin(0,600);const R=$('#rec');
   // With sound effects off, the music doesn't wait for the record swap or the needle drop. Both still animate alongside it.
@@ -33,7 +44,7 @@ async function load(a,as){if(inParty())return;if(a&&navigator.userActivation?.is
   // Some browsers, iPhones above all, won't let a page start the music. Then it has to be plain that the play button is theirs to press.
   for(let t=0,up=0;t<60&&me===run&&!playing&&!spun;t++){await wait(500);if(me!==run||playing||spun)return;if(none){if(t<9)continue;stop();$('#k').textContent='On the turntable';return}if(player&&++up>=(ios?2:7))return cue()}}
 // Points at the player from just above it, never on top of it.
-let oneAuto=0;function uncue(){$('#cue')?.remove();$('#npgo')?.remove()}
+let oneAuto=0;function uncue(){$('#cue')?.remove()}
 function cue(){uncue();if(ONE&&document.body.dataset.view!=='now'&&!document.body.classList.contains('rvon')&&matchMedia('(max-width:860px)').matches){oneView('now');oneAuto=1}const at=$('#tube')?$('.face'):$('#dock'),c=document.createElement('p');c.id='cue';c.setAttribute('role','status');c.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.500v15l12.500-7.500z"/></svg><span>${matchMedia('(pointer:coarse)').matches?'Tap':'Press'} play below to start the music</span><i aria-hidden="true">↓</i>`;at.before(c);$('#k').textContent='Ready to play';if(!box.open&&!drawer.open){const b=c.getBoundingClientRect();if(b.bottom+200>innerHeight||b.top<0)c.scrollIntoView({block:'center',behavior:still?'auto':'smooth'})}}
-async function away(){if(PARTY)return;if(on&&spSent.now)spinPost('off',on,spinM());spSent={};just=null;uncue();if(!box.open)sign2(null);const me=++run,was=playing;playing=false;ducked=false;music?.kill();music=null;on=null;keepOn(null);rack=null;$('#ready').hidden=true;sourceUI();if(was||deck.classList.contains('down')){stop();$('#k').textContent='Putting it away';await wait(1900);if(me!==run)return}document.body.classList.remove('has');deck.classList.remove('on','down');spin(0,300);arm(REST);$('#rec').classList.remove('in');aura();short();$('#dock').textContent='';$('#ctl').hidden=true;$('#ny').hidden=true;$('#cv').textContent='';$('#t').innerHTML='<span>Own the legends.</span> <span>Go gold.</span>';$('#w').textContent='';paint('#e8391f','#ffffff');label()}
+async function away(){if(PARTY)return;unpre();if(on&&spSent.now)spinPost('off',on,spinM());spSent={};just=null;uncue();if(!box.open)sign2(null);const me=++run,was=playing;playing=false;ducked=false;music?.kill();music=null;on=null;keepOn(null);rack=null;$('#ready').hidden=true;sourceUI();if(was||deck.classList.contains('down')){stop();$('#k').textContent='Putting it away';await wait(1900);if(me!==run)return}document.body.classList.remove('has');deck.classList.remove('on','down');spin(0,300);arm(REST);$('#rec').classList.remove('in');aura();short();$('#dock').textContent='';$('#ctl').hidden=true;$('#ny').hidden=true;$('#cv').textContent='';$('#t').innerHTML='<span>Own the legends.</span> <span>Go gold.</span>';$('#w').textContent='';paint('#e8391f','#ffffff');label()}
 $('#off').onclick=away;

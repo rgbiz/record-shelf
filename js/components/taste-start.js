@@ -91,10 +91,10 @@ async function tsCWork(){
   if(!--tsCW)tsCovKeep()}
 // One redraw for a run of artists dropped, keeping the scroll spot.
 function tsCRedraw(){clearTimeout(tsCRd);tsCRd=setTimeout(()=>{if(TS?.step!==2||room!=='flip')return;const y=$('#ts .tsin')?.scrollTop||0;tsDraw();tsSize();const i=$('#ts .tsin');if(i)i.scrollTop=y},250)}
-function tsDraw(){if(!TSD){tsData().then(()=>{if(room==='flip')fdDraw()});return body('<h2 class="sr">Home</h2><div class="ts"><p class="tsload">One moment</p></div>','fdpage')}
+function tsDraw(){if(!TSD){tsData().then(()=>{if(room==='flip')fdDraw()});return body('<h2 class="sr">Discover</h2><div class="ts"><p class="tsload">One moment</p></div>','fdpage')}
   TS??={step:1,g:[],s:[],a:[],add:[],e:[],d:{},more:false};TS.d??={};const chip=(k,v,label,on,off)=>`<button type="button" class="tsc${on?' on':''}" data-ts="${k}" data-v="${esc(v)}" aria-pressed="${on}"${off?' aria-disabled="true"':''}>${esc(label)}</button>`;
   if(TS.step===2){
-    body(`<h2 class="sr">Home</h2><div class="ts" id="ts"><div class="tsin">
+    body(`<h2 class="sr">Discover</h2><div class="ts" id="ts"><div class="tsin">
     <h3 class="tsh">Who do you like?</h3><p class="tsp">Tap any you’re into. It tells us your sound and your era.</p>
     ${TS.g.map(id=>{const D=tsDecs(id),on=TS.d[id];return`<section class="tsg"><h4>${esc(tsName(id))}</h4>${D.length?`<div class="tsdr" role="group" aria-label="${esc(tsName(id))} by decade">${[['mix','Mix'],...D].map(([k,l])=>chip('d',id+'|'+k,l,k==='mix'?!on:on===k)).join('')}</div>`:''}<div class="tsas">${tsArtists(id).map(a=>tsTile(a,TS.a.includes(a.id),'a',a.id)).join('')}</div></section>`}).join('')}
     <section class="tsg"><h4>Someone else?</h4>${TS.add.length?`<div class="tsas">${TS.add.map((a,i)=>tsTile(a,true,'rm',i)).join('')}</div>`:''}
@@ -103,7 +103,7 @@ function tsDraw(){if(!TSD){tsData().then(()=>{if(room==='flip')fdDraw()});return
     <div class="tsbar"><button type="button" class="btn tsgo" data-ts="go">Start digging</button><button type="button" class="lk tsskip" data-ts="back">Back to genres</button></div></div>`,'fdpage');return tsTileCovers()}
   const top=TSD.top.filter(id=>crates.some(c=>c.id===id)),rest=crates.filter(c=>c.five&&!top.includes(c.id)).map(c=>c.id),
     full=TS.g.length>=TS_MAX,gch=id=>chip('g',id,tsName(id),TS.g.includes(id),full&&!TS.g.includes(id)),shown=[...top,...(TS.more?rest:TS.g.filter(id=>rest.includes(id)))];
-  body(`<h2 class="sr">Home</h2><div class="ts" id="ts"><div class="tsin">
+  body(`<h2 class="sr">Discover</h2><div class="ts" id="ts"><div class="tsin">
     <h3 class="tsh">What do you spin?</h3><p class="tsp">Pick your genres, then a few artists, and your first records will fit. Your swipes take it from there.</p>
     <section class="tsg"><h4>Genres <small>${TS.g.length?`${TS.g.length} of ${TS_MAX}`:`pick up to ${TS_MAX}`}</small></h4><div class="tscs">${shown.map(gch).join('')}${TS.more?'':`<button type="button" class="tsc tsmore" data-ts="more">More genres</button>`}</div></section></div>
     <div class="tsbar"><button type="button" class="btn tsgo" data-ts="next"${TS.g.length?'':' disabled'}>${TS.g.length?'Next: pick artists':'Pick a genre to start'}</button><button type="button" class="lk tsskip" data-ts="skip">Skip, show me anything</button></div></div>`,'fdpage')}

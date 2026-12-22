@@ -1,5 +1,5 @@
-/* The turntable view: a side strip (collapse, Share, collection marks) and the record's details beside the player.
-   On a computer they and the player are the top section, and Spotify and the rest run full width below. On a phone or an upright tablet they sit above it. */
+/* The turntable view. On a computer the cover, its buttons and the icons (collapse, Share, collection marks) sit beside the player, and
+   Spotify and the rest run full width below. On a phone or an upright tablet they stack under the player. */
 #nhd{display:none}
 .one[data-view=now] #nhd{display:grid;grid-template-columns:44px minmax(0,1fr);align-content:start;column-gap:14px;margin:0 0 16px;min-width:0}
 .one[data-view=now] #nhd:empty{display:none}
@@ -17,30 +17,54 @@
 #nhd b{display:block;font-size:26px;line-height:1.15;overflow-wrap:anywhere}
 #nhd .nlm span{display:block;margin-top:3px;font-size:18px}#nhd small{display:block;opacity:.75;margin-top:5px}#nhd .io{opacity:1;font-weight:700}
 #nhd .nhw{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}#nhd .nhw .cab{flex:0 0 auto;font-size:13px;padding:8px 10px}#nhd .nhw .cab svg{width:16px;height:16px}
+#nhd .nhw{flex-wrap:nowrap}#nhd .nhw .cab{flex:1 1 auto;min-width:0;justify-content:center;white-space:nowrap;font-size:12px;padding:9px 6px;gap:4px}#nhd .nhw .cab svg{width:14px;height:14px}
+.one[data-view=now] #nhd:not(:empty){display:flex;flex-direction:column;gap:10px;margin:0;min-width:0;container-type:inline-size}
+#nhd .ninfo{flex:none;align-items:stretch}#nhd .nlc{width:100%;margin:0 auto}#nhd .nlc+.nlt{margin-top:10px}#nhd .nhw{margin:0}
+#nhd .nside{flex-direction:row;width:auto;align-self:flex-start}#nhd .nside .dcp{flex-direction:row}#nhd .nside .dbg{width:44px;height:44px}
+@container (max-width:229px){#nhd .nhw .cab svg{display:none}}
+/* Spotify's own bar says what the record is, so the title isn't written out again above it. */
+.one[data-view=now] .room:has(#dock iframe) #nhd :is(.nlt,.nlm>span,.nlm>small:not(.io)){display:none}
+.mcard{background:#00000024;border-radius:14px;padding:16px 20px;margin:0 0 8px}.mcard h3{margin:0 0 8px}.mcard small{display:block;opacity:.75;margin:0 0 8px}.mcard p{margin:0 0 8px}.mcard p:last-child{margin:0}
 @media(min-width:861px){
-.one[data-view=now]:not(.spin) .room:not(:has(>#recap)):has(>#nhd:not(:empty)){display:grid;grid-template-columns:minmax(250px,1fr) minmax(0,1.9fr);grid-template-rows:auto auto;column-gap:clamp(18px,2.4vw,40px);row-gap:28px;align-items:start;max-width:none}
-.one[data-view=now]:not(.spin) .room:not(:has(>#recap))>#nhd:not(:empty){grid-column:1;grid-row:1;margin:0}
-.one[data-view=now]:not(.spin) .room:not(:has(>#recap)):has(>#nhd:not(:empty))>#rig{grid-column:2;grid-row:1;width:100%;align-self:center}
+/* The player takes two thirds, and the cover, buttons and icons beside it end level with it. Spotify runs full width under both. */
+.one[data-view=now]:not(.spin) .room:not(:has(>#recap)):has(>#nhd:not(:empty)){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);grid-template-rows:auto auto;column-gap:22px;row-gap:16px;align-items:stretch;max-width:calc((100dvh - 200px)*2.1)}
+.one[data-view=now]:not(.spin) .room:not(:has(>#recap))>#nhd:not(:empty){grid-column:1;grid-row:1;padding:3px 0;box-sizing:border-box}
+.one[data-view=now]:not(.spin) .room:not(:has(>#recap)):has(>#nhd:not(:empty))>#rig{grid-column:2;grid-row:1;width:100%;margin:0;align-self:start}
 .one[data-view=now]:not(.spin) .room:not(:has(>#recap)):has(>#nhd:not(:empty))>#now{grid-column:1/-1;grid-row:2;min-width:0}
-.one[data-view=now]:not(.spin) .room:not(:has(>#recap)):has(>#nhd:not(:empty))>#rig #deck{max-width:calc((100dvh - 190px)*1.389);margin:0 auto}
-/* the cover fills its column, but never so tall that the top section runs off the screen */
-.one[data-view=now]:not(.spin) .room>#nhd .nlc{width:min(100%,calc(100dvh - 310px));min-width:150px}
-.one[data-view=now]:not(.spin) main{max-width:1760px}
+.one[data-view=now]:not(.spin) .room:not(:has(>#recap)):has(>#nhd:not(:empty))>#rig #deck{max-width:none;margin:0}
+/* a narrow window shrinks the cover so the column still ends level with the player */
+.one[data-view=now]:not(.spin) #nhd .nlc{width:min(100%,calc(141.6cqw - 106px))}
+.one[data-view=now]:not(.spin) #nhd .nside{margin-top:auto}
 }
-/* Phones and upright tablets stack too, so the title sits beside the cover and the play button shows without scrolling. */
+/* Phones and upright tablets stack: the player, then the cover, buttons and icons, then Spotify. */
 @media(max-width:860px){
-.ninfo{display:grid;grid-template-columns:min(200px,44%) minmax(0,1fr);column-gap:clamp(12px,3vw,20px);align-content:start;align-items:start}
-.ninfo .nlc{grid-row:1/3;margin:0}#nhd .ninfo .nlc{width:100%;margin:0}.ninfo .nlt{grid-column:2}.ninfo .nlm{grid-column:2}
-.ninfo{grid-template-rows:auto 1fr}
-.one[data-view=now]:not(.spin) #rig{width:min(100%,80vh);margin-inline:auto;justify-self:center}
+.one[data-view=now]:not(.spin) .room:has(>#nhd:not(:empty)){row-gap:14px}
+.one[data-view=now]:not(.spin) .room>#rig{order:1;width:min(100%,80vh);margin-inline:auto;justify-self:center}
+.one[data-view=now]:not(.spin) .room>#nhd{order:2}
+.one[data-view=now]:not(.spin) .room>#now{order:3}
 }
 /* With a record on the player there's no "New here?" card: someone sent a link sees what anyone else would. */
 .one[data-view=now] .room:has(>#nhd:not(:empty)) #hello{display:none!important}
-/* A Now Playing link looks the same as a record that's playing, plus one play button on the turntable
-   (a page can't start music by itself). The whole turntable takes the tap. */
 /* Spotify opens the second section, so it doesn't need its own gap above. */
 .one[data-view=now]:not(.spin) .room>#now>#dock{margin-top:0}
-#npgo{position:absolute;inset:0;z-index:6;display:grid;place-items:center;border:0;padding:0;background:transparent;cursor:pointer}
-#npgo span{display:grid;place-items:center;width:clamp(76px,22%,128px);aspect-ratio:1;border-radius:50%;background:#ffcf3f;color:#241600;box-shadow:0 8px 30px #0008;transition:scale .15s}
-#npgo svg{width:50%;height:50%;margin-left:6%;fill:currentColor}
-#npgo:hover span,#npgo:focus-visible span{scale:1.07}#npgo:focus-visible{outline:3px solid #ffcf3f;outline-offset:2px}
+/* Home with nothing on: the Start here crate beside an empty player, as tall as the player. */
+#bare{display:none}#pickrec{position:absolute;left:40%;top:50%;translate:-50% -50%;z-index:6;border:0;font:inherit;font-weight:700;background:#ffcf3f;color:#241600;padding:12px 18px;border-radius:999px;box-shadow:0 8px 30px #0006;white-space:nowrap;cursor:pointer}
+.one.bare[data-view=now] .room>:is(#now,#nhd,#hello){display:none!important}
+.one.bare[data-view=now] #space #nowx{display:none}
+.one.bare[data-view=now] #bare{display:contents}
+#bare h2{margin:0;font-size:22px;padding-bottom:14px;border-bottom:1px solid #ffffff3d}
+#bare .crates{display:block;padding:0;margin:0}#bare .crate{width:100%;margin:0}
+#bare .bsearch{display:flex;gap:8px;min-width:0}#bare input{flex:1 1 auto;min-width:0;font:inherit;font-size:16px;padding:11px 16px;border:0;border-radius:999px;background:#fff;color:#111}#bare .bsearch .btn{flex:none;margin:0;font-size:14px}
+@media(min-width:861px){
+.one.bare[data-view=now] .room{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);grid-template-rows:auto auto auto;column-gap:22px;row-gap:16px;align-items:start;max-width:calc((100dvh - 200px)*2.1)}
+.one.bare[data-view=now] #bare h2{grid-column:1/-1;grid-row:1}
+.one.bare[data-view=now] #bare .crates{grid-column:1;grid-row:2}
+.one.bare[data-view=now] #bare .bsearch{grid-column:1;grid-row:3}
+.one.bare[data-view=now] .room>#rig{grid-column:2;grid-row:2;width:100%;margin:0}
+.one.bare[data-view=now] .room>#rig #deck{max-width:none;margin:0}
+.one.bare[data-view=now] #bare .bin{aspect-ratio:1/1.416;margin:3px 0}.one.bare #bare .bin .pk{margin-top:-5.6%}.one.bare #bare .front{height:40%}
+}
+@media(max-width:860px){
+.one.bare[data-view=now] .room{row-gap:16px}
+.one.bare[data-view=now] #bare h2{order:-2}.one.bare[data-view=now] .room>#rig{order:-1;width:min(100%,80vh);justify-self:center}
+}

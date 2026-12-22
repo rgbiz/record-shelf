@@ -7,7 +7,7 @@ const appleOf=a=>{const h=a.hear||a;if(a.appleId)return Promise.resolve(a.appleI
 function facts(a,tube){const k=a.id+(tube?'|yt':'');if(!API)return Promise.resolve({videos:[]});if(!known2.has(k))known2.set(k,(tube?appleOf(a):Promise.resolve('')).then(ap=>fetch('/api/listen?'+new URLSearchParams({...a.hear||{artist:a.artist,title:a.title},.../^[A-Za-z0-9]{22}$/.test(a.spotify||'')&&{id:a.spotify},...tube&&{on:'youtube'},...ap&&{apple:ap}}))).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>{known2.delete(k);return{videos:[],busy:true}}));return known2.get(k).then(d=>{if(d.busy)known2.delete(k);if(!a.spotify&&d.spotify?.id){a.spotify=d.spotify.id;a.cover||=d.spotify.cover}return d})}
 const tubeApi=()=>ytReady??=new Promise((ok,no)=>{if(window.YT?.Player)return ok();window.onYouTubeIframeAPIReady=ok;const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=()=>{ytReady=null;no()};document.head.append(s)});
 // One mode, one player, with that service's own controls and none of ours. Spotify mode is Spotify's own embed, left exactly as Spotify ships it. YouTube mode is YouTube's.
-const stereo=(a,ready,upd,none)=>(spinM()==='vinyl'?onVinyl:mode()==='youtube'?onTube:onEmbed)(a,ready,upd,none);
+const stereo=(a,ready,upd,none)=>(unpre(),spinM()==='vinyl'?onVinyl:mode()==='youtube'?onTube:onEmbed)(a,ready,upd,none);
 // Turntable mode: your own record makes the music, so nothing plays here. The record spins and the needle follows the album's running time.
 function onVinyl(a,ready,upd){const dock=$('#dock');let dead=false,p=false,t=0,at=0,len=0,g=null,tk=0,drawn='';const f0=along||0;
   const draw=()=>{if(dead)return;const s=g&&g.find(x=>t<x.from+x.len)||g?.[g.length-1],k=p+'|'+(s?.id||'');if(k===drawn)return;drawn=k;
@@ -25,7 +25,7 @@ function onEmbed(a,ready,upd,none){const dock=$('#dock');let dead=false,b=null;d
   // Spotify doesn't say "this is a preview", but a preview's length doesn't match any song on the album. Speak up once the first one ends.
   let real=[],clip='',at=0,told=false;const isClip=d=>d.duration>0&&d.duration<=30700&&(real.length?!real.some(x=>Math.abs(x-d.duration)<1500):d.duration>=28500);
   const hear=d=>{if(dead)return;const t=d.position||0,u=d.playingURI||'x';if(clip&&!told&&(u!==clip||t<at-1500||d.isPaused&&(!t||t>=d.duration-900))){told=true;short('clip')}if(!d.isPaused&&t>0)clip=isClip(d)?u:'';at=t;upd({...d,frac:spot(a,d)})};
-  facts(a).then(d=>{if(dead)return;if(!a.spotify){dock.textContent='';short(d.nokey?'nokey':d.busy?'busy':'spotify');return none()}real=(d.spotify?.tracks||[]).map(x=>x.ms);b=embed(dock,a,352,x=>!dead&&ready(x),hear)});
+  facts(a).then(d=>{if(dead)return;if(!a.spotify){dock.textContent='';short(d.nokey?'nokey':d.busy?'busy':'spotify');return none()}real=(d.spotify?.tracks||[]).map(x=>x.ms);b=embed(dock,a,ONE&&!inParty()?80:352,x=>!dead&&ready(x),hear)});
   return{kill(){dead=true;b?.kill();dock.textContent=''}}}
 const clock=s=>`${Math.floor(s/60)}:${String(Math.round(s)%60).padStart(2,'0')}`;
 function onTube(a,ready,upd,none){const dock=$('#dock');let dead=false,tube=null,tick=0;dock.textContent='Finding it on YouTube';const film=on=>{document.querySelector('.face').classList.toggle('film',on);if(!on)$('#cv').innerHTML=cover(a,'wrap')};
