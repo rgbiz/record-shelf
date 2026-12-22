@@ -53,8 +53,10 @@ const tsEnough=()=>dg2().length>=TS_ALB||tasteN()>=TS_REC||tasteN()+(flipMem().n
 const tsSpread=()=>{try{fyT=null;return[...fyTaste().sty].filter(([k,v])=>v>=1&&!FY_BROAD.has(k)).length}catch{return 0}};
 const tsKnown=()=>tsEnough()&&tsSpread()>=TS_SPREAD;
 const tsName=id=>crates.find(c=>c.id===id)?.name||id;
-// New to Discover: nothing to go on yet, and they haven't answered (or skipped) this screen.
-function tsNeed(){if(tsForce)return true;if(SAFE.get(TSK)||tsEnough())return false;const m=flipMem();return!Object.keys(m.a||{}).length&&!Object.keys(m.s||{}).length&&!(m.pile||[]).length}
+// The start screen shows until they answer or skip it, or we already know 25 things (tsEnough). Playing or opening a record doesn't count
+// (Rob, Dec 22: one play on the turntable was enough to skip it). A shared /discover link shows its record first; the screen waits for next time.
+// Signed in with the shelf not read yet, any activity skips it, so a big collection never flashes this screen.
+function tsNeed(){if(tsForce)return true;if(SAFE.get(TSK)||tsEnough()||FD?.l.some(x=>x.seed))return false;if(!me||mine.length)return true;const m=flipMem();return!Object.keys(m.a||{}).length&&!Object.keys(m.s||{}).length&&!(m.pile||[]).length}
 // Two steps (Rob, Dec 20): genres first (up to 5), then artists. Artists beat sub-genre labels: people know Shania and Stapleton, not "Outlaw" vs
 // "Americana", and one artist tap tells us the sub-genre and the era at once. About 9 artists per genre, spread over its sub-genres, from the
 // starter shelf, shown as album covers. A genre can hand-pick its tiles (tile in starters.json, newest first for country); those come first. "Add an artist" finds anyone else (Apple's catalog).
