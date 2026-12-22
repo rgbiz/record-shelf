@@ -4,7 +4,7 @@ const startCrate=()=>{const L=[...all.values()].filter(a=>a.listed);return{id:'s
 // Home is the player. A record that was on is cued again, ready to play.
 function goHome(){if(box.open)box.close();if(!on&&rack)return npOpen(rack);oneView('now');scrollTo({top:0,behavior:'auto'})}
 function goSearch(q){enter('store');oneView('browse');if(q){$('#q').value=q.slice(0,120);search(true)}scrollTo({top:0,behavior:'auto'})}
-function bareUI(none){const bare=none&&ONE&&!PARTY&&!PROF;document.body.classList.toggle('bare',bare);$('#pickrec')?.remove();if(!bare||!all.size)return;
+function bareUI(none){const bare=none&&ONE&&!PARTY&&!PROF;document.body.classList.toggle('idle',bare);$('#pickrec')?.remove();if(!bare||!all.size)return;
   $('#deck').insertAdjacentHTML('beforeend','<button type="button" id="pickrec">Pick a record</button>');$('#pickrec').onclick=e=>{e.stopPropagation();$('#bare input')?.focus()};
   if($('#bare'))return;const c=startCrate();
   $('.room').insertAdjacentHTML('beforeend',`<section id="bare" aria-label="Pick a record"><h2>Nothing on yet. What do you want to hear?</h2><div class="crates">${crateTile(c,c.l,'').replace('data-c="','data-start="')}</div><form class="bsearch" role="search"><input type="search" name="q" placeholder="Search albums or artists" aria-label="Search albums or artists" autocomplete="off" enterkeyhint="search"><button type="submit" class="btn">Search</button></form></section>`);

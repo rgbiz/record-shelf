@@ -49,22 +49,22 @@
 .one[data-view=now]:not(.spin) .room>#now>#dock{margin-top:0}
 /* Home with nothing on: the Start here crate beside an empty player, as tall as the player. */
 #bare{display:none}#pickrec{position:absolute;left:40%;top:50%;translate:-50% -50%;z-index:6;border:0;font:inherit;font-weight:700;background:#ffcf3f;color:#241600;padding:12px 18px;border-radius:999px;box-shadow:0 8px 30px #0006;white-space:nowrap;cursor:pointer}
-.one.bare[data-view=now] .room>:is(#now,#nhd,#hello){display:none!important}
-.one.bare[data-view=now] #space #nowx{display:none}
-.one.bare[data-view=now] #bare{display:contents}
+.one.idle[data-view=now] .room>:is(#now,#nhd,#hello){display:none!important}
+.one.idle[data-view=now] #space #nowx{display:none}
+.one.idle[data-view=now] #bare{display:contents}
 #bare h2{margin:0;font-size:22px;padding-bottom:14px;border-bottom:1px solid #ffffff3d}
 #bare .crates{display:block;padding:0;margin:0}#bare .crate{width:100%;margin:0}
 #bare .bsearch{display:flex;gap:8px;min-width:0}#bare input{flex:1 1 auto;min-width:0;font:inherit;font-size:16px;padding:11px 16px;border:0;border-radius:999px;background:#fff;color:#111}#bare .bsearch .btn{flex:none;margin:0;font-size:14px}
 @media(min-width:861px){
-.one.bare[data-view=now] .room{display:grid;width:100%;box-sizing:border-box;grid-template-columns:minmax(0,1fr) minmax(0,2fr);grid-template-rows:auto auto auto;column-gap:22px;row-gap:16px;align-items:start;max-width:calc((100dvh - 200px)*2.1)}
-.one.bare[data-view=now] #bare h2{grid-column:1/-1;grid-row:1}
-.one.bare[data-view=now] #bare .crates{grid-column:1;grid-row:2}
-.one.bare[data-view=now] #bare .bsearch{grid-column:1;grid-row:3}
-.one.bare[data-view=now] .room>#rig{grid-column:2;grid-row:2;width:100%;margin:0}
-.one.bare[data-view=now] .room>#rig #deck{max-width:none;margin:0}
-.one.bare[data-view=now] #bare .bin{aspect-ratio:1/1.416;margin:3px 0}.one.bare #bare .bin .pk{margin-top:-5.6%}.one.bare #bare .front{height:40%}
+.one.idle[data-view=now] .room{display:grid;width:100%;box-sizing:border-box;grid-template-columns:minmax(0,1fr) minmax(0,2fr);grid-template-rows:auto auto auto;column-gap:22px;row-gap:16px;align-items:start;max-width:calc((100dvh - 200px)*2.1)}
+.one.idle[data-view=now] #bare h2{grid-column:1/-1;grid-row:1}
+.one.idle[data-view=now] #bare .crates{grid-column:1;grid-row:2}
+.one.idle[data-view=now] #bare .bsearch{grid-column:1;grid-row:3}
+.one.idle[data-view=now] .room>#rig{grid-column:2;grid-row:2;width:100%;margin:0}
+.one.idle[data-view=now] .room>#rig #deck{max-width:none;margin:0}
+.one.idle[data-view=now] #bare .bin{aspect-ratio:1/1.416;margin:3px 0}.one.idle #bare .bin .pk{margin-top:-5.6%}.one.idle #bare .front{height:40%}
 }
 @media(max-width:860px){
-.one.bare[data-view=now] .room{row-gap:16px}
-.one.bare[data-view=now] #bare h2{order:-2}.one.bare[data-view=now] .room>#rig{order:-1;width:min(100%,80vh);justify-self:center}
+.one.idle[data-view=now] .room{row-gap:16px}
+.one.idle[data-view=now] #bare h2{order:-2}.one.idle[data-view=now] .room>#rig{order:-1;width:min(100%,80vh);justify-self:center}
 }
