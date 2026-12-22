@@ -27,9 +27,9 @@
 .one[data-view=now]:not(.spin) .room>#nhd .nlc{width:min(100%,calc(100dvh - 310px));min-width:150px}
 .one[data-view=now]:not(.spin) main{max-width:1760px}
 }
-/* An upright tablet stacks too, so the title sits beside the cover and the player takes the full width. */
-@media(min-width:600px) and (max-width:860px){
-.ninfo{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);column-gap:20px;align-content:start;align-items:start}
+/* Phones and upright tablets stack too, so the title sits beside the cover and the play button shows without scrolling. */
+@media(max-width:860px){
+.ninfo{display:grid;grid-template-columns:min(200px,44%) minmax(0,1fr);column-gap:clamp(12px,3vw,20px);align-content:start;align-items:start}
 .ninfo .nlc{grid-row:1/3;margin:0}#nhd .ninfo .nlc{width:100%;margin:0}.ninfo .nlt{grid-column:2}.ninfo .nlm{grid-column:2}
 .ninfo{grid-template-rows:auto 1fr}
 .one[data-view=now]:not(.spin) #rig{width:min(100%,80vh);margin-inline:auto;justify-self:center}
