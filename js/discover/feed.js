@@ -17,7 +17,8 @@ const fdMuted=()=>!!SAFE.get(FD_MUTE);
 const fdHeld=clipHeld,fdHold=clipHold;
 // Home's feed is only "on" while you can see it. On the turntable (Play full album) it's off, so the page scrolls, the arrow keys scroll,
 // and nothing in the feed plays or counts a listen behind the album (Rob, Dec 20: "Play full album should exit discover mode").
-const fdLive=()=>!!(FD?.el?.isConnected&&room==='flip'&&!document.hidden&&document.body.dataset.view!=='now');
+const fdGone=()=>{const v=document.body.dataset.view;return v&&v!=='browse'||document.body.classList.contains('rvon')};
+const fdLive=()=>!!(FD?.el?.isConnected&&room==='flip'&&!document.hidden&&!fdGone());
 const fdAu=()=>FD.au=clipAudio();
 function fdHush(){if(FD?.au){FD.au.pause();FD.tok=(FD.tok||0)+1}}
 
@@ -110,8 +111,9 @@ function fdHear(a){FD.hearT=setTimeout(()=>{const au=FD?.au;if(FD.l[FD.i]?.a===a
 function fdUnblock(){if(!FD?.blocked)return;FD.blocked=0;fdPill(0);if(FD.au&&!fdMuted()&&!fdHeld()){FD.au.muted=false;FD.au.play().catch(()=>{if(!FD?.au)return;FD.au.muted=true;FD.blocked=1;FD.au.play().catch(()=>{})})}}
 function fdMute(off){SAFE.set(FD_MUTE,off?1:null);if(FD?.au){FD.au.muted=off;if(!off&&FD.au.paused&&FD.au.src&&!fdHeld())FD.au.play().catch(()=>{})}fdPill(0);fdTop()}
 document.addEventListener('visibilitychange',()=>{if(!FD?.au)return;if(document.hidden)FD.au.pause();else if(fdLive()&&FD.au.src&&!fdHeld())FD.au.play().catch(()=>{})});
-// Leaving Home stops the preview.
+// Leaving Discover, by any door (another tab, the player, a record's page or a crate over it), stops the preview. Coming back starts it again.
 new MutationObserver(()=>{if(FD?.au&&!FD.au.paused&&!fdLive())fdHush();if(typeof svDotUI==='function')svDotUI()}).observe($('#in'),{childList:true});
+let fdWas=false;new MutationObserver(()=>{const gone=!!fdGone();if(gone===fdWas)return;fdWas=gone;if(gone)fdHush();else if(fdLive())setTimeout(fdBack)}).observe(document.body,{attributes:true,attributeFilter:['data-view','class']});
 
 // Want it and Own it. Tapping the lit one again takes it back off. A mark moves on to the next record, the way a crate flip does.
 function fdMark(j,k){const x=FD.l[j],a=x?.a;if(!a)return;let m=flipMem(),was=fl.mark?.get(a.id);
