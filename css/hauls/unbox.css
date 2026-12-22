@@ -40,9 +40,20 @@ body:not(.one) .pileb,.guest .pileb{display:none!important}.pileb{position:relat
 /* Unbox page and its header button (icon + "Unbox"; icon only on the narrowest phones). */
 .unbxb{display:none!important}.one:not(.guest) .top .rooms .unbxb{display:inline-flex!important;flex:0 0 auto!important;gap:6px;padding-inline:12px 14px}.unbxb .ubl{font-weight:700;font-size:15px}@media(max-width:380px){.unbxb .ubl{display:none}.one:not(.guest) .top .rooms .unbxb{padding-inline:12px}}
 .unb.ubp{margin:0;max-width:684px;padding:0 22px 24px}@media(max-width:700px){.unb.ubp{padding:0 16px 20px}}.ubp>.note{padding:0 0 14px;max-width:none}
-/* Unbox page: the AI buttons inside step 1 */
-.ubst .aibin{border:0;padding:10px 0 2px;margin:0}.ubst .aibin .aibb{margin-left:0}.ubst li>span{min-width:0}.ubpaste{margin:14px 0 0}
+/* Unbox page: what will happen, then pick your AI (the steps and their animations are in components/unbox-demo.css). */
+#in>.ptl:has(+.ubp){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0;padding:0}.unb.ubp{margin:0 auto;max-width:504px;padding-top:16px}
+.ubd-h{font:400 24px/1.2 "Dela Gothic One","Arial Black",sans-serif;margin-top:0;margin-bottom:12px}
+.ubd-go{display:block;width:100%;border:0;border-radius:99px;padding:14px;font:700 16px/1 inherit;text-align:center;background:#ffcf3f;color:#241600;cursor:pointer}
+.ubx-bk{margin:0 0 14px;padding:7px 14px;border:1.5px solid #ffffff66;border-radius:99px;background:none;color:inherit;font:700 13.5px/1.2 inherit;cursor:pointer}
+.ubx .ubd-h{margin-bottom:6px}.ubx-sub{margin:0 0 14px;font-size:15px;opacity:.85}
+.ubx-aib{padding:16px 14px;border-radius:16px;background:#fff;color:#181818;text-align:left}
+.ubx .ubx-aib .aibb{margin:0;align-items:center;gap:8px}.ubx-aib .aibt.aic{width:46px;height:46px;box-shadow:inset 0 0 0 1.5px #0003}
+.ubx .ubx-aib .aipop{margin:12px 0 0}.ubx .ubx-aib .aisay{margin:8px 0 0}.ubx .ubx-aib .aisay:empty{display:none}.ubx .ubx-aib>.ubx-free{margin:12px 0 0;font-size:13.5px;opacity:1}
+.ubx-oth{margin:18px 0 8px;font-size:13px;font-weight:700;opacity:.65;text-align:center}.ubx .ubx-alt{justify-content:center;margin:0}
+.ubx-phone{display:flex;gap:18px;align-items:center;margin-top:20px;background:#ffcf3f;color:#181818;border-radius:14px;padding:14px 18px}.ubx-phone img{width:104px;height:104px;flex:none;border-radius:8px}.ubx-phone p{margin:0;font-size:15px;line-height:1.4}.ubx-phone b{display:block;font-size:19px}
+.ubx-ph{display:none}
+@media(max-width:700px){.ubx-phone,.ubx-dk{display:none}.ubx-ph{display:inline}}
+.ubp>.hgo{display:flex;width:max-content;margin:14px auto 0}
 
-.ubpbox{display:grid;gap:10px;margin-top:10px}.ubpbox textarea{width:100%;font:14px/1.4 ui-monospace,monospace;padding:10px;border-radius:10px;border:1px solid #ffffff33;background:#ffffff0d;color:inherit;resize:vertical}.ubpbox .btn{justify-self:start;background:#ffcf3f;color:#111}.ubpbox .ubsay{margin:0;font-size:14px;color:#ffcf3f}.ubpbox .ubsay:empty{display:none}
 /* A haul's whole crate: Activity's sideways row, on top. Records still saving fade, and each says why. */
 .pact.hwh{margin:0 0 6px;display:block}.hwh .rec.wait{opacity:.6}.hwh .rec .uw{display:block;font:700 11px/1.3 inherit;font-style:normal;text-transform:uppercase;letter-spacing:.06em;color:#ffcf3f;margin-top:4px}.pact.hwh .hgo{margin-top:4px;width:auto}

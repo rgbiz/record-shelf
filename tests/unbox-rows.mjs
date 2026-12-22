@@ -22,3 +22,7 @@ const p=by('Dummy');t(p.low&&p.why[0]==='Not sure about this one'&&p.why.include
 const u=unboxRows('artist|album|year|label|catalog_number|discogs_master_id|discogs_release_id|pressing_choice|confidence|notes\n|||||||unidentified|low|Orange spine, maybe a Stax soul comp\nOtis Redding|Otis Blue?||||123|456|unidentified|medium|Spine says Otis, title unclear');
 t(u.length===2&&u.every(r=>r.unid&&!r.pick&&!r.rel&&!r.master&&!r.why.length),'"unidentified" rows are kept as needing a match, with no numbers and no flags');
 t(u[0].info==='Orange spine, maybe a Stax soul comp'&&u[1].artist==='Otis Redding','an unidentified row keeps the AI\'s guess');
+// The one-link prompt asks matched records to fill in only five fields, and a big collection comes back in one go.
+const s=unboxRows('Nirvana|Bleach|1989||SP34|22451||||')[0];t(s.artist==='Nirvana'&&s.title==='Bleach'&&s.year===1989&&s.cat==='SP34'&&s.master===22451&&!s.pick&&!s.low&&!s.unid&&!s.why.length,'a short matched line reads with no flags');
+const big=Array.from({length:109},(_,n)=>`Band Number ${n}|A Fairly Long Album Title ${n}|1977||CAT-${n}|${100000+n}||||`).join('\n');
+t(unboxRows(big).length===109&&unboxRows(big).every(r=>r.master&&!r.why.length),`109 records read back from one list (link is ${Math.round(encodeURIComponent(big).length/1000)}k characters)`);
