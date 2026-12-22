@@ -73,9 +73,3 @@
 .one.idle[data-view=now] .room{row-gap:16px}
 .one.idle[data-view=now] #bare h2{order:-2}.one.idle[data-view=now] .room>#rig{order:-1;width:min(100%,80vh);justify-self:center}.one.idle[data-view=now] #bare .bsearch{order:-1}
 }
-
-/* THROWAWAY MOCK: album and artist beside Share and the crown. */
-.one[data-view=now]:not(.spin) #ntop:not(:empty){align-self:stretch;justify-self:stretch;max-width:100%;min-width:0;align-items:center}
-#ntop .nname{display:flex;flex-direction:column;justify-content:center;min-width:0;height:44px;box-sizing:border-box;padding:0 18px;border-radius:999px;background:#00000033;line-height:1.2}
-#ntop .nname a{color:inherit;text-decoration:none;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#ntop .nname b{font-size:16px}#ntop .nname span{display:block;min-width:0;font-size:13px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.one[data-view=now] .room #nhd :is(.nlt,.nlm>span){display:none}
