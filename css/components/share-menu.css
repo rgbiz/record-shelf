@@ -1,5 +1,5 @@
 /* Share card on computers: Going Gold cream card, one row per way to share, each with its mark in a round badge */
-.shmenu{position:fixed;z-index:60;width:272px;max-height:calc(100vh - 16px);overflow:auto;padding:8px;border-radius:18px;background:#f1ede4;color:#1b1b1e;box-shadow:0 0 0 2px #1b1b1e,0 18px 40px #00000047;display:grid}
+.shmenu{position:fixed;z-index:95;width:272px;max-height:calc(100vh - 16px);overflow:auto;padding:8px;border-radius:18px;background:#f1ede4;color:#1b1b1e;box-shadow:0 0 0 2px #1b1b1e,0 18px 40px #00000047;display:grid}
 .shmenu[hidden]{display:none}
 .shmenu .shh{margin:0;padding:8px 10px 10px;font:500 13px/1.35 "Familjen Grotesk",system-ui,sans-serif;color:#5d5a54;border-bottom:1px solid #d8d1c2}
 .shmenu .shh b{display:block;margin-bottom:2px;font:400 17px/1.2 "Dela Gothic One",sans-serif;color:#1b1b1e}

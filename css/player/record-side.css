@@ -1,0 +1,75 @@
+/* The turntable view. Share and the collection marks sit on top. On a computer the cover and its buttons sit beside the player, and
+   Spotify and the rest run full width below. On a phone or an upright tablet they stack under the player. */
+#nhd{display:none}
+.one[data-view=now] #nhd{display:grid;grid-template-columns:44px minmax(0,1fr);align-content:start;column-gap:14px;margin:0 0 16px;min-width:0}
+.one[data-view=now] #nhd:empty{display:none}
+.one[data-view=now]:not(.spin) #space:has(#nhd:not(:empty)) #nowx{display:none}
+/* Share and the collection marks have their own row at the top, on the left. */
+#ntop{display:none}
+.nside{display:flex;flex-direction:column;align-items:center;gap:10px;flex:none;width:44px}
+.nside .shr{width:44px;height:44px;margin:0;padding:0;border:0;border-radius:50%;display:grid;place-items:center;cursor:pointer}
+.nside .dcp{flex-direction:column;align-items:center;gap:10px;margin:0;min-height:0}
+.nside .dbg{width:40px;height:40px}.nside .dbg svg{width:22px;height:22px}
+.ninfo{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start}
+#nhd .nlc{color:inherit;text-decoration:none}
+#nhd .nlc{display:block;width:min(210px,100%);margin-bottom:10px}#nhd .nlc .cov{width:100%}
+#nhd small{display:block;opacity:.75;margin-top:5px}#nhd .io{opacity:1;font-weight:700}
+#nhd .nhw{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}#nhd .nhw .cab{flex:0 0 auto;font-size:13px;padding:8px 10px}#nhd .nhw .cab svg{width:16px;height:16px}
+#nhd .nhw{flex-wrap:nowrap}#nhd .nhw .cab{flex:1 1 auto;min-width:0;justify-content:center;white-space:nowrap;font-size:12px;padding:9px 6px;gap:4px}#nhd .nhw .cab svg{width:14px;height:14px}
+.one[data-view=now] #nhd:not(:empty){display:flex;flex-direction:column;gap:10px;margin:0;min-width:0;container-type:inline-size}
+#nhd .ninfo{flex:none;align-items:stretch}#nhd .nlc{width:100%;margin:0 auto}#nhd .nhw{margin:0}
+.one[data-view=now]:not(.spin) #ntop:not(:empty){display:flex;flex-direction:column;align-items:flex-start;gap:8px;width:auto;min-width:0;margin:0}
+#ntop .nname{max-width:100%;line-height:1.3;overflow-wrap:anywhere}#ntop .nname a{color:inherit;text-decoration:none}#ntop .nname a:hover{text-decoration:underline}#ntop .nname b{display:block;font-size:20px}#ntop .nname span{display:block;font-size:15px;opacity:.85}
+#ntop .nbtns{display:flex;align-items:center;gap:8px}#ntop .shr{width:34px;height:34px}#ntop .shr svg{width:17px;height:17px}#ntop .dcp{flex-direction:row;gap:8px}#ntop .dbg{width:34px;height:34px}#ntop .dbg svg{width:17px;height:17px}
+@container (max-width:229px){#nhd .nhw .cab svg{display:none}}
+/* Spotify's own bar carries the cover and names, so the year line doesn't repeat under it. */
+.one[data-view=now] .room:has(#dock iframe) #nhd .nlm>small:not(.io){display:none}
+.mcard{background:#00000024;border-radius:14px;padding:16px 20px;margin:0 0 8px}.mcard h3{margin:0 0 8px}.mcard small{display:block;opacity:.75;margin:0 0 8px}.mcard p{margin:0 0 8px}.mcard p:last-child{margin:0}
+.msongs .itl{max-width:none}.msongs li{padding:9px 0}.msplit h4{margin:10px 0 0;font-size:16px}.msplit li::before{content:attr(data-p);min-width:24px}
+@media(min-width:861px){.msplit{display:grid;grid-template-columns:1fr 1fr;gap:0 36px;align-items:start}.msongs>.itl{columns:2;column-gap:36px}.msongs>.itl li{break-inside:avoid}}
+@media(min-width:861px){
+/* Share and the marks on top, then the cover and buttons beside the player, ending level with it. Songs and the rest run full width below. */
+.one[data-view=now]:not(.spin) .room:not(:has(>#recap)):has(>#nhd:not(:empty)){display:grid;width:100%;box-sizing:border-box;grid-template-columns:calc(41.86% - 44px) minmax(0,1fr);grid-template-rows:auto auto auto;column-gap:22px;row-gap:14px;align-items:stretch;max-width:calc((100dvh - 200px)*2.1)}
+.one[data-view=now]:not(.spin) .room:not(:has(>#recap)):has(>#nhd:not(:empty))>#ntop{grid-column:1/-1;grid-row:1}
+.one[data-view=now]:not(.spin) .room:not(:has(>#recap))>#nhd:not(:empty){grid-column:1;grid-row:2;box-sizing:border-box}
+.one[data-view=now]:not(.spin) .room:not(:has(>#recap)):has(>#nhd:not(:empty))>#rig{grid-column:2;grid-row:2;width:100%;margin:0;align-self:start}
+.one[data-view=now]:not(.spin) .room:not(:has(>#recap)):has(>#nhd:not(:empty))>#now{grid-column:1/-1;grid-row:3;min-width:0}
+.one[data-view=now]:not(.spin) .room:not(:has(>#recap)):has(>#nhd:not(:empty))>#rig #deck{max-width:none;margin:0}
+.one[data-view=now]:not(.spin) .room:not(:has(>#recap)) #nhd .nhw{margin-top:auto}
+}
+/* Phones and upright tablets stack: the player, then the cover, buttons and icons, then Spotify. */
+@media(max-width:860px){
+.one[data-view=now]:not(.spin) .room:has(>#nhd:not(:empty)){row-gap:14px}
+.one[data-view=now]:not(.spin) .room>#rig{order:1;width:min(100%,80vh);margin-inline:auto;justify-self:center}
+.one[data-view=now]:not(.spin) .room>#nhd{order:2}
+.one[data-view=now]:not(.spin) .room>#now{order:3}
+/* a smaller cover, so the buttons and Spotify are on the first screen */
+.one[data-view=now]:not(.spin) #nhd .nlc{width:min(44vw,300px)}
+/* Spotify's bar already shows the cover, so a phone doesn't show it twice. Turntable mode has no bar and keeps it. */
+.one[data-view=now]:not(.spin) .room:has(#dock iframe) #nhd .nlc{display:none}
+}
+/* With a record on the player there's no "New here?" card: someone sent a link sees what anyone else would. */
+.one[data-view=now] .room:has(>#nhd:not(:empty)) #hello{display:none!important}
+/* Spotify opens the second section, so it doesn't need its own gap above. */
+.one[data-view=now]:not(.spin) .room>#now>#dock{margin-top:0}
+/* Home with nothing on: the Start here crate beside an empty player, as tall as the player. */
+#bare{display:none}#pickrec{position:absolute;left:40%;top:50%;translate:-50% -50%;z-index:6;border:0;font:inherit;font-weight:700;background:#ffcf3f;color:#241600;padding:12px 18px;border-radius:999px;box-shadow:0 8px 30px #0006;white-space:nowrap;cursor:pointer}
+.one.idle[data-view=now] .room>:is(#now,#ntop,#nhd,#hello){display:none!important}
+.one.idle[data-view=now] #space #nowx{display:none}
+.one.idle[data-view=now] #bare{display:contents}
+#bare h2{margin:0;font-size:22px;padding-bottom:14px;border-bottom:1px solid #ffffff3d}
+#bare .crates{display:block;padding:0;margin:0}#bare .crate{width:100%;margin:0}
+#bare .bsearch{display:flex;gap:8px;min-width:0}#bare input{flex:1 1 auto;min-width:0;font:inherit;font-size:16px;padding:11px 16px;border:0;border-radius:999px;background:#fff;color:#111}#bare .bsearch .btn{flex:none;margin:0;font-size:14px;border-radius:999px;min-height:0}
+@media(min-width:861px){
+.one.idle[data-view=now] .room{display:grid;width:100%;box-sizing:border-box;grid-template-columns:minmax(0,1fr) minmax(0,2fr);grid-template-rows:auto auto auto;column-gap:22px;row-gap:16px;align-items:start;max-width:calc((100dvh - 200px)*2.1)}
+.one.idle[data-view=now] #bare h2{grid-column:1/-1;grid-row:1}
+.one.idle[data-view=now] #bare .crates{grid-column:1;grid-row:2}
+.one.idle[data-view=now] #bare .bsearch{grid-column:1;grid-row:3}
+.one.idle[data-view=now] .room>#rig{grid-column:2;grid-row:2;width:100%;margin:0}
+.one.idle[data-view=now] .room>#rig #deck{max-width:none;margin:0}
+.one.idle[data-view=now] #bare .bin{aspect-ratio:1/1.416;margin:3px 0}.one.idle #bare .bin .pk{margin-top:-5.6%}.one.idle #bare .front{height:40%}
+}
+@media(max-width:860px){
+.one.idle[data-view=now] .room{row-gap:16px}
+.one.idle[data-view=now] #bare h2{order:-2}.one.idle[data-view=now] .room>#rig{order:-1;width:min(100%,80vh);justify-self:center}.one.idle[data-view=now] #bare .bsearch{order:-1}
+}

@@ -1,6 +1,6 @@
 // One way to share a link from any button. Phones get the system share sheet. Computers get a Going Gold share card under the
 // button: Copy link, Email, Facebook, WhatsApp, Bluesky, X, LinkedIn, Threads and Reddit. It needs nothing else from the page:
-// shareMenu(button,{url,title,text}).
+// shareMenu(button,{url,title,text,say,linkOnly}). say: the line under "Share". linkOnly: Copy link copies just the link.
 (()=>{let menu=null,from=null;const e=encodeURIComponent;
 const S=(d,f)=>`<svg viewBox="0 0 24 24" aria-hidden="true" ${f?'class="f"':''}>${d}</svg>`;
 const ICON={
@@ -17,13 +17,15 @@ const close=()=>{if(!menu||menu.hidden)return;menu.hidden=true;from&&from.setAtt
 function build(){menu=document.createElement('div');menu.className='shmenu';menu.hidden=true;menu.setAttribute('role','menu');menu.setAttribute('aria-label','Share options');document.body.append(menu);
   document.addEventListener('pointerdown',ev=>{if(!menu.hidden&&!menu.contains(ev.target)&&ev.target!==from&&!from?.contains(ev.target))close()});
   document.addEventListener('keydown',ev=>{if(ev.key==='Escape'){const b=from;close();b?.focus()}});addEventListener('scroll',close,{passive:true});addEventListener('resize',close)}
-window.shareMenu=async function(b,{url,title='',text=''}){
+window.shareMenu=async function(b,{url,title='',text='',say='Send Going Gold to a friend.',linkOnly=false}){
   if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({title,text:text?text+'\n'+url:url})}catch{}return}
   if(!menu)build();if(from===b&&!menu.hidden){close();return}
+  // A button inside a pop-up window needs the menu in there too, or it would open behind it.
+  const host=b.closest('dialog:modal')||document.body;if(menu.parentNode!==host)host.append(menu);
   const body=text?text+' '+url:url;
   const row=(k,label,href)=>href?`<a role="menuitem" target="_blank" rel="noopener" href="${href}"><i>${ICON[k]}</i>${label}</a>`:`<button type="button" role="menuitem" data-k="${k}"><i>${ICON[k]}</i><span>${label}</span></button>`;
-  menu.innerHTML='<p class="shh"><b>Share</b>Send Going Gold to a friend.</p>'+
-    row('copy',text?'Copy message and link':'Copy link')+
+  menu.innerHTML='<p class="shh"><b>Share</b><span></span></p>'+
+    row('copy',text&&!linkOnly?'Copy message and link':'Copy link')+
     `<a role="menuitem" href="mailto:?subject=${e(title)}&body=${e(text?text+'\n\n'+url:url)}"><i>${ICON.email}</i>Email</a>`+
     row('facebook','Facebook','https://www.facebook.com/sharer/sharer.php?u='+e(url))+
     row('whatsapp','WhatsApp','https://wa.me/?text='+e(body))+
@@ -32,11 +34,12 @@ window.shareMenu=async function(b,{url,title='',text=''}){
     row('linkedin','LinkedIn','https://www.linkedin.com/sharing/share-offsite/?url='+e(url))+
     row('threads','Threads','https://www.threads.net/intent/post?text='+e(body))+
     row('reddit','Reddit','https://www.reddit.com/submit?url='+e(url)+'&title='+e(title));
+  menu.querySelector('.shh span').textContent=say;
   const cp=menu.querySelector('[data-k=copy]'),cl=cp.querySelector('span');
-  cp.onclick=async()=>{try{await navigator.clipboard.writeText(text?text+'\n'+url:url);cl.textContent='Copied'}catch{cl.textContent='Could not copy'}setTimeout(close,1100)};
+  cp.onclick=async()=>{try{await navigator.clipboard.writeText(text&&!linkOnly?text+'\n'+url:url);cl.textContent='Copied'}catch{cl.textContent='Could not copy'}setTimeout(close,1100)};
   menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setTimeout(close,50)));
   from=b;b.setAttribute('aria-haspopup','menu');b.setAttribute('aria-expanded','true');menu.hidden=false;
   const r=b.getBoundingClientRect(),w=menu.offsetWidth,h=menu.offsetHeight;
-  menu.style.left=Math.max(8,Math.min(innerWidth-w-8,r.right-w))+'px';
+  menu.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left<innerWidth/2?r.left:r.right-w))+'px';
   menu.style.top=(r.bottom+8+h<innerHeight?r.bottom+8:r.top-8-h>8?r.top-8-h:Math.max(8,innerHeight-h-8))+'px';cp.focus()};
 })();

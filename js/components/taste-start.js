@@ -53,8 +53,10 @@ const tsEnough=()=>dg2().length>=TS_ALB||tasteN()>=TS_REC||tasteN()+(flipMem().n
 const tsSpread=()=>{try{fyT=null;return[...fyTaste().sty].filter(([k,v])=>v>=1&&!FY_BROAD.has(k)).length}catch{return 0}};
 const tsKnown=()=>tsEnough()&&tsSpread()>=TS_SPREAD;
 const tsName=id=>crates.find(c=>c.id===id)?.name||id;
-// New to Discover: nothing to go on yet, and they haven't answered (or skipped) this screen.
-function tsNeed(){if(tsForce)return true;if(SAFE.get(TSK)||tsEnough())return false;const m=flipMem();return!Object.keys(m.a||{}).length&&!Object.keys(m.s||{}).length&&!(m.pile||[]).length}
+// The start screen shows until they answer or skip it, or we already know 25 things (tsEnough). Playing or opening a record doesn't count
+// (Rob, Dec 22: one play on the turntable was enough to skip it). A shared /discover link shows its record first; the screen waits for next time.
+// Signed in with the shelf not read yet, any activity skips it, so a big collection never flashes this screen.
+function tsNeed(){if(tsForce)return true;if(SAFE.get(TSK)||tsEnough()||FD?.l.some(x=>x.seed))return false;if(!me||mine.length)return true;const m=flipMem();return!Object.keys(m.a||{}).length&&!Object.keys(m.s||{}).length&&!(m.pile||[]).length}
 // Two steps (Rob, Dec 20): genres first (up to 5), then artists. Artists beat sub-genre labels: people know Shania and Stapleton, not "Outlaw" vs
 // "Americana", and one artist tap tells us the sub-genre and the era at once. About 9 artists per genre, spread over its sub-genres, from the
 // starter shelf, shown as album covers. A genre can hand-pick its tiles (tile in starters.json, newest first for country); those come first. "Add an artist" finds anyone else (Apple's catalog).
@@ -91,10 +93,10 @@ async function tsCWork(){
   if(!--tsCW)tsCovKeep()}
 // One redraw for a run of artists dropped, keeping the scroll spot.
 function tsCRedraw(){clearTimeout(tsCRd);tsCRd=setTimeout(()=>{if(TS?.step!==2||room!=='flip')return;const y=$('#ts .tsin')?.scrollTop||0;tsDraw();tsSize();const i=$('#ts .tsin');if(i)i.scrollTop=y},250)}
-function tsDraw(){if(!TSD){tsData().then(()=>{if(room==='flip')fdDraw()});return body('<h2 class="sr">Home</h2><div class="ts"><p class="tsload">One moment</p></div>','fdpage')}
+function tsDraw(){if(!TSD){tsData().then(()=>{if(room==='flip')fdDraw()});return body('<h2 class="sr">Discover</h2><div class="ts"><p class="tsload">One moment</p></div>','fdpage')}
   TS??={step:1,g:[],s:[],a:[],add:[],e:[],d:{},more:false};TS.d??={};const chip=(k,v,label,on,off)=>`<button type="button" class="tsc${on?' on':''}" data-ts="${k}" data-v="${esc(v)}" aria-pressed="${on}"${off?' aria-disabled="true"':''}>${esc(label)}</button>`;
   if(TS.step===2){
-    body(`<h2 class="sr">Home</h2><div class="ts" id="ts"><div class="tsin">
+    body(`<h2 class="sr">Discover</h2><div class="ts" id="ts"><div class="tsin">
     <h3 class="tsh">Who do you like?</h3><p class="tsp">Tap any you’re into. It tells us your sound and your era.</p>
     ${TS.g.map(id=>{const D=tsDecs(id),on=TS.d[id];return`<section class="tsg"><h4>${esc(tsName(id))}</h4>${D.length?`<div class="tsdr" role="group" aria-label="${esc(tsName(id))} by decade">${[['mix','Mix'],...D].map(([k,l])=>chip('d',id+'|'+k,l,k==='mix'?!on:on===k)).join('')}</div>`:''}<div class="tsas">${tsArtists(id).map(a=>tsTile(a,TS.a.includes(a.id),'a',a.id)).join('')}</div></section>`}).join('')}
     <section class="tsg"><h4>Someone else?</h4>${TS.add.length?`<div class="tsas">${TS.add.map((a,i)=>tsTile(a,true,'rm',i)).join('')}</div>`:''}
@@ -103,7 +105,7 @@ function tsDraw(){if(!TSD){tsData().then(()=>{if(room==='flip')fdDraw()});return
     <div class="tsbar"><button type="button" class="btn tsgo" data-ts="go">Start digging</button><button type="button" class="lk tsskip" data-ts="back">Back to genres</button></div></div>`,'fdpage');return tsTileCovers()}
   const top=TSD.top.filter(id=>crates.some(c=>c.id===id)),rest=crates.filter(c=>c.five&&!top.includes(c.id)).map(c=>c.id),
     full=TS.g.length>=TS_MAX,gch=id=>chip('g',id,tsName(id),TS.g.includes(id),full&&!TS.g.includes(id)),shown=[...top,...(TS.more?rest:TS.g.filter(id=>rest.includes(id)))];
-  body(`<h2 class="sr">Home</h2><div class="ts" id="ts"><div class="tsin">
+  body(`<h2 class="sr">Discover</h2><div class="ts" id="ts"><div class="tsin">
     <h3 class="tsh">What do you spin?</h3><p class="tsp">Pick your genres, then a few artists, and your first records will fit. Your swipes take it from there.</p>
     <section class="tsg"><h4>Genres <small>${TS.g.length?`${TS.g.length} of ${TS_MAX}`:`pick up to ${TS_MAX}`}</small></h4><div class="tscs">${shown.map(gch).join('')}${TS.more?'':`<button type="button" class="tsc tsmore" data-ts="more">More genres</button>`}</div></section></div>
     <div class="tsbar"><button type="button" class="btn tsgo" data-ts="next"${TS.g.length?'':' disabled'}>${TS.g.length?'Next: pick artists':'Pick a genre to start'}</button><button type="button" class="lk tsskip" data-ts="skip">Skip, show me anything</button></div></div>`,'fdpage')}

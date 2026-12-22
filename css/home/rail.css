@@ -1,0 +1,21 @@
+/* Computer screens: the title runs across the top and the side menu sits under it. The menu folds down to its icons. */
+.railb{display:none}
+@media(min-width:861px){
+body.one:not(.tv){--rail:212px}
+body.one.railmini:not(.tv){--rail:76px}
+body.one:not(.tv):has(>#onav) main{padding-top:88px}
+body.one:not(.tv):has(>#onav) main>.top{position:fixed;left:0;right:0;top:0;height:72px;margin:0;padding:0 24px 0 20px;box-sizing:border-box;z-index:59;background:var(--bg);color:var(--ink);box-shadow:0 1px 0 #0000002e;flex-wrap:nowrap;align-items:center}
+body.one:not(.tv) #onav{top:72px;padding-top:12px}
+body.one #onav .railb{display:flex;align-items:center;justify-content:flex-end;flex:none;width:100%;padding:6px 12px;margin-bottom:6px;border:0;border-radius:10px;background:none;color:inherit;opacity:.75;cursor:pointer}
+body.one #onav .railb:hover,body.one #onav .railb:focus-visible{opacity:1}
+body.one #onav .railb svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+body.one.railmini #onav .railb{justify-content:center;padding:6px 0}
+body.one.railmini #onav .railb path:last-child{transform:scaleX(-1);transform-origin:14.5px 12px}
+body.one.railmini #onav{padding-left:12px;padding-right:12px}
+body.one.railmini #onav .og>button{position:relative;justify-content:center;padding:12px 0}
+body.one.railmini #onav .og>button>span{display:none}
+body.one.railmini #onav .og>button .pbn{position:absolute;top:3px;right:4px;margin:0}
+/* Panels that cover the page start under the title. */
+body.one:not(.tv):has(>#onav) :is(#recv,#shop,#tmini){top:72px}
+body.one.spin:not(.tv):has(>#onav) #pbar2{top:82px}
+}

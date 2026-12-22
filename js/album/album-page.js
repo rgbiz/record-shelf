@@ -37,18 +37,18 @@ function infoHTML(a,songs=true){const part=partsOf(a).filter(p=>p.k),pr=a.pressi
 const GATE=a=>`<div class="igate"><h3>Pressings and credits</h3><p class="iwhy">Connect Discogs to see each pressing with its price, and who made the record.</p><a class="hbig" href="${esc(signin(albumPath(a)))}">Connect Discogs</a></div>`;
 // The album's songs, from the same one-album Spotify look-up the player uses (kept on the server for a week). A list to read, not a player: Play opens the record screen.
 const TRK=new Map(),mmss=ms=>{const t=Math.round(ms/1e3);return`${Math.floor(t/60)}:${String(t%60).padStart(2,'0')}`};
-function trackHTML(a){const d=TRK.get(a.id);if(!d)return'<p class="iwhy ild">Getting the songs…</p>';const l=d.spotify?.tracks?.length?d.spotify.tracks:d.songs||[];if(!l.length)return`<p class="iwhy ild">${d.busy?"Couldn't get the songs just now.":'No song list for this one yet.'}</p>${d.busy?'<button type="button" class="cab pbt" data-tracks>Try again</button>':''}`;
-  const ms=l.reduce((t,x)=>t+(x.ms||0),0);return`<p class="itot">${l.length} ${l.length===1?'song':'songs'}${ms?` · ${Math.round(ms/6e4)} min`:''}</p><ol class="itl">${l.map(x=>`<li><span>${esc(x.name)}</span>${x.ms?`<small>${mmss(x.ms)}</small>`:''}</li>`).join('')}</ol>`}
+function trackHTML(a,tidy){const d=TRK.get(a.id);if(!d)return'<p class="iwhy ild">Getting the songs…</p>';const l=d.spotify?.tracks?.length?d.spotify.tracks:d.songs||[];if(!l.length)return`<p class="iwhy ild">${d.busy?"Couldn't get the songs just now.":'No song list for this one yet.'}</p>${d.busy?'<button type="button" class="cab pbt" data-tracks>Try again</button>':''}`;
+  const ms=l.reduce((t,x)=>t+(x.ms||0),0);return`<p class="itot">${l.length} ${l.length===1?'song':'songs'}${ms?` · ${Math.round(ms/6e4)} min`:''}</p><ol class="itl">${l.map(x=>`<li><span>${esc(tidy?songName(x.name):x.name)}</span>${x.ms?`<small>${mmss(x.ms)}</small>`:''}</li>`).join('')}</ol>`}
 // Songs come from Spotify. When Spotify has none or doesn't answer, Apple's catalog fills in (its ID found by this browser, the list kept by our server).
 // "Couldn't get the songs" only shows when both come up empty, with a Try again.
 // When Spotify won't answer (its allowance is the whole site's, and a run of album pages can use it up), Apple's catalog fills in.
 // This browser asks Apple itself, with its own allowance, and only falls back to our server if that fails. Still nothing? One quiet retry a few seconds on.
 async function appleSongs(a){const ap=await appleOf(a);if(!ap)return null;try{const l=(await apple('lookup?id='+ap+'&entity=song&limit=200')).filter(t=>t.wrapperType==='track'&&t.kind==='song').sort((x,y)=>(x.discNumber-y.discNumber)||(x.trackNumber-y.trackNumber)).map(t=>({name:t.trackName,ms:t.trackTimeMillis||0}));if(l.length)return l}catch{}
   try{const r=await fetch('/api/listen?'+new URLSearchParams({...a.hear||{artist:a.artist,title:a.title},apple:ap,on:'songs'}));if(r.ok)return(await r.json()).songs||null}catch{}return null}
-function trackFill(a,again,n=0){const had=TRK.get(a.id),paint=()=>{const r=$('#recv');if(r?._a?.id!==a.id)return;const b=r.querySelector('.itr');if(b)b.innerHTML=trackHTML(a)};if(had&&!had.busy&&!again&&!n)return;if(again){TRK.delete(a.id);paint()}
+function trackFill(a,again,n=0){const had=TRK.get(a.id),paint=()=>{songsPaint(a);const r=$('#recv');if(r?._a?.id!==a.id)return;const b=r.querySelector('.itr');if(b)b.innerHTML=trackHTML(a)};if(had&&!had.busy&&!again&&!n)return;if(again){TRK.delete(a.id);paint()}
   facts(a).then(async d=>{if(!d.spotify?.tracks?.length){const l=await appleSongs(a).catch(()=>null);if(l?.length)d={...d,songs:l,busy:false}}
     if(d.busy&&!n&&!d.songs?.length)return setTimeout(()=>trackFill(a,false,1),4e3);TRK.set(a.id,d);paint()})}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-tracks]'),a=b?.closest('#recv')?._a;if(a)trackFill(a,true)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-tracks]'),a=b?.closest('#recv')?._a||(b?.closest('#info')&&(on||rack));if(a)trackFill(a,true)});
 // Pressings, from Discogs through our own server, kept for the visit. Prices show, buy links don't.
 const PRESS=new Map(),pkey=a=>a.master||a.umaster||norm(a.artist)+'|'+norm(a.title),pressing2=new Map();
 // When the site's server is out of Discogs allowance (its address is shared), this browser asks Discogs itself with its own allowance.

@@ -159,7 +159,7 @@ function shopRes(k){const a=SHOP.cur,s=$('#shop');if(!a||!s)return;
 function shopRoute(mode,k){if(!SHOP.on||SHOP.mode!==mode)return shopGo(mode,k);if(k){if(!SHOP.cur||shopKey(SHOP.cur)!==k)shopAt(k);return}if($('#shop')?.classList.contains('res'))shopRes('next')}
 document.addEventListener('click',e=>{const b=e.target.closest?.('#shop .shres [data-shop]');if(!b)return;e.stopImmediatePropagation();shopRes(b.dataset.shop)},true);
 // Leaving by the tabs, side menu or top bar closes the scanner too, same as Done.
-document.addEventListener('click',e=>{if(!SHOP.on||e.target.closest?.('#shop'))return;if(e.target.closest?.('nav button,nav a,.top button,.top a,#onav button'))shopStop()},true);
+document.addEventListener('click',e=>{if(!SHOP.on||e.target.closest?.('#shop,.railb'))return;if(e.target.closest?.('nav button,nav a,.top button,.top a,#onav button'))shopStop()},true);
 
 // The record icon at the top of the scan page is the same one as in the top bar (save-dot.js): it counts what waits in Unsaved, this scan included.
 // Tapping it while records wait closes the scanner and opens Unsaved.

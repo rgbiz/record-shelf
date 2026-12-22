@@ -1,10 +1,10 @@
-// The menu (Rob, Dec 20): five tabs, Home, Search, Library, Collect and Together, and at most one row of chips inside a page.
+// The menu (Rob, Dec 20 and 21): six tabs, Home (the player), Discover, Search, Library, Collect and Together, and at most one row of chips inside a page.
 // Nothing is reachable from two spots: Search is the old Record store, Hunting lives inside My wall, Hauls is Together > You,
 // and who you follow and who follows you is Together > Friends. Snap your shelf and Scan barcode sit in Library and Search
 // (and the phone menu), not in the top bar on a computer, so the save icon and Turntable or Spotify keep their room.
 // The page title is the tab's name, with the chips under it. Library's chips carry their counts, so records start right below.
 // Loads before js/home/boot.js, which draws the tabs from ONE_NAV.
-const GROUPN={browse:'Home',find:'Search',crates:'Library',collect:'Collect',listen:'Together'};
+const GROUPN={browse:'Discover',find:'Search',crates:'Library',collect:'Collect',listen:'Together'};
 if(ONE&&!PARTY){
   const lib=[['crates','Own'],['wish','Want'],['digital','Digital']];
   if(PROF)NAVC=lib;else TABS.crates=lib;
@@ -13,7 +13,8 @@ if(ONE&&!PARTY){
   delete TABS.wall;
   TABS.listen=[['feed','Activity'],['hauls','You'],['friends','Friends'],['party','Needle Drop']];
   NAVI.find='<circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/>';NAVI.collect=NAVI.wall;
-  ONE_NAV.splice(0,ONE_NAV.length,['browse','Home'],['find','Search'],['crates','Library'],['collect','Collect'],['listen','Together']);
+  NAVI.home=NAVI.browse;NAVI.browse='<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>';
+  ONE_NAV.splice(0,ONE_NAV.length,['home','Home'],['browse','Discover'],['find','Search'],['crates','Library'],['collect','Collect'],['listen','Together']);
 }
 // The chip a tab opens on when you haven't picked one yet. Collect opens on My wall once you're signed in or have records, and on Legends before that.
 const navFirst=t=>t==='collect'&&!me&&!mine.length?'cl-legends':TABS[t][0][0];
