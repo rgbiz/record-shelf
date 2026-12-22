@@ -5,7 +5,7 @@
   const left=el('mleft');left.append(art);room.prepend(top,left,btn);document.body.classList.add('mpk');
   if(empty){document.body.classList.add('mempty');document.getElementById('npgo').remove();document.getElementById('rec').classList.remove('in');paint('#e8391f','#ffffff');
     top.innerHTML='<h2>Nothing on yet. Start with a classic.</h2>';
-    const pick=['Rock','Pop','Jazz','Hip-Hop'].map(n=>crates.find(x=>x.name===n)?.five?.[0]).filter(Boolean),l=pick.length>2?pick:crates.filter(x=>x.five).slice(0,4).map(x=>x.five[0]);art.innerHTML='<div class="crates">'+crateTile({id:'m',name:'Start here',bg:'#ffcf3f',ink:'#241600'},l,'')+'</div>';rack=null;setTimeout(oneMini,300);
+    const l=['Rumours','Thriller','Kind of Blue','Nevermind'].map(t=>[...all.values()].find(a=>a.title===t&&a.listed)).filter(Boolean);art.innerHTML='<div class="crates">'+crateTile({id:'m',name:'Start here',bg:'#ffcf3f',ink:'#241600'},l,'')+'</div>';rack=null;setTimeout(oneMini,300);
     btn.innerHTML='<button class="btn" type="button">Flip through it</button><button class="btn o" type="button">Surprise me</button>';
     document.getElementById('deck').insertAdjacentHTML('beforeend','<span class="mpick">Pick a record</span>');
     const nav=document.getElementById('onav'),home=nav.querySelector('.og');home.insertAdjacentHTML('afterend','<div class="og"><button data-t="disc"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.500l-2 5-5 2 2-5z"/></svg><span>Discover</span></button></div>');
