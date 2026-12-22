@@ -27,7 +27,7 @@
 .mcard{background:#00000024;border-radius:14px;padding:16px 20px;margin:0 0 8px}.mcard h3{margin:0 0 8px}.mcard small{display:block;opacity:.75;margin:0 0 8px}.mcard p{margin:0 0 8px}.mcard p:last-child{margin:0}
 @media(min-width:861px){
 /* The player takes two thirds, and the cover, buttons and icons beside it end level with it. Spotify runs full width under both. */
-.one[data-view=now]:not(.spin) .room:not(:has(>#recap)):has(>#nhd:not(:empty)){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);grid-template-rows:auto auto;column-gap:22px;row-gap:16px;align-items:stretch;max-width:calc((100dvh - 200px)*2.1)}
+.one[data-view=now]:not(.spin) .room:not(:has(>#recap)):has(>#nhd:not(:empty)){display:grid;width:100%;box-sizing:border-box;grid-template-columns:minmax(0,1fr) minmax(0,2fr);grid-template-rows:auto auto;column-gap:22px;row-gap:16px;align-items:stretch;max-width:calc((100dvh - 200px)*2.1)}
 .one[data-view=now]:not(.spin) .room:not(:has(>#recap))>#nhd:not(:empty){grid-column:1;grid-row:1;padding:3px 0;box-sizing:border-box}
 .one[data-view=now]:not(.spin) .room:not(:has(>#recap)):has(>#nhd:not(:empty))>#rig{grid-column:2;grid-row:1;width:100%;margin:0;align-self:start}
 .one[data-view=now]:not(.spin) .room:not(:has(>#recap)):has(>#nhd:not(:empty))>#now{grid-column:1/-1;grid-row:2;min-width:0}
@@ -56,7 +56,7 @@
 #bare .crates{display:block;padding:0;margin:0}#bare .crate{width:100%;margin:0}
 #bare .bsearch{display:flex;gap:8px;min-width:0}#bare input{flex:1 1 auto;min-width:0;font:inherit;font-size:16px;padding:11px 16px;border:0;border-radius:999px;background:#fff;color:#111}#bare .bsearch .btn{flex:none;margin:0;font-size:14px}
 @media(min-width:861px){
-.one.bare[data-view=now] .room{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);grid-template-rows:auto auto auto;column-gap:22px;row-gap:16px;align-items:start;max-width:calc((100dvh - 200px)*2.1)}
+.one.bare[data-view=now] .room{display:grid;width:100%;box-sizing:border-box;grid-template-columns:minmax(0,1fr) minmax(0,2fr);grid-template-rows:auto auto auto;column-gap:22px;row-gap:16px;align-items:start;max-width:calc((100dvh - 200px)*2.1)}
 .one.bare[data-view=now] #bare h2{grid-column:1/-1;grid-row:1}
 .one.bare[data-view=now] #bare .crates{grid-column:1;grid-row:2}
 .one.bare[data-view=now] #bare .bsearch{grid-column:1;grid-row:3}
