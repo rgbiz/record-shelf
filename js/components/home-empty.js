@@ -1,8 +1,8 @@
 // Home with nothing on: an empty player, a Start here crate of records most people know, and search.
 const STARTS=['Rumours','Thriller','Kind of Blue','Nevermind','Abbey Road','Purple Rain','Blue',"What's Going On",'Pet Sounds','Illmatic','London Calling','The Miseducation of Lauryn Hill'];
 const startCrate=()=>{const L=[...all.values()].filter(a=>a.listed);return{id:'start',name:'Start here',sub:'Classics',bg:'#ffcf3f',ink:'#241600',l:STARTS.map(t=>L.find(a=>a.title===t)).filter(Boolean)}};
-// Home is the player. A record that was on is cued again, ready to play.
-function goHome(){if(box.open)box.close();if(!on&&rack)return npOpen(rack);oneView('now');scrollTo({top:0,behavior:'auto'})}
+// Home is the player. A record that was on is cued again, ready to play. From the Home button (keep) that includes the last one you had on.
+function goHome(keep){if(box.open)box.close();const a=!on&&(rack||keep&&lastOn());if(a)return npOpen(a);oneView('now');scrollTo({top:0,behavior:'auto'})}
 function goSearch(q){enter('store');oneView('browse');if(q){$('#q').value=q.slice(0,120);search(true)}scrollTo({top:0,behavior:'auto'})}
 function bareUI(none){const bare=none&&ONE&&!PARTY&&!PROF;document.body.classList.toggle('idle',bare);$('#pickrec')?.remove();if(!bare||!all.size)return;
   $('#deck').insertAdjacentHTML('beforeend','<button type="button" id="pickrec">Pick a record</button>');$('#pickrec').onclick=e=>{e.stopPropagation();$('#bare input')?.focus()};

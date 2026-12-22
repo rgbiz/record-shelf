@@ -31,8 +31,8 @@ function routeIn(){let p=location.pathname.replace(/\/+$/,'')||'/';if(PROF&&p.to
   if(a==='now-playing'&&b){if(r&&!r.hidden)recClose();const x=NPSH||albumAt(b);NPSH=null;return npOpen(x||rack)}
   if((a==='album'||a==='a'||PROF&&a==='spin')&&b){const x=albumAt(b);if(x){if(box.open||document.body.dataset.view!=='browse')oneView('browse');return recOpen(x)}}
   else if(!b&&hash&&all.has(hash))return recOpen(all.get(hash));
-  // The plain address and /home are Home. Someone Discover knows nothing about yet still starts there.
-  if(a==='home'||!a&&!hash&&!PROF&&fl?.view!=='pile'&&!/[?&](tab|start)=/.test(location.search)&&!tsNeed()){if(r&&!r.hidden)recClose();return goHome()}
+  // The plain address and /home are Home, for everyone. Discover has its own address.
+  if(a==='home'||!a&&!hash&&!PROF&&fl?.view!=='pile'&&!/[?&](tab|start)=/.test(location.search)){if(r&&!r.hidden)recClose();return goHome()}
   if(r&&!r.hidden)recClose();if(document.body.dataset.view==='now')oneView('browse');
   // Scanning has its own addresses: /scan from Library (adds records you own), /store/scan from the Record store (opens each album to decide).
   const sc=a==='scan'?'shelf':a==='store'&&b==='scan'?'store':'';if(typeof SHOP==='object'&&SHOP.on&&SHOP.mode!==sc)shopStop();if(sc){if(box.open)box.close();enter(sc==='shelf'?'crates':'store');oneView('browse');shopRoute(sc,sc==='shelf'?b:c3);return}
