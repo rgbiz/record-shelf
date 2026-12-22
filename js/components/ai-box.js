@@ -29,7 +29,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-ai],[data-
   if(d.aii!=null){e.preventDefault();e.stopPropagation();return aiInfo()}
   if(d.aix!=null)return $('#aidlg')?.close();
   if(d.aipx!=null){const p=b.closest('.aipop');if(p)p.hidden=true;return}
-  if(d.aigo!=null){const w=b.closest('.ubpbox');return w?aiGo(w.querySelector('textarea').value,w.querySelector('.ubsay')):aiGo($('#utext')?.value||'')}
+  if(d.aigo!=null)return aiGo($('#utext')?.value||'')
   if(d.ai==='open')return;
   const a=AIS.find(x=>x.k===d.ai),box=b.closest('.aib,.usheet'),say=box?.querySelector('.aisay'),tell=x=>{if(say)say.textContent=x};
   // Gemini: copy first and say so, then the note's own button opens it.
